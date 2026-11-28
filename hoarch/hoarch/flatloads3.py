@@ -573,4 +573,517 @@ def scene_bop():
     return s
 
 
-SCENES = {"drivers": scene_drivers, "castings": scene_castings, "bop": scene_bop}
+# ================================================================== 4. wellhead christmas trees
+XT_SILL = 1.2                # timber blocks' top: brown below, the tree and its steel saddles above
+XT_ZA = 4.0                  # the tree's run, lying along x
+XT_RF, XT_BC = 2.7, 2.25     # valve flanges: radius, bolt circle
+
+
+def _xt_flange_joint(x0, x1, n=8):
+    """A flanged joint on the run (x0 to x1): the two flanges as one ring, studs and nuts on both faces,
+    and the saddle block under it down to the bed."""
+    parts = [cyl_x(x0, x1, 0, XT_ZA, XT_RF, 64)]
+    for k in range(n):
+        t = 2 * math.pi * (k + 0.5) / n
+        y, z = XT_BC * math.cos(t), XT_ZA + XT_BC * math.sin(t)
+        for xf, d in ((x0, -1), (x1, 1)):
+            nut = M.cylinder(0.35, 0.36, 0.36, 6).rotate([0, 90, 0])
+            parts.append(nut.translate([xf - 0.34 if d < 0 else xf - 0.01, y, z]))
+    parts.append(box([x0 - 0.3, -1.9, 0.0], [x1 + 0.3, 1.9, XT_ZA - math.sqrt(XT_RF ** 2 - 1.9 ** 2) + 0.05]))
+    return union(parts)
+
+
+def _cone_wheel(x, y, z, r=1.7):
+    """A tree valve's handwheel: a solid wheel on a conical hub (it prints on its stem), five windows
+    between the spokes, a rim lip."""
+    parts = [M.cylinder(0.9, 0.35, r, 48).translate([x, y, z]), M.cylinder(0.3, r, r, 48).translate([x, y, z + 0.89])]
+    m = union(parts)
+    wins = []
+    for k in range(5):
+        t0 = 2 * math.pi * k / 5 + 0.25
+        wins.append(ext_z(sector(0.75, r - 0.35, t0, t0 + 0.85, 12), z + 0.6, z + 1.3).translate([x, y, 0]))
+    m = m - union(wins)
+    return union([m, M.cylinder(0.35, 0.4, 0.4, 16).translate([x, y, z + 1.18])])
+
+
+def _xt_valve_up(x0, x1, top_kind="wheel", along="x", y=0.0):
+    """A gate valve body on a line (along x on the run, or along y on the wing), its bonnet straight up,
+    with a handwheel, a pneumatic diaphragm actuator (an SSV) or a hydraulic cylinder on top."""
+    xm = (x0 + x1) / 2
+    zt = XT_ZA + 1.5
+    if along == "x":
+        parts = [box([x0, -1.5, XT_ZA - 1.5], [x1, 1.5, zt]), box([x0 + 0.2, -1.5, 0.0], [x1 - 0.2, 1.5, XT_ZA - 1.49])]
+        cx, cy = xm, 0.0
+    else:
+        parts = [box([-1.5, x0, XT_ZA - 1.5], [1.5, x1, zt]), box([-1.5, x0 + 0.2, 0.0], [1.5, x1 - 0.2, XT_ZA - 1.49])]
+        cx, cy = 0.0, xm
+    parts += [M.cylinder(1.4, 1.0, 1.0, 32).translate([cx, cy, zt - 0.01]),          # bonnet
+              M.cylinder(0.3, 1.3, 1.3, 32).translate([cx, cy, zt + 1.38])]
+    for k in range(4):
+        t = math.pi / 4 + k * math.pi / 2
+        parts.append(hexnut(cx + 1.05 * math.cos(t), cy + 1.05 * math.sin(t), zt + 1.67, 0.2, 0.2))
+    if top_kind == "wheel":
+        parts += [M.cylinder(1.2, 0.25, 0.25, 12).translate([cx, cy, zt + 1.67]), _cone_wheel(cx, cy, zt + 2.8)]
+    elif top_kind == "ssv":
+        parts += [M.cylinder(0.8, 0.5, 0.5, 16).translate([cx, cy, zt + 1.67]),
+                  M.cylinder(0.7, 1.2, 2.3, 48).translate([cx, cy, zt + 2.45]),                    # diaphragm housing
+                  M.cylinder(0.3, 2.45, 2.45, 48).translate([cx, cy, zt + 3.14]),
+                  M.cylinder(0.9, 2.3, 1.4, 48).translate([cx, cy, zt + 3.43])]
+        for k in range(12):
+            t = 2 * math.pi * k / 12
+            parts.append(hexnut(cx + 2.2 * math.cos(t), cy + 2.2 * math.sin(t), zt + 3.43, 0.17, 0.18))
+    else:
+        parts += [M.cylinder(3.2, 0.95, 0.95, 32).translate([cx, cy, zt + 1.67]), M.cylinder(0.4, 0.6, 0.6, 16).translate([cx, cy, zt + 4.86])]
+    return union(parts)
+
+
+def christmas_tree(ssv=False):
+    """A completed wellhead tree laid on its side for shipping, on steel saddles over timber blocks:
+    tubing head adapter, lower and upper master valves, the studded flow cross with its wing valve,
+    adjustable choke and outlet, the kill side blind flange, swab valve and tree cap with its gauge.
+    Every valve stem stands up with its handwheel (an SSV actuator on the upper master of the ``ssv``
+    tree, and a hydraulic wing valve)."""
+    parts = [cyl_x(0.0, 1.0, 0, XT_ZA, 3.0, 72), box([0.1, -2.3, 0.0], [0.9, 2.3, XT_ZA - 1.6])]
+    for k in range(12):                                                                  # adapter studs, bottom face
+        t = 2 * math.pi * (k + 0.5) / 12
+        parts.append(cyl_x(-0.8, 0.01, 2.5 * math.cos(t), XT_ZA + 2.5 * math.sin(t), 0.22, 10))
+        parts.append(M.cylinder(0.35, 0.38, 0.38, 6).rotate([0, 90, 0]).translate([-0.34, 2.5 * math.cos(t), XT_ZA + 2.5 * math.sin(t)]))
+    parts.append(cyl_x(0.99, 1.7, 0, XT_ZA, 1.6, 48))
+    x = 1.7
+    joints = []
+    for name in ("lmv", "umv"):
+        joints.append((x, x + 1.4))
+        x += 1.4
+        parts.append(_xt_valve_up(x, x + 3.4, "ssv" if (ssv and name == "umv") else "wheel"))
+        x += 3.4
+    joints.append((x, x + 1.4))
+    x += 1.4
+    xc0, xc1 = x, x + 3.6                                                                # flow cross
+    parts.append(box([xc0, -1.8, XT_ZA - 1.8], [xc1, 1.8, XT_ZA + 1.8]))
+    parts.append(box([xc0 + 0.2, -1.8, 0.0], [xc1 - 0.2, 1.8, XT_ZA - 1.79]))
+    xm = (xc0 + xc1) / 2
+    for yf in (1.79, -2.49):                                                             # wing and kill faces
+        parts.append(M.cylinder(0.7, 2.3, 2.3, 48).rotate([-90, 0, 0]).translate([xm, yf, XT_ZA]))
+    for k in range(8):                                                                   # kill side blind flange nuts
+        t = 2 * math.pi * (k + 0.5) / 8
+        parts.append(M.cylinder(0.35, 0.33, 0.33, 6).rotate([90, 0, 0]).translate([xm + 1.9 * math.cos(t), -2.48, XT_ZA + 1.9 * math.sin(t)]))
+    x = xc1
+    joints.append((x, x + 1.4))
+    x += 1.4
+    parts.append(_xt_valve_up(x, x + 3.4, "wheel"))                                      # swab valve
+    x += 3.4
+    joints.append((x, x + 1.4))
+    x += 1.4
+    parts.append(cyl_x(x - 0.01, x + 1.8, 0, XT_ZA, 2.2, 56))                           # tree cap
+    parts.append(cyl_x(x + 1.79, x + 2.6, 0, XT_ZA, 1.3, 40))
+    parts.append(box([x + 0.2, -1.6, 0.0], [x + 1.6, 1.6, XT_ZA - 1.6]))
+    parts.append(M.cylinder(1.6, 0.3, 0.3, 12).translate([x + 0.9, 0.0, XT_ZA + 2.19]))   # gauge riser and dial
+    parts.append(M.cylinder(0.4, 0.5, 0.5, 16).translate([x + 0.9, 0.0, XT_ZA + 3.1]))
+    parts.append(M.cylinder(0.5, 0.45, 1.1, 32).translate([x + 0.9, 0.0, XT_ZA + 3.45]))
+    parts.append(M.cylinder(0.25, 1.1, 1.1, 32).translate([x + 0.9, 0.0, XT_ZA + 3.94]))
+    for j0, j1 in joints:
+        parts.append(_xt_flange_joint(j0, j1))
+    yw = 2.49                                                                            # the wing, along +y
+    wing = [box([-1.9, yw - 0.01, 0.0], [1.9, yw + 1.41, XT_ZA - 1.75])]               # built at x = 0, moved to the cross
+    wing.append(M.cylinder(1.4, XT_RF, XT_RF, 64).rotate([-90, 0, 0]).translate([0, yw, XT_ZA]))
+    y = yw + 1.4
+    wing_valve = _xt_valve_up(y, y + 3.4, "hcr" if ssv else "wheel", along="y")
+    y += 3.4
+    wing.append(M.cylinder(1.4, XT_RF, XT_RF, 64).rotate([-90, 0, 0]).translate([0, y, XT_ZA]))
+    wing.append(box([-1.9, y - 0.3, 0.0], [1.9, y + 1.7, XT_ZA - 1.75]))
+    y += 1.4
+    wing.append(box([-1.6, y - 0.01, XT_ZA - 1.6], [1.6, y + 2.6, XT_ZA + 1.6]))           # adjustable choke
+    wing.append(box([-1.4, y + 0.2, 0.0], [1.4, y + 2.4, XT_ZA - 1.59]))
+    wing += [M.cylinder(1.2, 0.85, 0.85, 32).translate([0, y + 1.3, XT_ZA + 1.59]),
+             M.cylinder(1.0, 0.25, 0.25, 12).translate([0, y + 1.3, XT_ZA + 2.78]), _cone_wheel(0, y + 1.3, XT_ZA + 3.7, 1.2)]
+    y += 2.6
+    wing.append(M.cylinder(0.8, 2.2, 2.2, 56).rotate([-90, 0, 0]).translate([0, y - 0.01, XT_ZA]))     # outlet flange
+    wing.append(box([-1.8, y - 0.2, 0.0], [1.8, y + 1.0, XT_ZA - 1.4]))
+    parts.append(union(wing + [wing_valve]).translate([xm, 0, 0]))
+    sills = [box([-0.6, -3.6, 0.0], [x + 3.4, 3.6, XT_SILL])]                              # timber pad under the run
+    sills.append(box([xm - 2.6, 2.0, 0.0], [xm + 2.6, y + 1.4, XT_SILL]))                  # and under the wing
+    return union(parts + sills)
+
+
+@solid
+def xtree():
+    return christmas_tree(False)
+
+
+@solid
+def xtree_ssv():
+    return christmas_tree(True)
+
+
+def scene_xtrees():
+    L = ft(40.0)
+    s = F._car(L, "car_mineral")
+    zd = F.deck()
+    a, b = xtree(), xtree_ssv()
+    for i in range(6):                                                                   # runs across the car, wings along it
+        m = (a, b)[i % 2].rotate([0, 0, 90 if i % 4 < 2 else -90])
+        _place(s, m, "Cocoa Brown", (XT_SILL, "Cobalt Blue"), 22.0 + i * 19.0, zd, 0.0)
+    return s
+
+
+# ================================================================== 5. drilling mast sections
+MS_W, MS_D = 22.0, 15.0      # open-face mast: back face width, side depth (it lies on its back)
+MS_PANEL = 12.0
+MS_T = 0.8                   # lacing thickness across its face
+
+
+def _bar(p0, p1, w, z0, z1):
+    """A flat lacing bar on the back face (in xy) from p0 to p1, w wide, z0 to z1."""
+    return ext_z(cs_union([circle(p0, w / 2, 12), circle(p1, w / 2, 12)]).hull(), z0, z1)
+
+
+def _side_bar(p0, p1, w, y0, y1):
+    """A lacing bar in a side face (the xz plane at y0..y1) from p0 to p1 (x, z)."""
+    return along_y(cs_union([circle(p0, w / 2, 12), circle(p1, w / 2, 12)]).hull(), y0, y1)
+
+
+def mast_section(L, racking=False):
+    """An open-face land-rig mast section lying on its back: angle legs at the four corners, Warren
+    lacing with struts on the back and both sides, pin ears at both ends, a ladder up the back, and on
+    the upper section the racking board brackets with the folded fingerboard strapped inside."""
+    W, D, t = MS_W, MS_D, MS_T
+    parts = []
+    for y in (-W / 2, W / 2):                                                       # back legs: angles on the bed
+        sgn = 1 if y > 0 else -1
+        a0, a1 = sorted((y, y - sgn * 1.8))
+        parts.append(box([0.0, a0, 0.0], [L, a1, 0.55]))
+        b0, b1 = sorted((y, y - sgn * 0.55))
+        parts.append(box([0.0, b0, 0.0], [L, b1, 1.8]))
+    for y in (-W / 2, W / 2):                                                       # front legs, on the side lacing
+        sgn = 1 if y > 0 else -1
+        b0, b1 = sorted((y, y - sgn * 0.55))
+        parts.append(box([0.0, b0, D - 1.8], [L, b1, D]))
+        sec = poly([(y, D - 0.55), (y - sgn * 1.4, D - 0.55), (y - sgn * 1.4, D), (y, D)])
+        parts.append(along_x(sec, 0.0, L))
+        fil = poly([(y - sgn * 0.54, D - 0.55), (y - sgn * 1.4, D - 0.55), (y - sgn * 0.54, D - 1.41)])
+        parts.append(along_x(fil, 0.0, L))                                          # its underside at 45 degrees
+    n = int(round(L / MS_PANEL))
+    xs = np.linspace(0.9, L - 0.9, n + 1)
+    for i, x in enumerate(xs):                                                      # back struts and diagonals
+        parts.append(_bar((x, -W / 2 + 1.0), (x, W / 2 - 1.0), 0.8, 0.0, t))
+        if i < n:
+            ya, yb = (-W / 2 + 1.0, W / 2 - 1.0) if i % 2 == 0 else (W / 2 - 1.0, -W / 2 + 1.0)
+            parts.append(_bar((x, ya), (xs[i + 1], yb), 0.7, 0.0, t))
+    for y in (-W / 2, W / 2):                                                       # side lacing in the vertical faces
+        sgn = 1 if y > 0 else -1
+        y0, y1 = sorted((y, y - sgn * t))
+        for i, x in enumerate(xs):
+            parts.append(_side_bar((x, 1.2), (x, D - 1.2), 1.0, y0, y1))
+            if i < n:
+                xa, xb = x, (x + xs[i + 1]) / 2
+                parts.append(_side_bar((xa, 1.2), (xb, D - 1.2), 0.9, y0, y1))
+                parts.append(_side_bar((xb, D - 1.2), (xs[i + 1], 1.2), 0.9, y0, y1))
+        for xg0 in ((0.0, L / 2 - 3.0, L - 6.0) if L > 80 else (0.0, L - 6.0)):   # gusset plates at the ends (and mid splice)
+            g = box([xg0, y0, 0.0], [xg0 + 6.0, y1, D])
+            g = g - along_y(circle((xg0 + 3.0, D / 2), 1.6, 32), y0 - 0.1, y1 + 0.1)
+            parts.append(g)
+    for x0 in (0.0, L - 2.6):                                                       # pin ears at the leg ends
+        for y in (-W / 2, W / 2):
+            sgn = 1 if y > 0 else -1
+            for z in (0.0, D - 2.4):
+                ear = box([x0, min(y, y - sgn * 1.2), z], [x0 + 2.6, max(y, y - sgn * 1.2), z + 2.4])
+                hole = M.cylinder(3.0, 0.45, 0.45, 16).rotate([90, 0, 0]).translate([x0 + 1.3, y + sgn * 0.5, z + 1.2])
+                parts.append(ear - hole)
+    for y in (-2.0, 2.0):                                                           # ladder up the back
+        parts.append(box([1.5, y - 0.3, 0.0], [L - 1.5, y + 0.3, 0.9]))
+    for x in np.arange(3.0, L - 2.0, 1.5):
+        parts.append(box([x - 0.24, -2.0, 0.0], [x + 0.24, 2.0, 0.6]))
+    if racking:                                                                     # racking board brackets and fingerboard
+        for y in (-W / 2 + 0.55, W / 2 - 0.55):
+            sgn = 1 if y > 0 else -1
+            y0, y1 = sorted((y, y - sgn * 0.6))
+            parts.append(_side_bar((L - 16.0, 1.2), (L - 10.0, D - 1.2), 1.0, y0, y1))
+        fx0, fx1 = 6.0, 6.0 + 24.0
+        parts.append(box([fx0, -7.5, 0.0], [fx0 + 1.6, 7.5, 1.4]))                   # fingerboard, on the bed
+        for k in range(9):
+            y = -7.0 + k * 1.75
+            parts.append(box([fx0, y - 0.35, 0.0], [fx1, y + 0.35, 1.0]))
+    return union(parts)
+
+
+@solid
+def mast_lower():
+    return mast_section(100.0)
+
+
+@solid
+def mast_upper():
+    return mast_section(60.0, racking=True)
+
+
+@solid
+def mast_dunnage():
+    """A timber sill the mast sections lie on (five to a load)."""
+    return box([-1.6, -13.5, 0.0], [1.6, 13.5, 2.4])
+
+
+def scene_mast():
+    L = ft(50.0)
+    s = F._car(L, "car_oxide")
+    zd = F.deck()
+    for x in (12.0, 60.0, 108.0, 128.0, 162.0):
+        F._put(s, "Cocoa Brown", box([x - 1.6, -13.5, zd], [x + 1.6, 13.5, zd + 2.4]))
+    F._put(s, "Sunflower Yellow", mast_lower().translate([8.0, 0, zd + 2.4]))
+    F._put(s, "Sunflower Yellow", mast_upper().translate([112.0, 0, zd + 2.4]))
+    return s
+
+
+# ================================================================== 6. pumpjack (beam pumping unit), knocked down
+PJ_BASE = 2.4                # base beams' top: black steel below, the unit's green above
+PJ_CX, PJ_CZ = 84.0, 19.5    # crankshaft
+PJ_CRANK = 18.0              # crank arm, wrist pin to crankshaft
+PJ_Y = 5.0                   # gearbox half width
+
+
+def _pj_crank(sgn):
+    """One crank arm (it hangs at 45 degrees, forward and down, as shipped) with its wrist pin holes,
+    wrist pin and the counterweight on its outer face, propped on a pad at its low corner."""
+    d = np.array([-S2 / 2, -S2 / 2])                                                # along the crank
+    nrm = np.array([S2 / 2, -S2 / 2])                                               # across it, the lower side
+    c0 = np.array([PJ_CX, PJ_CZ])
+    c1 = c0 + d * PJ_CRANK
+    y0, y1 = sorted((sgn * (PJ_Y + 0.6), sgn * (PJ_Y + 2.0)))
+    arm = along_y(cs_union([circle(tuple(c0), 3.0, 40), circle(tuple(c1), 2.2, 40)]).hull(), y0, y1)
+    for k in (0.45, 0.56):                                                          # spare stroke holes, sunk (the rest are under the weight)
+        p = c0 + d * PJ_CRANK * k
+        yh0, yh1 = (y1 - 0.3, y1 + 0.01) if sgn > 0 else (y0 - 0.01, y0 + 0.3)
+        arm = arm - along_y(circle(tuple(p), 0.45, 16), yh0, yh1)
+    parts = [arm]
+    parts.append(along_y(poly([(c1[0] - 1.8, PJ_BASE - 0.01), (c1[0] + 1.8, PJ_BASE - 0.01), (c1[0] + 1.2, c1[1] - 1.6),
+                               (c1[0] - 1.2, c1[1] - 1.6)]), y0, y1))                 # shipping pad under the crank end
+    w0, w1 = sorted((sgn * (PJ_Y + 1.99), sgn * (PJ_Y + 3.0)))
+    parts.append(along_y(tear(tuple(c1), 0.75, 16), w0, w1))                       # wrist pin
+    a0, a1 = 11.5, 17.0
+    pts = [c0 + d * a0 + nrm * 3.4, c0 + d * a1 + nrm * 3.4, c0 + d * a1 - nrm * 3.4, c0 + d * a0 - nrm * 3.4]
+    cw0, cw1 = sorted((sgn * (PJ_Y + 1.99), sgn * (PJ_Y + 3.8)))
+    parts.append(along_y(poly([tuple(p) for p in pts]), cw0, cw1))                  # counterweight
+    low = c0 + d * a1 + nrm * 3.4
+    parts.append(along_y(poly([(low[0] - 1.6, PJ_BASE - 0.01), (low[0] + 1.6, PJ_BASE - 0.01), (low[0] + 0.4, low[1] + 0.4),
+                               (low[0] - 0.4, low[1] + 0.4)]), cw0, cw1))           # shipping pad under its corner
+    for k in range(3):                                                              # counterweight bolts
+        p = c0 + d * (a0 + 1.5 + k * 1.6)
+        b0, b1 = (cw1 - 0.02, cw1 + 0.25) if sgn > 0 else (cw0 - 0.25, cw0 + 0.02)
+        parts.append(along_y(circle(tuple(p), 0.3, 6), b0, b1))
+    return parts
+
+
+@solid
+def pj_base():
+    """The base with everything that ships on it: two wide-flange beams and their cross members, the
+    gearbox on its subbase (split flange, ribs, bearing bosses), both cranks with their counterweights,
+    the belt guard, the motor on its slide rails, and the Samson post's pads. Black up to the beams'
+    top, green above."""
+    L = 105.0
+    parts = []
+    for yc in (-7.0, 7.0):
+        sec = poly([(yc - 1.0, 0.0), (yc + 1.0, 0.0), (yc + 1.0, 0.45), (yc + 0.3, 0.45), (yc + 0.3, PJ_BASE - 1.1),
+                    (yc + 1.0, PJ_BASE - 0.45), (yc + 1.0, PJ_BASE), (yc - 1.0, PJ_BASE), (yc - 1.0, PJ_BASE - 0.45),
+                    (yc - 0.3, PJ_BASE - 1.1), (yc - 0.3, 0.45), (yc - 1.0, 0.45)])
+        parts.append(along_x(sec, 0.0, L))
+    for x in (0.6, 18.0, 33.0, 50.0, 66.0, 78.0, 94.0, L - 0.6):                    # cross members
+        parts.append(box([x - 0.6, -6.71, 0.0], [x + 0.6, 6.71, PJ_BASE]))
+    for yc in (-7.0, 7.0):                                                          # Samson post pads
+        parts.append(box([29.0, yc - 1.4, PJ_BASE - 0.01], [36.0, yc + 1.4, PJ_BASE + 0.6]))
+        for x in (30.0, 35.0):
+            parts.append(bolt_z(x, yc, PJ_BASE + 0.6, 0.3, 0.3))
+    zs = PJ_BASE + 1.8
+    parts.append(box([70.0, -6.2, PJ_BASE - 0.01], [94.0, 6.2, zs]))                   # gearbox subbase
+    case = cs_union([circle((89.0, 9.5), 4.5, 48), circle((PJ_CX, PJ_CZ), 5.5, 56), CS.square((17.0, 0.1)).translate((76.0, zs - 0.05))]).hull()
+    parts.append(along_y(case, -PJ_Y, PJ_Y))
+    fl = cs_union([circle((89.0, 9.5), 4.5, 48), circle((PJ_CX, PJ_CZ), 5.5, 56)]).hull()
+    band = (fl.offset(0.45, JoinType.Round) - fl) ^ CS.square((40.0, 0.5)).translate((60.0, PJ_CZ - 0.25))
+    parts.append(along_y(band, -PJ_Y - 0.45, PJ_Y + 0.45))                          # split line
+    parts.append(along_y(poly([(78.0, PJ_CZ - 0.75), (95.0, PJ_CZ - 0.75), (95.0, PJ_CZ - 0.25), (78.0, PJ_CZ - 0.25)]) ^
+                         fl.offset(0.45, JoinType.Round), -PJ_Y - 0.45, PJ_Y + 0.45))
+    for sgn in (-1, 1):
+        y0, y1 = sorted((sgn * (PJ_Y - 0.01), sgn * (PJ_Y + 0.4)))
+        for x in (78.5, 81.0, 83.5, 86.5, 89.0, 91.5):                              # ribs on the case sides
+            rib = (fl ^ CS.square((0.46, 30.0)).translate((x - 0.23, zs)))
+            parts.append(along_y(rib, y0, y1))
+        b0, b1 = sorted((sgn * (PJ_Y - 0.01), sgn * (PJ_Y + 0.61)))
+        parts.append(along_y(tear((PJ_CX, PJ_CZ), 2.6, 40), b0, b1))                # crankshaft bosses
+        parts += _pj_crank(sgn)
+    g0, g1 = 5.7, 7.3                                                                # belt guard, down to the beam
+    guard = cs_union([circle((89.0, 9.5), 5.0, 48), circle((99.5, 7.0), 3.9, 40), CS.square((18.5, 0.1)).translate((84.5, PJ_BASE - 0.05))]).hull()
+    parts.append(along_y(guard, g0, g1))
+    mesh = []
+    for i in range(10):
+        for j in range(5):
+            cx, cz = 86.2 + i * 1.55 + (0.75 if j % 2 else 0.0), 4.5 + j * 1.5
+            mesh.append(poly([(cx - 0.5, cz), (cx, cz + 0.45), (cx + 0.5, cz), (cx, cz - 0.45)]))
+    mesh_cs = cs_union(mesh) ^ guard.offset(-0.6, JoinType.Round)
+    zm, zr = PJ_BASE + 0.6 + 3.0, 3.0                                                # motor on its rails
+    parts += [box([95.0, -6.4, PJ_BASE - 0.01], [104.0, 6.4, PJ_BASE + 0.6]),       # slide rails, on the beams
+              box([96.5, -4.0, PJ_BASE + 0.59], [102.5, 4.0, zm - 1.5])]               # motor feet
+    motor = M.cylinder(9.0, zr, zr, 48).rotate([-90, 0, 0]).translate([99.5, -4.0, zm])
+    parts += [motor, along_y(keel(99.5, zm, zr, PJ_BASE + 0.6), -4.0, 5.0),
+              M.cylinder(0.8, zr - 0.3, zr - 0.3, 48).rotate([-90, 0, 0]).translate([99.5, -4.79, zm]),
+              box([98.0, -1.5, zm + zr - 0.3], [101.0, 1.5, zm + zr + 1.2])]          # terminal box
+    for k in range(10):                                                              # cooling fins over the top half
+        fin = box([-0.22, -3.6, zr - 0.1], [0.22, 4.6, zr + 0.35])
+        parts.append(fin.rotate([0, -63.0 + k * 14.0, 0]).translate([99.5, 0, zm]))
+    m = union(parts)
+    m = m - along_y(mesh_cs, g1 - 0.15, g1 + 0.1)                                    # expanded-metal face of the guard
+    return m
+
+
+@solid
+def pj_beam():
+    """The walking beam lying on its side (an upright 3 mm flange would be a tall thin wall): a
+    wide-flange beam with stiffeners each side of the web, the saddle bearing at its pivot and the
+    equalizer bearing at its tail on the bottom flange, the horsehead ears at the front."""
+    L, H, B, tf, tw = 76.0, 8.0, 3.0, 0.6, 0.5
+    sec = poly([(-B / 2, 0.0), (B / 2, 0.0), (B / 2, tf), (tw / 2, tf), (tw / 2, H - tf - 1.25), (B / 2, H - tf),
+                (B / 2, H), (-B / 2, H), (-B / 2, H - tf), (-tw / 2, H - tf - 1.25), (-tw / 2, tf), (-B / 2, tf)])
+    parts = [along_x(sec, 0.0, L)]
+    for x in list(np.arange(4.0, L - 2.0, 8.0)) + [34.5, 37.5, 1.0, 3.0]:            # stiffeners
+        for sgn in (-1, 1):
+            y0, y1 = sorted((sgn * tw / 2 * 0.9, sgn * (B / 2 - 0.05)))
+            parts.append(box([x - 0.25, y0, tf - 0.01], [x + 0.25, y1, H - tf - 1.25 + 0.6 * abs(y1 - y0) / (B / 2)]))
+    def pillow(xc, w, lng):
+        hb = M.hull(union([box([xc - lng / 2, -B / 2, H - 0.01], [xc + lng / 2, B / 2, H]),
+                           box([xc - lng / 2, -w / 2, H + (w - B) / 2], [xc + lng / 2, w / 2, H + (w - B) / 2 + 0.01])]))
+        top = H + (w - B) / 2
+        cap = box([xc - lng / 2 + 0.4, -w / 2 + 0.4, top - 0.01], [xc + lng / 2 - 0.4, w / 2 - 0.4, top + 1.6])
+        out = [hb, box([xc - lng / 2, -w / 2, top - 0.01], [xc + lng / 2, w / 2, top + 0.6]), cap]
+        for dx in (-lng / 2 + 0.7, lng / 2 - 0.7):
+            for dy in (-w / 2 + 0.7, w / 2 - 0.7):
+                out.append(bolt_z(xc + dx, dy, top + 0.6, 0.25, 0.3))
+        return out
+    parts += pillow(36.0, B, 4.2)                                                    # saddle bearing
+    parts += pillow(2.5, B, 3.6)                                                     # equalizer bearing
+    for sgn in (-1, 1):                                                              # horsehead ears
+        y0, y1 = sorted((sgn * (B / 2 - 0.6), sgn * (B / 2 + 0.01)))
+        ear = box([L - 0.01, y0, 1.0], [L + 2.4, y1, H - 1.0]) - along_y(circle((L + 1.3, H / 2), 0.6, 16), y0 - 0.1, y1 + 0.1)
+        parts.append(ear)
+    m = union(parts).rotate([90, 0, 0])                                              # onto its side: the flanges stand up
+    return m.translate([0, 0, -m.bounding_box()[2]])
+
+
+@solid
+def pj_horsehead():
+    """The horsehead lying on its side: the arc face with its wireline groove, a recessed side plate
+    with stiffeners, the mounting ears and latch at the back."""
+    R, half, T = 40.0, math.radians(22.5), 6.0
+    ts = np.linspace(-half, half, 48)
+    arc = [(R * math.cos(t) - 28.0, R * math.sin(t)) for t in ts]
+    yb = 11.0
+    pts = [(0.0, -yb)] + arc + [(0.0, yb)]
+    prof = poly(pts)
+    parts = [ext_z(prof, 0.0, T)]
+    inner = prof.offset(-1.1, JoinType.Round)
+    m = union(parts) - ext_z(inner, T - 0.35, T + 0.1)                               # recessed side plate
+    ribs = []
+    for y in (-6.0, 0.0, 6.0):
+        ribs.append(ext_z(poly([(1.0, y - 0.2), (11.0, y - 0.2), (11.0, y + 0.2), (1.0, y + 0.2)]) ^ inner, T - 0.36, T))
+    groove = []
+    for t0, t1 in zip(ts[:-1], ts[1:]):
+        p0 = (R * math.cos(t0) - 28.0, R * math.sin(t0))
+        p1 = (R * math.cos(t1) - 28.0, R * math.sin(t1))
+        q0 = ((R - 0.45) * math.cos(t0) - 28.0, (R - 0.45) * math.sin(t0))
+        q1 = ((R - 0.45) * math.cos(t1) - 28.0, (R - 0.45) * math.sin(t1))
+        groove.append(poly([q0, q1, (p1[0] + 0.1, p1[1]), (p0[0] + 0.1, p0[1])]))
+    m = m - ext_z(cs_union(groove), T / 2 - 0.6, T / 2 + 0.6)                         # wireline groove in the arc face
+    parts = [m] + ribs
+    for y in (-8.0, 8.0):                                                            # mounting ears at the back
+        ear = box([-2.6, y - 1.0, 0.0], [0.01, y + 1.0, T]) - along_y(circle((-1.3, T / 2), 0.6, 16), y - 1.1, y + 1.1)
+        parts.append(ear)
+    parts.append(box([-1.2, -2.0, 0.0], [0.01, 2.0, T * 0.6]))                       # latch
+    return union(parts)
+
+
+@solid
+def pj_samson():
+    """The Samson post knocked down and lying flat: the front A-frame of two channel legs with struts and
+    cross bracing, the bearing platform at the top and base plates at the feet, and the rear leg with its
+    ladder strapped inside the frame."""
+    Hh, yb, yt = 64.0, 8.0, 3.2
+    parts = []
+    for sgn in (-1, 1):
+        a, b = (0.0, sgn * yb), (Hh, sgn * yt)
+        web = cs_union([circle(a, 1.1, 12), circle(b, 1.1, 12)]).hull()
+        parts.append(ext_z(web, 0.0, 0.5))
+        for d in (-1, 1):                                                            # channel flanges along both edges
+            ux, uy = (b[0] - a[0]), (b[1] - a[1])
+            n = math.hypot(ux, uy)
+            nx, ny = -uy / n * d * 0.85, ux / n * d * 0.85
+            fl = cs_union([circle((a[0] + nx, a[1] + ny), 0.25, 8), circle((b[0] + nx, b[1] + ny), 0.25, 8)]).hull()
+            parts.append(ext_z(fl, 0.0, 1.4))
+        parts.append(ext_z(rrect(-1.2, sgn * yb - 2.2, 1.4, sgn * yb + 2.2, 0.3), 0.0, 0.7))   # base plate
+    def yleg(x):
+        return yb + (yt - yb) * x / Hh
+    xs = [10.0, 26.0, 42.0, 56.0]
+    for x in xs:                                                                     # struts
+        parts.append(ext_z(rrect(x - 0.5, -yleg(x), x + 0.5, yleg(x), 0.2), 0.0, 0.9))
+    for x0, x1 in zip([1.5] + xs[:-1], xs):                                          # cross bracing
+        parts.append(ext_z(cs_union([circle((x0, -yleg(x0) + 0.6), 0.4, 8), circle((x1, yleg(x1) - 0.6), 0.4, 8)]).hull(), 0.0, 0.5))
+        parts.append(ext_z(cs_union([circle((x0, yleg(x0) - 0.6), 0.4, 8), circle((x1, -yleg(x1) + 0.6), 0.4, 8)]).hull(), 0.0, 0.5))
+    parts.append(ext_z(rrect(Hh - 2.5, -yt - 1.5, Hh + 2.0, yt + 1.5, 0.4), 0.0, 1.0))   # bearing platform
+    for y in (-yt + 0.2, yt - 0.2):
+        parts.append(box([Hh - 1.2, y - 1.0, 0.99], [Hh + 1.2, y + 1.0, 1.8]))
+    parts.append(ext_z(rrect(3.0, -1.0, 62.0, 1.0, 0.3), 0.0, 1.2))                   # rear leg, inside the frame
+    for y in (-2.4, -1.6):                                                           # its ladder
+        parts.append(box([5.0, y - 0.25, 0.0], [60.0, y + 0.25, 0.7]))
+    for x in np.arange(6.0, 59.0, 1.6):
+        parts.append(box([x - 0.24, -2.4, 0.0], [x + 0.24, -1.6, 0.5]))
+    return union(parts)
+
+
+@solid
+def pj_pitmans():
+    """The pitman arms hanging from the equalizer, laid flat: the equalizer bar with its bearing
+    housing, two pitman arms with their wrist pin bearings and caps at the far ends."""
+    Lp, ye = 34.0, 8.0
+    parts = [ext_z(rrect(-1.0, -ye - 1.2, 1.0, ye + 1.2, 0.3), 0.0, 1.4)]
+    parts.append(ext_z(rrect(-2.2, -2.0, 2.2, 2.0, 0.4), 0.0, 2.0))                    # equalizer bearing
+    for y in (-1.4, 1.4):
+        parts.append(bolt_z(-1.6, y, 2.0, 0.25, 0.25))
+        parts.append(bolt_z(1.6, y, 2.0, 0.25, 0.25))
+    for sgn in (-1, 1):
+        y = sgn * ye
+        parts.append(ext_z(rrect(0.5, y - 0.9, Lp - 2.0, y + 0.9, 0.3), 0.0, 1.2))
+        parts.append(ext_z(rrect(2.0, y - 0.5, Lp - 3.5, y + 0.5, 0.2), 1.19, 1.4))     # rib
+        parts.append(ext_z(rrect(Lp - 3.0, y - 1.7, Lp + 0.6, y + 1.7, 0.4), 0.0, 1.8))  # wrist pin bearing
+        parts.append(box([Lp - 1.4, y - 1.7, 1.79], [Lp - 1.0, y + 1.7, 2.0]))
+        for dy in (-1.2, 1.2):
+            parts.append(bolt_z(Lp - 0.4, y + dy, 1.8, 0.25, 0.25))
+            parts.append(bolt_z(Lp - 2.3, y + dy, 1.8, 0.25, 0.25))
+    return union(parts)
+
+
+@solid
+def pj_dunnage():
+    """A timber the knocked-down parts lie on (seven to a load)."""
+    return box([-1.6, -12.0, 0.0], [1.6, 12.0, 2.4])
+
+
+def scene_pumpjack():
+    L = ft(60.0)
+    s = F._car(L, "car_mineral")
+    zd = F.deck()
+    base = pj_base()
+    hi, lo = base.split_by_plane((0.0, 0.0, 1.0), PJ_BASE + 1e-3)
+    x0 = 4.0
+    F._put(s, "Black", lo.translate([x0, 0, zd]))
+    F._put(s, "Mistletoe Green", hi.translate([x0, 0, zd]))
+    sp = pj_samson()
+    F._put(s, "Mistletoe Green", sp.translate([x0 - 3.0, 0, zd + PJ_BASE + 0.6]))       # strapped on the base's front
+    zt = zd + 2.4
+    for x in (116.0, 152.0, 186.0):
+        F._put(s, "Cocoa Brown", pj_dunnage().translate([x, 0, zd]))
+    bm = pj_beam()
+    F._put(s, "Mistletoe Green", bm.translate([114.0, -4.0, zt]))
+    hh = pj_horsehead()
+    F._put(s, "Mistletoe Green", hh.rotate([0, 0, 90]).translate([128.0, 3.0, zt]))
+    pm = pj_pitmans()
+    F._put(s, "Mistletoe Green", pm.translate([152.0, 6.0, zt]))
+    return s
+
+
+SCENES = {"drivers": scene_drivers, "castings": scene_castings, "bop": scene_bop, "xtrees": scene_xtrees, "mast": scene_mast,
+          "pumpjack": scene_pumpjack}

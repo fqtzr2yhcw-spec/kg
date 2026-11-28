@@ -68,6 +68,9 @@ _The eight flatcar loads. Prepared November 2026. Prices are the ones in each lo
 | Steam Locomotive Driver Load | $29.99 | $22.99 | $24.41 | 1 h 25 m | 9 g | 2 |
 | Truck Side Frame and Bolster Load | $24.99 | $18.91 | $20.11 | 2 h 23 m | 12 g | 1 |
 | Blowout Preventer Load | $34.99 | $27.50 | $29.11 | 2 h 1 m | 15 g | 1 |
+| Wellhead Christmas Tree Load | $27.99 | $21.59 | $22.91 | 1 h 44 m | 8 g | 1 |
+| Drilling Mast Section Load | $26.99 | $20.47 | $21.77 | 1 h 16 m | 6 g | 1 |
+| Pumpjack Load | $39.99 | $31.30 | $33.15 | 1 h 30 m | 10 g | 1 |
 
 - **Every load prints in its colours, with no painting and no assembly.** Say "printed in color" and "ready to place" in every listing; most HO loads on eBay are kits or need paint.
 - **List first:** the coated line pipe (the steady Etsy seller), the wind tower section and the nacelle (no HO wind tower load is on the market; list the two together and offer both at a discount), and the transformer (big castings and transformers fetch the higher prices).
@@ -141,6 +144,9 @@ _The eight flatcar loads. Prepared November 2026. Prices are the ones in each lo
 | Steam Locomotive Driver Load | 9 g, $0.18 | 1 h 25 m | 4 | $1.71 | Driver x12 19 x 19 x 4 mm; Main driver x4 19 x 19 x 5 mm; Axle x8 19 x 4 x 3 mm; Cradle x2 90 x 14 x 10 mm; Rod pallet x2 47 x 27 x 3 mm |
 | Truck Side Frame and Bolster Load | 12 g, $0.23 | 2 h 23 m | 1 | $1.53 | Side frame stacks x4 27 x 17 x 8 mm; Bolster bundle x2 29 x 15 x 8 mm |
 | Blowout Preventer Load | 15 g, $0.29 | 2 h 1 m | 2 | $1.58 | BOP skid 124 x 26 x 6 mm; Annular 16 x 16 x 15 mm; Double ram 31 x 14 x 13 mm; Drilling spool 30 x 12 x 10 mm; Single ram 31 x 11 x 9 mm |
+| Wellhead Christmas Tree Load | 8 g, $0.16 | 1 h 44 m | 1 | $1.45 | Tree x3 27 x 16 x 10 mm; Tree SSV x3 27 x 16 x 11 mm |
+| Drilling Mast Section Load | 6 g, $0.11 | 1 h 16 m | 2 | $1.64 | Mast lower 100 x 22 x 15 mm; Mast upper 60 x 22 x 15 mm; Mast sill x5 27 x 3 x 2 mm |
+| Pumpjack Load | 10 g, $0.19 | 1 h 30 m | 3 | $1.97 | Base and gearbox 105 x 25 x 18 mm; Samson post 67 x 20 x 2 mm; Walking beam 78 x 10 x 3 mm; Horsehead 31 x 15 x 6 mm; Pitman arms 37 x 19 x 2 mm; Blocking x3 24 x 3 x 2 mm |
 
 Filament at $20/kg, power about $0.02 a print hour, packing $1.25 a load ($2.50 for the wind tower's long box). eBay: 13.6% of item + shipping, plus $0.40 an order. Etsy: 6.5% transaction and 3% + $0.25 payment processing on item + shipping, plus the $0.20 listing fee. Shipping charged at cost (about $5.50 USPS Ground Advantage for a small box, $8 for the wind tower).
 
@@ -2657,6 +2663,136 @@ SIZE
 - Double ram: 1.2 x 0.6 x 0.5 in (31 x 14 x 13 mm)
 - Drilling spool: 1.2 x 0.5 x 0.4 in (30 x 12 x 10 mm)
 - Single ram: 1.2 x 0.4 x 0.4 in (31 x 11 x 9 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Wellhead Christmas Tree Load
+
+**Price:** $27.99. **Suits:** a 40 ft flatcar, or a wellsite or pipe yard.
+
+### eBay
+
+- **Title** (71/80): `HO Scale Wellhead Christmas Tree Valves Oilfield Flatcar Load 6 pc 1:87`
+- **Item specifics for this load:** Era: Modern (1950s-present). Color: Blue, Brown. Number of Pieces: 6. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (94/140): `HO Scale Wellhead Christmas Trees 6 pc | Oilfield Valve Flatcar Load | Printed in Color | 1:87`
+- **Tags (13):** `christmas tree, wellhead, oilfield, frac, gas well, valves, oil and gas, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Blue, Brown
+
+### Description (paste on both)
+
+```
+WELLHEAD CHRISTMAS TREE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Six completed wellhead trees laid on steel saddles over timber blocks for a 40 ft flatcar, as they ship to the well: tubing head adapter, lower and upper master valves, the studded flow cross with its wing valve, adjustable choke and outlet flange, the kill side blind flange, swab valve and tree cap with its gauge; every valve stem up with its handwheel, and on three of the trees a pneumatic safety valve on the upper master and a hydraulic wing valve. Every flange joint studded and nutted. Made for the 0.2 mm nozzle.
+
+What's in the pack:
+  - 3 x Tree
+  - 3 x Tree SSV
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a wellsite or pipe yard.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Tree (x3): 1.1 x 0.6 x 0.4 in (27 x 16 x 10 mm)
+- Tree SSV (x3): 1.1 x 0.6 x 0.4 in (27 x 16 x 11 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Drilling Mast Section Load
+
+**Price:** $26.99. **Suits:** a 50 ft flatcar.
+
+### eBay
+
+- **Title** (78/80): `HO Scale Drilling Rig Mast Sections Oilfield Lattice Derrick Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Modern (1950s-present). Color: Yellow, Brown. Number of Pieces: 7. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (92/140): `HO Scale Drilling Rig Mast Sections | Oilfield Lattice Derrick Flatcar Load | Printed | 1:87`
+- **Tags (13):** `drilling rig, rig mast, derrick, oilfield, lattice, oil and gas, drilling, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Yellow, Brown
+
+### Description (paste on both)
+
+```
+DRILLING MAST SECTION LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Two open-face land-rig mast sections for a 50 ft flatcar, lying on their backs on timber sills: angle legs at the four corners, Warren lacing with struts on the back and both sides, gusset plates and pin ears at the section ends, a ladder up the back, and on the upper section the racking board brackets with the folded fingerboard strapped inside. Made for the 0.2 mm nozzle.
+
+What's in the pack:
+  - 1 x Mast lower
+  - 1 x Mast upper
+  - 5 x Mast sill
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Mast lower: 3.9 x 0.9 x 0.6 in (100 x 22 x 15 mm)
+- Mast upper: 2.4 x 0.9 x 0.6 in (60 x 22 x 15 mm)
+- Mast sill (x5): 1.1 x 0.1 x 0.1 in (27 x 3 x 2 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Pumpjack Load
+
+**Price:** $39.99. **Suits:** a 60 ft flatcar.
+
+### eBay
+
+- **Title** (70/80): `HO Scale Pumpjack Oil Well Pumping Unit Knocked Down Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Any (1930s-present). Color: Green, Black, Brown. Number of Pieces: 8. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (93/140): `HO Scale Pumpjack Oil Well Pumping Unit | Knocked Down Oilfield Flatcar Load | Printed | 1:87`
+- **Tags (13):** `pumpjack, pumping unit, oil well, oilfield, horsehead, oil and gas, texas oil, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Green, Black, Brown
+
+### Description (paste on both)
+
+```
+PUMPJACK LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A beam pumping unit knocked down for a 60 ft flatcar, as it ships to the lease: the base with the gearbox on its subbase (split flange, ribs, bearing bosses), both cranks hanging with their counterweights, the belt guard with its expanded-metal face, the motor on its slide rails, and the Samson post strapped on the base's front; the walking beam with its saddle and equalizer bearings, the horsehead with its wireline groove, and the pitman arms on the equalizer, all on timber blocking. Made for the 0.2 mm nozzle.
+
+What's in the pack:
+  - 1 x Base and gearbox
+  - 1 x Samson post
+  - 1 x Walking beam
+  - 1 x Horsehead
+  - 1 x Pitman arms
+  - 3 x Blocking
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 60 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Base and gearbox: 4.1 x 1.0 x 0.7 in (105 x 25 x 18 mm)
+- Samson post: 2.6 x 0.8 x 0.1 in (67 x 20 x 2 mm)
+- Walking beam: 3.1 x 0.4 x 0.1 in (78 x 10 x 3 mm)
+- Horsehead: 1.2 x 0.6 x 0.2 in (31 x 15 x 6 mm)
+- Pitman arms: 1.4 x 0.8 x 0.1 in (37 x 19 x 2 mm)
+- Blocking (x3): 0.9 x 0.1 x 0.1 in (24 x 3 x 2 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.

@@ -67,4 +67,54 @@ PACKS3 = dict([
           base_note="The skid stands on five timber runners; each preventer on its bottom flange and its stands.",
           assembly=["Glue the four preventers on the skid's deck in a row, the rams' operators along the car: annular, "
                     "double ram, drilling spool, single ram."]),
+    _L("xtrees", "Wellhead Christmas Tree Load", 1,
+          "Six completed wellhead trees laid on steel saddles over timber blocks for a 40 ft flatcar, as they ship to the "
+          "well: tubing head adapter, lower and upper master valves, the studded flow cross with its wing valve, "
+          "adjustable choke and outlet flange, the kill side blind flange, swab valve and tree cap with its gauge; every "
+          "valve stem up with its handwheel, and on three of the trees a pneumatic safety valve on the upper master and "
+          "a hydraulic wing valve. Every flange joint studded and nutted. Made for the 0.2 mm nozzle.",
+          [_p("Tree", G.xtree, "Cocoa Brown", 3, (G.XT_SILL, "Cobalt Blue"), "manual valves"),
+           _p("Tree-SSV", G.xtree_ssv, "Cocoa Brown", 3, (G.XT_SILL, "Cobalt Blue"), "safety valve and hydraulic wing valve")],
+          "27.99", "HO Scale Wellhead Christmas Trees 6 pc | Oilfield Valve Flatcar Load | Printed in Color | 1:87",
+          ["christmas tree", "wellhead", "oilfield", "frac", "gas well", "valves", "oil and gas", "flatcar load",
+           "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Wellhead Christmas Tree Valves Oilfield Flatcar Load 6 pc 1:87",
+               car="a 40 ft flatcar, or a wellsite or pipe yard", era="Modern (1950s-present)", colors="Blue, Brown",
+               ship=5.5, pack=1.25),
+          base_note="Each tree lies on its timber pad, its flanges on steel saddles."),
+    _L("mast", "Drilling Mast Section Load", 1,
+          "Two open-face land-rig mast sections for a 50 ft flatcar, lying on their backs on timber sills: angle legs at "
+          "the four corners, Warren lacing with struts on the back and both sides, gusset plates and pin ears at the "
+          "section ends, a ladder up the back, and on the upper section the racking board brackets with the folded "
+          "fingerboard strapped inside. Made for the 0.2 mm nozzle.",
+          [_p("Mast-lower", G.mast_lower, "Sunflower Yellow", 1, None, "100 mm section"),
+           _p("Mast-upper", G.mast_upper, "Sunflower Yellow", 1, None, "with the racking board"),
+           _p("Mast-sill", G.mast_dunnage, "Cocoa Brown", 5)],
+          "26.99", "HO Scale Drilling Rig Mast Sections | Oilfield Lattice Derrick Flatcar Load | Printed | 1:87",
+          ["drilling rig", "rig mast", "derrick", "oilfield", "lattice", "oil and gas", "drilling", "flatcar load",
+           "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Drilling Rig Mast Sections Oilfield Lattice Derrick Flatcar Load 1:87",
+               car="a 50 ft flatcar", era="Modern (1950s-present)", colors="Yellow, Brown", ship=6.0, pack=1.50),
+          base_note="The sections print on their backs, every brace standing up or lying flat; the sills are loose timbers.",
+          assembly=["Glue the five sills across the deck, then the sections on them, backs down."]),
+    _L("pumpjack", "Pumpjack Load", 1,
+          "A beam pumping unit knocked down for a 60 ft flatcar, as it ships to the lease: the base with the gearbox on "
+          "its subbase (split flange, ribs, bearing bosses), both cranks hanging with their counterweights, the belt guard "
+          "with its expanded-metal face, the motor on its slide rails, and the Samson post strapped on the base's front; "
+          "the walking beam with its saddle and equalizer bearings, the horsehead with its wireline groove, and the "
+          "pitman arms on the equalizer, all on timber blocking. Made for the 0.2 mm nozzle.",
+          [_p("Base-and-gearbox", G.pj_base, "Black", 1, (G.PJ_BASE, "Mistletoe Green"), "base black, the unit green above"),
+           _p("Samson-post", G.pj_samson, "Mistletoe Green", 1, None, "front frame with the rear leg and ladder"),
+           _p("Walking-beam", G.pj_beam, "Mistletoe Green", 1),
+           _p("Horsehead", G.pj_horsehead, "Mistletoe Green", 1),
+           _p("Pitman-arms", G.pj_pitmans, "Mistletoe Green", 1),
+           _p("Blocking", G.pj_dunnage, "Cocoa Brown", 3)],
+          "39.99", "HO Scale Pumpjack Oil Well Pumping Unit | Knocked Down Oilfield Flatcar Load | Printed | 1:87",
+          ["pumpjack", "pumping unit", "oil well", "oilfield", "horsehead", "oil and gas", "texas oil", "flatcar load",
+           "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Pumpjack Oil Well Pumping Unit Knocked Down Flatcar Load 1:87",
+               car="a 60 ft flatcar", era="Any (1930s-present)", colors="Green, Black, Brown", ship=6.5, pack=1.75),
+          base_note="The base prints upright; the beam, horsehead, Samson post and pitmans lie flat.",
+          assembly=["Base on the deck at one end; the Samson post lies on its front part, between the cranks' reach.",
+                    "Three blocking timbers across the deck; the walking beam, horsehead and pitman arms on them."]),
 ])
