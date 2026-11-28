@@ -38,7 +38,8 @@ from . import versions as V
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 PROFILES = os.path.join(ROOT, "bambu", "p2s_profiles.json")
-PROFILES_02 = os.path.join(ROOT, "bambu", "p2s_profiles_0.2.json")   # the fine-nozzle loads (loadnames.NOZZLE)
+PROFILES_02 = os.path.join(ROOT, "bambu", "p2s_profiles_0.2.json")   # P2S with the 0.2 nozzle (not used by a load now)
+PROFILES_H2C = os.path.join(ROOT, "bambu", "h2c_profiles_0.2.json")  # the fine-nozzle loads: H2C, 0.2 nozzle
 LIBRARY = os.path.join(ROOT, "bambu", "filament_library.json")
 CATALOGUE = os.path.join(ROOT, "bambu", "bambu_pla_colours.json")   # Bambu's plain-finish PLA colours
 OUT = os.path.join(ROOT, "out")
@@ -260,6 +261,7 @@ def project_config(slots, nplates, P):
     pv1, pv2 = set(L["printer_options_with_variant_1"]), set(L["printer_options_with_variant_2"])
     printer, process = P["printer"], P["process"]
     nvar = len(printer["printer_extruder_variant"])
+    nex = len(printer["nozzle_diameter"])          # 1 on the P2S, 2 on the H2C (left nozzle, right Vortek)
     cfg = {}
     # program defaults (from a project Bambu Studio saved), resized for one extruder
     for k, v in t.items():
@@ -270,7 +272,7 @@ def project_config(slots, nplates, P):
                 v = (v[:1] or [""]) * (2 * nvar)
             elif k in pv1:
                 v = (v[:1] or [""]) * nvar
-            elif len(v) == 2 or k == "nozzle_type":
+            elif nex == 1 and (len(v) == 2 or k == "nozzle_type"):   # the template is a two-extruder H2D's
                 v = v[:1]
         cfg[k] = v
     cfg.update(process)
@@ -291,13 +293,19 @@ def project_config(slots, nplates, P):
                 d = (tv or [""])[0]
                 vals += [d] * (nv if k in fvar else 1)
         cfg[k] = vals
+    for k, tv in t.items():                           # a scalar in Bambu's own project stays a scalar (the H2C
+        v = cfg.get(k)                                # presets give enable_long_retraction_when_cut as a list)
+        if isinstance(tv, str) and isinstance(v, list) and len(v) == 1 and k not in fopts:
+            cfg[k] = v[0]
     n = len(slots)
     cfg["filament_colour"] = [s["hex"] for s in slots]
     cfg["filament_settings_id"] = [P.get("preset_names", {}).get(s["preset"], s["preset"]) for s in slots]
     cfg["filament_ids"] = [P["filament_ids"][s["preset"]] for s in slots]
     cfg["filament_self_index"] = [str(i + 1) for i, f in enumerate(presets)
                                   for _ in f["filament_extruder_variant"]]
-    cfg["filament_map"] = ["1"] * n
+    cfg["filament_map"] = ["1"] * n if nex == 1 else [str(1 + i % 2) for i in range(n)]   # H2C: Studio regroups
+    if nex > 1:
+        cfg["filament_map_mode"] = "Auto For Flush"
     cfg["default_filament_colour"] = [""] * n
     cfg["filament_notes"] = [s["name"] for s in slots] if isinstance(t.get("filament_notes"), list) else cfg.get("filament_notes", "")
     cfg["inherits_group"] = [""] * (n + 2)
@@ -310,9 +318,9 @@ def project_config(slots, nplates, P):
     cfg["printer_settings_id"] = P["printer_name"]
     cfg["default_print_profile"] = P["process_name"]
     cfg["flush_volumes_matrix"] = [str(0 if i == j else flush_volume(a["hex"], b["hex"]))
-                                   for i, a in enumerate(slots) for j, b in enumerate(slots)]
+                                   for i, a in enumerate(slots) for j, b in enumerate(slots)] * nex   # one per extruder
     cfg["flush_volumes_vector"] = ["140"] * (2 * n)
-    cfg["flush_multiplier"] = ["1"]
+    cfg["flush_multiplier"] = ["1"] * nex
     cfg["wipe_tower_x"] = [cfg["wipe_tower_x"][0]] * nplates
     cfg["wipe_tower_y"] = [cfg["wipe_tower_y"][0]] * nplates
     cfg["curr_bed_type"] = "Textured PEI Plate"
@@ -390,16 +398,16 @@ def _esc(s):
 
 
 def profiles(key):
-    """The P2S presets a project is written with: the 0.2 mm nozzle's for the loads made for it
-    (loadnames.NOZZLE), the 0.4's otherwise. The 0.2 snapshot is from a newer Bambu Studio; the
-    project keeps the 0.4 snapshot's version so the owner's Bambu Studio opens it without a warning."""
+    """The presets a project is written with: the loads made for the 0.2 mm nozzle (loadnames.NOZZLE)
+    go to the H2C with its 0.2 nozzle (the owner, November 2026: "make them for the h2c printer"),
+    everything else to the P2S with the 0.4."""
     from .loadnames import NOZZLE
-    P = json.load(open(PROFILES))
-    if NOZZLE.get(key) == 0.2:
-        ver = P["bambu_studio_version"]
-        P = json.load(open(PROFILES_02))
-        P["bambu_studio_version"] = ver
-    return P
+    return json.load(open(PROFILES_H2C if NOZZLE.get(key) == 0.2 else PROFILES))
+
+
+def machine(P):
+    """'H2C' or 'P2S', for file names and reports."""
+    return "H2C" if P["printer_name"].startswith("Bambu Lab H2C") else "P2S"
 
 
 def write_project(key, path=None, verbose=True):
@@ -420,7 +428,8 @@ def write_project(key, path=None, verbose=True):
 
     title = AS.ZIPNAME.get(key, key.capitalize())
     ver = V.version(key)
-    path = path or os.path.join(OUT, f"{title}_P2S_v{ver}.3mf")
+    mach = machine(P)
+    path = path or os.path.join(OUT, f"{title}_{mach}_v{ver}.3mf")
     now = datetime.date.today().isoformat()
     cols = _cols(len(plates))
     files, rels, comps, items, settings, plate_xml, gcodes = {}, [], [], [], [], [], []
@@ -562,7 +571,8 @@ def write_project(key, path=None, verbose=True):
     os.replace(tmp, path)
     # only the current version is kept (when writing to out/)
     for old in os.listdir(OUT) if os.path.dirname(os.path.abspath(path)) == os.path.abspath(OUT) else []:
-        if old.startswith(f"{title}_P2S_v") and old.endswith(".3mf") and os.path.join(OUT, old) != path:
+        stale = old.startswith(f"{title}_P2S_v") or old.startswith(f"{title}_H2C_v")   # a load moved to the H2C drops its P2S one
+        if stale and old.endswith(".3mf") and os.path.join(OUT, old) != path:
             os.remove(os.path.join(OUT, old))
     report = colour_report(key, man, plates, chosen, slots, path)
     os.makedirs(os.path.join(OUT, key, "u"), exist_ok=True)
@@ -574,7 +584,8 @@ def write_project(key, path=None, verbose=True):
 
 
 def colour_report(key, man, plates, chosen, slots, path):
-    lines = [f"{man['name']} - Bambu Studio project for the P2S: {os.path.basename(path)}", "",
+    mach = "H2C" if "_H2C_" in os.path.basename(path) else "P2S"
+    lines = [f"{man['name']} - Bambu Studio project for the {mach}: {os.path.basename(path)}", "",
              "Filament slots (match each to a loaded spool when you print):"]
     for i, s in enumerate(slots, 1):
         where = f" (in {', '.join(s['where'])})" if s["where"] else ""

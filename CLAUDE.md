@@ -17,7 +17,8 @@ uniqueness tables are in `hoarch/COLLECTION.md`.
   Snapmaker Artisan. Layers are 0.20 mm preferred, 0.16 mm at the finest.
 - A showpiece where realism matters most may use the 0.2 mm nozzle at 0.10 mm layers (the owner,
   November 2026, for the locomotive engine load). Register it in `hoarch/hoarch/loadnames.py`
-  (NOZZLE, LAYER) so it is sliced, audited and given a Bambu project for the 0.2 nozzle.
+  (NOZZLE, LAYER) so it is sliced, audited and given a Bambu project for the 0.2 nozzle: for the
+  H2C (the owner, November 2026: "make them for the h2c printer"; bambu/h2c_profiles_0.2.json).
 - H2C nozzles the owner has: 0.2, 0.4, 0.4 HF, 0.6, 0.6 HF, 0.8, 0.8 HF. The H2C prints several
   materials in one job. Mixed nozzle diameters in one job (detail on the 0.2, the body on a bigger
   nozzle) came to Bambu Studio 2.9.2 (24 Nov 2026) for the H2D, H3C and P3C; the H2C was promised
@@ -125,7 +126,7 @@ uniqueness tables are in `hoarch/COLLECTION.md`.
 - Provide finished print files as zips, and each building as a Bambu Studio project for the P2S too
   (`python3 -m hoarch.bambu <key>` after packaging): every plate laid out, coloured from the owner's
   spools (hoarch/bambu/filament_library.json, pasted from Bambu Studio's Filament Manager). Rebuild
-  it with every release.
+  it with every release. The 0.2 mm nozzle loads get an H2C project instead (`<Name>_H2C_v1.0.3mf`).
   - Two-colour pieces are cut into coloured parts, each with its own filament, so the AMS changes
     colour by itself. The owner must not have to paint changes in by hand.
   - The windows' glass colour runs two layers into the frame, so the glass bonds to the frame.

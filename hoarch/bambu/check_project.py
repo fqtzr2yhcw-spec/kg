@@ -18,7 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def check(path):
-    P = json.load(open(os.path.join(HERE, "p2s_profiles.json")))
+    h2c = "_H2C_" in os.path.basename(path)                        # the 0.2 mm nozzle loads' projects
+    P = json.load(open(os.path.join(HERE, "h2c_profiles_0.2.json" if h2c else "p2s_profiles.json")))
     L = P["option_lists"]
     z = zipfile.ZipFile(path)
     names = set(z.namelist())
@@ -29,16 +30,25 @@ def check(path):
     for t in re.findall(r'Target="/([^"]+)"', z.read("_rels/.rels").decode() + z.read("3D/_rels/3dmodel.model.rels").decode()):
         ok(t in names, f"relationship target missing: {t}")
     objs = {}
-    for m in re.finditer(r'<object id="(\d+)"[^>]*>\s*<components>\s*<component p:path="/([^"]+)" objectid="(\d+)"', model):
-        oid, f, mid = m.groups()
-        ok(f in names, f"component file missing {f}")
-        sub = z.read(f).decode()
-        ok(f'<object id="{mid}"' in sub, f"mesh {mid} not in {f}")
-        v = np.array(re.findall(r'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"', sub), float)
-        nt = len(re.findall(r"<triangle ", sub))
-        tri = np.array(re.findall(r'<triangle v1="(\d+)" v2="(\d+)" v3="(\d+)"', sub), int)
-        ok(tri.max() < len(v) and tri.min() >= 0, f"triangle index out of range in {f}")
-        objs[oid] = (mid, v, nt)
+    for m in re.finditer(r'<object id="(\d+)"[^>]*>\s*<components>(.*?)</components>', model, re.S):
+        oid, comps = m.groups()
+        vs, nt, first = [], 0, None
+        for c in re.finditer(r'<component p:path="/([^"]+)" objectid="(\d+)"[^>]*?(?:transform="([^"]+)")?\s*/>', comps):
+            f, mid, tr = c.groups()
+            first = first or mid
+            ok(f in names, f"component file missing {f}")
+            sub = z.read(f).decode()
+            blk = re.search(r'<object id="%s"[^>]*>(.*?)</object>' % mid, sub, re.S)
+            ok(blk is not None, f"mesh {mid} not in {f}")
+            if blk is None:
+                continue
+            v = np.array(re.findall(r'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"', blk.group(1)), float)
+            tri = np.array(re.findall(r'<triangle v1="(\d+)" v2="(\d+)" v3="(\d+)"', blk.group(1)), int)
+            ok(len(tri) and tri.max() < len(v) and tri.min() >= 0, f"triangle index out of range in {f}")
+            off = np.array([float(x) for x in tr.split()][9:12]) if tr else np.zeros(3)   # each part's place in its piece
+            vs.append(v + off)
+            nt += len(tri)
+        objs[oid] = (first, np.concatenate(vs) if vs else np.zeros((1, 3)), nt)
     items = {m.group(1): [float(x) for x in m.group(2).split()]
              for m in re.finditer(r'<item objectid="(\d+)"[^>]*transform="([^"]+)"', model)}
     ok(set(items) == set(objs), "build items and objects differ")
@@ -86,7 +96,7 @@ def check(path):
     for k, want in (("filament_settings_id", n), ("filament_ids", n), ("filament_map", n),
                     ("different_settings_to_system", n + 2), ("inherits_group", n + 2),
                     ("compatible_machine_expression_group", n + 2), ("compatible_process_expression_group", n),
-                    ("flush_volumes_matrix", n * n), ("wipe_tower_x", len(plates))):
+                    ("flush_volumes_matrix", n * n * len(cfg["nozzle_diameter"])), ("wipe_tower_x", len(plates))):
         ok(len(cfg[k]) == want, f"{k}: {len(cfg[k])} values, want {want}")
     nv = len(cfg["printer_extruder_variant"])
     for k in L["printer_options_with_variant_1"]:
@@ -101,7 +111,13 @@ def check(path):
         now_list = k in set(L["print_options_with_variant"]) | set(L["printer_options_with_variant_1"])
         if k in cfg and not now_list:        # (a per-nozzle setting may have been a single value in older versions)
             ok(isinstance(cfg[k], list) == isinstance(tv, list), f"setting {k} list/scalar differs from Bambu's")
-    ok(len(cfg["nozzle_diameter"]) == 1, "nozzle_diameter not one extruder")
+    nex = 2 if h2c else 1                                             # the H2C: left nozzle and the right Vortek
+    ok(len(cfg["nozzle_diameter"]) == nex, f"nozzle_diameter not {nex} extruder(s)")
+    if h2c:
+        ok(len(cfg["filament_map"]) == n and all(v in ("1", "2") for v in cfg["filament_map"]), "filament_map not one per filament")
+        ok(len(cfg["flush_volumes_matrix"]) == n * n * nex, "flush_volumes_matrix not one matrix per extruder")
+        ok(len(cfg["flush_multiplier"]) == nex, "flush_multiplier not one per extruder")
+        ok(cfg["printer_settings_id"] == P["printer_name"], "not the H2C 0.2 nozzle printer")
     if "Metadata/custom_gcode_per_layer.xml" in names:
         cg = z.read("Metadata/custom_gcode_per_layer.xml").decode()
         for pid, body in re.findall(r'<plate>\s*<plate_info id="(\d+)"/>(.*?)</plate>', cg, re.S):

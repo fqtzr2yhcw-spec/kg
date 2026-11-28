@@ -6,12 +6,15 @@ Bambu Studio saved itself (one of its calibration projects), which stands in for
 built-in defaults where no profile sets a key, and Bambu Studio's lists of which settings belong
 to the printer, the process and the filaments.
 
-    python3 bambu/snapshot.py /path/to/bambustudio [0.2]   (a checkout of github.com/bambulab/BambuStudio)
+    python3 bambu/snapshot.py /path/to/bambustudio [0.2 | h2c-0.2]   (a checkout of github.com/bambulab/BambuStudio)
 
 With 0.2 it snapshots the P2S's 0.2 mm nozzle presets (0.10mm Standard and each filament's
 "0.2 nozzle" preset) into p2s_profiles_0.2.json, for the loads printed with the fine nozzle. A
 filament with no 0.2 preset (PLA Wood: wood fill clogs a 0.2 nozzle) falls back to Generic PLA's.
-The filaments stay keyed by their 0.4 names, so hoarch.bambu picks spools the same way; their real
+With h2c-0.2 it snapshots the H2C's 0.2 nozzle presets into h2c_profiles_0.2.json: the fine-nozzle
+loads' projects are for the H2C (the owner has its 0.2 nozzle). The template project is an H2D's (two
+extruders), the H2C's sibling, so its per-extruder settings already have the H2C's shape.
+The filaments stay keyed by their P2S 0.4 names, so hoarch.bambu picks spools the same way; their real
 preset names are in "preset_names".
 """
 
@@ -69,7 +72,8 @@ def resolve(name, files, seen=()):
 
 
 NOZZLES = {"0.4": (PRINTER, PROCESS, "", "p2s_profiles.json"),
-           "0.2": ("Bambu Lab P2S 0.2 nozzle", "0.10mm Standard @BBL P2S 0.2 nozzle", " 0.2 nozzle", "p2s_profiles_0.2.json")}
+           "0.2": ("Bambu Lab P2S 0.2 nozzle", "0.10mm Standard @BBL P2S 0.2 nozzle", " 0.2 nozzle", "p2s_profiles_0.2.json"),
+           "h2c-0.2": ("Bambu Lab H2C 0.2 nozzle", "0.10mm Standard @BBL H2C 0.2 nozzle", " 0.2 nozzle", "h2c_profiles_0.2.json")}
 
 
 def main(root, nozzle="0.4"):
@@ -79,8 +83,10 @@ def main(root, nozzle="0.4"):
     printer, _ = resolve(printer_name, machines)
     process, _ = resolve(process_name, processes)
     fil, ids, names = {}, {}, {}
+    machine = "@BBL H2C" if printer_name.startswith("Bambu Lab H2C") else "@BBL P2S"
     for n in FILAMENTS:
-        real = n + suffix if n + suffix in filaments else "Generic PLA @BBL P2S" + suffix
+        want = n.replace("@BBL P2S", machine) + suffix
+        real = want if want in filaments else "Generic PLA " + machine + suffix
         fil[n], ids[n] = resolve(real, filaments)
         names[n] = real
     src = open(os.path.join(root, "src", "libslic3r", "Preset.cpp")).read()

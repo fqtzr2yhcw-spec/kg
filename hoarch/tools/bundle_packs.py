@@ -31,7 +31,7 @@ def bundle():
     path = os.path.join(OUT, name)
     index = [f"{top.replace('_', ' ')}", "",
              "Every scenery pack and flatcar load, each as its print-file zip (plates, README with the print",
-             "notes, LISTING with the listing text, renders) and its Bambu Studio project for the P2S.", ""]
+             "notes, LISTING with the listing text, renders) and its Bambu Studio project for the P2S (the 0.2 mm nozzle loads: for the H2C).", ""]
     missing = []
     with zipfile.ZipFile(path, "w", zipfile.ZIP_STORED) as z:            # (the zips inside are compressed already)
         for kind, folder in (("scenery pack", "Scenery_Packs"), ("flatcar load", "Flatcar_Loads")):
@@ -40,7 +40,7 @@ def bundle():
                 if pk.get("kind", "scenery pack") != kind:
                     continue
                 zp = current(f"{pk['zipname']}_Print_Files_v*.zip")
-                pj = current(f"{pk['zipname']}_P2S_v*.3mf")
+                pj = current(f"{pk['zipname']}_P2S_v*.3mf") or current(f"{pk['zipname']}_H2C_v*.3mf")
                 if not zp:
                     missing.append(key)
                     continue

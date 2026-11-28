@@ -739,6 +739,10 @@ print for it. It is made for the **0.2 mm nozzle at 0.10 mm layers**: detail dow
   filament's "0.2 nozzle" preset; `python3 bambu/snapshot.py <BambuStudio checkout> 0.2`; PLA Wood
   has no 0.2 preset and falls back to Generic PLA), and the audits use its layer and a 0.4 mm thin
   limit. Colour changes still sit on the 0.2 grid (the kit asserts it), so they suit both.
+- Their Bambu projects are for the H2C (`<Name>_H2C_v1.0.3mf`, bambu/h2c_profiles_0.2.json, snapshot
+  `h2c-0.2`): two extruders, so the per-extruder settings keep both values (the template is an H2D
+  project, the H2C's sibling), a purge matrix per extruder, and `filament_map_mode` Auto For Flush so
+  Bambu Studio picks the extruder for each filament. bambu/check_project.py checks both machines.
 - Prototype: the 16-cylinder two-stroke of the 3,000 hp 1970s road diesels and its main generator, on
   a steel skid over timber blocking. Generic, no maker's name. Four pieces, four colours: skid
   (Cocoa Brown, Black above the timbers), engine (Gray), turbocharger (Iron Gray Metallic), generator
