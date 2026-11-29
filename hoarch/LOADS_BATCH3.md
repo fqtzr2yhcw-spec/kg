@@ -48,18 +48,18 @@ a dome that needs no support, and the halves glue together on the joint's flange
 
 ## 3C. Heavy industry (10)
 
-| # | Load | What it is | Car |
-|---|------|------------|-----|
-| 1 | Steel Mill Ladle Load | Teeming ladle with trunnions, ribbed shell, refractory lip, slide gate. | depressed-centre flat |
-| 2 | Mill Roll Load | Forged work and backup rolls with necks and bearing chocks, on cradles. | flat |
-| 3 | Wire Rod Coil Load | Loose wound wire rod coils, every turn showing, with bands. | gondola or coil car |
-| 4 | Yankee Dryer Load | Paper machine dryer cylinder: ribbed cast heads, bolt circles, journals. | depressed-centre flat |
-| 5 | Mill Engine Flywheel Load | A split spoked flywheel in halves, bolted rim and hub joints, on cribbing. | flat |
-| 6 | Jaw Crusher Load | Quarry jaw crusher: flywheels, pitman, toggle, ribbed frame. | flat |
-| 7 | Tunnel Boring Machine Cutterhead Load | Cutterhead with disc cutters, muck buckets and spokes, on its frame. | depressed-centre flat |
-| 8 | Overhead Crane Load | Bridge crane box girders with end trucks and a crated hoist trolley. | 60 ft flat |
-| 9 | Crane Hook Block Load | Multi-sheave hook block, counterweight slabs, wire rope reels. | flat |
-| 10 | Conveyor Equipment Load | Lagged head pulley with bearings, take-up pulley, racks of troughing idlers. | flat or gondola |
+| # | Load | What it is | Car | Status |
+|---|------|------------|-----|--------|
+| 1 | Steel Mill Ladle Load | Teeming ladle on a timber platform: tapered shell, twelve stiffeners, three bands, lip ring, lining and well block, trunnions, slide gate. | depressed-centre flat | v1.0 (`ladle`) |
+| 2 | Mill Roll Load | A pair of work rolls with wobblers and paper wraps on cradles; a backup roll in its chocks. | 46 ft flat | v1.0 (`millrolls`) |
+| 3 | Wire Rod Coil Load | Twelve standing coils, three to a pallet, every turn showing, banded through the eye. | 40 ft flat | v1.0 (`rodcoils`) |
+| 4 | Yankee Dryer Load | Yankee dryer in halves (shell, ribbed heads, bolt circles, journals, steam joint) in a saddled frame. | depressed-centre flat | v1.0 (`yankee`) |
+| 5 | Mill Engine Flywheel Load | A split flywheel's two halves on cribbing: flanged rim, joint pads and shrink links, elliptical arms, hub. | 40 ft flat | v1.0 (`flywheel`) |
+| 6 | Jaw Crusher Load | Jaw crusher on its skid (side plates, jaws and teeth, eccentric shaft and bearings, toggle, tension rod) with its two flywheels loose. | 40 ft flat | v1.0 (`crusher`) |
+| 7 | Tunnel Boring Machine Cutterhead Load | Cutterhead on edge in its cradle: muck openings and buckets, scraper teeth, centre and thirty face disc cutters. | depressed-centre flat | v1.0 (`tbm`) |
+| 8 | Overhead Crane Load | Two box girders on dunnage, two end trucks on sills, the crated hoist trolley. | 60 ft flat | v1.0 (`crane`) |
+| 9 | Rolling Mill Housing Load | A pair of cast mill stand housings laid flat on cribbing. (Took the place of the crane hook block, which would have repeated the oilfield traveling block and hook.) | 40 ft flat | v1.0 (`millhousing`) |
+| 10 | Conveyor Equipment Load | Lagged head pulley with pillow blocks (in halves) on its skid; two pallets of 45 degree troughing idlers. | 40 ft flat | v1.0 (`conveyor`) |
 
 ## Built outside the three batches
 - Steam Locomotive Driver Load (`drivers`), v1.0.

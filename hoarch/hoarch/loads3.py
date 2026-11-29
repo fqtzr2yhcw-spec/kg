@@ -3,11 +3,12 @@
 from . import flatloads3 as G
 from . import flatloads3b as G2
 from . import flatloads3c as G3
+from . import flatloads3d as G4
 from .loads2 import _TAIL, _load, _p
 
 
 def _L(key, *a, **k):
-    return _load(key, *a, scene={**G.SCENES, **G2.SCENES, **G3.SCENES}[key], **k)
+    return _load(key, *a, scene={**G.SCENES, **G2.SCENES, **G3.SCENES, **G4.SCENES}[key], **k)
 
 PACKS3 = dict([
     _L("drivers", "Steam Locomotive Driver Load", 2,
@@ -402,4 +403,160 @@ PACKS3 = dict([
           base_note="The gearbox prints in two halves on its joint face; the torque arms lie in the joint.",
           assembly=["Glue each casing's two halves together on their joint faces, the bolted flanges matching.", "Set the torque arms' bushings on the frame's pedestals and glue; the second stage rests "
                     "in the frame's saddle."]),
+
+    _L("ladle", "Steel Mill Ladle Load", 1,
+          "A steel mill teeming ladle for a depressed-centre flatcar, standing on a timber platform: the tapered shell "
+          "with twelve vertical stiffeners and three bands, the heavy lip ring, the refractory lining inside with its "
+          "well block, the two trunnions on their mounting blocks with end caps, and the slide gate with its hydraulic "
+          "cylinder. Steel gray on brown timber. Made for the 0.2 mm nozzle. Generic: no maker's name.",
+          [_p("Ladle", G4.ladle, "Cocoa Brown", 1, (G4.LD_CRIB, "Gray"), "platform brown, the ladle gray above")],
+          "34.99", "HO Scale Steel Mill Teeming Ladle | Steel Plant Depressed Center Flatcar Load | Printed | 1:87",
+          ["steel mill", "ladle", "steel plant", "foundry", "heavy industry", "depressed center", "heavy load",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Steel Mill Teeming Ladle Steel Plant Depressed Center Flatcar Load 1:87",
+               car="a depressed-centre flatcar, or a steel mill scene", era="Any (1900s-present)", colors="Gray, Brown",
+               ship=6.0, pack=1.50),
+          base_note="The ladle prints upright on its timber platform; its bands and lip have 45 degree undersides.",
+          assembly=["Glue the platform in the car's well, the trunnions across the car."]),
+    _L("millrolls", "Mill Roll Load", 1,
+          "Rolling mill rolls for a 46 ft flatcar: a pair of ground work rolls on timber cradles with their necks, "
+          "drive-end wobblers and paper wraps, and a big backup roll in its two bearing chocks (bearing covers, "
+          "lifting lugs, balance pads) on its own cradle. Bright steel on brown timber. Made for the 0.2 mm nozzle.",
+          [_p("Work-rolls", G4.work_rolls, "Cocoa Brown", 1, (G4.MR_CRADLE, "Silver"), "cradles brown, the rolls silver"),
+           _p("Backup-roll", G4.backup_roll, "Cocoa Brown", 1, (G4.MR_CRADLE, "Silver"), "cradle brown, roll and chocks silver")],
+          "32.99", "HO Scale Rolling Mill Work Rolls and Backup Roll | Steel Mill Flatcar Load | Printed | 1:87",
+          ["mill rolls", "rolling mill", "steel mill", "backup roll", "heavy industry", "steel plant", "forgings",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Rolling Mill Work Rolls and Backup Roll Steel Mill Flatcar Load 1:87",
+               car="a 46 ft flatcar, or a steel mill scene", era="Any (1900s-present)", colors="Silver, Brown",
+               ship=6.0, pack=1.50),
+          base_note="The rolls print lying on their cradles, their undersides teardrops between the cradles.",
+          assembly=["Glue the work roll cradle and the backup roll's cradle along the deck."]),
+    _L("rodcoils", "Wire Rod Coil Load", 1,
+          "Twelve coils of hot-rolled wire rod for a 40 ft flatcar, three to a pallet: every coil standing on end, its "
+          "turns showing outside and in the eye, wandering a little off round as they do, and the four steel bands "
+          "strapped through each eye. Dark steel on brown pallets. Made for the 0.2 mm nozzle.",
+          [_p("Coil-pallet", G4.coil_pallet, "Cocoa Brown", 4, (G4.RC_PAL, "Iron Gray Metallic"), "pallet brown, the coils dark steel")],
+          "29.99", "HO Scale Wire Rod Coils 12 pc on Pallets | Steel Mill Flatcar Load | Printed in Color | 1:87",
+          ["wire rod", "steel coils", "steel mill", "rod coils", "heavy industry", "steel products", "pallets",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Wire Rod Coils 12 pc on Pallets Steel Mill Flatcar Load 1:87 Printed",
+               car="a 40 ft flatcar or a gondola, or a steel mill scene", era="Any (1920s-present)",
+               colors="Dark Steel, Brown", ship=5.5, pack=1.25),
+          base_note="Each pallet prints with its three coils standing on it.",
+          assembly=["Glue the four pallets on the deck, two side by side at each end."]),
+    _L("yankee", "Yankee Dryer Load", 1,
+          "A paper machine's Yankee dryer in its shipping frame for a depressed-centre flatcar: the ground shell, the "
+          "two cast heads with their ribs and bolt circles, the journals and the steam joint flange; split at its "
+          "joint for printing and resting in the frame's two saddles. Bright steel in a black frame. Made for the "
+          "0.2 mm nozzle. Generic: no maker's name.",
+          [_p("Yankee-upper", G4.yankee_upper, "Silver", 1, None, "prints on its joint face"),
+           _p("Yankee-lower", G4.yankee_lower, "Silver", 1, None, "prints on its joint face"),
+           _p("Frame", G4.yankee_frame, "Black", 1, None, "two saddles shaped to the shell")],
+          "42.99", "HO Scale Paper Mill Yankee Dryer in Shipping Frame | Depressed Center Flatcar Load | 1:87",
+          ["yankee dryer", "paper mill", "paper machine", "heavy industry", "depressed center", "heavy load",
+           "high wide load", "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Paper Mill Yankee Dryer in Shipping Frame Depressed Center Flatcar Load",
+               car="a depressed-centre flatcar, or a paper mill scene", era="Any (1930s-present)", colors="Silver, Black",
+               ship=6.5, pack=1.75),
+          base_note="The dryer prints in two halves on its joint face; the heads' ribs have 45 degree flanks.",
+          assembly=["Glue the two halves together on their joint faces, the flanges matching.", "Set the dryer in the frame's saddles and glue it."]),
+    _L("flywheel", "Mill Engine Flywheel Load", 1,
+          "A split flywheel for a mill engine, its two halves laid on cribbing on a 40 ft flatcar as they ship: the "
+          "flanged rim with its joint pads and shrink links, three elliptical arms to each half tapering to the hub, "
+          "the half hubs with their joint flanges, bolts and keyway. Cast iron black on brown timber. Made for the "
+          "0.2 mm nozzle.",
+          [_p("Flywheel-half", G4.flywheel_half, "Black", 2, None, "prints flat"),
+           _p("Cribbing", G4.fw_crib, "Cocoa Brown", 4)],
+          "24.99", "HO Scale Mill Engine Split Flywheel Halves | Heavy Industry Flatcar Load | Printed | 1:87",
+          ["flywheel", "mill engine", "steam engine", "cast iron", "heavy industry", "power house", "machinery",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Mill Engine Split Flywheel Halves Heavy Industry Flatcar Load 1:87",
+               car="a 40 ft flatcar, or a mill or power house scene", era="Steam (1880s-1950s)", colors="Black, Brown",
+               ship=5.0, pack=1.00),
+          base_note="Each half prints lying flat on its face.",
+          assembly=["Glue four cribbing timbers across the deck and the two halves on them, their split faces together."]),
+    _L("crusher", "Jaw Crusher Load", 1,
+          "A quarry jaw crusher on its skid for a 40 ft flatcar, with its two flywheels shipped loose beside it: the "
+          "side plates with their ribs, the front wall and the fixed jaw's teeth, the swing jaw with its teeth hanging "
+          "from the eccentric shaft, the shaft in four bearing housings, the toggle plate, tension rod and spring, "
+          "lifting lugs; the flywheels with their belt grooves, arms and keyed hubs. Yellow on a black skid. Made for "
+          "the 0.2 mm nozzle. Generic: no maker's name.",
+          [_p("Crusher", G4.jaw_crusher, "Black", 1, (G4.JC_SKID, "Sunflower Yellow"), "skid black, the crusher yellow"),
+           _p("Flywheel", G4.crusher_flywheel, "Black", 2, None, "prints flat; slides onto the shaft")],
+          "32.99", "HO Scale Quarry Jaw Crusher with Flywheels | Mining Aggregate Flatcar Load | Printed | 1:87",
+          ["jaw crusher", "quarry", "rock crusher", "mining", "aggregate", "gravel pit", "heavy industry",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Quarry Jaw Crusher with Flywheels Mining Aggregate Flatcar Load 1:87",
+               car="a 40 ft flatcar, or a quarry scene", era="Any (1900s-present)", colors="Yellow, Black",
+               ship=5.5, pack=1.25),
+          base_note="The crusher prints upright on its skid; the flywheels print flat.",
+          assembly=["Glue the crusher's skid on the deck. Ship the flywheels loose beside it, or slide them onto the "
+                    "shaft's ends (keyways up) and glue."]),
+    _L("tbm", "Tunnel Boring Machine Cutterhead Load", 1,
+          "A tunnel boring machine's cutterhead standing on edge in its shipping cradle on a depressed-centre flatcar: "
+          "the face plate with eight muck openings and their scraper teeth, the gauge rim with eight muck buckets, the "
+          "centre block with four twin disc cutters, and thirty disc cutters in their saddles spiralling out from the "
+          "centre, each disc edge-on to its path. Red in a black cradle. Made for the 0.2 mm nozzle. Generic.",
+          [_p("Cutterhead", G4.tbm_cutterhead, "Red", 1, None, "prints lying on its back"),
+           _p("Cradle", G4.tbm_cradle, "Black", 1, None, "curved saddle and braces")],
+          "34.99", "HO Scale Tunnel Boring Machine Cutterhead | TBM Depressed Center Flatcar Load | Printed | 1:87",
+          ["tunnel boring", "tbm", "cutterhead", "tunneling", "construction", "subway", "heavy load",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Tunnel Boring Machine Cutterhead TBM Depressed Center Flatcar Load 1:87",
+               car="a depressed-centre flatcar, or a tunnel portal scene", era="Modern (1970s-present)",
+               colors="Red, Black", ship=6.0, pack=1.50),
+          base_note="The cutterhead prints flat on its back, every cutter and tooth standing up off its face.",
+          assembly=["Glue the cradle in the car's well, then stand the cutterhead in its saddle, face towards the car's end."]),
+    _L("crane", "Overhead Crane Load", 1,
+          "An overhead travelling crane knocked down for a 60 ft flatcar: the two box girders on dunnage, each with "
+          "its side stiffeners, crane rail and clips, bolted end plates and walkway brackets; the two end trucks on "
+          "their sills, with wheels, drive reducers and motors, bumpers and girder seats; and the hoist trolley in its "
+          "crate. Crane yellow, the crate and timber brown. Made for the 0.2 mm nozzle. Generic: no maker's name.",
+          [_p("Girder", G4.crane_girder, "Sunflower Yellow", 2, None, "prints upright, 122 mm long"),
+           _p("End-truck", G4.crane_end_truck, "Cocoa Brown", 2, (G4.OC_CHOCK, "Sunflower Yellow"), "sill brown, the truck yellow"),
+           _p("Hoist-crate", G4.hoist_crate, "Cocoa Brown", 1),
+           _p("Dunnage", G4.oc_dunnage, "Cocoa Brown", 5)],
+          "36.99", "HO Scale Overhead Bridge Crane Girders End Trucks and Hoist | 60 ft Flatcar Load | 1:87",
+          ["overhead crane", "bridge crane", "crane girder", "steel mill", "factory", "heavy industry", "machinery",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Overhead Bridge Crane Girders End Trucks and Hoist 60 ft Flatcar Load",
+               car="a 60 ft flatcar, or a factory or mill scene", era="Any (1920s-present)", colors="Yellow, Brown",
+               ship=6.5, pack=1.75),
+          base_note="The girders print upright, the end trucks on their sills, the crate on its skids.",
+          assembly=["Glue five dunnage timbers across the deck and the two girders on them, walkway brackets outward.",
+                    "The end trucks go side by side beyond the girders and the hoist crate at the far end."]),
+    _L("millhousing", "Rolling Mill Housing Load", 1,
+          "A pair of cast rolling mill stand housings laid flat on cribbing for a 40 ft flatcar, as they travel from the "
+          "foundry: the posts with their cast ribs and window liner plates, the top crosshead with the screwdown nut "
+          "boss and bolts, the bottom crosshead with its feet and shoe plate, the lifting holes in the posts. Cast "
+          "steel gray on brown timber. Made for the 0.2 mm nozzle. Generic: no maker's name.",
+          [_p("Housing", G4.mill_housing, "Gray", 2, None, "prints flat"),
+           _p("Cribbing", G4.mh_crib, "Cocoa Brown", 6)],
+          "27.99", "HO Scale Rolling Mill Stand Housings Pair | Steel Mill Castings Flatcar Load | Printed | 1:87",
+          ["mill housing", "rolling mill", "steel mill", "castings", "foundry", "heavy industry", "heavy load",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Rolling Mill Stand Housings Pair Steel Mill Castings Flatcar Load 1:87",
+               car="a 40 ft flatcar, or a steel mill or foundry scene", era="Any (1900s-present)", colors="Gray, Brown",
+               ship=5.5, pack=1.25),
+          base_note="Each housing prints lying flat, its window open.",
+          assembly=["Glue three cribbing timbers across the deck under each housing, then the housings on them."]),
+    _L("conveyor", "Conveyor Equipment Load", 1,
+          "Belt conveyor equipment for a mine or plant on a 40 ft flatcar: the lagged head pulley with its shaft and "
+          "two pillow block bearings, split at its axis for printing and bolted to the pedestals of its gray skid, and "
+          "two pallets of 45 degree troughing idler sets, four to a pallet, each with its base angle, brackets, centre "
+          "roll and wing rolls. Made for the 0.2 mm nozzle. Generic: no maker's name.",
+          [_p("Pulley-upper", G4.pulley_upper, "Black", 1, None, "prints on its split face"),
+           _p("Pulley-lower", G4.pulley_lower, "Black", 1, None, "prints on its split face"),
+           _p("Pulley-skid", G4.pulley_skid, "Gray", 1, None, "pedestals for the pillow blocks"),
+           _p("Idler-pallet", G4.idler_pallet, "Cocoa Brown", 2, (G4.CV_PAL, "Mistletoe Green"), "pallet brown, the idlers green")],
+          "29.99", "HO Scale Conveyor Head Pulley and Troughing Idlers | Mining Plant Flatcar Load | Printed | 1:87",
+          ["conveyor", "head pulley", "idlers", "mining", "coal mine", "quarry", "heavy industry",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Conveyor Head Pulley and Troughing Idlers Mining Flatcar Load 1:87",
+               car="a 40 ft flatcar, or a mine or quarry scene", era="Any (1930s-present)", colors="Black, Gray, Green, Brown",
+               ship=5.5, pack=1.25),
+          base_note="The pulley prints in two halves on its split face; the idlers print upright on their pallets.",
+          assembly=["Glue the pulley's two halves together on their split faces, then its pillow blocks onto the skid's "
+                    "pedestals.", "The idler pallets go side by side beyond it."]),
 ])

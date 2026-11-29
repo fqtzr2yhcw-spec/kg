@@ -75,6 +75,16 @@ ZIPNAMES = {
     "coolingfan": "Cooling_Tower_Fan_Load",
     "cask": "Spent_Fuel_Cask_Load",
     "windgearbox": "Wind_Turbine_Gearbox_Load",
+    "ladle": "Steel_Mill_Ladle_Load",
+    "millrolls": "Mill_Roll_Load",
+    "rodcoils": "Wire_Rod_Coil_Load",
+    "yankee": "Yankee_Dryer_Load",
+    "flywheel": "Mill_Engine_Flywheel_Load",
+    "crusher": "Jaw_Crusher_Load",
+    "tbm": "TBM_Cutterhead_Load",
+    "crane": "Overhead_Crane_Load",
+    "millhousing": "Rolling_Mill_Housing_Load",
+    "conveyor": "Conveyor_Equipment_Load",
 }
 
 # Loads made for the 0.2 mm nozzle (0.10 mm layers): finer detail than a 0.4 nozzle can draw.
@@ -82,6 +92,7 @@ ZIPNAMES = {
 # for the H2C with its 0.2 nozzle presets (bambu/h2c_profiles_0.2.json).
 FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack", "mudpump", "drawworks", "topdrive",
         "frac", "piglauncher", "separator",
-        "gasturbine", "stturbine", "hydro", "breakers", "switches", "towersteel", "capacitors", "coolingfan", "cask", "windgearbox")
+        "gasturbine", "stturbine", "hydro", "breakers", "switches", "towersteel", "capacitors", "coolingfan", "cask", "windgearbox",
+        "ladle", "millrolls", "rodcoils", "yankee", "flywheel", "crusher", "tbm", "crane", "millhousing", "conveyor")
 NOZZLE = {k: 0.2 for k in FINE}
 LAYER = {k: 0.1 for k in FINE}
