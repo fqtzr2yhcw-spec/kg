@@ -59,11 +59,18 @@ ZIPNAMES = {
     "xtrees": "Wellhead_Christmas_Tree_Load",
     "mast": "Drilling_Mast_Section_Load",
     "pumpjack": "Pumpjack_Load",
+    "mudpump": "Triplex_Mud_Pump_Load",
+    "drawworks": "Drawworks_Load",
+    "topdrive": "Top_Drive_and_Traveling_Block_Load",
+    "frac": "Frac_Iron_and_Manifold_Load",
+    "piglauncher": "Pig_Launcher_and_Pipeline_Valve_Load",
+    "separator": "Production_Separator_Skid_Load",
 }
 
 # Loads made for the 0.2 mm nozzle (0.10 mm layers): finer detail than a 0.4 nozzle can draw.
 # hoarch.packs slices them with slicer/bambu_like_0.2.ini and hoarch.bambu writes their projects
-# with the P2S 0.2 nozzle presets (bambu/p2s_profiles_0.2.json).
-FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack")
+# for the H2C with its 0.2 nozzle presets (bambu/h2c_profiles_0.2.json).
+FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack", "mudpump", "drawworks", "topdrive",
+        "frac", "piglauncher", "separator")
 NOZZLE = {k: 0.2 for k in FINE}
 LAYER = {k: 0.1 for k in FINE}

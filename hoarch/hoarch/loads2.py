@@ -603,7 +603,7 @@ PACKS2 = dict([
           "Generic: no maker's name or plates.",
           [_p("Skid", E.skid, "Cocoa Brown", 1, (E.SKID_T, "Black"), "timber blocking, then the steel skid"),
            _p("Engine", E.engine, "Gray", 1, None, "pegs onto the skid beams"),
-           _p("Turbocharger", E.turbo, "Iron Gray Metallic", 1, None, "pegs onto the engine's turbo platform"),
+           _p("Turbocharger", E.turbo, "Iron Gray Metallic", 1, None, "pegs onto the engine's turbo platform; print with a brim"),
            _p("Main-generator", E.generator, "Black", 1, None, "spigots into the flywheel housing, rails on the skid")],
           "34.99", "HO Scale Locomotive Engine and Main Generator Load | V16 Diesel on Shipping Skid | Flatcar Load | "
           "Printed in Color | 1:87",

@@ -20,12 +20,12 @@ already sell. Each batch is built in groups of three or four, rendered and shown
 | 2 | Wellhead Christmas Tree Load | Completed trees laid on steel saddles: master valves, studded flow cross, wing valve, adjustable choke, swab valve, tree cap with its gauge; every valve stem up with its handwheel. | 40 ft flat | v1.0 (`xtrees`) |
 | 3 | Drilling Mast Section Load | Open-face land-rig mast sections: lattice of angle legs and lacing, racking board brackets, ladder, pin connections. | 50 ft flat | v1.0 (`mast`) |
 | 4 | Pumpjack Load | A beam pumping unit knocked down: base with gearbox, cranks and counterweights; walking beam; horsehead; Samson post frames; pitman arms. | 60 ft flat | v1.0 (`pumpjack`) |
-| 5 | Triplex Mud Pump Load | Drilling mud pump: three fluid-end modules with valve covers, discharge manifold, pulsation dampener, power end with bull gear housing and crosshead covers, on its skid. | flat | |
-| 6 | Drawworks Load | Rig drawworks: grooved drum, brake flanges and disc brakes, drive motors and chain guards, on its skid. | flat | |
-| 7 | Top Drive and Traveling Block Load | Traveling block with its sheaves and hook, top drive with motor, gearbox, swivel, link arms and elevator, on a cradle. | flat | |
-| 8 | Frac Iron and Manifold Load | Racks of frac iron (pipe with hammer unions and wing nuts, swivel joints, plug valves) and a missile manifold section. | flat | |
-| 9 | Pig Launcher and Pipeline Valve Load | Pig launcher barrel with quick-opening closure, big ball valves with gear operators and handwheels, on skids. | flat | |
-| 10 | Production Separator Skid Load | Three-phase separator vessel on its skid: manways, level gauges, control valves, piping, ladder and platform. | flat | |
+| 5 | Triplex Mud Pump Load | Drilling mud pump: three fluid-end modules with lugged valve covers, discharge manifold, pulsation dampener, relief valve, power end with bull gear cover and crosshead covers, AC motor belted down in a louvred guard, pony rods in open bays, on its skid; plus its centrifugal charging pump skid. | 40 ft flat | v1.0 (`mudpump`) |
+| 6 | Drawworks Load | Rig drawworks: Lebus-grooved drum, two brake discs with calipers, split end housings, transmission and AC motor, eddy current auxiliary brake, walkway grating, on its skid. | 40 ft flat | v1.0 (`drawworks`) |
+| 7 | Top Drive and Traveling Block Load | Top drive on its back on its guide dolly in a shipping skid (gearbox, motor and blower, swivel and gooseneck, rotating head, IBOPs, torque wrench), links and elevator beside it; six-sheave traveling block on its cheek with every groove showing; drilling hook on its back. | 50 ft flat | v1.0 (`topdrive`) |
+| 8 | Frac Iron and Manifold Load | Missile manifold on its skid (headers on trussed stringers, fourteen outlets with plug valves and hammer unions, suction headers with butterfly valves) and two baskets of 10 ft frac iron with wing nuts at the ends. | 40 ft flat | v1.0 (`frac`) |
+| 9 | Pig Launcher and Pipeline Valve Load | Pig launcher on its skid (barrel on three saddles, quick-opening closure, reducer, launcher valve with gear operator, kicker line) and two 24 in trunnion ball valves on skids. | 40 ft flat | v1.0 (`piglauncher`) |
+| 10 | Production Separator Skid Load | Three-phase separator on its skid (saddles, ellipsoidal heads, inlet piping, manway, relief valve, back-pressure valve, sight glasses, level cage, dump valves, ladder, panel) and a gas meter run with its chart recorder. | 40 ft flat | v1.0 (`separator`) |
 
 ## 3B. Power station and electrical equipment (10)
 

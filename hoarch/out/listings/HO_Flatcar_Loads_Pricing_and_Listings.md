@@ -64,13 +64,19 @@ _The eight flatcar loads. Prepared November 2026. Prices are the ones in each lo
 | Ship Anchor and Chain Load | $17.99 | $12.98 | $13.89 | 20 m | 8 g | 1 |
 | Hydraulic Cylinder Load | $15.99 | $11.19 | $12.02 | 20 m | 11 g | 2 |
 | Turnout Frog and Switch Point Load | $15.99 | $11.31 | $12.14 | 10 m | 5 g | 2 |
-| Locomotive Engine and Main Generator Load | $34.99 | $27.02 | $28.66 | 3 h 24 m | 21 g | 2 |
+| Locomotive Engine and Main Generator Load | $34.99 | $27.02 | $28.65 | 3 h 24 m | 21 g | 2 |
 | Steam Locomotive Driver Load | $29.99 | $22.99 | $24.41 | 1 h 25 m | 9 g | 2 |
 | Truck Side Frame and Bolster Load | $24.99 | $18.91 | $20.11 | 2 h 23 m | 12 g | 1 |
 | Blowout Preventer Load | $34.99 | $27.50 | $29.11 | 2 h 1 m | 15 g | 1 |
 | Wellhead Christmas Tree Load | $27.99 | $21.59 | $22.91 | 1 h 44 m | 8 g | 1 |
 | Drilling Mast Section Load | $26.99 | $20.47 | $21.77 | 1 h 16 m | 6 g | 1 |
 | Pumpjack Load | $39.99 | $31.30 | $33.15 | 1 h 30 m | 10 g | 1 |
+| Triplex Mud Pump Load | $34.99 | $27.54 | $29.15 | 1 h 56 m | 12 g | 1 |
+| Drawworks Load | $32.99 | $25.81 | $27.34 | 2 h 6 m | 12 g | 1 |
+| Top Drive and Traveling Block Load | $36.99 | $28.88 | $30.59 | 2 h 26 m | 16 g | 1 |
+| Frac Iron and Manifold Load | $32.99 | $25.82 | $27.35 | 1 h 59 m | 12 g | 1 |
+| Pig Launcher and Pipeline Valve Load | $32.99 | $25.93 | $27.46 | 1 h 11 m | 8 g | 1 |
+| Production Separator Skid Load | $34.99 | $27.64 | $29.25 | 1 h 23 m | 8 g | 1 |
 
 - **Every load prints in its colours, with no painting and no assembly.** Say "printed in color" and "ready to place" in every listing; most HO loads on eBay are kits or need paint.
 - **List first:** the coated line pipe (the steady Etsy seller), the wind tower section and the nacelle (no HO wind tower load is on the market; list the two together and offer both at a discount), and the transformer (big castings and transformers fetch the higher prices).
@@ -147,6 +153,12 @@ _The eight flatcar loads. Prepared November 2026. Prices are the ones in each lo
 | Wellhead Christmas Tree Load | 8 g, $0.16 | 1 h 44 m | 1 | $1.45 | Tree x3 27 x 16 x 10 mm; Tree SSV x3 27 x 16 x 11 mm |
 | Drilling Mast Section Load | 6 g, $0.11 | 1 h 16 m | 2 | $1.64 | Mast lower 100 x 22 x 15 mm; Mast upper 60 x 22 x 15 mm; Mast sill x5 27 x 3 x 2 mm |
 | Pumpjack Load | 10 g, $0.19 | 1 h 30 m | 3 | $1.97 | Base and gearbox 105 x 25 x 18 mm; Samson post 67 x 20 x 2 mm; Walking beam 78 x 10 x 3 mm; Horsehead 31 x 15 x 6 mm; Pitman arms 37 x 19 x 2 mm; Blocking x3 24 x 3 x 2 mm |
+| Triplex Mud Pump Load | 12 g, $0.25 | 1 h 56 m | 2 | $1.54 | Mud pump 58 x 31 x 30 mm; Charging pump 25 x 13 x 11 mm |
+| Drawworks Load | 12 g, $0.25 | 2 h 6 m | 1 | $1.54 | Drawworks 76 x 28 x 25 mm |
+| Top Drive and Traveling Block Load | 16 g, $0.31 | 2 h 26 m | 3 | $1.86 | Top drive skid 75 x 32 x 21 mm; Traveling block 41 x 19 x 15 mm; Hook 32 x 10 x 9 mm; Blocking x5 22 x 2 x 2 mm |
+| Frac Iron and Manifold Load | 12 g, $0.24 | 1 h 59 m | 2 | $1.53 | Missile manifold 69 x 23 x 13 mm; Iron basket x2 34 x 13 x 9 mm |
+| Pig Launcher and Pipeline Valve Load | 8 g, $0.15 | 1 h 11 m | 2 | $1.43 | Pig launcher 63 x 18 x 18 mm; Ball valve x2 23 x 15 x 11 mm |
+| Production Separator Skid Load | 8 g, $0.17 | 1 h 23 m | 2 | $1.45 | Separator 67 x 26 x 22 mm; Meter run 33 x 14 x 9 mm |
 
 Filament at $20/kg, power about $0.02 a print hour, packing $1.25 a load ($2.50 for the wind tower's long box). eBay: 13.6% of item + shipping, plus $0.40 an order. Etsy: 6.5% transaction and 3% + $0.25 payment processing on item + shipping, plus the $0.20 listing fee. Shipping charged at cost (about $5.50 USPS Ground Advantage for a small box, $8 for the wind tower).
 
@@ -2793,6 +2805,248 @@ SIZE
 - Horsehead: 1.2 x 0.6 x 0.2 in (31 x 15 x 6 mm)
 - Pitman arms: 1.4 x 0.8 x 0.1 in (37 x 19 x 2 mm)
 - Blocking (x3): 0.9 x 0.1 x 0.1 in (24 x 3 x 2 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Triplex Mud Pump Load
+
+**Price:** $34.99. **Suits:** a 40 ft flatcar, or a rig yard scene.
+
+### eBay
+
+- **Title** (73/80): `HO Scale Triplex Mud Pump Oilfield Drilling Rig Flatcar Load 1:87 Printed`
+- **Item specifics for this load:** Era: Modern (1970s-present). Color: Red, Black. Number of Pieces: 2. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (97/140): `HO Scale Triplex Mud Pump and Charging Pump | Oilfield Drilling Rig Flatcar Load | Printed | 1:87`
+- **Tags (13):** `mud pump, triplex pump, drilling rig, oilfield, oil and gas, rig equipment, fracking, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Red, Black
+
+### Description (paste on both)
+
+```
+TRIPLEX MUD PUMP LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A drilling rig's triplex mud pump on its skid for a 40 ft flatcar, with its centrifugal charging pump on a skid of its own. The power end: the cast frame with its bull gear cover and bolt ring, split line flange, pinion housing, three bolted crosshead covers, lube pump and cooler; the AC motor across the top with its fins, blower and terminal box, belted down to the pinion in a louvred guard. The spacer shows the three pony rods and clamps under the liner spray header. The fluid end: three modules, each with its cylinder head, suction and discharge covers and their hammer lugs; the discharge manifold with the pulsation dampener, relief valve and gauge; the suction manifold across the front. Oilfield red on a black skid. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 1 x Mud pump
+  - 1 x Charging pump
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a rig yard scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Mud pump: 2.3 x 1.2 x 1.2 in (58 x 31 x 30 mm)
+- Charging pump: 1.0 x 0.5 x 0.4 in (25 x 13 x 11 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Drawworks Load
+
+**Price:** $32.99. **Suits:** a 40 ft flatcar, or a rig yard scene.
+
+### eBay
+
+- **Title** (74/80): `HO Scale Drilling Rig Drawworks on Skid Oilfield Flatcar Load 1:87 Printed`
+- **Item specifics for this load:** Era: Modern (1970s-present). Color: Gray, Black. Number of Pieces: 1. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (91/140): `HO Scale Drilling Rig Drawworks on Skid | Oilfield Hoist Drum Flatcar Load | Printed | 1:87`
+- **Tags (13):** `drawworks, drilling rig, rig hoist, oilfield, oil and gas, rig equipment, winch drum, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Gray, Black
+
+### Description (paste on both)
+
+```
+DRAWWORKS LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A land rig's drawworks on its skid for a 40 ft flatcar, the drum along the car: the Lebus-grooved drum between its two brake discs, three calipers to a disc; split end housings with bolted flanges, inspection covers and lifting eyes; the transmission with its ribs, top cover and breather; the AC motor with its fins, blower and terminal box; the eddy current auxiliary brake at the other end with its cooling ribs and water connections; a walkway grating along the driller's side, the brake cooling water line along the back and a lube pump. Gray on a black skid. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 1 x Drawworks
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a rig yard scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Drawworks: 3.0 x 1.1 x 1.0 in (76 x 28 x 25 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Top Drive and Traveling Block Load
+
+**Price:** $36.99. **Suits:** a 50 ft flatcar, or a rig yard scene.
+
+### eBay
+
+- **Title** (75/80): `HO Scale Top Drive Traveling Block Hook Oilfield Drilling Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Modern (1980s-present). Color: Yellow, Black, Brown. Number of Pieces: 8. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (97/140): `HO Scale Top Drive Traveling Block and Hook | Oilfield Drilling Rig Flatcar Load | Printed | 1:87`
+- **Tags (13):** `top drive, traveling block, drilling hook, drilling rig, oilfield, oil and gas, rig equipment, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Yellow, Black, Brown
+
+### Description (paste on both)
+
+```
+TOP DRIVE AND TRAVELING BLOCK LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A drilling rig's top drive, traveling block and hook for a 50 ft flatcar. The top drive lies on its back on its guide dolly in a shipping skid: the gearbox with its split flange and inspection cover, the AC motor with its blower, intake screen and encoder cover, the swivel and gooseneck with its hammer union, and the pipe handler with the rotating head, link ears, upper and lower IBOP valves with their actuator, torque wrench and saver sub. Its elevator links and elevator lie on the skid beside it. The six-sheave traveling block lies on its cheek, every sheave's groove showing, with its pin cap and bolt rows; the drilling hook lies on its back with its latch, side hooks, spring housing and bail ears. Both on timber blocking. Rig yellow. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 1 x Top drive skid
+  - 1 x Traveling block
+  - 1 x Hook
+  - 5 x Blocking
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar, or a rig yard scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Top drive skid: 2.9 x 1.3 x 0.8 in (75 x 32 x 21 mm)
+- Traveling block: 1.6 x 0.7 x 0.6 in (41 x 19 x 15 mm)
+- Hook: 1.2 x 0.4 x 0.4 in (32 x 10 x 9 mm)
+- Blocking (x5): 0.9 x 0.1 x 0.1 in (22 x 2 x 2 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Frac Iron and Manifold Load
+
+**Price:** $32.99. **Suits:** a 40 ft flatcar, or a frac site scene.
+
+### eBay
+
+- **Title** (79/80): `HO Scale Frac Missile Manifold and Frac Iron Baskets Oilfield Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Modern (1990s-present). Color: Orange, Black. Number of Pieces: 3. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (93/140): `HO Scale Frac Missile Manifold and Frac Iron Baskets | Oilfield Flatcar Load | Printed | 1:87`
+- **Tags (13):** `frac, fracking, frac iron, missile manifold, oilfield, oil and gas, hammer union, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Orange, Black
+
+### Description (paste on both)
+
+```
+FRAC IRON AND MANIFOLD LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A frac crew's high-pressure iron for a 40 ft flatcar: the missile manifold on its skid, two headers on Warren-trussed stringers with their flanged joints bolted and bracketed, looped at one end and teed up to a riser at the other, seven outlets down each side with a plug valve and handle, hammer union and cap on its stand, and the low-pressure suction headers along both sides with butterfly valves, gear operators and handwheels; and two baskets of 10 ft frac iron, forty joints apiece with their subs and wing nuts showing at the ends, corner posts with lifting eyes. Orange iron on a black skid. Made for the 0.2 mm nozzle.
+
+What's in the pack:
+  - 1 x Missile manifold
+  - 2 x Iron basket
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a frac site scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Missile manifold: 2.7 x 0.9 x 0.5 in (69 x 23 x 13 mm)
+- Iron basket (x2): 1.3 x 0.5 x 0.4 in (34 x 13 x 9 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Pig Launcher and Pipeline Valve Load
+
+**Price:** $32.99. **Suits:** a 40 ft flatcar, or a pipeline yard scene.
+
+### eBay
+
+- **Title** (77/80): `HO Scale Pipeline Pig Launcher and Ball Valves Gas Pipeline Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Modern (1960s-present). Color: Blue, Black. Number of Pieces: 3. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (91/140): `HO Scale Pipeline Pig Launcher and Ball Valves | Gas Pipeline Flatcar Load | Printed | 1:87`
+- **Tags (13):** `pipeline, pig launcher, ball valve, gas pipeline, oil and gas, pump station, oilfield, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Blue, Black
+
+### Description (paste on both)
+
+```
+PIG LAUNCHER AND PIPELINE VALVE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Pipeline station equipment for a 40 ft flatcar: a pig launcher on its skid (the oversize barrel on three saddles with lifting lugs, the quick-opening closure with its locking ring, bar and davit post, the reducer to the neck, the pig signaler, the launcher valve with its gear operator and handwheel, and the kicker line with its valve bridging over from the neck), and two 24 in trunnion ball valves on their own skids, each with its bolted body joint, pups with end caps on pipe saddles, gear operator and handwheel. Pipeline blue on black skids. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 1 x Pig launcher
+  - 2 x Ball valve
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a pipeline yard scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Pig launcher: 2.5 x 0.7 x 0.7 in (63 x 18 x 18 mm)
+- Ball valve (x2): 0.9 x 0.6 x 0.4 in (23 x 15 x 11 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Production Separator Skid Load
+
+**Price:** $34.99. **Suits:** a 40 ft flatcar, or a lease or wellsite scene.
+
+### eBay
+
+- **Title** (78/80): `HO Scale Oil Production Separator and Gas Meter Run Oilfield Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Modern (1950s-present). Color: Tan, Black. Number of Pieces: 2. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (92/140): `HO Scale Oil Production Separator and Gas Meter Run | Oilfield Flatcar Load | Printed | 1:87`
+- **Tags (13):** `separator, oil lease, production, gas meter, oilfield, oil and gas, wellsite, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Tan, Black
+
+### Description (paste on both)
+
+```
+PRODUCTION SEPARATOR SKID LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Lease production equipment for a 40 ft flatcar: a three-phase horizontal separator on its skid (the shell on two saddles with wear plates, ellipsoidal heads, nameplate; on top the inlet nozzle with its piping over the end and down to the inlet valve, the manway with its bolted cover and handles, the relief valve and the gas outlet with its back-pressure control valve; down the side two sight glasses and a level controller cage; oil and water outlets to their dump valves and lines along the skid; a ladder up the back; the instrument panel), and a gas meter run on its own skid with its orifice fitting, handwheels and chart recorder. Tan on black skids. Made for the 0.2 mm nozzle.
+
+What's in the pack:
+  - 1 x Separator
+  - 1 x Meter run
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a lease or wellsite scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Separator: 2.6 x 1.0 x 0.9 in (67 x 26 x 22 mm)
+- Meter run: 1.3 x 0.5 x 0.4 in (33 x 14 x 9 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.

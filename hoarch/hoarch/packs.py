@@ -34,6 +34,24 @@ SPOOL = {"Caramel": "#AE835B", "Latte Brown": "#D3B7A7", "Bone White": "#E6DFCB"
          "Desert Tan": "#E8DBB7", "Bronze": "#847D48", "Iron Gray Metallic": "#43403D", "Silver": "#A6A9AA",
          "Dark Blue": "#042F56", "Ivory White": "#FFFFFF", "White": "#F4F4F2", "Turquoise": "#00B1B7",
          "Green": "#16924A", "Marine Blue": "#0078BF", "Sunflower Yellow": "#FEC600", "Iridium Gold Metallic": "#B39B84"}
+
+
+def _library_colours():
+    """Every PLA colour in the owner's spool library (bambu/filament_library.json), so a colour the
+    table above leaves out still renders as itself, not as the renderer's fallback."""
+    try:
+        lib = json.load(open(os.path.join(ROOT, "bambu", "filament_library.json")))
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for f in lib:
+        if isinstance(f, dict) and f.get("colour") and f.get("hex") and "PLA" in str(f.get("series", "")):
+            out.setdefault(f["colour"], f["hex"].upper())
+    return out
+
+
+for _name, _hex in _library_colours().items():
+    SPOOL.setdefault(_name, _hex)
 FINISH = {"Copper Brown Metallic": (0.45, 0.5), "Iron Gray Metallic": (0.42, 0.55), "Silver": (0.35, 0.6),
           "Cobalt Blue": (0.45, 0.15), "Dark Blue": (0.25, 0.1), "Turquoise": (0.15, 0.0), "Iridium Gold Metallic": (0.35, 0.65)}
 

@@ -346,13 +346,12 @@ def _turbo_assembled():
     parts.append(ext_z(stack, ZT + 3.0, 26.6))
     parts.append(M.hull(union([ext_z(rrect(-3.4, -2.0, -0.6, 2.0, 0.8), 25.6, 25.61),
                                ext_z(rrect(-3.8, -2.4, -0.2, 2.4, 1.0), 26.0, 26.6)])))
-    parts.append(ext_z(rrect(-3.7, -2.3, -0.3, 2.3, 0.9), 26.59, 26.9))       # shipping cover
-    for x, y in ((-3.3, -1.8), (-3.3, 1.8), (-0.7, -1.8), (-0.7, 1.8), (-2.0, -2.0), (-2.0, 2.0)):
-        parts.append(bolt_z(x, y, 26.9, 0.2, 0.2))
+    parts.append(ext_z(rrect(-3.7, -2.3, -0.3, 2.3, 0.9), 26.59, 27.1))       # shipping cover
     for sgn in (-1, 1):                                                       # oil supply and drain
         parts.append(M.cylinder(ZT - 1.6 - z0 - 1.19, 0.42, 0.42, 16).translate([-4.4, sgn * 2.2, z0 + 1.19]))
-    parts.append(box([-7.4, -0.5, ZT + 4.4], [-6.0, 0.5, ZT + 5.8]))          # lifting eye on the compressor
-    return union(parts)
+    dimples = [M.cylinder(0.4, 0.22, 0.22, 12).translate([x, y, 26.9]) for x, y in
+               ((-3.3, -1.8), (-3.3, 1.8), (-0.7, -1.8), (-0.7, 1.8), (-2.0, -2.0), (-2.0, 2.0))]
+    return union(parts) - union(dimples)          # the cover's bolts sunk into it (raised 0.4 mm heads strung)
 
 
 @solid

@@ -192,6 +192,8 @@ def _plan(key):
     man = json.load(open(os.path.join(kit, "manifest.json")))
     pal = json.load(open(os.path.join(OUT, key, "palette.json")))
     planks = (pal["materials"].get("planks") or ["#6F5034"])[0]
+    from .packs import PACKS                      # pieces whose notes ask for a brim get one in the project
+    brims = {pc["name"] for pc in PACKS.get(key, {}).get("pieces", []) if "brim" in (pc.get("note") or "")}
     plates = []
     for p in man["plates"]:
         base = os.path.splitext(os.path.basename(p["file"]))[0]
@@ -216,7 +218,7 @@ def _plan(key):
             share = grams * max(min(z1, hmax) - z0, 0.0) / hmax
             n0, g0 = roles.get(h, (nm, 0.0))
             roles[h] = (n0, g0 + share)
-        plates.append({"base": base, "colour": col, "parts": parts, "bands": bands,
+        plates.append({"base": base, "colour": col, "parts": parts, "bands": bands, "brim": any(n in brims for n in parts),
                        "grams": grams, "roles": roles, "supports": col in SUPPORTED or col.startswith("Windows_"),
                        "file": os.path.join(kit, p["file"]), "preview": os.path.join(kit, p["preview"])})
     return man, plates
@@ -484,6 +486,9 @@ def write_project(key, path=None, verbose=True):
             sup = ("".join(f'    <metadata key="{k}" value="{v_}"/>\n' for k, v_ in
                            (("enable_support", "1"), ("support_type", "tree(auto)"),
                             ("support_on_build_plate_only", "1"))) if p["supports"] else "")
+            sup += ("".join(f'    <metadata key="{k}" value="{v_}"/>\n' for k, v_ in
+                            (("brim_type", "outer_only"), ("brim_width", "3"), ("brim_object_gap", "0.1")))
+                    if p.get("brim") else "")
             nfaces = sum(len(m[1]) for m, _, _ in vols)
             parts_xml = "".join(
                 f'    <part id="{mid}" subtype="normal_part" uuid="{oid:08x}-{k:04x}-4c7e-8a5d-{mid:012x}">\n'
@@ -608,7 +613,7 @@ def colour_report(key, man, plates, chosen, slots, path):
         ch = "".join(f", {chosen[h]['spool']['name']} above {z:.1f} mm" for z, h, _ in p["bands"][1:])
         if ch:
             ch += " (the pieces are cut into their colours; the AMS changes filament by itself)"
-        sup = ", supports (tree, build plate only)" if p["supports"] else ""
+        sup = (", supports (tree, build plate only)" if p["supports"] else "") + (", 3 mm brim" if p.get("brim") else "")
         lines.append(f"  {i:>2}. {p['base']}: {s0}{ch}{sup}")
     return "\n".join(lines) + "\n"
 
