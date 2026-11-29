@@ -362,6 +362,8 @@ from .loads2 import PACKS2 as _PACKS2      # the second series of flatcar loads 
 PACKS.update(_PACKS2)
 from .loads3 import PACKS3 as _PACKS3      # the third series: fine-nozzle loads (hoarch.flatloads3)
 PACKS.update(_PACKS3)
+from .loads4 import PACKS4 as _PACKS4      # the rocketry series: fine-nozzle loads (hoarch.flatloads4)
+PACKS.update(_PACKS4)
 
 
 def zipnames():

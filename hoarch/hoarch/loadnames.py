@@ -85,6 +85,26 @@ ZIPNAMES = {
     "crane": "Overhead_Crane_Load",
     "millhousing": "Rolling_Mill_Housing_Load",
     "conveyor": "Conveyor_Equipment_Load",
+    "srb": "Solid_Rocket_Booster_Segment_Load",
+    "heavyengine": "Heavy_Rocket_Engine_Load",
+    "interstage": "Isogrid_Interstage_Load",
+    "legsfins": "Landing_Legs_and_Grid_Fins_Load",
+    "aftskirt": "Booster_Aft_Skirt_and_Nozzle_Load",
+    "forward": "Booster_Forward_Assembly_Load",
+    "engines": "Hydrogen_Engine_Trio_Load",
+    "upperstage": "Upper_Stage_Load",
+    "fairing": "Payload_Fairing_Load",
+    "tank": "Tank_Dome_and_Barrel_Load",
+    "dewar": "Liquid_Hydrogen_Dewar_Load",
+    "tubebank": "Helium_Tube_Bank_Load",
+    "tower": "Launch_Tower_Module_Load",
+    "treads": "Crawler_Tread_Shoe_Load",
+    "deflector": "Flame_Deflector_Load",
+    "satcon": "Satellite_Shipping_Container_Load",
+    "motors": "Solid_Upper_Stage_Motor_Load",
+    "vjpipe": "Vacuum_Jacketed_Pipe_Load",
+    "loadskid": "Propellant_Loading_Skid_Load",
+    "copv": "Pressure_Vessel_Crate_Load",
 }
 
 # Loads made for the 0.2 mm nozzle (0.10 mm layers): finer detail than a 0.4 nozzle can draw.
@@ -93,6 +113,8 @@ ZIPNAMES = {
 FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack", "mudpump", "drawworks", "topdrive",
         "frac", "piglauncher", "separator",
         "gasturbine", "stturbine", "hydro", "breakers", "switches", "towersteel", "capacitors", "coolingfan", "cask", "windgearbox",
-        "ladle", "millrolls", "rodcoils", "yankee", "flywheel", "crusher", "tbm", "crane", "millhousing", "conveyor")
+        "ladle", "millrolls", "rodcoils", "yankee", "flywheel", "crusher", "tbm", "crane", "millhousing", "conveyor",
+        "srb", "heavyengine", "interstage", "legsfins", "aftskirt", "forward", "engines", "upperstage", "fairing", "tank",
+        "dewar", "tubebank", "tower", "treads", "deflector", "satcon", "motors", "vjpipe", "loadskid", "copv")
 NOZZLE = {k: 0.2 for k in FINE}
 LAYER = {k: 0.1 for k in FINE}
