@@ -97,6 +97,26 @@ _The eight flatcar loads. Prepared November 2026. Prices are the ones in each lo
 | Overhead Crane Load | $36.99 | $28.62 | $30.35 | 2 h 0 m | 13 g | 1 |
 | Rolling Mill Housing Load | $27.99 | $21.61 | $22.93 | 1 h 2 m | 8 g | 1 |
 | Conveyor Equipment Load | $29.99 | $23.41 | $24.82 | 49 m | 4 g | 1 |
+| Solid Rocket Booster Segment Load | $36.99 | $28.04 | $29.77 | 5 h 30 m | 39 g | 1 |
+| Heavy Rocket Engine Load | $29.99 | $23.34 | $24.75 | 1 h 12 m | 7 g | 1 |
+| Isogrid Interstage Load | $26.99 | $20.80 | $22.09 | 51 m | 5 g | 1 |
+| Landing Legs and Grid Fins Load | $27.99 | $21.54 | $22.87 | 1 h 52 m | 10 g | 1 |
+| Booster Aft Skirt and Nozzle Load | $29.99 | $22.88 | $24.31 | 1 h 43 m | 14 g | 1 |
+| Booster Forward Assembly Load | $27.99 | $21.51 | $22.83 | 1 h 39 m | 12 g | 1 |
+| Hydrogen Engine Trio Load | $32.99 | $25.92 | $27.45 | 1 h 22 m | 8 g | 1 |
+| Upper Stage Load | $29.99 | $23.15 | $24.56 | 2 h 16 m | 16 g | 1 |
+| Payload Fairing Load | $27.99 | $21.25 | $22.60 | 1 h 20 m | 9 g | 1 |
+| Tank Dome and Barrel Load | $26.99 | $20.72 | $22.00 | 1 h 14 m | 9 g | 1 |
+| Liquid Hydrogen Dewar Load | $29.99 | $22.75 | $24.16 | 4 h 42 m | 33 g | 1 |
+| Helium Tube Bank Load | $27.99 | $20.59 | $21.92 | 6 h 55 m | 53 g | 1 |
+| Launch Tower Module Load | $29.99 | $22.99 | $24.41 | 2 h 2 m | 8 g | 1 |
+| Crawler Tread Shoe Load | $24.99 | $19.02 | $20.20 | 1 h 48 m | 10 g | 1 |
+| Launch Pad Flame Deflector Load | $27.99 | $21.35 | $22.67 | 3 h 12 m | 19 g | 1 |
+| Satellite Shipping Container Load | $26.99 | $20.12 | $21.41 | 5 h 27 m | 34 g | 1 |
+| Solid Upper Stage Motor Load | $24.99 | $19.03 | $20.21 | 1 h 52 m | 9 g | 1 |
+| Vacuum-Jacketed Pipe Load | $24.99 | $18.99 | $20.17 | 1 h 39 m | 12 g | 1 |
+| Propellant Loading Skid Load | $27.99 | $21.58 | $22.88 | 1 h 43 m | 12 g | 1 |
+| Pressure Vessel Crate Load | $22.99 | $17.03 | $18.13 | 3 h 6 m | 22 g | 1 |
 
 - **Every load prints in its colours, with no painting and no assembly.** Say "printed in color" and "ready to place" in every listing; most HO loads on eBay are kits or need paint.
 - **List first:** the coated line pipe (the steady Etsy seller), the wind tower section and the nacelle (no HO wind tower load is on the market; list the two together and offer both at a discount), and the transformer (big castings and transformers fetch the higher prices).
@@ -199,6 +219,26 @@ _The eight flatcar loads. Prepared November 2026. Prices are the ones in each lo
 | Overhead Crane Load | 13 g, $0.27 | 2 h 0 m | 3 | $2.06 | Girder x2 122 x 9 x 8 mm; End truck x2 32 x 10 x 9 mm; Hoist crate 23 x 14 x 10 mm; Dunnage x5 18 x 2 x 2 mm |
 | Rolling Mill Housing Load | 8 g, $0.16 | 1 h 2 m | 2 | $1.43 | Housing x2 40 x 25 x 8 mm; Cribbing x6 28 x 2 x 2 mm |
 | Conveyor Equipment Load | 4 g, $0.08 | 49 m | 3 | $1.35 | Pulley upper 28 x 13 x 6 mm; Pulley lower 28 x 13 x 6 mm; Pulley skid 35 x 12 x 4 mm; Idler pallet x2 17 x 16 x 8 mm |
+| Solid Rocket Booster Segment Load | 39 g, $0.78 | 5 h 30 m | 3 | $2.64 | Segment upper 80 x 39 x 20 mm; Segment lower 80 x 39 x 20 mm; End cover 41 x 41 x 7 mm; Saddle x2 34 x 7 x 4 mm |
+| Heavy Rocket Engine Load | 7 g, $0.15 | 1 h 12 m | 1 | $1.42 | Engine 49 x 35 x 35 mm |
+| Isogrid Interstage Load | 5 g, $0.10 | 51 m | 1 | $1.37 | Interstage 41 x 41 x 24 mm |
+| Landing Legs and Grid Fins Load | 10 g, $0.21 | 1 h 52 m | 3 | $1.49 | Landing leg x4 87 x 11 x 3 mm; Grid fin x4 18 x 17 x 4 mm; Fin crate 20 x 16 x 5 mm; Dunnage x3 28 x 2 x 2 mm |
+| Booster Aft Skirt and Nozzle Load | 14 g, $0.28 | 1 h 43 m | 2 | $1.82 | Aft skirt 52 x 52 x 22 mm; Nozzle 38 x 38 x 34 mm |
+| Booster Forward Assembly Load | 12 g, $0.25 | 1 h 39 m | 1 | $1.53 | Nose cone 27 x 25 x 24 mm; Frustum 42 x 42 x 14 mm; Forward skirt 42 x 42 x 14 mm |
+| Hydrogen Engine Trio Load | 8 g, $0.16 | 1 h 22 m | 1 | $1.44 | Engine x3 32 x 23 x 23 mm |
+| Upper Stage Load | 16 g, $0.32 | 2 h 16 m | 3 | $1.61 | Stage upper 53 x 27 x 14 mm; Stage lower 53 x 27 x 14 mm; Engine cover 19 x 19 x 16 mm; Saddle x2 26 x 6 x 4 mm |
+| Payload Fairing Load | 9 g, $0.19 | 1 h 20 m | 1 | $1.71 | Fairing half x2 53 x 34 x 24 mm |
+| Tank Dome and Barrel Load | 9 g, $0.18 | 1 h 14 m | 1 | $1.45 | Dome 36 x 36 x 16 mm; Barrel 36 x 36 x 20 mm |
+| Liquid Hydrogen Dewar Load | 33 g, $0.67 | 4 h 42 m | 2 | $2.01 | Container upper 140 x 28 x 19 mm; Container lower 140 x 28 x 15 mm; Bolster x2 30 x 3 x 2 mm |
+| Helium Tube Bank Load | 53 g, $1.05 | 6 h 55 m | 1 | $2.44 | Tube bank 140 x 30 x 30 mm |
+| Launch Tower Module Load | 8 g, $0.17 | 2 h 2 m | 3 | $1.71 | Tower module 56 x 35 x 35 mm; Swing arm 102 x 20 x 3 mm; Dunnage x3 22 x 3 x 2 mm |
+| Crawler Tread Shoe Load | 10 g, $0.21 | 1 h 48 m | 1 | $1.49 | Shoe pallet x5 28 x 15 x 6 mm; Roller pallet 19 x 19 x 8 mm |
+| Launch Pad Flame Deflector Load | 19 g, $0.38 | 3 h 12 m | 2 | $1.69 | Deflector 80 x 35 x 33 mm; Brick pallet x2 16 x 14 x 12 mm |
+| Satellite Shipping Container Load | 34 g, $0.69 | 5 h 27 m | 1 | $2.05 | Container 105 x 36 x 33 mm |
+| Solid Upper Stage Motor Load | 9 g, $0.19 | 1 h 52 m | 3 | $1.48 | Sphere motor large 30 x 23 x 23 mm; Sphere motor small x2 24 x 20 x 20 mm; Cylinder motor 43 x 20 x 20 mm |
+| Vacuum-Jacketed Pipe Load | 12 g, $0.23 | 1 h 39 m | 1 | $1.52 | Spool pallet 82 x 24 x 7 mm; Bend pallet 46 x 30 x 19 mm |
+| Propellant Loading Skid Load | 12 g, $0.24 | 1 h 43 m | 2 | $1.52 | Loading skid 70 x 28 x 26 mm; Hose pallet x2 21 x 21 x 5 mm |
+| Pressure Vessel Crate Load | 22 g, $0.44 | 3 h 6 m | 1 | $1.75 | Cylinder case x2 44 x 31 x 12 mm; Sphere case 44 x 31 x 17 mm |
 
 Filament at $20/kg, power about $0.02 a print hour, packing $1.25 a load ($2.50 for the wind tower's long box). eBay: 13.6% of item + shipping, plus $0.40 an order. Etsy: 6.5% transaction and 3% + $0.25 payment processing on item + shipping, plus the $0.20 listing fee. Shipping charged at cost (about $5.50 USPS Ground Advantage for a small box, $8 for the wind tower).
 
@@ -3907,6 +3947,814 @@ SIZE
 - Pulley lower: 1.1 x 0.5 x 0.3 in (28 x 13 x 6 mm)
 - Pulley skid: 1.4 x 0.5 x 0.2 in (35 x 12 x 4 mm)
 - Idler pallet (x2): 0.7 x 0.6 x 0.3 in (17 x 16 x 8 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Solid Rocket Booster Segment Load
+
+**Price:** $36.99. **Suits:** a 60 ft flatcar.
+
+### eBay
+
+- **Title** (75/80): `HO Scale Solid Rocket Booster Segment Space Program 60 ft Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Light Gray, Yellow, Black. Number of Pieces: 5. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (89/140): `HO Scale Solid Rocket Booster Segment | Space Program 60 ft Flatcar Load | Printed | 1:87`
+- **Tags (13):** `rocket booster, solid rocket motor, booster segment, space program, rocket parts, launch site, space shuttle era, aerospace, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Light Gray, Yellow, Black
+
+### Description (paste on both)
+
+```
+SOLID ROCKET BOOSTER SEGMENT LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A solid rocket booster motor segment on its way from the casting plant, on a 60 ft flatcar: the steel case with its clevis joint ring at one end (the row of pin holes all round it and the clevis slot in its face), the propellant's bore, the factory joint midway with its own pin row, the tang end under its protective cover with radial stiffeners and lifting lugs, and the handling lugs; on two fabricated yellow shipping saddles with liner pads and gussets. The segment prints in two halves split along its axis. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 1 x Segment upper
+  - 1 x Segment lower
+  - 1 x End cover
+  - 2 x Saddle
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 60 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Segment upper: 3.1 x 1.5 x 0.8 in (80 x 39 x 20 mm)
+- Segment lower: 3.1 x 1.5 x 0.8 in (80 x 39 x 20 mm)
+- End cover: 1.6 x 1.6 x 0.3 in (41 x 41 x 7 mm)
+- Saddle (x2): 1.3 x 0.3 x 0.2 in (34 x 7 x 4 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Heavy Rocket Engine Load
+
+**Price:** $29.99. **Suits:** a 40 ft flatcar.
+
+### eBay
+
+- **Title** (78/80): `HO Scale Heavy Rocket Engine in Transport Ring Space Program Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Yellow, Dark Steel. Number of Pieces: 1. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (92/140): `HO Scale Heavy Rocket Engine in Transport Ring | Space Program Flatcar Load | Printed | 1:87`
+- **Tags (13):** `rocket engine, liquid rocket, space program, rocket nozzle, launch site, aerospace, moon rocket, rocket parts, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Yellow, Dark Steel
+
+### Description (paste on both)
+
+```
+HEAVY ROCKET ENGINE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A big kerosene and oxygen rocket engine standing in its yellow transport ring on a 40 ft flatcar: the bell nozzle with its tube-wall bands and stiffener rings, the combustion chamber, the injector dome, the turbopump with its turbine exhaust manifold, the propellant ducts with their flanges, the gimbal block and the transport ring's feet and tie-down lugs. Printed in one piece, the colour changing above the ring. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 1 x Engine
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Engine: 1.9 x 1.4 x 1.4 in (49 x 35 x 35 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Isogrid Interstage Load
+
+**Price:** $26.99. **Suits:** a depressed-centre flatcar.
+
+### eBay
+
+- **Title** (80/80): `HO Scale Rocket Isogrid Interstage on Fixture Depressed Center Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Yellow, Black. Number of Pieces: 1. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (86/140): `HO Scale Rocket Interstage on Fixture | Depressed Center Flatcar Load | Printed | 1:87`
+- **Tags (13):** `rocket interstage, isogrid, space program, rocket parts, launch site, aerospace, rocket stage, depressed center, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Yellow, Black
+
+### Description (paste on both)
+
+```
+ISOGRID INTERSTAGE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A rocket interstage ring standing on its yellow fixture in the well of a depressed-centre flatcar: the black composite barrel with its isogrid of triangular pockets inside, the ring frames at both ends with their attach fittings and bolt rows, the separation joint, and the fixture's lugs. Printed in one piece. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 1 x Interstage
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a depressed-centre flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Interstage: 1.6 x 1.6 x 1.0 in (41 x 41 x 24 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Landing Legs and Grid Fins Load
+
+**Price:** $27.99. **Suits:** a 50 ft flatcar.
+
+### eBay
+
+- **Title** (70/80): `HO Scale Reusable Booster Landing Legs and Grid Fins Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Modern (2010s-present). Color: Black, Dark Steel, Brown. Number of Pieces: 12. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (91/140): `HO Scale Booster Landing Legs and Grid Fins | Reusable Rocket Flatcar Load | Printed | 1:87`
+- **Tags (13):** `landing legs, grid fins, reusable rocket, rocket booster, space program, rocket parts, aerospace, launch site, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Black, Dark Steel, Brown
+
+### Description (paste on both)
+
+```
+LANDING LEGS AND GRID FINS LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+The landing gear of a reusable booster on a 50 ft flatcar: four landing legs with their telescoping struts and foot pads stacked two high on dunnage, and four titanium grid fins standing in their crate. Black legs, dark steel fins, timber crate. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 4 x Landing leg
+  - 4 x Grid fin
+  - 1 x Fin crate
+  - 3 x Dunnage
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Landing leg (x4): 3.4 x 0.4 x 0.1 in (87 x 11 x 3 mm)
+- Grid fin (x4): 0.7 x 0.7 x 0.1 in (18 x 17 x 4 mm)
+- Fin crate: 0.8 x 0.6 x 0.2 in (20 x 16 x 5 mm)
+- Dunnage (x3): 1.1 x 0.1 x 0.1 in (28 x 2 x 2 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Booster Aft Skirt and Nozzle Load
+
+**Price:** $29.99. **Suits:** a 50 ft flatcar.
+
+### eBay
+
+- **Title** (76/80): `HO Scale Rocket Booster Aft Skirt and Nozzle Space Program Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Light Gray, Black, Yellow. Number of Pieces: 2. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (90/140): `HO Scale Rocket Booster Aft Skirt and Nozzle | Space Program Flatcar Load | Printed | 1:87`
+- **Tags (13):** `booster aft skirt, rocket nozzle, solid rocket motor, space program, rocket parts, launch site, aerospace, space shuttle era, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Light Gray, Black, Yellow
+
+### Description (paste on both)
+
+```
+BOOSTER AFT SKIRT AND NOZZLE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+The aft end of a solid rocket booster on a 50 ft flatcar, each part in its yellow shipping fixture: the flared aft skirt with its stiffening ribs, hold-down posts and their shoes, the attach ring and access doors; and the nozzle with its flex bearing, throat housing and exit cone in black. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 1 x Aft skirt
+  - 1 x Nozzle
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Aft skirt: 2.0 x 2.0 x 0.9 in (52 x 52 x 22 mm)
+- Nozzle: 1.5 x 1.5 x 1.3 in (38 x 38 x 34 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Booster Forward Assembly Load
+
+**Price:** $27.99. **Suits:** a 40 ft flatcar.
+
+### eBay
+
+- **Title** (79/80): `HO Scale Rocket Booster Nose Cone Frustum Forward Skirt Space Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Light Gray, Yellow. Number of Pieces: 3. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (89/140): `HO Scale Rocket Booster Nose Cone Frustum and Skirt | Space Flatcar Load | Printed | 1:87`
+- **Tags (13):** `nose cone, rocket booster, space program, rocket parts, launch site, aerospace, space shuttle era, booster frustum, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Light Gray, Yellow
+
+### Description (paste on both)
+
+```
+BOOSTER FORWARD ASSEMBLY LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+The forward end of a solid rocket booster on a 40 ft flatcar, in three yellow fixtures: the nose cone with its tip and access panels, the frustum with its separation motor ports and stiffening rings, and the forward skirt with its attach fittings and bolt rows. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 1 x Nose cone
+  - 1 x Frustum
+  - 1 x Forward skirt
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Nose cone: 1.1 x 1.0 x 1.0 in (27 x 25 x 24 mm)
+- Frustum: 1.7 x 1.7 x 0.6 in (42 x 42 x 14 mm)
+- Forward skirt: 1.7 x 1.7 x 0.6 in (42 x 42 x 14 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Hydrogen Engine Trio Load
+
+**Price:** $32.99. **Suits:** a 40 ft flatcar.
+
+### eBay
+
+- **Title** (76/80): `HO Scale Hydrogen Rocket Engines 3 pc in Fixtures Space Program Flatcar Load`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Yellow. Number of Pieces: 3. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (85/140): `HO Scale Hydrogen Rocket Engines 3 pc in Fixtures | Space Program Flatcar Load | 1:87`
+- **Tags (13):** `rocket engines, hydrogen engine, space program, space shuttle era, rocket parts, launch site, aerospace, rocket nozzle, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Silver, Yellow
+
+### Description (paste on both)
+
+```
+HYDROGEN ENGINE TRIO LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Three staged-combustion hydrogen and oxygen engines in their yellow handling fixtures on a 40 ft flatcar: each with its long regeneratively cooled nozzle and tube-wall bands, the powerhead with its high-pressure turbopumps and hot-gas manifold, the feed ducts and the gimbal mount. Bright steel. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 3 x Engine
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Engine (x3): 1.3 x 0.9 x 0.9 in (32 x 23 x 23 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Upper Stage Load
+
+**Price:** $29.99. **Suits:** a 50 ft flatcar.
+
+### eBay
+
+- **Title** (75/80): `HO Scale Rocket Upper Stage in Transport Saddles Space Program Flatcar Load`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Black, Yellow. Number of Pieces: 5. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (84/140): `HO Scale Rocket Upper Stage in Transport Saddles | Space Program Flatcar Load | 1:87`
+- **Tags (13):** `upper stage, rocket stage, space program, rocket parts, launch site, aerospace, satellite launch, rocket tank, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Silver, Black, Yellow
+
+### Description (paste on both)
+
+```
+UPPER STAGE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A rocket upper stage lying in its yellow transport saddles on a 50 ft flatcar: the tank barrel with its triangular stringers and frames, the forward ring with its closure plate and lifting fittings, the aft skirt cone, and the engine under its black shipping cover with strap bands and lifting lugs. The stage prints in two halves split along its axis. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 1 x Stage upper
+  - 1 x Stage lower
+  - 1 x Engine cover
+  - 2 x Saddle
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Stage upper: 2.1 x 1.1 x 0.5 in (53 x 27 x 14 mm)
+- Stage lower: 2.1 x 1.1 x 0.5 in (53 x 27 x 14 mm)
+- Engine cover: 0.7 x 0.7 x 0.6 in (19 x 19 x 16 mm)
+- Saddle (x2): 1.0 x 0.3 x 0.2 in (26 x 6 x 4 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Payload Fairing Load
+
+**Price:** $27.99. **Suits:** a 40 ft flatcar.
+
+### eBay
+
+- **Title** (77/80): `HO Scale Rocket Payload Fairing Halves on Fixtures Space Program Flatcar Load`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: White, Yellow. Number of Pieces: 2. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (88/140): `HO Scale Rocket Payload Fairing Halves on Fixtures | Space Flatcar Load | Printed | 1:87`
+- **Tags (13):** `payload fairing, rocket nose, space program, satellite launch, rocket parts, launch site, aerospace, rocket fairing, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** White, Yellow
+
+### Description (paste on both)
+
+```
+PAYLOAD FAIRING LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+The two halves of a rocket's payload fairing standing in their yellow fixtures on a 40 ft flatcar, one turned to show its inside: the cylinder and tangent-ogive nose with its rounded tip, the separation rails along both split edges, the base ring, the ring frames inside and the cone bulkhead closing the nose, the acoustic vent door. White. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 2 x Fairing half
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Fairing half (x2): 2.1 x 1.3 x 0.9 in (53 x 34 x 24 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Tank Dome and Barrel Load
+
+**Price:** $26.99. **Suits:** a 40 ft flatcar.
+
+### eBay
+
+- **Title** (78/80): `HO Scale Rocket Tank Dome and Orthogrid Barrel Space Program Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Yellow. Number of Pieces: 2. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (82/140): `HO Scale Rocket Tank Dome and Orthogrid Barrel | Space Program Flatcar Load | 1:87`
+- **Tags (13):** `rocket tank, tank dome, orthogrid, space program, rocket parts, launch site, aerospace, weld shop, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Silver, Yellow
+
+### Description (paste on both)
+
+```
+TANK DOME AND BARREL LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Rocket propellant tank sections from the weld shop on a 40 ft flatcar, each on a yellow fixture: an ellipsoidal tank dome with its twelve gore welds, Y-ring, manhole cover and bolt circle, and fill and drain fitting; and an orthogrid barrel section with its vertical ribs, chamfered horizontal ribs and weld lands inside. Bare aluminium. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 1 x Dome
+  - 1 x Barrel
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Dome: 1.4 x 1.4 x 0.6 in (36 x 36 x 16 mm)
+- Barrel: 1.4 x 1.4 x 0.8 in (36 x 36 x 20 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Liquid Hydrogen Dewar Load
+
+**Price:** $29.99. **Suits:** a 50 ft flatcar.
+
+### eBay
+
+- **Title** (76/80): `HO Scale Liquid Hydrogen Cryogenic Tank Container Space Program Flatcar Load`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: White, Black. Number of Pieces: 4. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (85/140): `HO Scale Liquid Hydrogen Cryogenic Tank Container | Space Program Flatcar Load | 1:87`
+- **Tags (13):** `liquid hydrogen, cryogenic tank, tank container, space program, launch site, rocket fuel, aerospace, iso container, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** White, Black
+
+### Description (paste on both)
+
+```
+LIQUID HYDROGEN DEWAR LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A 40 ft cryogenic tank container for liquid hydrogen on two container bolsters on a 50 ft flatcar: the vacuum-jacketed vessel with 2:1 heads and girth rings, the end frames with corner castings, posts, rails and diagonals to the heads, the gritted walkway along the top, relief valves piped to the vent stack, the piping cabinet with its doors and louvres under the rear head, the vacuum pump-out port, the pressure-building line and the gauge box. White. Prints in two halves split along its axis. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 1 x Container upper
+  - 1 x Container lower
+  - 2 x Bolster
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Container upper: 5.5 x 1.1 x 0.7 in (140 x 28 x 19 mm)
+- Container lower: 5.5 x 1.1 x 0.6 in (140 x 28 x 15 mm)
+- Bolster (x2): 1.2 x 0.1 x 0.1 in (30 x 3 x 2 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Helium Tube Bank Load
+
+**Price:** $27.99. **Suits:** a 50 ft flatcar.
+
+### eBay
+
+- **Title** (68/80): `HO Scale Helium Tube Bank Module Space Program Gas Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Light Gray, Black. Number of Pieces: 1. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (82/140): `HO Scale Helium Tube Bank Module | Space Program Gas Flatcar Load | Printed | 1:87`
+- **Tags (13):** `helium tubes, tube trailer, gas cylinders, space program, launch site, industrial gas, aerospace, high pressure, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Light Gray, Black
+
+### Description (paste on both)
+
+```
+HELIUM TUBE BANK LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A bank of nine high-pressure helium tubes on a 50 ft flatcar: the tubes through five bulkheads with flanges, clamp collars, bolts and corner castings; the domed front ends with their neck plugs; the deck with its channel side rails; and the rear valve cabinet with its doors, louvres, hinges, gauges, the fill connections on both sides and the relief vents on its roof. Printed in one piece. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 1 x Tube bank
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Tube bank: 5.5 x 1.2 x 1.2 in (140 x 30 x 30 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Launch Tower Module Load
+
+**Price:** $29.99. **Suits:** a 50 ft flatcar, or a launch pad scene.
+
+### eBay
+
+- **Title** (76/80): `HO Scale Launch Tower Module and Umbilical Swing Arm Launch Pad Flatcar Load`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Red, Light Gray, Black, Brown. Number of Pieces: 5. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (85/140): `HO Scale Launch Tower Module and Umbilical Swing Arm | Launch Pad Flatcar Load | 1:87`
+- **Tags (13):** `launch tower, launch pad, umbilical arm, space program, launch site, lattice tower, aerospace, steel structure, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Red, Light Gray, Black, Brown
+
+### Description (paste on both)
+
+```
+LAUNCH TOWER MODULE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A launch tower module with its umbilical swing arm on a 50 ft flatcar: the module standing upright, its four legs on base plates, girts at each level with chevron and knee braces, gusset plates at the nodes, lifting lugs on the legs, the pipe riser with its clamps and the cable tray riser inside; and the swing arm lying on its side on dunnage, a Warren truss with its hose tray and three black hoses, the hinge column with its knuckles and the umbilical carrier plate with its connector plates. Pad red. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 1 x Tower module
+  - 1 x Swing arm
+  - 3 x Dunnage
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar, or a launch pad scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Tower module: 2.2 x 1.4 x 1.4 in (56 x 35 x 35 mm)
+- Swing arm: 4.0 x 0.8 x 0.1 in (102 x 20 x 3 mm)
+- Dunnage (x3): 0.9 x 0.1 x 0.1 in (22 x 3 x 2 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Crawler Tread Shoe Load
+
+**Price:** $24.99. **Suits:** a 40 ft flatcar.
+
+### eBay
+
+- **Title** (79/80): `HO Scale Crawler Transporter Tread Shoes and Rollers Space Program Flatcar Load`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Dark Steel, Brown. Number of Pieces: 6. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (88/140): `HO Scale Crawler Transporter Tread Shoes and Rollers | Space Program Flatcar Load | 1:87`
+- **Tags (13):** `crawler transporter, tread shoes, track rollers, space program, launch site, steel castings, aerospace, heavy equipment, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Dark Steel, Brown
+
+### Description (paste on both)
+
+```
+CRAWLER TREAD SHOE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Replacement parts for a giant tracked crawler transporter on a 40 ft flatcar: five pallets of cast tread shoes, two to a pallet, each shoe with its grouser, side lugs, staggered hinge knuckles with pin bores and cored pockets, banded down; and a pallet of four track rollers with flanges, hubs and bolt circles. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 5 x Shoe pallet
+  - 1 x Roller pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Shoe pallet (x5): 1.1 x 0.6 x 0.2 in (28 x 15 x 6 mm)
+- Roller pallet: 0.7 x 0.7 x 0.3 in (19 x 19 x 8 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Launch Pad Flame Deflector Load
+
+**Price:** $27.99. **Suits:** a 40 ft flatcar, or a launch pad scene.
+
+### eBay
+
+- **Title** (75/80): `HO Scale Launch Pad Flame Deflector and Refractory Brick Space Flatcar Load`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Gray, Black, Tan, Brown. Number of Pieces: 3. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (84/140): `HO Scale Launch Pad Flame Deflector and Refractory Brick | Space Flatcar Load | 1:87`
+- **Tags (13):** `flame deflector, launch pad, flame trench, space program, launch site, refractory brick, aerospace, steel structure, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Gray, Black, Tan, Brown
+
+### Description (paste on both)
+
+```
+LAUNCH PAD FLAME DEFLECTOR LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A flame deflector for a launch pad's flame trench on a 40 ft flatcar: the two concave flame surfaces with their refractory panel joints, the rounded ridge with its spray bar, the deluge headers and nozzles along both lips, the raised edge angles, the ribbed end walls, the wheel trucks that run it into the trench and the lifting lugs; with two pallets of refractory brick in running bond. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 1 x Deflector
+  - 2 x Brick pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a launch pad scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Deflector: 3.2 x 1.4 x 1.3 in (80 x 35 x 33 mm)
+- Brick pallet (x2): 0.6 x 0.6 x 0.5 in (16 x 14 x 12 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Satellite Shipping Container Load
+
+**Price:** $26.99. **Suits:** a 50 ft flatcar.
+
+### eBay
+
+- **Title** (78/80): `HO Scale Satellite Environmental Shipping Container Space Program Flatcar Load`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: White, Blue. Number of Pieces: 1. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (92/140): `HO Scale Satellite Shipping Container | Space Program Flatcar Load | Printed in Color | 1:87`
+- **Tags (13):** `satellite, shipping container, space program, launch site, aerospace, satellite launch, clean room, spacecraft, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** White, Blue
+
+### Description (paste on both)
+
+```
+SATELLITE SHIPPING CONTAINER LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A satellite on its way to the launch site in an environmental shipping container on a 50 ft flatcar: the skid with its forklift tunnels and tie-down rings, the ribbed base tub, the bolted flange joint, the ribbed cover with its curved roof and lifting lugs, the environmental control unit with its louvres and fan, the instrument box, purge fittings and humidity indicator, and placards along both sides. White on a blue skid. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 1 x Container
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Container: 4.1 x 1.4 x 1.3 in (105 x 36 x 33 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Solid Upper Stage Motor Load
+
+**Price:** $24.99. **Suits:** a 40 ft flatcar.
+
+### eBay
+
+- **Title** (79/80): `HO Scale Solid Rocket Kick Stage Motors 4 pc in Cups Space Program Flatcar Load`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Black, Yellow. Number of Pieces: 4. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (83/140): `HO Scale Solid Rocket Kick Stage Motors in Cups | Space Program Flatcar Load | 1:87`
+- **Tags (13):** `solid rocket motor, kick stage, space program, satellite launch, rocket parts, launch site, aerospace, upper stage, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Silver, Black, Yellow
+
+### Description (paste on both)
+
+```
+SOLID UPPER STAGE MOTOR LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Solid kick-stage motors in their yellow handling cups on a 40 ft flatcar: a large and two small spherical titanium motors, each with the attach ring round its equator and its nozzle pointing up, and a cylindrical black composite motor with its skirt bands, cable raceway and nozzle. Each motor prints in one piece with its cup. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 1 x Sphere motor large
+  - 2 x Sphere motor small
+  - 1 x Cylinder motor
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Sphere motor large: 1.2 x 0.9 x 0.9 in (30 x 23 x 23 mm)
+- Sphere motor small (x2): 1.0 x 0.8 x 0.8 in (24 x 20 x 20 mm)
+- Cylinder motor: 1.7 x 0.8 x 0.8 in (43 x 20 x 20 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Vacuum-Jacketed Pipe Load
+
+**Price:** $24.99. **Suits:** a 50 ft flatcar.
+
+### eBay
+
+- **Title** (75/80): `HO Scale Vacuum Jacketed Cryogenic Pipe Spools Launch Pad Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Brown. Number of Pieces: 2. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (89/140): `HO Scale Vacuum Jacketed Cryogenic Pipe Spools | Launch Pad Flatcar Load | Printed | 1:87`
+- **Tags (13):** `cryogenic pipe, vacuum jacketed, pipe spools, space program, launch pad, launch site, aerospace, industrial pipe, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Silver, Brown
+
+### Description (paste on both)
+
+```
+VACUUM-JACKETED PIPE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Cryogenic vacuum-jacketed pipe for a launch pad on a 50 ft flatcar: four straight spools on a timber pallet, each with its bellows, male bayonet and female housing, pump-out port, relief and support shoes; and a pallet of a U-bend, an elbow and a cryogenic valve on its spool with the extended bonnet, actuator and position indicator. Bright steel. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 1 x Spool pallet
+  - 1 x Bend pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Spool pallet: 3.2 x 0.9 x 0.3 in (82 x 24 x 7 mm)
+- Bend pallet: 1.8 x 1.2 x 0.8 in (46 x 30 x 19 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Propellant Loading Skid Load
+
+**Price:** $27.99. **Suits:** a 40 ft flatcar.
+
+### eBay
+
+- **Title** (75/80): `HO Scale Cryogenic Propellant Loading Skid and Hose Launch Pad Flatcar Load`
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Black, Brown. Number of Pieces: 3. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (84/140): `HO Scale Cryogenic Propellant Loading Skid and Hose | Launch Pad Flatcar Load | 1:87`
+- **Tags (13):** `propellant skid, cryogenic pump, launch pad, space program, launch site, rocket fuel, aerospace, industrial skid, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Silver, Black, Brown
+
+### Description (paste on both)
+
+```
+PROPELLANT LOADING SKID LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A cryogenic propellant loading skid for a launch pad on a 40 ft flatcar: the submerged pump in its jacketed sump with motor, cooling fins, terminal box and lifting eye; the jacketed discharge line on its stands through the filter, two valves and the flow meter to the outlet bayonet; the return line to the vent header with its relief valves and vent stack; the control cabinet; and two pallets of coiled transfer hose. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 1 x Loading skid
+  - 2 x Hose pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Loading skid: 2.8 x 1.1 x 1.0 in (70 x 28 x 26 mm)
+- Hose pallet (x2): 0.8 x 0.8 x 0.2 in (21 x 21 x 5 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Pressure Vessel Crate Load
+
+**Price:** $22.99. **Suits:** a 40 ft flatcar.
+
+### eBay
+
+- **Title** (76/80): `HO Scale Composite Pressure Vessels in Foam Cases Space Program Flatcar Load`
+- **Item specifics for this load:** Era: Modern (1990s-present). Color: Black, Gray. Number of Pieces: 3. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (85/140): `HO Scale Composite Pressure Vessels in Foam Cases | Space Program Flatcar Load | 1:87`
+- **Tags (13):** `pressure vessels, copv, carbon fiber, space program, rocket parts, launch site, aerospace, transport case, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Black, Gray
+
+### Description (paste on both)
+
+```
+PRESSURE VESSEL CRATE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Composite overwrapped pressure vessels for a launch vehicle in foam-lined transport cases on a 40 ft flatcar: two cases of three cylinders with their domes, overwrap band joints and polar bosses, and a case of six spheres with their bosses and fittings; each case with its hinge knuckles, latches, handles and finger notches in the foam. Black carbon in gray cases. Made for the 0.2 mm nozzle. Generic hardware: no agency or maker's marks.
+
+What's in the pack:
+  - 2 x Cylinder case
+  - 1 x Sphere case
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Cylinder case (x2): 1.7 x 1.2 x 0.5 in (44 x 31 x 12 mm)
+- Sphere case: 1.7 x 1.2 x 0.7 in (44 x 31 x 17 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
