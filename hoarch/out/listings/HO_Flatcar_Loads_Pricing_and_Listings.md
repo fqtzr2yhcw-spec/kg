@@ -77,6 +77,26 @@ _The eight flatcar loads. Prepared November 2026. Prices are the ones in each lo
 | Frac Iron and Manifold Load | $32.99 | $25.82 | $27.35 | 1 h 59 m | 12 g | 1 |
 | Pig Launcher and Pipeline Valve Load | $32.99 | $25.93 | $27.46 | 1 h 11 m | 8 g | 1 |
 | Production Separator Skid Load | $34.99 | $27.64 | $29.25 | 1 h 23 m | 8 g | 1 |
+| Gas Turbine Load | $44.99 | $35.31 | $37.37 | 3 h 27 m | 23 g | 1 |
+| Steam Turbine Rotor Load | $36.99 | $29.03 | $30.75 | 2 h 3 m | 8 g | 1 |
+| Hydro Turbine Runner Load | $34.99 | $27.69 | $29.30 | 54 m | 6 g | 1 |
+| High-Voltage Circuit Breaker Load | $32.99 | $25.96 | $27.49 | 1 h 5 m | 6 g | 1 |
+| Disconnect Switch and Insulator Load | $29.99 | $23.36 | $24.77 | 1 h 31 m | 6 g | 1 |
+| Transmission Tower Steel Load | $27.99 | $21.70 | $23.02 | 33 m | 4 g | 1 |
+| Capacitor Bank Load | $29.99 | $23.37 | $24.78 | 1 h 9 m | 6 g | 1 |
+| Cooling Tower Fan Load | $32.99 | $25.97 | $27.50 | 52 m | 6 g | 1 |
+| Spent Fuel Cask Load | $39.99 | $31.34 | $33.17 | 3 h 22 m | 21 g | 1 |
+| Wind Turbine Gearbox Load | $39.99 | $31.63 | $33.47 | 1 h 26 m | 9 g | 1 |
+| Steel Mill Ladle Load | $34.99 | $27.28 | $28.91 | 1 h 19 m | 11 g | 1 |
+| Mill Roll Load | $32.99 | $25.54 | $27.09 | 1 h 32 m | 11 g | 1 |
+| Wire Rod Coil Load | $29.99 | $23.22 | $24.62 | 2 h 14 m | 12 g | 1 |
+| Yankee Dryer Load | $42.99 | $33.61 | $35.59 | 3 h 5 m | 22 g | 1 |
+| Mill Engine Flywheel Load | $24.99 | $19.45 | $20.63 | 24 m | 3 g | 1 |
+| Jaw Crusher Load | $32.99 | $25.97 | $27.49 | 1 h 1 m | 6 g | 1 |
+| Tunnel Boring Machine Cutterhead Load | $34.99 | $27.41 | $29.04 | 46 m | 4 g | 1 |
+| Overhead Crane Load | $36.99 | $28.62 | $30.35 | 2 h 0 m | 13 g | 1 |
+| Rolling Mill Housing Load | $27.99 | $21.61 | $22.93 | 1 h 2 m | 8 g | 1 |
+| Conveyor Equipment Load | $29.99 | $23.41 | $24.82 | 49 m | 4 g | 1 |
 
 - **Every load prints in its colours, with no painting and no assembly.** Say "printed in color" and "ready to place" in every listing; most HO loads on eBay are kits or need paint.
 - **List first:** the coated line pipe (the steady Etsy seller), the wind tower section and the nacelle (no HO wind tower load is on the market; list the two together and offer both at a discount), and the transformer (big castings and transformers fetch the higher prices).
@@ -159,6 +179,26 @@ _The eight flatcar loads. Prepared November 2026. Prices are the ones in each lo
 | Frac Iron and Manifold Load | 12 g, $0.24 | 1 h 59 m | 2 | $1.53 | Missile manifold 69 x 23 x 13 mm; Iron basket x2 34 x 13 x 9 mm |
 | Pig Launcher and Pipeline Valve Load | 8 g, $0.15 | 1 h 11 m | 2 | $1.43 | Pig launcher 63 x 18 x 18 mm; Ball valve x2 23 x 15 x 11 mm |
 | Production Separator Skid Load | 8 g, $0.17 | 1 h 23 m | 2 | $1.45 | Separator 67 x 26 x 22 mm; Meter run 33 x 14 x 9 mm |
+| Gas Turbine Load | 23 g, $0.46 | 3 h 27 m | 2 | $2.28 | Upper casing 93 x 31 x 15 mm; Lower casing 93 x 31 x 15 mm; Shipping frame 96 x 18 x 11 mm |
+| Steam Turbine Rotor Load | 8 g, $0.17 | 2 h 3 m | 3 | $1.71 | Rotor upper 74 x 18 x 9 mm; Rotor lower 74 x 18 x 9 mm; Cradle 78 x 15 x 14 mm; Diaphragm rack 22 x 17 x 11 mm |
+| Hydro Turbine Runner Load | 6 g, $0.13 | 54 m | 2 | $1.40 | Runner 37 x 34 x 14 mm; Wicket gates 30 x 26 x 3 mm |
+| High-Voltage Circuit Breaker Load | 6 g, $0.12 | 1 h 5 m | 1 | $1.39 | Breaker x3 27 x 26 x 12 mm |
+| Disconnect Switch and Insulator Load | 6 g, $0.12 | 1 h 31 m | 2 | $1.40 | Insulator crate x3 16 x 16 x 15 mm; Switch bundle 31 x 18 x 5 mm |
+| Transmission Tower Steel Load | 4 g, $0.07 | 33 m | 3 | $1.34 | Tower panel A x2 66 x 15 x 1 mm; Tower panel B 66 x 14 x 1 mm; Angle bundle x2 44 x 10 x 4 mm; Dunnage x5 18 x 2 x 2 mm |
+| Capacitor Bank Load | 6 g, $0.12 | 1 h 9 m | 1 | $1.39 | Capacitor rack x3 29 x 14 x 11 mm |
+| Cooling Tower Fan Load | 6 g, $0.12 | 52 m | 3 | $1.38 | Blade rack 47 x 19 x 8 mm; Gearbox 33 x 14 x 12 mm; Hub 18 x 18 x 4 mm |
+| Spent Fuel Cask Load | 21 g, $0.43 | 3 h 22 m | 3 | $2.00 | Cask upper 68 x 27 x 11 mm; Cask lower 68 x 27 x 11 mm; Impact limiter x2 27 x 27 x 13 mm; Cradle 62 x 27 x 16 mm |
+| Wind Turbine Gearbox Load | 9 g, $0.18 | 1 h 26 m | 2 | $1.70 | Gearbox upper 38 x 36 x 14 mm; Gearbox lower 36 x 33 x 12 mm; Transport frame 40 x 36 x 12 mm |
+| Steel Mill Ladle Load | 11 g, $0.21 | 1 h 19 m | 1 | $1.74 | Ladle 39 x 38 x 30 mm |
+| Mill Roll Load | 11 g, $0.22 | 1 h 32 m | 1 | $1.75 | Work rolls 47 x 22 x 12 mm; Backup roll 47 x 22 x 22 mm |
+| Wire Rod Coil Load | 12 g, $0.25 | 2 h 14 m | 1 | $1.54 | Coil pallet x4 38 x 14 x 14 mm |
+| Yankee Dryer Load | 22 g, $0.44 | 3 h 5 m | 2 | $2.25 | Yankee upper 66 x 36 x 18 mm; Yankee lower 66 x 36 x 18 mm; Frame 52 x 24 x 7 mm |
+| Mill Engine Flywheel Load | 3 g, $0.06 | 24 m | 2 | $1.06 | Flywheel half x2 36 x 18 x 5 mm; Cribbing x4 26 x 2 x 2 mm |
+| Jaw Crusher Load | 6 g, $0.12 | 1 h 1 m | 2 | $1.39 | Crusher 29 x 25 x 20 mm; Flywheel x2 14 x 14 x 3 mm |
+| Tunnel Boring Machine Cutterhead Load | 4 g, $0.09 | 46 m | 2 | $1.60 | Cutterhead 40 x 40 x 6 mm; Cradle 36 x 9 x 8 mm |
+| Overhead Crane Load | 13 g, $0.27 | 2 h 0 m | 3 | $2.06 | Girder x2 122 x 9 x 8 mm; End truck x2 32 x 10 x 9 mm; Hoist crate 23 x 14 x 10 mm; Dunnage x5 18 x 2 x 2 mm |
+| Rolling Mill Housing Load | 8 g, $0.16 | 1 h 2 m | 2 | $1.43 | Housing x2 40 x 25 x 8 mm; Cribbing x6 28 x 2 x 2 mm |
+| Conveyor Equipment Load | 4 g, $0.08 | 49 m | 3 | $1.35 | Pulley upper 28 x 13 x 6 mm; Pulley lower 28 x 13 x 6 mm; Pulley skid 35 x 12 x 4 mm; Idler pallet x2 17 x 16 x 8 mm |
 
 Filament at $20/kg, power about $0.02 a print hour, packing $1.25 a load ($2.50 for the wind tower's long box). eBay: 13.6% of item + shipping, plus $0.40 an order. Etsy: 6.5% transaction and 3% + $0.25 payment processing on item + shipping, plus the $0.20 listing fee. Shipping charged at cost (about $5.50 USPS Ground Advantage for a small box, $8 for the wind tower).
 
@@ -3047,6 +3087,826 @@ Printed in colour: every piece comes off the printer in its finished colours, so
 SIZE
 - Separator: 2.6 x 1.0 x 0.9 in (67 x 26 x 22 mm)
 - Meter run: 1.3 x 0.5 x 0.4 in (33 x 14 x 9 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Gas Turbine Load
+
+**Price:** $44.99. **Suits:** a depressed-centre flatcar (30 ft well), or a power plant scene.
+
+### eBay
+
+- **Title** (79/80): `HO Scale Industrial Gas Turbine in Shipping Frame Power Plant Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Modern (1960s-present). Color: Steel Gray, Black. Number of Pieces: 3. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (93/140): `HO Scale Industrial Gas Turbine in Shipping Frame | Power Plant Flatcar Load | Printed | 1:87`
+- **Tags (13):** `gas turbine, power plant, power station, turbine, energy, depressed center, heavy load, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Steel Gray, Black
+
+### Description (paste on both)
+
+```
+GAS TURBINE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+An industrial gas turbine in its shipping frame for a depressed-centre flatcar: the casing split at its horizontal joint like the real one, every section's joint lugs bolted; the inlet casing with its shipping cover, the compressor with its variable stator vane rings, the combustion wrapper with ten can ports blanked off, the turbine shell, exhaust frame and the flaring exhaust diffuser with its blank; vertical flanges bolted all round, lifting lugs and the bleed air pipes over the top. Steel gray in a black frame. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 1 x Upper casing
+  - 1 x Lower casing
+  - 1 x Shipping frame
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a depressed-centre flatcar (30 ft well), or a power plant scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Upper casing: 3.7 x 1.2 x 0.6 in (93 x 31 x 15 mm)
+- Lower casing: 3.7 x 1.2 x 0.6 in (93 x 31 x 15 mm)
+- Shipping frame: 3.8 x 0.7 x 0.4 in (96 x 18 x 11 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Steam Turbine Rotor Load
+
+**Price:** $36.99. **Suits:** a 50 ft flatcar, or a power plant scene.
+
+### eBay
+
+- **Title** (73/80): `HO Scale Steam Turbine Rotor and Diaphragms Power Plant Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Any (1920s-present). Color: Silver, Black, Brown. Number of Pieces: 4. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (89/140): `HO Scale Steam Turbine Rotor with Blades and Diaphragms | Power Plant Flatcar Load | 1:87`
+- **Tags (13):** `steam turbine, turbine rotor, power plant, power station, turbine blades, energy, heavy load, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Silver, Black, Brown
+
+### Description (paste on both)
+
+```
+STEAM TURBINE ROTOR LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A steam turbine's HP/IP rotor on its shipping cradle for a 50 ft flatcar: twelve shrouded blade rows growing from the high-pressure end, every blade staggered and every row on its disc rim, seal fins between the stages, gland seal fins, journals, thrust collar and the bolted coupling flange; and four of the turbine's stator diaphragm halves standing in a timber rack, guide vanes and all. Bright steel. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 1 x Rotor upper
+  - 1 x Rotor lower
+  - 1 x Cradle
+  - 1 x Diaphragm rack
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar, or a power plant scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Rotor upper: 2.9 x 0.7 x 0.4 in (74 x 18 x 9 mm)
+- Rotor lower: 2.9 x 0.7 x 0.4 in (74 x 18 x 9 mm)
+- Cradle: 3.1 x 0.6 x 0.5 in (78 x 15 x 14 mm)
+- Diaphragm rack: 0.9 x 0.7 x 0.4 in (22 x 17 x 11 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Hydro Turbine Runner Load
+
+**Price:** $34.99. **Suits:** a depressed-centre flatcar, or a dam or power plant scene.
+
+### eBay
+
+- **Title** (80/80): `HO Scale Francis Hydro Turbine Runner and Wicket Gates Flatcar Load 1:87 Printed`
+- **Item specifics for this load:** Era: Any (1920s-present). Color: Silver, Black, Brown. Number of Pieces: 2. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (96/140): `HO Scale Francis Hydro Turbine Runner and Wicket Gates | Dam Power Flatcar Load | Printed | 1:87`
+- **Tags (13):** `hydro turbine, francis runner, hydroelectric, dam, power plant, turbine, heavy load, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Silver, Black, Brown
+
+### Description (paste on both)
+
+```
+HYDRO TURBINE RUNNER LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A hydroelectric Francis turbine runner for a depressed-centre flatcar, sitting on its crown on a shipping cradle as it ships: fifteen twisted blades sweeping from the inlet round to the discharge between the crown and the band, the band's wear ring, the crown's seal grooves and the hub cone with its nose; and twelve of the turbine's wicket gates laid on a timber pallet, each with its stems and lever flat. Stainless silver. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 1 x Runner
+  - 1 x Wicket gates
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a depressed-centre flatcar, or a dam or power plant scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Runner: 1.4 x 1.3 x 0.6 in (37 x 34 x 14 mm)
+- Wicket gates: 1.2 x 1.0 x 0.1 in (30 x 26 x 3 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## High-Voltage Circuit Breaker Load
+
+**Price:** $32.99. **Suits:** a 40 ft flatcar, or a substation scene.
+
+### eBay
+
+- **Title** (80/80): `HO Scale High Voltage Circuit Breakers 3 pc Substation Flatcar Load 1:87 Printed`
+- **Item specifics for this load:** Era: Modern (1960s-present). Color: Gray, Brown. Number of Pieces: 3. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (97/140): `HO Scale High Voltage Circuit Breakers 3 pc | Substation Electrical Flatcar Load | Printed | 1:87`
+- **Tags (13):** `circuit breaker, substation, high voltage, electrical, power grid, utility, insulators, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Gray, Brown
+
+### Description (paste on both)
+
+```
+HIGH-VOLTAGE CIRCUIT BREAKER LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Three 145 kV dead-tank SF6 circuit breakers, one per phase, each on its shipping skid for a 40 ft flatcar: the tank on its saddles with ellipsoidal heads and bolted manway, two current transformer housings and the porcelain entrance bushings standing on them, shed by shed, the operating mechanism cabinet with its door, handle, louvres and roof, the linkage housing, gas density monitor and lifting lugs. Substation gray with brown porcelain. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 3 x Breaker
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a substation scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Breaker (x3): 1.1 x 1.0 x 0.5 in (27 x 26 x 12 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Disconnect Switch and Insulator Load
+
+**Price:** $29.99. **Suits:** a 40 ft flatcar, or a substation scene.
+
+### eBay
+
+- **Title** (78/80): `HO Scale Substation Insulator Crates and Disconnect Switches Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Modern (1950s-present). Color: Gray, Silver, Brown. Number of Pieces: 4. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (93/140): `HO Scale Substation Insulator Crates and Disconnect Switches | Electrical Flatcar Load | 1:87`
+- **Tags (13):** `insulators, substation, disconnect switch, electrical, power grid, utility, high voltage, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Gray, Silver, Brown
+
+### Description (paste on both)
+
+```
+DISCONNECT SWITCH AND INSULATOR LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Substation hardware for a 40 ft flatcar: three crates of nine station post insulators each, standing in rows with the steel frame bolted over their caps, and three phases of a vertical-break disconnect switch knocked down and banded on dunnage: galvanized base channels with their rotating bearing housings, crank arms and interphase clamps, the blades with their hinge castings and contact fingers. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 3 x Insulator crate
+  - 1 x Switch bundle
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a substation scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Insulator crate (x3): 0.6 x 0.6 x 0.6 in (16 x 16 x 15 mm)
+- Switch bundle: 1.2 x 0.7 x 0.2 in (31 x 18 x 5 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Transmission Tower Steel Load
+
+**Price:** $27.99. **Suits:** a bulkhead flatcar (50 ft), or a line construction scene.
+
+### eBay
+
+- **Title** (76/80): `HO Scale Transmission Tower Steel Panels and Angle Bundles Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Any (1920s-present). Color: Silver, Brown. Number of Pieces: 10. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (89/140): `HO Scale Transmission Tower Steel Panels and Angle Bundles | Bulkhead Flatcar Load | 1:87`
+- **Tags (13):** `transmission tower, power line, lattice tower, galvanized steel, utility, electrical, steel load, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Silver, Brown
+
+### Description (paste on both)
+
+```
+TRANSMISSION TOWER STEEL LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Galvanized steel for a transmission line on a bulkhead flatcar: three tapered tower face panels stacked on dunnage, each with its leg angles, crossed lacing, struts and bolted gusset plates, and two banded bundles of loose tower angles of mixed lengths with their tags. Galvanized silver on brown dunnage. Made for the 0.2 mm nozzle.
+
+What's in the pack:
+  - 2 x Tower panel A
+  - 1 x Tower panel B
+  - 2 x Angle bundle
+  - 5 x Dunnage
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a bulkhead flatcar (50 ft), or a line construction scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Tower panel A (x2): 2.6 x 0.6 x 0.0 in (66 x 15 x 1 mm)
+- Tower panel B: 2.6 x 0.5 x 0.0 in (66 x 14 x 1 mm)
+- Angle bundle (x2): 1.7 x 0.4 x 0.1 in (44 x 10 x 4 mm)
+- Dunnage (x5): 0.7 x 0.1 x 0.1 in (18 x 2 x 2 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Capacitor Bank Load
+
+**Price:** $29.99. **Suits:** a 40 ft flatcar, or a substation scene.
+
+### eBay
+
+- **Title** (74/80): `HO Scale Substation Capacitor Bank Racks 3 pc Electrical Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Modern (1960s-present). Color: Light Gray, Black. Number of Pieces: 3. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (97/140): `HO Scale Substation Capacitor Bank Racks 3 pc | Electrical Flatcar Load | Printed in Color | 1:87`
+- **Tags (13):** `capacitor bank, substation, electrical, power grid, utility, high voltage, power station, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Light Gray, Black
+
+### Description (paste on both)
+
+```
+CAPACITOR BANK LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Three substation capacitor bank racks on their shipping skids for a 40 ft flatcar, set across the car: the galvanized frame of posts and rails, two tiers of six capacitor cans per rack, each can with its lid seam, mounting tabs and porcelain bushing, the fuse clips on the top rails and the bus bar. Light gray on black skids. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 3 x Capacitor rack
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a substation scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Capacitor rack (x3): 1.1 x 0.5 x 0.4 in (29 x 14 x 11 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Cooling Tower Fan Load
+
+**Price:** $32.99. **Suits:** a 40 ft flatcar, or a power plant or refinery scene.
+
+### eBay
+
+- **Title** (79/80): `HO Scale Cooling Tower Fan Blades Gearbox and Hub Power Plant Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Modern (1950s-present). Color: Light Gray, Blue, Silver, Brown. Number of Pieces: 3. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (93/140): `HO Scale Cooling Tower Fan Blades Gearbox and Hub | Power Plant Flatcar Load | Printed | 1:87`
+- **Tags (13):** `cooling tower, fan blades, power plant, gearbox, industrial, power station, refinery, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Light Gray, Blue, Silver, Brown
+
+### Description (paste on both)
+
+```
+COOLING TOWER FAN LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A mechanical-draft cooling tower's fan, shipped in three lots on a 40 ft flatcar: eight fibreglass blades standing on their leading edges in a timber rack, roots to one end, with steel ties across their backs; the right-angle gear reducer on its skid (ribbed housing, output shaft and hub flange, input shaft and coupling, sight glass, fill cap and breather) with the drive shaft beside it; and the cast hub with its eight blade clamps on a pallet. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 1 x Blade rack
+  - 1 x Gearbox
+  - 1 x Hub
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a power plant or refinery scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Blade rack: 1.9 x 0.7 x 0.3 in (47 x 19 x 8 mm)
+- Gearbox: 1.3 x 0.6 x 0.5 in (33 x 14 x 12 mm)
+- Hub: 0.7 x 0.7 x 0.1 in (18 x 18 x 4 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Spent Fuel Cask Load
+
+**Price:** $39.99. **Suits:** a heavy-duty flatcar (50 ft), or a power plant scene.
+
+### eBay
+
+- **Title** (77/80): `HO Scale Nuclear Spent Fuel Cask with Impact Limiters Heavy Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Modern (1970s-present). Color: Silver, Light Gray, Black. Number of Pieces: 5. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (91/140): `HO Scale Nuclear Spent Fuel Cask with Impact Limiters | Heavy Flatcar Load | Printed | 1:87`
+- **Tags (13):** `nuclear cask, spent fuel, nuclear power, power plant, heavy load, energy, special load, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Silver, Light Gray, Black
+
+### Description (paste on both)
+
+```
+SPENT FUEL CASK LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A nuclear spent fuel shipping cask on its cradle for a heavy-duty flatcar: the body with its circumferential cooling fins, forged end rings, port covers and nameplate, split at its joint for printing, resting on its four trunnions in the cradle's pedestals, and the two big impact limiters over its ends with their lifting lugs, skin seams and stencil plates. Stainless silver and light gray on a black cradle. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 1 x Cask upper
+  - 1 x Cask lower
+  - 2 x Impact limiter
+  - 1 x Cradle
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a heavy-duty flatcar (50 ft), or a power plant scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Cask upper: 2.7 x 1.0 x 0.4 in (68 x 27 x 11 mm)
+- Cask lower: 2.7 x 1.0 x 0.4 in (68 x 27 x 11 mm)
+- Impact limiter (x2): 1.1 x 1.1 x 0.5 in (27 x 27 x 13 mm)
+- Cradle: 2.4 x 1.1 x 0.6 in (62 x 27 x 16 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Wind Turbine Gearbox Load
+
+**Price:** $39.99. **Suits:** a 40 ft flatcar, or a wind farm scene.
+
+### eBay
+
+- **Title** (78/80): `HO Scale Wind Turbine Gearbox on Transport Frame Wind Energy Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Modern (1990s-present). Color: Light Gray, Yellow. Number of Pieces: 3. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (92/140): `HO Scale Wind Turbine Gearbox on Transport Frame | Wind Energy Flatcar Load | Printed | 1:87`
+- **Tags (13):** `wind turbine, gearbox, wind energy, renewable, wind farm, power, heavy load, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Light Gray, Yellow
+
+### Description (paste on both)
+
+```
+WIND TURBINE GEARBOX LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A wind turbine's main gearbox on its yellow transport frame for a 40 ft flatcar: the main shaft flange with its bolt circle, the first planetary stage with its flanges, inspection covers and lifting lugs, the second stage, the parallel stage housing, the high-speed shaft with its brake disc and caliper, the torque arms resting on the frame's pedestals by their elastomer bushings, the oil filter and its line. Split at its joint for printing. Light gray on a yellow frame. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 1 x Gearbox upper
+  - 1 x Gearbox lower
+  - 1 x Transport frame
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a wind farm scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Gearbox upper: 1.5 x 1.4 x 0.5 in (38 x 36 x 14 mm)
+- Gearbox lower: 1.4 x 1.3 x 0.5 in (36 x 33 x 12 mm)
+- Transport frame: 1.6 x 1.4 x 0.5 in (40 x 36 x 12 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Steel Mill Ladle Load
+
+**Price:** $34.99. **Suits:** a depressed-centre flatcar, or a steel mill scene.
+
+### eBay
+
+- **Title** (80/80): `HO Scale Steel Mill Teeming Ladle Steel Plant Depressed Center Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Any (1900s-present). Color: Gray, Brown. Number of Pieces: 1. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (94/140): `HO Scale Steel Mill Teeming Ladle | Steel Plant Depressed Center Flatcar Load | Printed | 1:87`
+- **Tags (13):** `steel mill, ladle, steel plant, foundry, heavy industry, depressed center, heavy load, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Gray, Brown
+
+### Description (paste on both)
+
+```
+STEEL MILL LADLE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A steel mill teeming ladle for a depressed-centre flatcar, standing on a timber platform: the tapered shell with twelve vertical stiffeners and three bands, the heavy lip ring, the refractory lining inside with its well block, the two trunnions on their mounting blocks with end caps, and the slide gate with its hydraulic cylinder. Steel gray on brown timber. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 1 x Ladle
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a depressed-centre flatcar, or a steel mill scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Ladle: 1.5 x 1.5 x 1.2 in (39 x 38 x 30 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Mill Roll Load
+
+**Price:** $32.99. **Suits:** a 46 ft flatcar, or a steel mill scene.
+
+### eBay
+
+- **Title** (77/80): `HO Scale Rolling Mill Work Rolls and Backup Roll Steel Mill Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Any (1900s-present). Color: Silver, Brown. Number of Pieces: 2. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (91/140): `HO Scale Rolling Mill Work Rolls and Backup Roll | Steel Mill Flatcar Load | Printed | 1:87`
+- **Tags (13):** `mill rolls, rolling mill, steel mill, backup roll, heavy industry, steel plant, forgings, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Silver, Brown
+
+### Description (paste on both)
+
+```
+MILL ROLL LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Rolling mill rolls for a 46 ft flatcar: a pair of ground work rolls on timber cradles with their necks, drive-end wobblers and paper wraps, and a big backup roll in its two bearing chocks (bearing covers, lifting lugs, balance pads) on its own cradle. Bright steel on brown timber. Made for the 0.2 mm nozzle.
+
+What's in the pack:
+  - 1 x Work rolls
+  - 1 x Backup roll
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 46 ft flatcar, or a steel mill scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Work rolls: 1.9 x 0.9 x 0.5 in (47 x 22 x 12 mm)
+- Backup roll: 1.8 x 0.9 x 0.9 in (47 x 22 x 22 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Wire Rod Coil Load
+
+**Price:** $29.99. **Suits:** a 40 ft flatcar or a gondola, or a steel mill scene.
+
+### eBay
+
+- **Title** (77/80): `HO Scale Wire Rod Coils 12 pc on Pallets Steel Mill Flatcar Load 1:87 Printed`
+- **Item specifics for this load:** Era: Any (1920s-present). Color: Dark Steel, Brown. Number of Pieces: 4. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (92/140): `HO Scale Wire Rod Coils 12 pc on Pallets | Steel Mill Flatcar Load | Printed in Color | 1:87`
+- **Tags (13):** `wire rod, steel coils, steel mill, rod coils, heavy industry, steel products, pallets, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Dark Steel, Brown
+
+### Description (paste on both)
+
+```
+WIRE ROD COIL LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Twelve coils of hot-rolled wire rod for a 40 ft flatcar, three to a pallet: every coil standing on end, its turns showing outside and in the eye, wandering a little off round as they do, and the four steel bands strapped through each eye. Dark steel on brown pallets. Made for the 0.2 mm nozzle.
+
+What's in the pack:
+  - 4 x Coil pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar or a gondola, or a steel mill scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Coil pallet (x4): 1.5 x 0.6 x 0.6 in (38 x 14 x 14 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Yankee Dryer Load
+
+**Price:** $42.99. **Suits:** a depressed-centre flatcar, or a paper mill scene.
+
+### eBay
+
+- **Title** (80/80): `HO Scale Paper Mill Yankee Dryer in Shipping Frame Depressed Center Flatcar Load`
+- **Item specifics for this load:** Era: Any (1930s-present). Color: Silver, Black. Number of Pieces: 3. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (89/140): `HO Scale Paper Mill Yankee Dryer in Shipping Frame | Depressed Center Flatcar Load | 1:87`
+- **Tags (13):** `yankee dryer, paper mill, paper machine, heavy industry, depressed center, heavy load, high wide load, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Silver, Black
+
+### Description (paste on both)
+
+```
+YANKEE DRYER LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A paper machine's Yankee dryer in its shipping frame for a depressed-centre flatcar: the ground shell, the two cast heads with their ribs and bolt circles, the journals and the steam joint flange; split at its joint for printing and resting in the frame's two saddles. Bright steel in a black frame. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 1 x Yankee upper
+  - 1 x Yankee lower
+  - 1 x Frame
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a depressed-centre flatcar, or a paper mill scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Yankee upper: 2.6 x 1.4 x 0.7 in (66 x 36 x 18 mm)
+- Yankee lower: 2.6 x 1.4 x 0.7 in (66 x 36 x 18 mm)
+- Frame: 2.1 x 0.9 x 0.3 in (52 x 24 x 7 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Mill Engine Flywheel Load
+
+**Price:** $24.99. **Suits:** a 40 ft flatcar, or a mill or power house scene.
+
+### eBay
+
+- **Title** (75/80): `HO Scale Mill Engine Split Flywheel Halves Heavy Industry Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Steam (1880s-1950s). Color: Black, Brown. Number of Pieces: 6. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (89/140): `HO Scale Mill Engine Split Flywheel Halves | Heavy Industry Flatcar Load | Printed | 1:87`
+- **Tags (13):** `flywheel, mill engine, steam engine, cast iron, heavy industry, power house, machinery, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Black, Brown
+
+### Description (paste on both)
+
+```
+MILL ENGINE FLYWHEEL LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A split flywheel for a mill engine, its two halves laid on cribbing on a 40 ft flatcar as they ship: the flanged rim with its joint pads and shrink links, three elliptical arms to each half tapering to the hub, the half hubs with their joint flanges, bolts and keyway. Cast iron black on brown timber. Made for the 0.2 mm nozzle.
+
+What's in the pack:
+  - 2 x Flywheel half
+  - 4 x Cribbing
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a mill or power house scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Flywheel half (x2): 1.4 x 0.7 x 0.2 in (36 x 18 x 5 mm)
+- Cribbing (x4): 1.0 x 0.1 x 0.1 in (26 x 2 x 2 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Jaw Crusher Load
+
+**Price:** $32.99. **Suits:** a 40 ft flatcar, or a quarry scene.
+
+### eBay
+
+- **Title** (77/80): `HO Scale Quarry Jaw Crusher with Flywheels Mining Aggregate Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Any (1900s-present). Color: Yellow, Black. Number of Pieces: 3. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (91/140): `HO Scale Quarry Jaw Crusher with Flywheels | Mining Aggregate Flatcar Load | Printed | 1:87`
+- **Tags (13):** `jaw crusher, quarry, rock crusher, mining, aggregate, gravel pit, heavy industry, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Yellow, Black
+
+### Description (paste on both)
+
+```
+JAW CRUSHER LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A quarry jaw crusher on its skid for a 40 ft flatcar, with its two flywheels shipped loose beside it: the side plates with their ribs, the front wall and the fixed jaw's teeth, the swing jaw with its teeth hanging from the eccentric shaft, the shaft in four bearing housings, the toggle plate, tension rod and spring, lifting lugs; the flywheels with their belt grooves, arms and keyed hubs. Yellow on a black skid. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 1 x Crusher
+  - 2 x Flywheel
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a quarry scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Crusher: 1.1 x 1.0 x 0.8 in (29 x 25 x 20 mm)
+- Flywheel (x2): 0.6 x 0.6 x 0.1 in (14 x 14 x 3 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Tunnel Boring Machine Cutterhead Load
+
+**Price:** $34.99. **Suits:** a depressed-centre flatcar, or a tunnel portal scene.
+
+### eBay
+
+- **Title** (80/80): `HO Scale Tunnel Boring Machine Cutterhead TBM Depressed Center Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Modern (1970s-present). Color: Red, Black. Number of Pieces: 2. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (94/140): `HO Scale Tunnel Boring Machine Cutterhead | TBM Depressed Center Flatcar Load | Printed | 1:87`
+- **Tags (13):** `tunnel boring, tbm, cutterhead, tunneling, construction, subway, heavy load, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Red, Black
+
+### Description (paste on both)
+
+```
+TUNNEL BORING MACHINE CUTTERHEAD LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A tunnel boring machine's cutterhead standing on edge in its shipping cradle on a depressed-centre flatcar: the face plate with eight muck openings and their scraper teeth, the gauge rim with eight muck buckets, the centre block with four twin disc cutters, and thirty disc cutters in their saddles spiralling out from the centre, each disc edge-on to its path. Red in a black cradle. Made for the 0.2 mm nozzle. Generic.
+
+What's in the pack:
+  - 1 x Cutterhead
+  - 1 x Cradle
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a depressed-centre flatcar, or a tunnel portal scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Cutterhead: 1.6 x 1.6 x 0.2 in (40 x 40 x 6 mm)
+- Cradle: 1.4 x 0.4 x 0.3 in (36 x 9 x 8 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Overhead Crane Load
+
+**Price:** $36.99. **Suits:** a 60 ft flatcar, or a factory or mill scene.
+
+### eBay
+
+- **Title** (78/80): `HO Scale Overhead Bridge Crane Girders End Trucks and Hoist 60 ft Flatcar Load`
+- **Item specifics for this load:** Era: Any (1920s-present). Color: Yellow, Brown. Number of Pieces: 10. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (87/140): `HO Scale Overhead Bridge Crane Girders End Trucks and Hoist | 60 ft Flatcar Load | 1:87`
+- **Tags (13):** `overhead crane, bridge crane, crane girder, steel mill, factory, heavy industry, machinery, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Yellow, Brown
+
+### Description (paste on both)
+
+```
+OVERHEAD CRANE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+An overhead travelling crane knocked down for a 60 ft flatcar: the two box girders on dunnage, each with its side stiffeners, crane rail and clips, bolted end plates and walkway brackets; the two end trucks on their sills, with wheels, drive reducers and motors, bumpers and girder seats; and the hoist trolley in its crate. Crane yellow, the crate and timber brown. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 2 x Girder
+  - 2 x End truck
+  - 1 x Hoist crate
+  - 5 x Dunnage
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 60 ft flatcar, or a factory or mill scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Girder (x2): 4.8 x 0.3 x 0.3 in (122 x 9 x 8 mm)
+- End truck (x2): 1.3 x 0.4 x 0.4 in (32 x 10 x 9 mm)
+- Hoist crate: 0.9 x 0.5 x 0.4 in (23 x 14 x 10 mm)
+- Dunnage (x5): 0.7 x 0.1 x 0.1 in (18 x 2 x 2 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Rolling Mill Housing Load
+
+**Price:** $27.99. **Suits:** a 40 ft flatcar, or a steel mill or foundry scene.
+
+### eBay
+
+- **Title** (79/80): `HO Scale Rolling Mill Stand Housings Pair Steel Mill Castings Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Any (1900s-present). Color: Gray, Brown. Number of Pieces: 8. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (93/140): `HO Scale Rolling Mill Stand Housings Pair | Steel Mill Castings Flatcar Load | Printed | 1:87`
+- **Tags (13):** `mill housing, rolling mill, steel mill, castings, foundry, heavy industry, heavy load, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Gray, Brown
+
+### Description (paste on both)
+
+```
+ROLLING MILL HOUSING LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A pair of cast rolling mill stand housings laid flat on cribbing for a 40 ft flatcar, as they travel from the foundry: the posts with their cast ribs and window liner plates, the top crosshead with the screwdown nut boss and bolts, the bottom crosshead with its feet and shoe plate, the lifting holes in the posts. Cast steel gray on brown timber. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 2 x Housing
+  - 6 x Cribbing
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a steel mill or foundry scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Housing (x2): 1.6 x 1.0 x 0.3 in (40 x 25 x 8 mm)
+- Cribbing (x6): 1.1 x 0.1 x 0.1 in (28 x 2 x 2 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Conveyor Equipment Load
+
+**Price:** $29.99. **Suits:** a 40 ft flatcar, or a mine or quarry scene.
+
+### eBay
+
+- **Title** (75/80): `HO Scale Conveyor Head Pulley and Troughing Idlers Mining Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Any (1930s-present). Color: Black, Gray, Green, Brown. Number of Pieces: 5. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (95/140): `HO Scale Conveyor Head Pulley and Troughing Idlers | Mining Plant Flatcar Load | Printed | 1:87`
+- **Tags (13):** `conveyor, head pulley, idlers, mining, coal mine, quarry, heavy industry, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Black, Gray, Green, Brown
+
+### Description (paste on both)
+
+```
+CONVEYOR EQUIPMENT LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Belt conveyor equipment for a mine or plant on a 40 ft flatcar: the lagged head pulley with its shaft and two pillow block bearings, split at its axis for printing and bolted to the pedestals of its gray skid, and two pallets of 45 degree troughing idler sets, four to a pallet, each with its base angle, brackets, centre roll and wing rolls. Made for the 0.2 mm nozzle. Generic: no maker's name.
+
+What's in the pack:
+  - 1 x Pulley upper
+  - 1 x Pulley lower
+  - 1 x Pulley skid
+  - 2 x Idler pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a mine or quarry scene.
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+
+SIZE
+- Pulley upper: 1.1 x 0.5 x 0.3 in (28 x 13 x 6 mm)
+- Pulley lower: 1.1 x 0.5 x 0.3 in (28 x 13 x 6 mm)
+- Pulley skid: 1.4 x 0.5 x 0.2 in (35 x 12 x 4 mm)
+- Idler pallet (x2): 0.7 x 0.6 x 0.3 in (17 x 16 x 8 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
