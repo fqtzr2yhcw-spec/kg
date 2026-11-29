@@ -29,18 +29,22 @@ already sell. Each batch is built in groups of three or four, rendered and shown
 
 ## 3B. Power station and electrical equipment (10)
 
-| # | Load | What it is | Car |
-|---|------|------------|-----|
-| 1 | Gas Turbine Load | Combustion turbine in its shipping frame: split casing flanges with rows of bolts, inlet bell, exhaust diffuser. | depressed-centre flat |
-| 2 | Steam Turbine Rotor Load | Turbine rotor with its rows of blades, stage by stage, on a shipping cradle with covers. | depressed-centre flat |
-| 3 | Hydro Turbine Runner Load | Francis runner, curved blades between crown and band, on a cradle. | depressed-centre flat |
-| 4 | High-Voltage Circuit Breaker Load | Three dead-tank breakers with porcelain bushings (shed by shed), current transformers, control cabinets. | flat |
-| 5 | Disconnect Switch and Insulator Load | Substation air-break switches on their bases, crates of post insulators, switch operating mechanisms. | flat |
-| 6 | Transmission Tower Steel Load | Lattice tower panels and crossarms in bundles: angle legs, lacing, bolted gusset plates. | bulkhead flat |
-| 7 | Capacitor Bank Load | Racks of capacitor cans, each with its bushing, on steel frames with insulators. | flat |
-| 8 | Cooling Tower Fan Load | Big cooling tower fan: hub and blades, gearbox, drive shaft, fan stack sections. | flat |
-| 9 | Spent Fuel Cask Load | Nuclear spent fuel cask on its cradle: cooling fins, trunnions, impact limiters at the ends. | heavy flat |
-| 10 | Wind Turbine Gearbox Load | Planetary gearbox with torque arms, cooling lines and oil pump, on its transport frame. | flat |
+Big round casings (the gas turbine, the steam rotor, the cask, the wind gearbox) print in two halves split
+at their horizontal joint, as the real ones are built: each half lies on its joint face, so its outside is
+a dome that needs no support, and the halves glue together on the joint's flanges.
+
+| # | Load | What it is | Car | Status |
+|---|------|------------|-----|--------|
+| 1 | Gas Turbine Load | Industrial gas turbine casing in halves (joint lugs bolted, inlet cover, VSV rings, can ports blanked, exhaust diffuser, bleed pipes) in a shipping frame with four shaped saddles. | depressed-centre flat | v1.0 (`gasturbine`) |
+| 2 | Steam Turbine Rotor Load | HP/IP rotor in halves with twelve shrouded, staggered blade rows, seal fins, journals and coupling, on a pedestal cradle; four stator diaphragm halves in a timber rack. | 50 ft flat | v1.0 (`stturbine`) |
+| 3 | Hydro Turbine Runner Load | Francis runner on its crown on a cradle: fifteen twisted blades between crown and band, wear ring, hub cone; twelve wicket gates on a pallet. | depressed-centre flat | v1.0 (`hydro`) |
+| 4 | High-Voltage Circuit Breaker Load | Three 145 kV dead-tank breakers on skids: tank, CT housings, porcelain bushings shed by shed (brown above the change), mechanism cabinet. | 40 ft flat | v1.0 (`breakers`) |
+| 5 | Disconnect Switch and Insulator Load | Three crates of nine station post insulators with their steel frame; three disconnect switch phases banded on dunnage. | 40 ft flat | v1.0 (`switches`) |
+| 6 | Transmission Tower Steel Load | Tapered lattice face panels printed flat (legs up), stacked on dunnage; two banded bundles of loose angles. | bulkhead flat | v1.0 (`towersteel`) |
+| 7 | Capacitor Bank Load | Three capacitor racks on skids: posts and rails, two tiers of six cans with bushings, fuse clips, bus bar. | 40 ft flat | v1.0 (`capacitors`) |
+| 8 | Cooling Tower Fan Load | Eight fibreglass blades on edge in a rack, the right-angle gear reducer with its drive shaft on a skid, the hub on a pallet. | 40 ft flat | v1.0 (`coolingfan`) |
+| 9 | Spent Fuel Cask Load | Finned cask body in halves on four trunnions in a cradle, two impact limiters over its ends. | heavy flat | v1.0 (`cask`) |
+| 10 | Wind Turbine Gearbox Load | Planetary gearbox in halves (main flange, stages, parallel stage, brake disc, torque arms with bushings, oil filter) on a yellow transport frame. | 40 ft flat | v1.0 (`windgearbox`) |
 
 ## 3C. Heavy industry (10)
 

@@ -2,11 +2,12 @@
 0.2 mm nozzle (LOADS_BATCH3.md). Same schema as hoarch.loads2; hoarch.packs merges them in."""
 from . import flatloads3 as G
 from . import flatloads3b as G2
+from . import flatloads3c as G3
 from .loads2 import _TAIL, _load, _p
 
 
 def _L(key, *a, **k):
-    return _load(key, *a, scene={**G.SCENES, **G2.SCENES}[key], **k)
+    return _load(key, *a, scene={**G.SCENES, **G2.SCENES, **G3.SCENES}[key], **k)
 
 PACKS3 = dict([
     _L("drivers", "Steam Locomotive Driver Load", 2,
@@ -229,4 +230,176 @@ PACKS3 = dict([
                ship=5.5, pack=1.25),
           base_note="Both skids print upright; the vessel is a teardrop between its saddles and outlets, the heads too.",
           assembly=["Glue the separator's skid on the deck and the meter run beside it."]),
+
+    _L("gasturbine", "Gas Turbine Load", 1,
+          "An industrial gas turbine in its shipping frame for a depressed-centre flatcar: the casing split at its "
+          "horizontal joint like the real one, every section's joint lugs bolted; the inlet casing with its shipping "
+          "cover, the compressor with its variable stator vane rings, the combustion wrapper with ten can ports "
+          "blanked off, the turbine shell, exhaust frame and the flaring exhaust diffuser with its blank; vertical "
+          "flanges bolted all round, lifting lugs and the bleed air pipes over the top. Steel gray in a black frame. "
+          "Made for the 0.2 mm nozzle. Generic: no maker's name.",
+          [_p("Upper-casing", G3.gt_upper, "Iron Gray Metallic", 1, None, "prints on its joint face"),
+           _p("Lower-casing", G3.gt_lower, "Iron Gray Metallic", 1, None, "prints on its joint face"),
+           _p("Shipping-frame", G3.gt_frame, "Black", 1, None, "four saddles shaped to the casing")],
+          "44.99", "HO Scale Industrial Gas Turbine in Shipping Frame | Power Plant Flatcar Load | Printed | 1:87",
+          ["gas turbine", "power plant", "power station", "turbine", "energy", "depressed center", "heavy load",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Industrial Gas Turbine in Shipping Frame Power Plant Flatcar Load 1:87",
+               car="a depressed-centre flatcar (30 ft well), or a power plant scene", era="Modern (1960s-present)",
+               colors="Steel Gray, Black", ship=6.5, pack=1.75),
+          base_note="The casing prints in two halves, each lying on its joint face, so the round outside needs no support.",
+          assembly=["Glue each casing's two halves together on their joint faces, the bolted flanges matching.", "Set the lower half in the frame's saddles, inlet towards the frame's short end, and glue it."]),
+    _L("stturbine", "Steam Turbine Rotor Load", 1,
+          "A steam turbine's HP/IP rotor on its shipping cradle for a 50 ft flatcar: twelve shrouded blade rows "
+          "growing from the high-pressure end, every blade staggered and every row on its disc rim, seal fins between "
+          "the stages, gland seal fins, journals, thrust collar and the bolted coupling flange; and four of the "
+          "turbine's stator diaphragm halves standing in a timber rack, guide vanes and all. Bright steel. Made for "
+          "the 0.2 mm nozzle. Generic: no maker's name.",
+          [_p("Rotor-upper", G3.st_upper, "Silver", 1, None, "prints on its split face"),
+           _p("Rotor-lower", G3.st_lower, "Silver", 1, None, "prints on its split face"),
+           _p("Cradle", G3.st_cradle, "Black", 1, None, "pedestals with journal cups"),
+           _p("Diaphragm-rack", G3.diaphragm_rack, "Cocoa Brown", 1, (G3.ST_RACK, "Silver"), "rack brown, diaphragms silver")],
+          "36.99", "HO Scale Steam Turbine Rotor with Blades and Diaphragms | Power Plant Flatcar Load | 1:87",
+          ["steam turbine", "turbine rotor", "power plant", "power station", "turbine blades", "energy", "heavy load",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Steam Turbine Rotor and Diaphragms Power Plant Flatcar Load 1:87",
+               car="a 50 ft flatcar, or a power plant scene", era="Any (1920s-present)", colors="Silver, Black, Brown",
+               ship=6.0, pack=1.50),
+          base_note="The rotor prints in two halves on its split face; the diaphragms stand in their rack as arches.",
+          assembly=["Glue the rotor's two halves together on their split faces, the blade rows matching.",
+                    "Lay the rotor's journals in the cradle's cups and glue them; the diaphragm rack goes beside it."]),
+    _L("hydro", "Hydro Turbine Runner Load", 1,
+          "A hydroelectric Francis turbine runner for a depressed-centre flatcar, sitting on its crown on a shipping "
+          "cradle as it ships: fifteen twisted blades sweeping from the inlet round to the discharge between the crown "
+          "and the band, the band's wear ring, the crown's seal grooves and the hub cone with its nose; and twelve of "
+          "the turbine's wicket gates laid on a timber pallet, each with its stems and lever flat. Stainless silver. "
+          "Made for the 0.2 mm nozzle. Generic: no maker's name.",
+          [_p("Runner", G3.francis_runner, "Black", 1, (G3.HY_SKID, "Silver"), "cradle black, the runner silver above"),
+           _p("Wicket-gates", G3.wicket_gates, "Cocoa Brown", 1, (G3.HY_PAL, "Silver"), "pallet brown, the gates silver")],
+          "34.99", "HO Scale Francis Hydro Turbine Runner and Wicket Gates | Dam Power Flatcar Load | Printed | 1:87",
+          ["hydro turbine", "francis runner", "hydroelectric", "dam", "power plant", "turbine", "heavy load",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Francis Hydro Turbine Runner and Wicket Gates Flatcar Load 1:87 Printed",
+               car="a depressed-centre flatcar, or a dam or power plant scene", era="Any (1920s-present)",
+               colors="Silver, Black, Brown", ship=5.5, pack=1.25),
+          base_note="The runner prints on its crown, its blades rising to the band; the gates lie flat on their pallet.",
+          assembly=["Glue the runner's cradle and the gate pallet in the car's well, side by side."]),
+    _L("breakers", "High-Voltage Circuit Breaker Load", 1,
+          "Three 145 kV dead-tank SF6 circuit breakers, one per phase, each on its shipping skid for a 40 ft flatcar: "
+          "the tank on its saddles with ellipsoidal heads and bolted manway, two current transformer housings and the "
+          "porcelain entrance bushings standing on them, shed by shed, the operating mechanism cabinet with its door, "
+          "handle, louvres and roof, the linkage housing, gas density monitor and lifting lugs. Substation gray with "
+          "brown porcelain. Made for the 0.2 mm nozzle. Generic: no maker's name.",
+          [_p("Breaker", G3.hv_breaker, "Gray", 3, (G3.BR_CHANGE, "Cocoa Brown"), "gray, the bushings porcelain brown above")],
+          "32.99", "HO Scale High Voltage Circuit Breakers 3 pc | Substation Electrical Flatcar Load | Printed | 1:87",
+          ["circuit breaker", "substation", "high voltage", "electrical", "power grid", "utility", "insulators",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale High Voltage Circuit Breakers 3 pc Substation Flatcar Load 1:87 Printed",
+               car="a 40 ft flatcar, or a substation scene", era="Modern (1960s-present)", colors="Gray, Brown",
+               ship=5.5, pack=1.25),
+          base_note="Each breaker prints upright on its skid; the bushings' sheds have 45 degree undersides.",
+          assembly=["Glue the three breakers along the deck, cabinets all at the same end."]),
+    _L("switches", "Disconnect Switch and Insulator Load", 1,
+          "Substation hardware for a 40 ft flatcar: three crates of nine station post insulators each, standing in "
+          "rows with the steel frame bolted over their caps, and three phases of a vertical-break disconnect switch "
+          "knocked down and banded on dunnage: galvanized base channels with their rotating bearing housings, crank "
+          "arms and interphase clamps, the blades with their hinge castings and contact fingers. Made for the 0.2 mm "
+          "nozzle. Generic: no maker's name.",
+          [_p("Insulator-crate", G3.insulator_crate, "Cocoa Brown", 3, (G3.INS_CHANGE, "Gray"), "crate brown, insulators gray above"),
+           _p("Switch-bundle", G3.switch_bundle, "Cocoa Brown", 1, (G3.SW_DUN, "Silver"), "dunnage brown, the switches silver")],
+          "29.99", "HO Scale Substation Insulator Crates and Disconnect Switches | Electrical Flatcar Load | 1:87",
+          ["insulators", "substation", "disconnect switch", "electrical", "power grid", "utility", "high voltage",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Substation Insulator Crates and Disconnect Switches Flatcar Load 1:87",
+               car="a 40 ft flatcar, or a substation scene", era="Modern (1950s-present)", colors="Gray, Silver, Brown",
+               ship=5.5, pack=1.25),
+          base_note="The crates print upright, the insulators standing; the switch bundle prints flat on its dunnage.",
+          assembly=["Glue the three crates in a row at one end of the deck and the switch bundle at the other."]),
+    _L("towersteel", "Transmission Tower Steel Load", 1,
+          "Galvanized steel for a transmission line on a bulkhead flatcar: three tapered tower face panels stacked on "
+          "dunnage, each with its leg angles, crossed lacing, struts and bolted gusset plates, and two banded bundles "
+          "of loose tower angles of mixed lengths with their tags. Galvanized silver on brown dunnage. Made for the "
+          "0.2 mm nozzle.",
+          [_p("Tower-panel-A", G3.tower_panel_a, "Silver", 2, None, "prints flat, legs up"),
+           _p("Tower-panel-B", G3.tower_panel_b, "Silver", 1, None, "prints flat, legs up"),
+           _p("Angle-bundle", G3.angle_bundle, "Cocoa Brown", 2, (G3.TW_DUN, "Silver"), "dunnage brown, angles silver"),
+           _p("Dunnage", G3.tw_dunnage, "Cocoa Brown", 5)],
+          "27.99", "HO Scale Transmission Tower Steel Panels and Angle Bundles | Bulkhead Flatcar Load | 1:87",
+          ["transmission tower", "power line", "lattice tower", "galvanized steel", "utility", "electrical",
+           "steel load", "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Transmission Tower Steel Panels and Angle Bundles Flatcar Load 1:87",
+               car="a bulkhead flatcar (50 ft), or a line construction scene", era="Any (1920s-present)",
+               colors="Silver, Brown", ship=5.5, pack=1.25),
+          base_note="The panels print flat with their legs standing up; the bundles print on their dunnage.",
+          assembly=["Glue five dunnage timbers across the deck, then the panels on them: a wide panel, the narrow "
+                    "one, the other wide one, each resting on the legs of the one below.",
+                    "The two angle bundles go side by side at the other end."]),
+    _L("capacitors", "Capacitor Bank Load", 1,
+          "Three substation capacitor bank racks on their shipping skids for a 40 ft flatcar, set across the car: the "
+          "galvanized frame of posts and rails, two tiers of six capacitor cans per rack, each can with its lid seam, "
+          "mounting tabs and porcelain bushing, the fuse clips on the top rails and the bus bar. Light gray on black "
+          "skids. Made for the 0.2 mm nozzle. Generic: no maker's name.",
+          [_p("Capacitor-rack", G3.capacitor_rack, "Black", 3, (G3.CB_SKID, "Light Gray"), "skid black, the rack light gray")],
+          "29.99", "HO Scale Substation Capacitor Bank Racks 3 pc | Electrical Flatcar Load | Printed in Color | 1:87",
+          ["capacitor bank", "substation", "electrical", "power grid", "utility", "high voltage", "power station",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Substation Capacitor Bank Racks 3 pc Electrical Flatcar Load 1:87",
+               car="a 40 ft flatcar, or a substation scene", era="Modern (1960s-present)", colors="Light Gray, Black",
+               ship=5.5, pack=1.25),
+          base_note="Each rack prints upright on its skid; the upper tier stands on its rails.",
+          assembly=["Glue the three racks across the deck, evenly spaced."]),
+    _L("coolingfan", "Cooling Tower Fan Load", 1,
+          "A mechanical-draft cooling tower's fan, shipped in three lots on a 40 ft flatcar: eight fibreglass blades "
+          "standing on their leading edges in a timber rack, roots to one end, with steel ties across their backs; the "
+          "right-angle gear reducer on its skid (ribbed housing, output shaft and hub flange, input shaft and coupling, "
+          "sight glass, fill cap and breather) with the drive shaft beside it; and the cast hub with its eight blade "
+          "clamps on a pallet. Made for the 0.2 mm nozzle. Generic: no maker's name.",
+          [_p("Blade-rack", G3.fan_blade_rack, "Cocoa Brown", 1, (G3.CF_RACK, "Light Gray"), "rack brown, the blades light gray"),
+           _p("Gearbox", G3.fan_gearbox, "Black", 1, (G3.CF_SKID, "Cobalt Blue"), "skid black, the gearbox blue"),
+           _p("Hub", G3.fan_hub, "Cocoa Brown", 1, (G3.CF_PAL, "Silver"), "pallet brown, the hub silver")],
+          "32.99", "HO Scale Cooling Tower Fan Blades Gearbox and Hub | Power Plant Flatcar Load | Printed | 1:87",
+          ["cooling tower", "fan blades", "power plant", "gearbox", "industrial", "power station", "refinery",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Cooling Tower Fan Blades Gearbox and Hub Power Plant Flatcar Load 1:87",
+               car="a 40 ft flatcar, or a power plant or refinery scene", era="Modern (1950s-present)",
+               colors="Light Gray, Blue, Silver, Brown", ship=5.5, pack=1.25),
+          base_note="The blades print standing on their leading edges; the gearbox and hub print upright.",
+          assembly=["Glue the blade rack, the gearbox skid and the hub pallet along the deck."]),
+    _L("cask", "Spent Fuel Cask Load", 1,
+          "A nuclear spent fuel shipping cask on its cradle for a heavy-duty flatcar: the body with its circumferential "
+          "cooling fins, forged end rings, port covers and nameplate, split at its joint for printing, resting on its "
+          "four trunnions in the cradle's pedestals, and the two big impact limiters over its ends with their lifting "
+          "lugs, skin seams and stencil plates. Stainless silver and light gray on a black cradle. Made for the 0.2 mm "
+          "nozzle. Generic: no maker's name.",
+          [_p("Cask-upper", G3.cask_upper, "Silver", 1, None, "prints on its joint face"),
+           _p("Cask-lower", G3.cask_lower, "Silver", 1, None, "prints on its joint face"),
+           _p("Impact-limiter", G3.impact_limiter, "Light Gray", 2, None, "prints on its outer face"),
+           _p("Cradle", G3.cask_cradle, "Black", 1, None, "four trunnion pedestals")],
+          "39.99", "HO Scale Nuclear Spent Fuel Cask with Impact Limiters | Heavy Flatcar Load | Printed | 1:87",
+          ["nuclear cask", "spent fuel", "nuclear power", "power plant", "heavy load", "energy", "special load",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Nuclear Spent Fuel Cask with Impact Limiters Heavy Flatcar Load 1:87",
+               car="a heavy-duty flatcar (50 ft), or a power plant scene", era="Modern (1970s-present)",
+               colors="Silver, Light Gray, Black", ship=6.0, pack=1.50),
+          base_note="The cask's body prints in two halves on its joint face; the limiters print on their outer faces.",
+          assembly=["Glue the cask's two halves together on their joint faces, fins and trunnions matching.",
+                    "Drop the trunnions into the cradle's cups and glue; slide an impact limiter over each end's neck."]),
+    _L("windgearbox", "Wind Turbine Gearbox Load", 1,
+          "A wind turbine's main gearbox on its yellow transport frame for a 40 ft flatcar: the main shaft flange with "
+          "its bolt circle, the first planetary stage with its flanges, inspection covers and lifting lugs, the second "
+          "stage, the parallel stage housing, the high-speed shaft with its brake disc and caliper, the torque arms "
+          "resting on the frame's pedestals by their elastomer bushings, the oil filter and its line. Split at its "
+          "joint for printing. Light gray on a yellow frame. Made for the 0.2 mm nozzle. Generic: no maker's name.",
+          [_p("Gearbox-upper", G3.wg_upper, "Light Gray", 1, None, "prints on its joint face"),
+           _p("Gearbox-lower", G3.wg_lower, "Light Gray", 1, None, "prints on its joint face"),
+           _p("Transport-frame", G3.wg_frame, "Sunflower Yellow", 1, None, "pedestals under the torque arms")],
+          "39.99", "HO Scale Wind Turbine Gearbox on Transport Frame | Wind Energy Flatcar Load | Printed | 1:87",
+          ["wind turbine", "gearbox", "wind energy", "renewable", "wind farm", "power", "heavy load",
+           "flatcar load", "ho scale load"] + _TAIL,
+          dict(ebay="HO Scale Wind Turbine Gearbox on Transport Frame Wind Energy Flatcar Load 1:87",
+               car="a 40 ft flatcar, or a wind farm scene", era="Modern (1990s-present)",
+               colors="Light Gray, Yellow", ship=6.0, pack=1.50),
+          base_note="The gearbox prints in two halves on its joint face; the torque arms lie in the joint.",
+          assembly=["Glue each casing's two halves together on their joint faces, the bolted flanges matching.", "Set the torque arms' bushings on the frame's pedestals and glue; the second stage rests "
+                    "in the frame's saddle."]),
 ])

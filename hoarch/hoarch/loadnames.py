@@ -65,12 +65,23 @@ ZIPNAMES = {
     "frac": "Frac_Iron_and_Manifold_Load",
     "piglauncher": "Pig_Launcher_and_Pipeline_Valve_Load",
     "separator": "Production_Separator_Skid_Load",
+    "gasturbine": "Gas_Turbine_Load",
+    "stturbine": "Steam_Turbine_Rotor_Load",
+    "hydro": "Hydro_Turbine_Runner_Load",
+    "breakers": "HV_Circuit_Breaker_Load",
+    "switches": "Disconnect_Switch_and_Insulator_Load",
+    "towersteel": "Transmission_Tower_Steel_Load",
+    "capacitors": "Capacitor_Bank_Load",
+    "coolingfan": "Cooling_Tower_Fan_Load",
+    "cask": "Spent_Fuel_Cask_Load",
+    "windgearbox": "Wind_Turbine_Gearbox_Load",
 }
 
 # Loads made for the 0.2 mm nozzle (0.10 mm layers): finer detail than a 0.4 nozzle can draw.
 # hoarch.packs slices them with slicer/bambu_like_0.2.ini and hoarch.bambu writes their projects
 # for the H2C with its 0.2 nozzle presets (bambu/h2c_profiles_0.2.json).
 FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack", "mudpump", "drawworks", "topdrive",
-        "frac", "piglauncher", "separator")
+        "frac", "piglauncher", "separator",
+        "gasturbine", "stturbine", "hydro", "breakers", "switches", "towersteel", "capacitors", "coolingfan", "cask", "windgearbox")
 NOZZLE = {k: 0.2 for k in FINE}
 LAYER = {k: 0.1 for k in FINE}
