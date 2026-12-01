@@ -603,7 +603,8 @@ PACKS2 = dict([
           "Generic: no maker's name or plates.",
           [_p("Skid", E.skid, "Cocoa Brown", 1, (E.SKID_T, "Black"), "timber blocking, then the steel skid"),
            _p("Engine", E.engine, "Gray", 1, None, "pegs onto the skid beams"),
-           _p("Turbocharger", E.turbo, "Iron Gray Metallic", 1, None, "pegs onto the engine's turbo platform; print with a brim"),
+           _p("Turbocharger", E.turbo, "Iron Gray Metallic", 1, None, "pegs onto the engine's turbo platform; print with a brim. "
+              "For more than two on a plate, set them in rows at least 10 mm apart"),
            _p("Main-generator", E.generator, "Black", 1, None, "spigots into the flywheel housing, rails on the skid")],
           "34.99", "HO Scale Locomotive Engine and Main Generator Load | V16 Diesel on Shipping Skid | Flatcar Load | "
           "Printed in Color | 1:87",
@@ -613,6 +614,7 @@ PACKS2 = dict([
                car="a 40 ft flatcar, or a diesel shop scene", era="Transition / Modern (1960s-present)",
                colors="Gray, Black, Iron Gray, Brown", ship=6.0, pack=1.50),
           scene=E.scene,
+          process={"reduce_crossing_wall": "1"},     # travel round the walls, not over the other turbos
           base_note="The skid stands on its seven timbers and two runners under the beams; the engine on its full-length "
                     "mounting flange; the generator on its engine flange.",
           assembly=["Skid: glue it to the car deck, or leave it loose.",

@@ -540,6 +540,12 @@ def write_project(key, path=None, verbose=True):
              + ' <resources>\n' + "\n".join(comps) + '\n </resources>\n'
              ' <build p:UUID="2c7c17d8-22b5-4d84-8835-1976022ea369">\n' + "\n".join(items) + '\n </build>\n</model>\n')
     cfg = project_config(slots, len(plates), P)
+    from .packs import PACKS                      # a load's own process settings (process={...} in its entry)
+    over = PACKS.get(key, {}).get("process", {})
+    if over:
+        cfg.update(over)
+        diff = cfg["different_settings_to_system"]
+        diff[0] = ";".join([d for d in diff[0].split(";") if d] + sorted(over))
     files["[Content_Types].xml"] = (
         '<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n'
         ' <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\n'

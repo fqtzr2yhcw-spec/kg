@@ -316,9 +316,6 @@ def _turbo_assembled():
     z0 = Z_PLAT
     parts = [box([-7.6, -2.9, z0], [-6.55, 2.9, z0 + 1.2]),                    # pedestal, wide where it can be
              box([-6.55, -4.4, z0], [-0.1, 4.4, z0 + 1.2])]
-    for x in (-7.0, -4.6, -2.2, -0.7):
-        for y in (-2.65, 2.65):
-            parts.append(bolt_z(x, y, z0 + 1.2, 0.22, 0.22))
 
     def housing(xa, xb, r):
         return union([cyl_x(xa, xb, 0.0, ZT, r, 56), along_x(keel(0.0, ZT, r, z0), xa, xb)])
@@ -327,7 +324,9 @@ def _turbo_assembled():
               housing(-9.0, -8.59, 3.6),                                      # inlet flange
               housing(-5.01, -3.79, 3.0),                                     # bearing housing
               housing(-3.8, 0.0, 4.2),                                        # turbine
-              housing(-4.0, -3.6, 4.5), housing(-0.4, 0.0, 4.5)]              # turbine flanges
+              housing(-4.1, -3.5, 4.5) ^ box([-9, -9, 0], [9, 9, ZT + 4.2]),  # turbine flanges, 0.6 thick, flush with the
+              housing(-0.6, 0.0, 4.5) ^ box([-9, -9, 0], [9, 9, ZT + 4.2])]   # housing's crown (their own crowns
+                                                                              # printed as 0.4 mm islands)
     parts.append(cyl_x(-9.4, -8.99, 0.0, ZT, 3.4, 48))                       # shipping cover on the inlet
     for a in range(0, 360, 36):
         t = math.radians(a)
@@ -340,8 +339,8 @@ def _turbo_assembled():
             parts.append(bolt_x(-8.6, y, z, -1, 0.22))
     parts.append(M.hull(union([box([-0.2, -2.6, z0 + 1.2], [-0.1, 2.6, Z_MAN]),        # turbine inlet, against the manifold
                                box([1.18, -2.6, z0 + 2.5], [1.19, 2.6, Z_MAN])])))    # end; underside at 45 degrees
-    parts.append(M.hull(union([box([0.85, -2.95, z0 + 2.15], [0.86, 2.95, Z_MAN + 0.3]),
-                               box([1.18, -2.95, z0 + 2.5], [1.19, 2.95, Z_MAN + 0.3])])))
+    parts.append(M.hull(union([box([0.85, -2.95, z0 + 2.25], [0.86, 2.95, Z_MAN]),      # flange: starts inside the inlet,
+                               box([1.18, -2.95, z0 + 2.6], [1.19, 2.95, Z_MAN])])))   # no lip standing above it
     stack = rrect(-3.4, -2.0, -0.6, 2.0, 0.8)                                 # exhaust stack adapter
     parts.append(ext_z(stack, ZT + 3.0, 26.6))
     parts.append(M.hull(union([ext_z(rrect(-3.4, -2.0, -0.6, 2.0, 0.8), 25.6, 25.61),
@@ -350,8 +349,10 @@ def _turbo_assembled():
     for sgn in (-1, 1):                                                       # oil supply and drain
         parts.append(M.cylinder(ZT - 1.6 - z0 - 1.19, 0.42, 0.42, 16).translate([-4.4, sgn * 2.2, z0 + 1.19]))
     dimples = [M.cylinder(0.4, 0.22, 0.22, 12).translate([x, y, 26.9]) for x, y in
-               ((-3.3, -1.8), (-3.3, 1.8), (-0.7, -1.8), (-0.7, 1.8), (-2.0, -2.0), (-2.0, 2.0))]
-    return union(parts) - union(dimples)          # the cover's bolts sunk into it (raised 0.4 mm heads strung)
+               ((-3.0, -1.5), (-3.0, 1.5), (-1.0, -1.5), (-1.0, 1.5), (-2.0, -1.6), (-2.0, 1.6))]   # 0.5 mm from the edges
+    dimples += [M.cylinder(0.3, 0.22, 0.22, 12).translate([x, y, z0 + 1.0]) for x in (-7.0, -4.6, -2.2, -0.7)
+                for y in (-2.65, 2.65) if x > -6.5 or abs(y) < 2.9]           # the pedestal's bolts, sunk too
+    return union(parts) - union(dimples)          # raised 0.4 mm heads printed as islands that strung
 
 
 @solid
