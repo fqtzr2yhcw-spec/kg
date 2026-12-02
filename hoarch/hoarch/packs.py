@@ -388,8 +388,9 @@ def build(key, runs=None):
     for pc in pk["pieces"]:
         m = pc["fn"]()
         ch = None if not pc["change"] else (pc["change"][0], pc["change"][1].replace(" ", "_"))
-        for k in range(pc["qty"] * runs):
-            kit.add(f"{pc['name']}-{k + 1}", pc["colour"].replace(" ", "_"), m, key=pc["name"], change=ch)
+        for k in range(pc.get("batch") or pc["qty"] * runs):    # batch: its own count on its plate
+            kit.add(f"{pc['name']}-{k + 1}", pc["colour"].replace(" ", "_"), m, key=pc["name"], change=ch,
+                    space=pc.get("space", 0.0))
     return kit
 
 

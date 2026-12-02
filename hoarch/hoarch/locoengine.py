@@ -324,9 +324,9 @@ def _turbo_assembled():
               housing(-9.0, -8.59, 3.6),                                      # inlet flange
               housing(-5.01, -3.79, 3.0),                                     # bearing housing
               housing(-3.8, 0.0, 4.2),                                        # turbine
-              housing(-4.1, -3.5, 4.5) ^ box([-9, -4.3, 0], [9, 4.3, ZT + 4.2]),  # turbine flanges, 0.6 thick, stopping
-              housing(-0.6, 0.0, 4.5) ^ box([-9, -4.3, 0], [9, 4.3, ZT + 4.2])]   # short of the crown both ways (their
-                                                                              # crowns printed as 0.4 mm islands)
+              housing(-4.1, -3.5, 4.5) ^ box([-9, -9, 0], [9, 9, ZT + 4.2]),  # turbine flanges, 0.6 thick, flush with the
+              housing(-0.6, 0.0, 4.5) ^ box([-9, -9, 0], [9, 9, ZT + 4.2])]   # housing's crown (their own crowns
+                                                                              # printed as 0.4 mm islands)
     parts.append(cyl_x(-9.4, -8.99, 0.0, ZT, 3.4, 48))                       # shipping cover on the inlet
     for a in range(0, 360, 36):
         t = math.radians(a)
@@ -346,9 +346,8 @@ def _turbo_assembled():
     parts.append(M.hull(union([ext_z(rrect(-3.4, -2.0, -0.6, 2.0, 0.8), 25.6, 25.61),
                                ext_z(rrect(-3.8, -2.4, -0.2, 2.4, 1.0), 26.0, 26.6)])))
     parts.append(ext_z(rrect(-3.7, -2.3, -0.3, 2.3, 0.9), 26.59, 27.1))       # shipping cover
-    for sgn in (-1, 1):                                                       # oil supply and drain: their 45 degree
-        pipe = ext_z(tear((-4.4, 2.2), 0.42, 16), z0 + 1.19, ZT - 1.6)        # point faces the split, so they print in
-        parts.append(pipe if sgn > 0 else pipe.mirror([0, 1, 0]))             # the halves lying on it
+    for sgn in (-1, 1):                                                       # oil supply and drain
+        parts.append(M.cylinder(ZT - 1.6 - z0 - 1.19, 0.42, 0.42, 16).translate([-4.4, sgn * 2.2, z0 + 1.19]))
     dimples = [M.cylinder(0.4, 0.22, 0.22, 12).translate([x, y, 26.9]) for x, y in
                ((-3.0, -1.5), (-3.0, 1.5), (-1.0, -1.5), (-1.0, 1.5), (-2.0, -1.6), (-2.0, 1.6))]   # 0.5 mm from the edges
     dimples += [M.cylinder(0.3, 0.22, 0.22, 12).translate([x, y, z0 + 1.0]) for x in (-7.0, -4.6, -2.2, -0.7)
@@ -362,29 +361,6 @@ def turbo():
     socks = [M.cylinder(SOCK_D, SOCK_R, SOCK_R, 20).translate([x, 0.0, Z_PLAT - 0.01]) for x in (-6.0, -1.6)]
     m = m - union(socks)
     return m.translate([0, 0, -Z_PLAT])
-
-
-def _turbo_half(sgn):
-    """One half of the turbocharger, split down its middle (y = 0) and turned onto the split face, so it
-    prints 4.6 mm high and flat on the plate: no tall narrow pedestal to knock over, no small islands at
-    the top. The two halves glue face to face; the sockets in the pedestal close up as they do."""
-    m = turbo()
-    half = m ^ (box([-50, 0.0, -1], [50, 50, 50]) if sgn > 0 else box([-50, -50, -1], [50, 0.0, 50]))
-    half = half.rotate([90.0 * sgn, 0, 0])
-    b = half.bounding_box()
-    return half.translate([-(b[0] + b[3]) / 2, -(b[1] + b[4]) / 2, -b[2]])
-
-
-@solid
-def turbo_half_a():
-    """The turbocharger's half on the left of the engine, lying on its split face."""
-    return _turbo_half(1)
-
-
-@solid
-def turbo_half_b():
-    """The turbocharger's half on the right of the engine, lying on its split face."""
-    return _turbo_half(-1)
 
 
 # ================================================================== main generator

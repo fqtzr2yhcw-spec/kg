@@ -86,8 +86,9 @@ def ground(m):
 
 
 class Part:
-    def __init__(self, name, color, solid, P, key, group, render=None, change=None):
+    def __init__(self, name, color, solid, P, key, group, render=None, change=None, space=0.0):
         self.name, self.color, self.solid, self.P, self.key, self.group = name, color, solid, P, key, group
+        self.space = space            # clear space kept round it on its plate (mm, besides GAP)
         self.render = render          # [(colour, solid)] colour zones of a one-piece part, for renders
         self.change = change          # (height in print pose, colour): one filament change, or None
 
@@ -104,7 +105,7 @@ class Kit:
         self.name, self.colors, self.render_mat = name, colors, render_mat
         self.parts = []
 
-    def add(self, name, color, solid, P=None, key=None, group="", render=None, change=None):
+    def add(self, name, color, solid, P=None, key=None, group="", render=None, change=None, space=0.0):
         """``change`` = (h, colour2): the part prints in ``color`` up to h mm (in its print pose)
         and in colour2 above, one filament change. Such parts get plates of their own."""
         if solid is None or solid.is_empty():
@@ -118,7 +119,7 @@ class Kit:
         if len(comps) > 1 and any(c.volume() < 1e-3 for c in comps):
             # boolean leftovers with no volume would set the print's bed height
             solid = M.batch_boolean([c for c in comps if c.volume() >= 1e-3], OpType.Add)
-        p = Part(name, color, solid, I34 if P is None else P, key or name, group, render, change)
+        p = Part(name, color, solid, I34 if P is None else P, key or name, group, render, change, space)
         self.parts.append(p)
         return p
 
@@ -347,12 +348,13 @@ def pack(items):
     prepared = []
     for (name, p, m) in items:
         b = m.bounding_box()
-        w, h = b[3] - b[0], b[4] - b[1]
+        sp = 2 * getattr(p, "space", 0.0)
+        w, h = b[3] - b[0] + sp, b[4] - b[1] + sp
         if w < h and h <= BED:
             m = m.rotate([0, 0, 90])
             b = m.bounding_box()
             m = m.translate([-(b[0] + b[3]) / 2, -(b[1] + b[4]) / 2, 0])
-            w, h = h, w
+            w, h = b[3] - b[0] + sp, b[4] - b[1] + sp
         prepared.append((name, p, m, w, h))
     prepared.sort(key=lambda t: (-t[4], -t[3]))
     plates = []
