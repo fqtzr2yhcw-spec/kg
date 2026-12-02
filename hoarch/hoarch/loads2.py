@@ -603,8 +603,8 @@ PACKS2 = dict([
           "Generic: no maker's name or plates.",
           [_p("Skid", E.skid, "Cocoa Brown", 1, (E.SKID_T, "Black"), "timber blocking, then the steel skid"),
            _p("Engine", E.engine, "Gray", 1, None, "pegs onto the skid beams"),
-           _p("Turbocharger", E.turbo, "Iron Gray Metallic", 1, None, "pegs onto the engine's turbo platform; print with a brim. "
-              "For more than two on a plate, set them in rows at least 10 mm apart"),
+           _p("Turbo-half-A", E.turbo_half_a, "Iron Gray Metallic", 1, None, "prints flat on its split face"),
+           _p("Turbo-half-B", E.turbo_half_b, "Iron Gray Metallic", 1, None, "prints flat on its split face; glues to half A"),
            _p("Main-generator", E.generator, "Black", 1, None, "spigots into the flywheel housing, rails on the skid")],
           "34.99", "HO Scale Locomotive Engine and Main Generator Load | V16 Diesel on Shipping Skid | Flatcar Load | "
           "Printed in Color | 1:87",
@@ -621,7 +621,9 @@ PACKS2 = dict([
                     "Engine: its four sockets go over the pegs on the skid beams; glue the mounting flange to the beams.",
                     "Main generator: its spigot socket goes over the spigot on the engine's flywheel housing, its rails on the "
                     "beams. Glue the flange face and the rails.",
-                    "Turbocharger: its two sockets go over the pegs on the turbo platform between the aftercoolers, the "
-                    "turbine inlet against the end of the exhaust manifold. Glue the pedestal.",
+                    "Turbocharger: glue its two halves together on their split faces, lining up the edges; the two "
+                    "sockets in its pedestal close up as they meet. Then its sockets go over the pegs on the turbo "
+                    "platform between the aftercoolers, the turbine inlet against the end of the exhaust manifold. Glue the "
+                    "pedestal.",
                     "Thin super glue on the big faces only; the pegs locate everything."]),
 ])
