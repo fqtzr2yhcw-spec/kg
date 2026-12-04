@@ -13,7 +13,7 @@ import time
 
 from _common import OUT
 from hoarch.packs import PACKS
-from loads_listings import ETSY, FEE, FIL, ORDER, POWER, WASTE, _minutes, hm
+from loads_listings import ETSY, FEE, FIL, ORDER, POWER, WASTE, _minutes, hm, per_sale, sale_lines
 
 SHIP, PACK = 5.00, 1.00              # USPS Ground Advantage for a small box; a padded mailer or small box and fill
 
@@ -54,8 +54,9 @@ def data(key):
         for c in (pc["colour"], (pc["change"] or (0, None))[1]):
             if c and c not in colours:
                 colours.append(c)
+    sale = per_sale(pk, man)
     return dict(pk=pk, grams=grams, mins=mins, fil=fil, mat=mat, price=price, net_e=net_e, net_y=net_y, sizes=sizes,
-                nplates=len(man["plates"]), colours=colours, runs=runs)
+                sale=sale, npieces=sum(q for _, q, _, _ in sale), nplates=len(man["plates"]), colours=colours, runs=runs)
 
 
 def check(key, d):
@@ -74,11 +75,13 @@ def sheet():
          f"_All {len(D)} scenery packs. Updated {time.strftime('%d %B %Y').lstrip('0')}. Prices are the ones in each pack's "
          "LISTING.txt; costs use the flatcar loads' sheet's assumptions for a small parcel._", "",
          "## The short version", "",
-         "| Pack | Price | Your net, eBay | Your net, Etsy | Print time per pack | Filament per pack | Packs per run |",
+         "Every count in this sheet is **per sale**: what goes in the box for one buyer. Each pack's section below lists "
+         "every piece in it.", "",
+         "| Pack | Price | Your net, eBay | Your net, Etsy | Pieces per sale | Print time per sale | Filament per sale |",
          "|---|---|---|---|---|---|---|"]
     for k, d in D.items():
-        L.append(f"| {d['pk']['title']} | ${d['price']:.2f} | ${d['net_e']:.2f} | ${d['net_y']:.2f} | {hm(d['mins'])} | "
-                 f"{d['grams'] * WASTE:.0f} g | {d['runs']} |")
+        L.append(f"| {d['pk']['title']} | ${d['price']:.2f} | ${d['net_e']:.2f} | ${d['net_y']:.2f} | {d['npieces']} | "
+                 f"{hm(d['mins'])} | {d['grams'] * WASTE:.0f} g |")
     L += ["",
           "- **Every piece prints in its colours, ready to place:** one colour, or one filament change at a height the "
           "whole plate shares. Say \"printed in color, no painting\" in every listing.",
@@ -86,15 +89,15 @@ def sheet():
           "village and Halloween buyers shop.",
           "- **Bundle them:** the pallets, drums, clutter and track crew stock go together on any industrial layout; "
           "offer a discount on two or more and set combined shipping.",
-          "- **The packs-per-run column:** one run of the plates makes that many packs.", "",
+          "- **Pieces per sale** is what one buyer gets. One run of a pack's plates makes several sales' worth (the last "
+          "column of the costs table below), so keep the extras in stock.", "",
           "## What each pack costs you", "",
-          "| Pack | Filament (with ~12% waste) | Print time per pack | Plates | Materials | Pieces (L x W x H) |",
+          "| Pack | Filament per sale (with ~12% waste) | Print time per sale | Materials per sale | In each sale (L x W x H) | One print run makes |",
           "|---|---|---|---|---|---|"]
     for k, d in D.items():
-        pcs = "; ".join(f"{n.replace('-', ' ')}{f' x{q}' if q > 1 else ''} {s[0]:.0f} x {s[1]:.0f} x {s[2]:.0f} mm"
-                        for n, q, s in d["sizes"])
-        L.append(f"| {d['pk']['title']} | {d['grams'] * WASTE:.0f} g, ${d['fil']:.2f} | {hm(d['mins'])} | {d['nplates']} | "
-                 f"${d['mat']:.2f} | {pcs} |")
+        pcs = "; ".join(f"{q} x {n} {s[0]:.0f} x {s[1]:.0f} x {s[2]:.0f} mm" for n, q, s, _ in d["sale"])
+        L.append(f"| {d['pk']['title']} | {d['grams'] * WASTE:.0f} g, ${d['fil']:.2f} | {hm(d['mins'])} | "
+                 f"${d['mat']:.2f} | {pcs} | {d['runs']} sale{'s' if d['runs'] > 1 else ''} |")
     L += ["",
           f"Filament at ${FIL:.0f}/kg, power about ${POWER:.2f} a print hour, packing ${PACK:.2f} a pack. eBay: 13.6% of "
           "item + shipping, plus $0.40 an order. Etsy: 6.5% transaction and 3% + $0.25 payment processing on item + "
@@ -125,13 +128,15 @@ def sheet():
     for k, d in D.items():
         pk = d["pk"]
         tags = pk["listing"]["tags"]
-        pieces = "\n".join(f"  - {pc['qty']} x {pc['name'].replace('-', ' ')}" for pc in pk["pieces"])
-        sizes = "\n".join(f"- {n.replace('-', ' ')}{f' (x{q})' if q > 1 else ''}: {s[0] / 25.4:.1f} x {s[1] / 25.4:.1f} x "
-                          f"{s[2] / 25.4:.1f} in ({s[0]:.0f} x {s[1]:.0f} x {s[2]:.0f} mm)" for n, q, s in d["sizes"])
-        npieces = sum(pc["qty"] for pc in pk["pieces"])
+        pieces = "\n".join(f"  - {q} x {n}" for n, q, _, _ in d["sale"])
+        sizes = "\n".join(f"- {n}{f' (each of {q})' if q > 1 else ''}: {s[0] / 25.4:.1f} x {s[1] / 25.4:.1f} x "
+                          f"{s[2] / 25.4:.1f} in ({s[0]:.0f} x {s[1]:.0f} x {s[2]:.0f} mm)" for n, q, s, _ in d["sale"])
+        npieces = d["npieces"]
         colours = ", ".join(c.replace("_", " ") for c in d["colours"])
         L += ["---", "", f"## {pk['title']}", "",
-              f"**Price:** ${d['price']:.2f}. **Pieces:** {npieces}.", "",
+              f"**Price:** ${d['price']:.2f}.", "",
+              f"**In each sale ({npieces} piece{'s' if npieces > 1 else ''}):**", "",
+              sale_lines(d["sale"]), "",
               "### eBay", "",
               f"- **Title** ({len(EBAY[k])}/80): `{EBAY[k]}`",
               f"- **Item specifics for this pack:** Color: {colours}. Number of Pieces: {npieces}. Item size: see SIZE below.",

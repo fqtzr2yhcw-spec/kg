@@ -4,42 +4,44 @@ _All 12 scenery packs. Updated 4 December 2026. Prices are the ones in each pack
 
 ## The short version
 
-| Pack | Price | Your net, eBay | Your net, Etsy | Print time per pack | Filament per pack | Packs per run |
+Every count in this sheet is **per sale**: what goes in the box for one buyer. Each pack's section below lists every piece in it.
+
+| Pack | Price | Your net, eBay | Your net, Etsy | Pieces per sale | Print time per sale | Filament per sale |
 |---|---|---|---|---|---|---|
-| Loaded Pallets | $12.99 | $8.79 | $9.48 | 49 m | 17 g | 3 |
-| Oil Drums and Barrels | $11.99 | $8.03 | $8.68 | 45 m | 11 g | 4 |
-| Retaining Walls | $16.99 | $12.21 | $13.07 | 35 m | 19 g | 2 |
-| Industrial Clutter | $13.99 | $9.77 | $10.50 | 30 m | 11 g | 3 |
-| HO Military Defences | $17.99 | $12.86 | $13.75 | 1 h 20 m | 29 g | 1 |
-| Track Crew Stock | $12.99 | $8.76 | $9.45 | 33 m | 18 g | 3 |
-| EV Chargers and Rooftop Solar | $14.99 | $10.59 | $11.36 | 28 m | 14 g | 2 |
-| Old Cemetery | $19.99 | $14.99 | $15.96 | 40 m | 10 g | 1 |
-| Christmas Tree Lot | $16.99 | $12.41 | $13.26 | 35 m | 9 g | 2 |
-| Trackside Signs | $10.99 | $7.36 | $7.97 | 7 m | 3 g | 3 |
-| Victorian Street Lamps | $12.99 | $9.11 | $9.80 | 11 m | 1 g | 4 |
-| Wrought Iron Fence | $14.99 | $10.79 | $11.56 | 22 m | 4 g | 1 |
+| Loaded Pallets | $12.99 | $8.79 | $9.48 | 11 | 49 m | 17 g |
+| Oil Drums and Barrels | $11.99 | $8.03 | $8.68 | 30 | 45 m | 11 g |
+| Retaining Walls | $16.99 | $12.21 | $13.07 | 7 | 35 m | 19 g |
+| Industrial Clutter | $13.99 | $9.77 | $10.50 | 13 | 30 m | 11 g |
+| HO Military Defences | $17.99 | $12.86 | $13.75 | 13 | 1 h 20 m | 29 g |
+| Track Crew Stock | $12.99 | $8.76 | $9.45 | 6 | 33 m | 18 g |
+| EV Chargers and Rooftop Solar | $14.99 | $10.59 | $11.36 | 11 | 28 m | 14 g |
+| Old Cemetery | $19.99 | $14.99 | $15.96 | 24 | 40 m | 10 g |
+| Christmas Tree Lot | $16.99 | $12.41 | $13.26 | 14 | 35 m | 9 g |
+| Trackside Signs | $10.99 | $7.36 | $7.97 | 20 | 7 m | 3 g |
+| Victorian Street Lamps | $12.99 | $9.11 | $9.80 | 6 | 11 m | 1 g |
+| Wrought Iron Fence | $14.99 | $10.79 | $11.56 | 5 | 22 m | 4 g |
 
 - **Every piece prints in its colours, ready to place:** one colour, or one filament change at a height the whole plate shares. Say "printed in color, no painting" in every listing.
 - **Seasonal packs:** list the Christmas tree lot by late September and the cemetery by late August, when village and Halloween buyers shop.
 - **Bundle them:** the pallets, drums, clutter and track crew stock go together on any industrial layout; offer a discount on two or more and set combined shipping.
-- **The packs-per-run column:** one run of the plates makes that many packs.
+- **Pieces per sale** is what one buyer gets. One run of a pack's plates makes several sales' worth (the last column of the costs table below), so keep the extras in stock.
 
 ## What each pack costs you
 
-| Pack | Filament (with ~12% waste) | Print time per pack | Plates | Materials | Pieces (L x W x H) |
+| Pack | Filament per sale (with ~12% waste) | Print time per sale | Materials per sale | In each sale (L x W x H) | One print run makes |
 |---|---|---|---|---|---|
-| Loaded Pallets | 17 g, $0.34 | 49 m | 5 | $1.35 | Pallet cartons x9 14 x 12 x 11 mm; Pallet sacks x9 14 x 12 x 7 mm; Pallet drums x6 14 x 12 x 12 mm; Pallet blocks x6 14 x 12 x 10 mm; Pallet stack x3 15 x 12 x 10 mm |
-| Oil Drums and Barrels | 11 g, $0.23 | 45 m | 5 | $1.24 | Drum blue x24 10 x 6 x 6 mm; Drum red x24 10 x 6 x 6 mm; Drum black x24 10 x 6 x 6 mm; Drum green x24 10 x 6 x 6 mm; Barrel x24 10 x 7 x 7 mm |
-| Retaining Walls | 19 g, $0.37 | 35 m | 4 | $1.39 | Wall ties x4 52 x 21 x 4 mm; Wall crib x4 50 x 24 x 3 mm; Wall concrete x4 52 x 20 x 2 mm; Culvert headwall x2 44 x 23 x 15 mm |
-| Industrial Clutter | 11 g, $0.23 | 30 m | 5 | $1.24 | Crate large x3 14 x 11 x 11 mm; Crate long x3 18 x 11 x 9 mm; Crate medium x3 11 x 7 x 7 mm; Crate small x3 7 x 7 x 7 mm; Barrel x12 10 x 7 x 7 mm; Tyre stack x6 12 x 8 x 8 mm; Pipe stack x3 35 x 18 x 10 mm; Cable reel x3 18 x 18 x 13 mm; Cable reel flange x3 18 x 18 x 1 mm |
-| HO Military Defences | 29 g, $0.58 | 1 h 20 m | 4 | $1.61 | Sandbag wall x2 41 x 8 x 8 mm; Sandbag corner 28 x 28 x 8 mm; Sandbag pit 40 x 36 x 8 mm; Dragons teeth 67 x 22 x 12 mm; Ammo boxes 27 x 9 x 7 mm; Jerrycans 18 x 6 x 4 mm; Revetment planks x2 40 x 24 x 2 mm; Revetment wattle x2 40 x 24 x 2 mm; Duckboard x2 40 x 8 x 1 mm |
-| Track Crew Stock | 18 g, $0.37 | 33 m | 3 | $1.38 | Tie pile x3 30 x 30 x 12 mm; Tie heap x6 34 x 33 x 4 mm; Rail rack x3 40 x 15 x 8 mm; Kegs x6 14 x 9 x 6 mm |
-| EV Chargers and Rooftop Solar | 14 g, $0.27 | 28 m | 4 | $1.28 | EV island x4 20 x 16 x 6 mm; Solar 2x2 x2 39 x 25 x 1 mm; Solar 3x2 x2 39 x 37 x 1 mm; Solar 4x2 x2 48 x 39 x 1 mm; AC condenser x8 11 x 11 x 8 mm; Rooftop unit x4 26 x 12 x 10 mm |
-| Old Cemetery | 10 g, $0.19 | 40 m | 3 | $1.20 | Headstone round x3 9 x 9 x 6 mm; Headstone gothic x3 10 x 9 x 6 mm; Headstone shouldered x3 10 x 8 x 6 mm; Headstone cross x3 11 x 9 x 6 mm; Headstone leaning x3 8 x 7 x 6 mm; Obelisk x2 16 x 8 x 8 mm; Mausoleum 24 x 23 x 23 mm; Railing x2 43 x 15 x 3 mm; Railing end x2 46 x 15 x 3 mm; Dead tree x2 24 x 10 x 10 mm |
-| Christmas Tree Lot | 9 g, $0.18 | 35 m | 4 | $1.19 | Tree 6ft x8 24 x 10 x 10 mm; Tree 7ft x6 28 x 12 x 12 mm; Tree 5ft x4 20 x 8 x 8 mm; Shack x2 16 x 16 x 13 mm; Lot fence x6 37 x 9 x 1 mm; Sign TREES x2 22 x 20 x 2 mm |
-| Trackside Signs | 3 g, $0.05 | 7 m | 1 | $1.06 | Whistle post x12 19 x 5 x 2 mm; Milepost 12 x3 14 x 3 x 2 mm; Milepost 37 x3 14 x 3 x 2 mm; Milepost 58 x3 14 x 3 x 2 mm; Milepost 104 x3 17 x 3 x 2 mm; Speed 10 x3 20 x 6 x 2 mm; Speed 25 x3 20 x 6 x 2 mm; Speed 40 x3 20 x 6 x 2 mm; Speed 60 x3 20 x 6 x 2 mm; Yard limit x6 25 x 19 x 2 mm; Flanger sign x12 18 x 6 x 2 mm; Station FAIRVIEW x3 24 x 22 x 2 mm; Station CEDAR GAP x3 29 x 22 x 2 mm |
-| Victorian Street Lamps | 1 g, $0.03 | 11 m | 1 | $1.03 | Lamp acorn x8 42 x 8 x 8 mm; Lamp boulevard x8 39 x 12 x 8 mm; Lamp platform x8 40 x 8 x 8 mm |
-| Wrought Iron Fence | 4 g, $0.08 | 22 m | 1 | $1.08 | Fence run x3 51 x 16 x 2 mm; Fence run end 53 x 16 x 2 mm; Gate 28 x 18 x 3 mm |
+| Loaded Pallets | 17 g, $0.34 | 49 m | $1.35 | 3 x Pallet cartons 14 x 12 x 11 mm; 3 x Pallet sacks 14 x 12 x 7 mm; 2 x Pallet drums 14 x 12 x 12 mm; 2 x Pallet blocks 14 x 12 x 10 mm; 1 x Pallet stack 15 x 12 x 10 mm | 3 sales |
+| Oil Drums and Barrels | 11 g, $0.23 | 45 m | $1.24 | 6 x Drum blue 10 x 6 x 6 mm; 6 x Drum red 10 x 6 x 6 mm; 6 x Drum black 10 x 6 x 6 mm; 6 x Drum green 10 x 6 x 6 mm; 6 x Barrel 10 x 7 x 7 mm | 4 sales |
+| Retaining Walls | 19 g, $0.37 | 35 m | $1.39 | 2 x Wall ties 52 x 21 x 4 mm; 2 x Wall crib 50 x 24 x 3 mm; 2 x Wall concrete 52 x 20 x 2 mm; 1 x Culvert headwall 44 x 23 x 15 mm | 2 sales |
+| Industrial Clutter | 11 g, $0.23 | 30 m | $1.24 | 1 x Crate large 14 x 11 x 11 mm; 1 x Crate long 18 x 11 x 9 mm; 1 x Crate medium 11 x 7 x 7 mm; 1 x Crate small 7 x 7 x 7 mm; 4 x Barrel 10 x 7 x 7 mm; 2 x Tyre stack 12 x 8 x 8 mm; 1 x Pipe stack 35 x 18 x 10 mm; 1 x Cable reel 18 x 18 x 13 mm; 1 x Cable reel flange 18 x 18 x 1 mm | 3 sales |
+| HO Military Defences | 29 g, $0.58 | 1 h 20 m | $1.61 | 2 x Sandbag wall 41 x 8 x 8 mm; 1 x Sandbag corner 28 x 28 x 8 mm; 1 x Sandbag pit 40 x 36 x 8 mm; 1 x Dragons teeth 67 x 22 x 12 mm; 1 x Ammo boxes 27 x 9 x 7 mm; 1 x Jerrycans 18 x 6 x 4 mm; 2 x Revetment planks 40 x 24 x 2 mm; 2 x Revetment wattle 40 x 24 x 2 mm; 2 x Duckboard 40 x 8 x 1 mm | 1 sale |
+| Track Crew Stock | 18 g, $0.37 | 33 m | $1.38 | 1 x Tie pile 30 x 30 x 12 mm; 2 x Tie heap 34 x 33 x 4 mm; 1 x Rail rack 40 x 15 x 8 mm; 2 x Kegs 14 x 9 x 6 mm | 3 sales |
+| EV Chargers and Rooftop Solar | 14 g, $0.27 | 28 m | $1.28 | 2 x EV island 20 x 16 x 6 mm; 1 x Solar 2x2 39 x 25 x 1 mm; 1 x Solar 3x2 39 x 37 x 1 mm; 1 x Solar 4x2 48 x 39 x 1 mm; 4 x AC condenser 11 x 11 x 8 mm; 2 x Rooftop unit 26 x 12 x 10 mm | 2 sales |
+| Old Cemetery | 10 g, $0.19 | 40 m | $1.20 | 3 x Headstone round 9 x 9 x 6 mm; 3 x Headstone gothic 10 x 9 x 6 mm; 3 x Headstone shouldered 10 x 8 x 6 mm; 3 x Headstone cross 11 x 9 x 6 mm; 3 x Headstone leaning 8 x 7 x 6 mm; 2 x Obelisk 16 x 8 x 8 mm; 1 x Mausoleum 24 x 23 x 23 mm; 2 x Railing 43 x 15 x 3 mm; 2 x Railing end 46 x 15 x 3 mm; 2 x Dead tree 24 x 10 x 10 mm | 1 sale |
+| Christmas Tree Lot | 9 g, $0.18 | 35 m | $1.19 | 4 x Tree 6ft 24 x 10 x 10 mm; 3 x Tree 7ft 28 x 12 x 12 mm; 2 x Tree 5ft 20 x 8 x 8 mm; 1 x Shack 16 x 16 x 13 mm; 3 x Lot fence 37 x 9 x 1 mm; 1 x Sign TREES 22 x 20 x 2 mm | 2 sales |
+| Trackside Signs | 3 g, $0.05 | 7 m | $1.06 | 4 x Whistle post 19 x 5 x 2 mm; 1 x Milepost 12 14 x 3 x 2 mm; 1 x Milepost 37 14 x 3 x 2 mm; 1 x Milepost 58 14 x 3 x 2 mm; 1 x Milepost 104 17 x 3 x 2 mm; 1 x Speed 10 20 x 6 x 2 mm; 1 x Speed 25 20 x 6 x 2 mm; 1 x Speed 40 20 x 6 x 2 mm; 1 x Speed 60 20 x 6 x 2 mm; 2 x Yard limit 25 x 19 x 2 mm; 4 x Flanger sign 18 x 6 x 2 mm; 1 x Station FAIRVIEW 24 x 22 x 2 mm; 1 x Station CEDAR GAP 29 x 22 x 2 mm | 3 sales |
+| Victorian Street Lamps | 1 g, $0.03 | 11 m | $1.03 | 2 x Lamp acorn 42 x 8 x 8 mm; 2 x Lamp boulevard 39 x 12 x 8 mm; 2 x Lamp platform 40 x 8 x 8 mm | 4 sales |
+| Wrought Iron Fence | 4 g, $0.08 | 22 m | $1.08 | 3 x Fence run 51 x 16 x 2 mm; 1 x Fence run end 53 x 16 x 2 mm; 1 x Gate 28 x 18 x 3 mm | 1 sale |
 
 Filament at $20/kg, power about $0.02 a print hour, packing $1.00 a pack. eBay: 13.6% of item + shipping, plus $0.40 an order. Etsy: 6.5% transaction and 3% + $0.25 payment processing on item + shipping, plus the $0.20 listing fee. Shipping charged at cost (about $5.00 USPS Ground Advantage).
 
@@ -72,7 +74,15 @@ Type "model train scenery" into the Category box and take the model train catego
 
 ## Loaded Pallets
 
-**Price:** $12.99. **Pieces:** 11.
+**Price:** $12.99.
+
+**In each sale (11 pieces):**
+
+- 3 x Pallet cartons (14 x 12 x 11 mm)
+- 3 x Pallet sacks (14 x 12 x 7 mm)
+- 2 x Pallet drums (14 x 12 x 12 mm)
+- 2 x Pallet blocks (14 x 12 x 10 mm)
+- 1 x Pallet stack (15 x 12 x 10 mm)
 
 ### eBay
 
@@ -102,11 +112,11 @@ What's in the pack:
 Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
 
 SIZE
-- Pallet cartons (x9): 0.6 x 0.5 x 0.4 in (14 x 12 x 11 mm)
-- Pallet sacks (x9): 0.6 x 0.5 x 0.3 in (14 x 12 x 7 mm)
-- Pallet drums (x6): 0.6 x 0.5 x 0.5 in (14 x 12 x 12 mm)
-- Pallet blocks (x6): 0.6 x 0.5 x 0.4 in (14 x 12 x 10 mm)
-- Pallet stack (x3): 0.6 x 0.5 x 0.4 in (15 x 12 x 10 mm)
+- Pallet cartons (each of 3): 0.6 x 0.5 x 0.4 in (14 x 12 x 11 mm)
+- Pallet sacks (each of 3): 0.6 x 0.5 x 0.3 in (14 x 12 x 7 mm)
+- Pallet drums (each of 2): 0.6 x 0.5 x 0.5 in (14 x 12 x 12 mm)
+- Pallet blocks (each of 2): 0.6 x 0.5 x 0.4 in (14 x 12 x 10 mm)
+- Pallet stack: 0.6 x 0.5 x 0.4 in (15 x 12 x 10 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -116,7 +126,15 @@ Not a toy: small parts, for ages 14+.
 
 ## Oil Drums and Barrels
 
-**Price:** $11.99. **Pieces:** 30.
+**Price:** $11.99.
+
+**In each sale (30 pieces):**
+
+- 6 x Drum blue (10 x 6 x 6 mm)
+- 6 x Drum red (10 x 6 x 6 mm)
+- 6 x Drum black (10 x 6 x 6 mm)
+- 6 x Drum green (10 x 6 x 6 mm)
+- 6 x Barrel (10 x 7 x 7 mm)
 
 ### eBay
 
@@ -146,11 +164,11 @@ What's in the pack:
 Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
 
 SIZE
-- Drum blue (x24): 0.4 x 0.2 x 0.2 in (10 x 6 x 6 mm)
-- Drum red (x24): 0.4 x 0.2 x 0.2 in (10 x 6 x 6 mm)
-- Drum black (x24): 0.4 x 0.2 x 0.2 in (10 x 6 x 6 mm)
-- Drum green (x24): 0.4 x 0.2 x 0.2 in (10 x 6 x 6 mm)
-- Barrel (x24): 0.4 x 0.3 x 0.3 in (10 x 7 x 7 mm)
+- Drum blue (each of 6): 0.4 x 0.2 x 0.2 in (10 x 6 x 6 mm)
+- Drum red (each of 6): 0.4 x 0.2 x 0.2 in (10 x 6 x 6 mm)
+- Drum black (each of 6): 0.4 x 0.2 x 0.2 in (10 x 6 x 6 mm)
+- Drum green (each of 6): 0.4 x 0.2 x 0.2 in (10 x 6 x 6 mm)
+- Barrel (each of 6): 0.4 x 0.3 x 0.3 in (10 x 7 x 7 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -160,7 +178,14 @@ Not a toy: small parts, for ages 14+.
 
 ## Retaining Walls
 
-**Price:** $16.99. **Pieces:** 7.
+**Price:** $16.99.
+
+**In each sale (7 pieces):**
+
+- 2 x Wall ties (52 x 21 x 4 mm)
+- 2 x Wall crib (50 x 24 x 3 mm)
+- 2 x Wall concrete (52 x 20 x 2 mm)
+- 1 x Culvert headwall (44 x 23 x 15 mm)
 
 ### eBay
 
@@ -189,10 +214,10 @@ What's in the pack:
 Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
 
 SIZE
-- Wall ties (x4): 2.0 x 0.8 x 0.1 in (52 x 21 x 4 mm)
-- Wall crib (x4): 2.0 x 0.9 x 0.1 in (50 x 24 x 3 mm)
-- Wall concrete (x4): 2.0 x 0.8 x 0.1 in (52 x 20 x 2 mm)
-- Culvert headwall (x2): 1.7 x 0.9 x 0.6 in (44 x 23 x 15 mm)
+- Wall ties (each of 2): 2.0 x 0.8 x 0.1 in (52 x 21 x 4 mm)
+- Wall crib (each of 2): 2.0 x 0.9 x 0.1 in (50 x 24 x 3 mm)
+- Wall concrete (each of 2): 2.0 x 0.8 x 0.1 in (52 x 20 x 2 mm)
+- Culvert headwall: 1.7 x 0.9 x 0.6 in (44 x 23 x 15 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -202,7 +227,19 @@ Not a toy: small parts, for ages 14+.
 
 ## Industrial Clutter
 
-**Price:** $13.99. **Pieces:** 13.
+**Price:** $13.99.
+
+**In each sale (13 pieces):**
+
+- 1 x Crate large (14 x 11 x 11 mm)
+- 1 x Crate long (18 x 11 x 9 mm)
+- 1 x Crate medium (11 x 7 x 7 mm)
+- 1 x Crate small (7 x 7 x 7 mm)
+- 4 x Barrel (10 x 7 x 7 mm)
+- 2 x Tyre stack (12 x 8 x 8 mm)
+- 1 x Pipe stack (35 x 18 x 10 mm)
+- 1 x Cable reel (18 x 18 x 13 mm)
+- 1 x Cable reel flange (18 x 18 x 1 mm)
 
 ### eBay
 
@@ -236,15 +273,15 @@ What's in the pack:
 Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
 
 SIZE
-- Crate large (x3): 0.6 x 0.4 x 0.4 in (14 x 11 x 11 mm)
-- Crate long (x3): 0.7 x 0.4 x 0.3 in (18 x 11 x 9 mm)
-- Crate medium (x3): 0.4 x 0.3 x 0.3 in (11 x 7 x 7 mm)
-- Crate small (x3): 0.3 x 0.3 x 0.3 in (7 x 7 x 7 mm)
-- Barrel (x12): 0.4 x 0.3 x 0.3 in (10 x 7 x 7 mm)
-- Tyre stack (x6): 0.5 x 0.3 x 0.3 in (12 x 8 x 8 mm)
-- Pipe stack (x3): 1.4 x 0.7 x 0.4 in (35 x 18 x 10 mm)
-- Cable reel (x3): 0.7 x 0.7 x 0.5 in (18 x 18 x 13 mm)
-- Cable reel flange (x3): 0.7 x 0.7 x 0.1 in (18 x 18 x 1 mm)
+- Crate large: 0.6 x 0.4 x 0.4 in (14 x 11 x 11 mm)
+- Crate long: 0.7 x 0.4 x 0.3 in (18 x 11 x 9 mm)
+- Crate medium: 0.4 x 0.3 x 0.3 in (11 x 7 x 7 mm)
+- Crate small: 0.3 x 0.3 x 0.3 in (7 x 7 x 7 mm)
+- Barrel (each of 4): 0.4 x 0.3 x 0.3 in (10 x 7 x 7 mm)
+- Tyre stack (each of 2): 0.5 x 0.3 x 0.3 in (12 x 8 x 8 mm)
+- Pipe stack: 1.4 x 0.7 x 0.4 in (35 x 18 x 10 mm)
+- Cable reel: 0.7 x 0.7 x 0.5 in (18 x 18 x 13 mm)
+- Cable reel flange: 0.7 x 0.7 x 0.1 in (18 x 18 x 1 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -254,7 +291,19 @@ Not a toy: small parts, for ages 14+.
 
 ## HO Military Defences
 
-**Price:** $17.99. **Pieces:** 13.
+**Price:** $17.99.
+
+**In each sale (13 pieces):**
+
+- 2 x Sandbag wall (41 x 8 x 8 mm)
+- 1 x Sandbag corner (28 x 28 x 8 mm)
+- 1 x Sandbag pit (40 x 36 x 8 mm)
+- 1 x Dragons teeth (67 x 22 x 12 mm)
+- 1 x Ammo boxes (27 x 9 x 7 mm)
+- 1 x Jerrycans (18 x 6 x 4 mm)
+- 2 x Revetment planks (40 x 24 x 2 mm)
+- 2 x Revetment wattle (40 x 24 x 2 mm)
+- 2 x Duckboard (40 x 8 x 1 mm)
 
 ### eBay
 
@@ -288,15 +337,15 @@ What's in the pack:
 Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
 
 SIZE
-- Sandbag wall (x2): 1.6 x 0.3 x 0.3 in (41 x 8 x 8 mm)
+- Sandbag wall (each of 2): 1.6 x 0.3 x 0.3 in (41 x 8 x 8 mm)
 - Sandbag corner: 1.1 x 1.1 x 0.3 in (28 x 28 x 8 mm)
 - Sandbag pit: 1.6 x 1.4 x 0.3 in (40 x 36 x 8 mm)
 - Dragons teeth: 2.6 x 0.9 x 0.5 in (67 x 22 x 12 mm)
 - Ammo boxes: 1.1 x 0.4 x 0.3 in (27 x 9 x 7 mm)
 - Jerrycans: 0.7 x 0.2 x 0.1 in (18 x 6 x 4 mm)
-- Revetment planks (x2): 1.6 x 0.9 x 0.1 in (40 x 24 x 2 mm)
-- Revetment wattle (x2): 1.6 x 0.9 x 0.1 in (40 x 24 x 2 mm)
-- Duckboard (x2): 1.6 x 0.3 x 0.0 in (40 x 8 x 1 mm)
+- Revetment planks (each of 2): 1.6 x 0.9 x 0.1 in (40 x 24 x 2 mm)
+- Revetment wattle (each of 2): 1.6 x 0.9 x 0.1 in (40 x 24 x 2 mm)
+- Duckboard (each of 2): 1.6 x 0.3 x 0.0 in (40 x 8 x 1 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -306,7 +355,14 @@ Not a toy: small parts, for ages 14+.
 
 ## Track Crew Stock
 
-**Price:** $12.99. **Pieces:** 6.
+**Price:** $12.99.
+
+**In each sale (6 pieces):**
+
+- 1 x Tie pile (30 x 30 x 12 mm)
+- 2 x Tie heap (34 x 33 x 4 mm)
+- 1 x Rail rack (40 x 15 x 8 mm)
+- 2 x Kegs (14 x 9 x 6 mm)
 
 ### eBay
 
@@ -335,10 +391,10 @@ What's in the pack:
 Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
 
 SIZE
-- Tie pile (x3): 1.2 x 1.2 x 0.5 in (30 x 30 x 12 mm)
-- Tie heap (x6): 1.3 x 1.3 x 0.2 in (34 x 33 x 4 mm)
-- Rail rack (x3): 1.6 x 0.6 x 0.3 in (40 x 15 x 8 mm)
-- Kegs (x6): 0.5 x 0.4 x 0.2 in (14 x 9 x 6 mm)
+- Tie pile: 1.2 x 1.2 x 0.5 in (30 x 30 x 12 mm)
+- Tie heap (each of 2): 1.3 x 1.3 x 0.2 in (34 x 33 x 4 mm)
+- Rail rack: 1.6 x 0.6 x 0.3 in (40 x 15 x 8 mm)
+- Kegs (each of 2): 0.5 x 0.4 x 0.2 in (14 x 9 x 6 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -348,7 +404,16 @@ Not a toy: small parts, for ages 14+.
 
 ## EV Chargers and Rooftop Solar
 
-**Price:** $14.99. **Pieces:** 11.
+**Price:** $14.99.
+
+**In each sale (11 pieces):**
+
+- 2 x EV island (20 x 16 x 6 mm)
+- 1 x Solar 2x2 (39 x 25 x 1 mm)
+- 1 x Solar 3x2 (39 x 37 x 1 mm)
+- 1 x Solar 4x2 (48 x 39 x 1 mm)
+- 4 x AC condenser (11 x 11 x 8 mm)
+- 2 x Rooftop unit (26 x 12 x 10 mm)
 
 ### eBay
 
@@ -379,12 +444,12 @@ What's in the pack:
 Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
 
 SIZE
-- EV island (x4): 0.8 x 0.6 x 0.2 in (20 x 16 x 6 mm)
-- Solar 2x2 (x2): 1.5 x 1.0 x 0.0 in (39 x 25 x 1 mm)
-- Solar 3x2 (x2): 1.5 x 1.4 x 0.0 in (39 x 37 x 1 mm)
-- Solar 4x2 (x2): 1.9 x 1.5 x 0.0 in (48 x 39 x 1 mm)
-- AC condenser (x8): 0.4 x 0.4 x 0.3 in (11 x 11 x 8 mm)
-- Rooftop unit (x4): 1.0 x 0.5 x 0.4 in (26 x 12 x 10 mm)
+- EV island (each of 2): 0.8 x 0.6 x 0.2 in (20 x 16 x 6 mm)
+- Solar 2x2: 1.5 x 1.0 x 0.0 in (39 x 25 x 1 mm)
+- Solar 3x2: 1.5 x 1.4 x 0.0 in (39 x 37 x 1 mm)
+- Solar 4x2: 1.9 x 1.5 x 0.0 in (48 x 39 x 1 mm)
+- AC condenser (each of 4): 0.4 x 0.4 x 0.3 in (11 x 11 x 8 mm)
+- Rooftop unit (each of 2): 1.0 x 0.5 x 0.4 in (26 x 12 x 10 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -394,7 +459,20 @@ Not a toy: small parts, for ages 14+.
 
 ## Old Cemetery
 
-**Price:** $19.99. **Pieces:** 24.
+**Price:** $19.99.
+
+**In each sale (24 pieces):**
+
+- 3 x Headstone round (9 x 9 x 6 mm)
+- 3 x Headstone gothic (10 x 9 x 6 mm)
+- 3 x Headstone shouldered (10 x 8 x 6 mm)
+- 3 x Headstone cross (11 x 9 x 6 mm)
+- 3 x Headstone leaning (8 x 7 x 6 mm)
+- 2 x Obelisk (16 x 8 x 8 mm)
+- 1 x Mausoleum (24 x 23 x 23 mm)
+- 2 x Railing (43 x 15 x 3 mm)
+- 2 x Railing end (46 x 15 x 3 mm)
+- 2 x Dead tree (24 x 10 x 10 mm)
 
 ### eBay
 
@@ -429,16 +507,16 @@ What's in the pack:
 Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
 
 SIZE
-- Headstone round (x3): 0.4 x 0.4 x 0.2 in (9 x 9 x 6 mm)
-- Headstone gothic (x3): 0.4 x 0.4 x 0.2 in (10 x 9 x 6 mm)
-- Headstone shouldered (x3): 0.4 x 0.3 x 0.2 in (10 x 8 x 6 mm)
-- Headstone cross (x3): 0.4 x 0.4 x 0.2 in (11 x 9 x 6 mm)
-- Headstone leaning (x3): 0.3 x 0.3 x 0.2 in (8 x 7 x 6 mm)
-- Obelisk (x2): 0.6 x 0.3 x 0.3 in (16 x 8 x 8 mm)
+- Headstone round (each of 3): 0.4 x 0.4 x 0.2 in (9 x 9 x 6 mm)
+- Headstone gothic (each of 3): 0.4 x 0.4 x 0.2 in (10 x 9 x 6 mm)
+- Headstone shouldered (each of 3): 0.4 x 0.3 x 0.2 in (10 x 8 x 6 mm)
+- Headstone cross (each of 3): 0.4 x 0.4 x 0.2 in (11 x 9 x 6 mm)
+- Headstone leaning (each of 3): 0.3 x 0.3 x 0.2 in (8 x 7 x 6 mm)
+- Obelisk (each of 2): 0.6 x 0.3 x 0.3 in (16 x 8 x 8 mm)
 - Mausoleum: 1.0 x 0.9 x 0.9 in (24 x 23 x 23 mm)
-- Railing (x2): 1.7 x 0.6 x 0.1 in (43 x 15 x 3 mm)
-- Railing end (x2): 1.8 x 0.6 x 0.1 in (46 x 15 x 3 mm)
-- Dead tree (x2): 1.0 x 0.4 x 0.4 in (24 x 10 x 10 mm)
+- Railing (each of 2): 1.7 x 0.6 x 0.1 in (43 x 15 x 3 mm)
+- Railing end (each of 2): 1.8 x 0.6 x 0.1 in (46 x 15 x 3 mm)
+- Dead tree (each of 2): 1.0 x 0.4 x 0.4 in (24 x 10 x 10 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -448,7 +526,16 @@ Not a toy: small parts, for ages 14+.
 
 ## Christmas Tree Lot
 
-**Price:** $16.99. **Pieces:** 14.
+**Price:** $16.99.
+
+**In each sale (14 pieces):**
+
+- 4 x Tree 6ft (24 x 10 x 10 mm)
+- 3 x Tree 7ft (28 x 12 x 12 mm)
+- 2 x Tree 5ft (20 x 8 x 8 mm)
+- 1 x Shack (16 x 16 x 13 mm)
+- 3 x Lot fence (37 x 9 x 1 mm)
+- 1 x Sign TREES (22 x 20 x 2 mm)
 
 ### eBay
 
@@ -479,12 +566,12 @@ What's in the pack:
 Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
 
 SIZE
-- Tree 6ft (x8): 0.9 x 0.4 x 0.4 in (24 x 10 x 10 mm)
-- Tree 7ft (x6): 1.1 x 0.5 x 0.5 in (28 x 12 x 12 mm)
-- Tree 5ft (x4): 0.8 x 0.3 x 0.3 in (20 x 8 x 8 mm)
-- Shack (x2): 0.6 x 0.6 x 0.5 in (16 x 16 x 13 mm)
-- Lot fence (x6): 1.5 x 0.4 x 0.0 in (37 x 9 x 1 mm)
-- Sign TREES (x2): 0.9 x 0.8 x 0.1 in (22 x 20 x 2 mm)
+- Tree 6ft (each of 4): 0.9 x 0.4 x 0.4 in (24 x 10 x 10 mm)
+- Tree 7ft (each of 3): 1.1 x 0.5 x 0.5 in (28 x 12 x 12 mm)
+- Tree 5ft (each of 2): 0.8 x 0.3 x 0.3 in (20 x 8 x 8 mm)
+- Shack: 0.6 x 0.6 x 0.5 in (16 x 16 x 13 mm)
+- Lot fence (each of 3): 1.5 x 0.4 x 0.0 in (37 x 9 x 1 mm)
+- Sign TREES: 0.9 x 0.8 x 0.1 in (22 x 20 x 2 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -494,7 +581,23 @@ Not a toy: small parts, for ages 14+.
 
 ## Trackside Signs
 
-**Price:** $10.99. **Pieces:** 20.
+**Price:** $10.99.
+
+**In each sale (20 pieces):**
+
+- 4 x Whistle post (19 x 5 x 2 mm)
+- 1 x Milepost 12 (14 x 3 x 2 mm)
+- 1 x Milepost 37 (14 x 3 x 2 mm)
+- 1 x Milepost 58 (14 x 3 x 2 mm)
+- 1 x Milepost 104 (17 x 3 x 2 mm)
+- 1 x Speed 10 (20 x 6 x 2 mm)
+- 1 x Speed 25 (20 x 6 x 2 mm)
+- 1 x Speed 40 (20 x 6 x 2 mm)
+- 1 x Speed 60 (20 x 6 x 2 mm)
+- 2 x Yard limit (25 x 19 x 2 mm)
+- 4 x Flanger sign (18 x 6 x 2 mm)
+- 1 x Station FAIRVIEW (24 x 22 x 2 mm)
+- 1 x Station CEDAR GAP (29 x 22 x 2 mm)
 
 ### eBay
 
@@ -532,19 +635,19 @@ What's in the pack:
 Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
 
 SIZE
-- Whistle post (x12): 0.8 x 0.2 x 0.1 in (19 x 5 x 2 mm)
-- Milepost 12 (x3): 0.5 x 0.1 x 0.1 in (14 x 3 x 2 mm)
-- Milepost 37 (x3): 0.5 x 0.1 x 0.1 in (14 x 3 x 2 mm)
-- Milepost 58 (x3): 0.5 x 0.1 x 0.1 in (14 x 3 x 2 mm)
-- Milepost 104 (x3): 0.7 x 0.1 x 0.1 in (17 x 3 x 2 mm)
-- Speed 10 (x3): 0.8 x 0.2 x 0.1 in (20 x 6 x 2 mm)
-- Speed 25 (x3): 0.8 x 0.2 x 0.1 in (20 x 6 x 2 mm)
-- Speed 40 (x3): 0.8 x 0.2 x 0.1 in (20 x 6 x 2 mm)
-- Speed 60 (x3): 0.8 x 0.2 x 0.1 in (20 x 6 x 2 mm)
-- Yard limit (x6): 1.0 x 0.7 x 0.1 in (25 x 19 x 2 mm)
-- Flanger sign (x12): 0.7 x 0.2 x 0.1 in (18 x 6 x 2 mm)
-- Station FAIRVIEW (x3): 1.0 x 0.9 x 0.1 in (24 x 22 x 2 mm)
-- Station CEDAR GAP (x3): 1.1 x 0.9 x 0.1 in (29 x 22 x 2 mm)
+- Whistle post (each of 4): 0.8 x 0.2 x 0.1 in (19 x 5 x 2 mm)
+- Milepost 12: 0.5 x 0.1 x 0.1 in (14 x 3 x 2 mm)
+- Milepost 37: 0.5 x 0.1 x 0.1 in (14 x 3 x 2 mm)
+- Milepost 58: 0.5 x 0.1 x 0.1 in (14 x 3 x 2 mm)
+- Milepost 104: 0.7 x 0.1 x 0.1 in (17 x 3 x 2 mm)
+- Speed 10: 0.8 x 0.2 x 0.1 in (20 x 6 x 2 mm)
+- Speed 25: 0.8 x 0.2 x 0.1 in (20 x 6 x 2 mm)
+- Speed 40: 0.8 x 0.2 x 0.1 in (20 x 6 x 2 mm)
+- Speed 60: 0.8 x 0.2 x 0.1 in (20 x 6 x 2 mm)
+- Yard limit (each of 2): 1.0 x 0.7 x 0.1 in (25 x 19 x 2 mm)
+- Flanger sign (each of 4): 0.7 x 0.2 x 0.1 in (18 x 6 x 2 mm)
+- Station FAIRVIEW: 1.0 x 0.9 x 0.1 in (24 x 22 x 2 mm)
+- Station CEDAR GAP: 1.1 x 0.9 x 0.1 in (29 x 22 x 2 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -554,7 +657,13 @@ Not a toy: small parts, for ages 14+.
 
 ## Victorian Street Lamps
 
-**Price:** $12.99. **Pieces:** 6.
+**Price:** $12.99.
+
+**In each sale (6 pieces):**
+
+- 2 x Lamp acorn (42 x 8 x 8 mm)
+- 2 x Lamp boulevard (39 x 12 x 8 mm)
+- 2 x Lamp platform (40 x 8 x 8 mm)
 
 ### eBay
 
@@ -582,9 +691,9 @@ What's in the pack:
 Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
 
 SIZE
-- Lamp acorn (x8): 1.7 x 0.3 x 0.3 in (42 x 8 x 8 mm)
-- Lamp boulevard (x8): 1.5 x 0.5 x 0.3 in (39 x 12 x 8 mm)
-- Lamp platform (x8): 1.6 x 0.3 x 0.3 in (40 x 8 x 8 mm)
+- Lamp acorn (each of 2): 1.7 x 0.3 x 0.3 in (42 x 8 x 8 mm)
+- Lamp boulevard (each of 2): 1.5 x 0.5 x 0.3 in (39 x 12 x 8 mm)
+- Lamp platform (each of 2): 1.6 x 0.3 x 0.3 in (40 x 8 x 8 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -594,7 +703,13 @@ Not a toy: small parts, for ages 14+.
 
 ## Wrought Iron Fence
 
-**Price:** $14.99. **Pieces:** 5.
+**Price:** $14.99.
+
+**In each sale (5 pieces):**
+
+- 3 x Fence run (51 x 16 x 2 mm)
+- 1 x Fence run end (53 x 16 x 2 mm)
+- 1 x Gate (28 x 18 x 3 mm)
 
 ### eBay
 
@@ -622,7 +737,7 @@ What's in the pack:
 Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
 
 SIZE
-- Fence run (x3): 2.0 x 0.6 x 0.1 in (51 x 16 x 2 mm)
+- Fence run (each of 3): 2.0 x 0.6 x 0.1 in (51 x 16 x 2 mm)
 - Fence run end: 2.1 x 0.6 x 0.1 in (53 x 16 x 2 mm)
 - Gate: 1.1 x 0.7 x 0.1 in (28 x 18 x 3 mm)
 

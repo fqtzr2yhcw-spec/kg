@@ -4,241 +4,243 @@ _All 111 flatcar loads. Updated 4 December 2026. Prices are the ones in each loa
 
 ## The short version
 
-| Load | Price | Your net, eBay | Your net, Etsy | Print time per pack | Filament per pack | Packs per run |
+Every count in this sheet is **per sale**: what goes in the box for one buyer. Each load's section below lists every piece in it.
+
+| Load | Price | Your net, eBay | Your net, Etsy | Pieces per sale | Print time per sale | Filament per sale |
 |---|---|---|---|---|---|---|
-| Wind Tower Section Load | $27.99 | $19.00 | $20.43 | 1 h 57 m | 58 g | 1 |
-| Wind Turbine Nacelle and Hub Loads | $29.99 | $22.15 | $23.56 | 2 h 5 m | 66 g | 1 |
-| Power Transformer Load | $22.99 | $16.79 | $17.91 | 1 h 5 m | 33 g | 2 |
-| Coated Line Pipe Load | $14.99 | $9.76 | $10.55 | 1 h 0 m | 39 g | 2 |
-| Tarped Flatcar Loads | $14.99 | $9.71 | $10.50 | 1 h 20 m | 41 g | 2 |
-| Steel Mill Loads | $15.99 | $10.58 | $11.41 | 1 h 4 m | 41 g | 2 |
-| Pressure Vessel Load | $21.99 | $15.78 | $16.86 | 1 h 10 m | 40 g | 1 |
-| Ship Propeller Load | $16.99 | $12.18 | $13.05 | 11 m | 5 g | 2 |
-| Utility Pole Load | $17.99 | $12.00 | $12.96 | 1 h 0 m | 37 g | 2 |
-| Concrete Bridge Girder Load | $18.99 | $11.73 | $12.78 | 44 m | 34 g | 2 |
-| Lumber Load | $19.99 | $13.35 | $14.35 | 2 h 18 m | 74 g | 2 |
-| Wrapped Lumber Load | $19.99 | $13.36 | $14.35 | 2 h 7 m | 74 g | 2 |
-| Mining Truck Tire Load | $21.99 | $15.22 | $16.30 | 2 h 14 m | 54 g | 2 |
-| Sawlog Load | $15.99 | $10.62 | $11.45 | 1 h 18 m | 39 g | 3 |
-| Track Panel Load | $21.99 | $15.44 | $16.56 | 1 h 3 m | 38 g | 1 |
-| Concrete Crosstie Load | $21.99 | $14.71 | $15.83 | 2 h 11 m | 73 g | 2 |
-| Wood Crosstie Bundle Load | $19.99 | $13.04 | $14.07 | 2 h 17 m | 70 g | 2 |
-| Granite Block Load | $16.99 | $11.86 | $12.73 | 36 m | 21 g | 3 |
-| Brick Cube Load | $17.99 | $12.22 | $13.14 | 2 h 24 m | 44 g | 2 |
-| Ingot Mold Load | $15.99 | $11.14 | $11.98 | 43 m | 13 g | 2 |
-| HV Cable Reel Load | $19.99 | $13.50 | $14.53 | 1 h 31 m | 48 g | 2 |
-| Piggyback Trailer Load | $19.99 | $12.37 | $13.40 | 3 h 23 m | 103 g | 1 |
-| ISO Container Load | $15.99 | $9.53 | $10.36 | 3 h 55 m | 90 g | 2 |
-| Machinery Crate Load | $14.99 | $9.79 | $10.58 | 1 h 10 m | 37 g | 2 |
-| Air-Cooled Chiller Load | $21.99 | $14.88 | $16.00 | 2 h 47 m | 64 g | 1 |
-| Propane Tank Load | $16.99 | $11.69 | $12.57 | 51 m | 29 g | 2 |
-| Precast Box Culvert Load | $16.99 | $11.63 | $12.51 | 50 m | 32 g | 2 |
-| Concrete Pipe Load | $16.99 | $11.61 | $12.48 | 56 m | 33 g | 2 |
-| Jersey Barrier Load | $14.99 | $10.50 | $11.25 | 32 m | 21 g | 2 |
-| Precast Manhole Load | $15.99 | $11.14 | $11.97 | 25 m | 13 g | 2 |
-| Precast Double Tee Load | $17.99 | $12.08 | $13.03 | 39 m | 34 g | 2 |
-| Rebar Bundle Load | $14.99 | $9.85 | $10.64 | 50 m | 35 g | 2 |
-| Steel Sheet Piling Load | $15.99 | $10.43 | $11.26 | 1 h 5 m | 48 g | 2 |
-| Crushed Car Scrap Load | $16.99 | $11.90 | $12.77 | 37 m | 19 g | 2 |
-| Giant Log Load | $18.99 | $13.33 | $14.28 | 1 h 1 m | 33 g | 3 |
-| Pulpwood Load | $16.99 | $11.36 | $12.23 | 2 h 2 m | 44 g | 2 |
-| Pony Truss Bridge Load | $19.99 | $14.22 | $15.25 | 22 m | 13 g | 2 |
-| Generator Rotor Load | $17.99 | $12.83 | $13.74 | 27 m | 15 g | 2 |
-| Generator Stator Load | $24.99 | $16.47 | $17.77 | 1 h 43 m | 55 g | 1 |
-| Heat Exchanger Tube Bundle Load | $16.99 | $12.04 | $12.91 | 25 m | 12 g | 2 |
-| Distillation Column Load | $24.99 | $16.37 | $17.68 | 1 h 41 m | 60 g | 1 |
-| Girth Gear Load | $17.99 | $12.67 | $13.58 | 48 m | 23 g | 2 |
-| Diesel Genset Load | $18.99 | $12.61 | $13.61 | 1 h 29 m | 49 g | 2 |
-| Package Boiler Load | $17.99 | $12.61 | $13.53 | 45 m | 26 g | 2 |
-| Locomotive Boiler Load | $21.99 | $15.56 | $16.68 | 55 m | 32 g | 1 |
-| Freight Car Wheelset Load | $15.99 | $11.21 | $12.04 | 35 m | 10 g | 2 |
-| Plate Girder Span Load | $18.99 | $13.37 | $14.37 | 29 m | 12 g | 2 |
-| Wind Turbine Blade Load | $29.99 | $21.18 | $22.69 | 1 h 1 m | 36 g | 1 |
-| Mine Car Load | $15.99 | $11.24 | $12.07 | 25 m | 9 g | 2 |
-| Steel Joist Load | $15.99 | $10.73 | $11.56 | 1 h 10 m | 33 g | 2 |
-| Copper Cathode Load | $15.99 | $10.83 | $11.66 | 1 h 18 m | 28 g | 1 |
-| Steel-Wheel Tractor Load | $16.99 | $12.00 | $12.88 | 38 m | 13 g | 2 |
-| Excavator Bucket Load | $15.99 | $11.32 | $12.15 | 11 m | 5 g | 2 |
-| Locomotive Diesel Engine Load | $18.99 | $13.77 | $14.73 | 25 m | 11 g | 2 |
-| Transformer Radiator Load | $15.99 | $11.08 | $11.91 | 1 h 3 m | 16 g | 2 |
-| Ship Anchor and Chain Load | $17.99 | $12.98 | $13.89 | 20 m | 8 g | 1 |
-| Hydraulic Cylinder Load | $15.99 | $11.19 | $12.02 | 20 m | 11 g | 2 |
-| Turnout Frog and Switch Point Load | $15.99 | $11.31 | $12.14 | 10 m | 5 g | 2 |
-| Locomotive Engine and Main Generator Load | $34.99 | $26.96 | $28.59 | 3 h 59 m | 24 g | 2 |
-| Steam Locomotive Driver Load | $29.99 | $22.99 | $24.41 | 1 h 25 m | 9 g | 2 |
-| Truck Side Frame and Bolster Load | $24.99 | $18.91 | $20.11 | 2 h 23 m | 12 g | 1 |
-| Blowout Preventer Load | $34.99 | $27.50 | $29.11 | 2 h 1 m | 15 g | 1 |
-| Wellhead Christmas Tree Load | $27.99 | $21.59 | $22.91 | 1 h 44 m | 8 g | 1 |
-| Drilling Mast Section Load | $26.99 | $20.47 | $21.77 | 1 h 16 m | 6 g | 1 |
-| Pumpjack Load | $39.99 | $31.30 | $33.15 | 1 h 30 m | 10 g | 1 |
-| Triplex Mud Pump Load | $34.99 | $27.54 | $29.15 | 1 h 56 m | 12 g | 1 |
-| Drawworks Load | $32.99 | $25.81 | $27.34 | 2 h 6 m | 12 g | 1 |
-| Top Drive and Traveling Block Load | $36.99 | $28.88 | $30.59 | 2 h 26 m | 16 g | 1 |
-| Frac Iron and Manifold Load | $32.99 | $25.82 | $27.35 | 1 h 59 m | 12 g | 1 |
-| Pig Launcher and Pipeline Valve Load | $32.99 | $25.93 | $27.46 | 1 h 11 m | 8 g | 1 |
-| Production Separator Skid Load | $34.99 | $27.64 | $29.25 | 1 h 23 m | 8 g | 1 |
-| Gas Turbine Load | $44.99 | $35.31 | $37.37 | 3 h 27 m | 23 g | 1 |
-| Steam Turbine Rotor Load | $36.99 | $29.03 | $30.75 | 2 h 3 m | 8 g | 1 |
-| Hydro Turbine Runner Load | $34.99 | $27.69 | $29.30 | 54 m | 6 g | 1 |
-| High-Voltage Circuit Breaker Load | $32.99 | $25.96 | $27.49 | 1 h 5 m | 6 g | 1 |
-| Disconnect Switch and Insulator Load | $29.99 | $23.36 | $24.77 | 1 h 31 m | 6 g | 1 |
-| Transmission Tower Steel Load | $27.99 | $21.70 | $23.02 | 33 m | 4 g | 1 |
-| Capacitor Bank Load | $29.99 | $23.37 | $24.78 | 1 h 9 m | 6 g | 1 |
-| Cooling Tower Fan Load | $32.99 | $25.97 | $27.50 | 52 m | 6 g | 1 |
-| Spent Fuel Cask Load | $39.99 | $31.34 | $33.17 | 3 h 22 m | 21 g | 1 |
-| Wind Turbine Gearbox Load | $39.99 | $31.63 | $33.47 | 1 h 26 m | 9 g | 1 |
-| Steel Mill Ladle Load | $34.99 | $27.28 | $28.91 | 1 h 19 m | 11 g | 1 |
-| Mill Roll Load | $32.99 | $25.54 | $27.09 | 1 h 32 m | 11 g | 1 |
-| Wire Rod Coil Load | $29.99 | $23.22 | $24.62 | 2 h 14 m | 12 g | 1 |
-| Yankee Dryer Load | $42.99 | $33.61 | $35.59 | 3 h 5 m | 22 g | 1 |
-| Mill Engine Flywheel Load | $24.99 | $19.45 | $20.63 | 24 m | 3 g | 1 |
-| Jaw Crusher Load | $32.99 | $25.97 | $27.49 | 1 h 1 m | 6 g | 1 |
-| Tunnel Boring Machine Cutterhead Load | $34.99 | $27.41 | $29.04 | 46 m | 4 g | 1 |
-| Overhead Crane Load | $36.99 | $28.62 | $30.35 | 2 h 0 m | 13 g | 1 |
-| Rolling Mill Housing Load | $27.99 | $21.61 | $22.93 | 1 h 2 m | 8 g | 1 |
-| Conveyor Equipment Load | $29.99 | $23.41 | $24.82 | 49 m | 4 g | 1 |
-| Solid Rocket Booster Segment Load | $36.99 | $28.04 | $29.77 | 5 h 30 m | 39 g | 1 |
-| Heavy Rocket Engine Load | $29.99 | $23.34 | $24.75 | 1 h 12 m | 7 g | 1 |
-| Isogrid Interstage Load | $26.99 | $20.80 | $22.09 | 51 m | 5 g | 1 |
-| Landing Legs and Grid Fins Load | $27.99 | $21.54 | $22.87 | 1 h 52 m | 10 g | 1 |
-| Booster Aft Skirt and Nozzle Load | $29.99 | $22.88 | $24.31 | 1 h 43 m | 14 g | 1 |
-| Booster Forward Assembly Load | $27.99 | $21.51 | $22.83 | 1 h 39 m | 12 g | 1 |
-| Hydrogen Engine Trio Load | $32.99 | $25.92 | $27.45 | 1 h 22 m | 8 g | 1 |
-| Upper Stage Load | $29.99 | $23.15 | $24.56 | 2 h 16 m | 16 g | 1 |
-| Payload Fairing Load | $27.99 | $21.25 | $22.60 | 1 h 20 m | 9 g | 1 |
-| Tank Dome and Barrel Load | $26.99 | $20.72 | $22.00 | 1 h 14 m | 9 g | 1 |
-| Liquid Hydrogen Dewar Load | $29.99 | $22.75 | $24.16 | 4 h 42 m | 33 g | 1 |
-| Helium Tube Bank Load | $27.99 | $20.59 | $21.92 | 6 h 55 m | 53 g | 1 |
-| Launch Tower Module Load | $29.99 | $22.99 | $24.41 | 2 h 2 m | 8 g | 1 |
-| Crawler Tread Shoe Load | $24.99 | $19.02 | $20.20 | 1 h 48 m | 10 g | 1 |
-| Launch Pad Flame Deflector Load | $27.99 | $21.35 | $22.67 | 3 h 12 m | 19 g | 1 |
-| Satellite Shipping Container Load | $26.99 | $20.12 | $21.41 | 5 h 27 m | 34 g | 1 |
-| Solid Upper Stage Motor Load | $24.99 | $19.03 | $20.21 | 1 h 52 m | 9 g | 1 |
-| Vacuum-Jacketed Pipe Load | $24.99 | $18.99 | $20.17 | 1 h 39 m | 12 g | 1 |
-| Propellant Loading Skid Load | $27.99 | $21.58 | $22.88 | 1 h 43 m | 12 g | 1 |
-| Pressure Vessel Crate Load | $22.99 | $17.03 | $18.13 | 3 h 6 m | 22 g | 1 |
+| Wind Tower Section Load | $27.99 | $19.00 | $20.43 | 3 | 1 h 57 m | 58 g |
+| Wind Turbine Nacelle and Hub Loads | $29.99 | $22.15 | $23.56 | 2 | 2 h 5 m | 66 g |
+| Power Transformer Load | $22.99 | $16.79 | $17.91 | 1 | 1 h 5 m | 33 g |
+| Coated Line Pipe Load | $14.99 | $9.76 | $10.55 | 1 | 1 h 0 m | 39 g |
+| Tarped Flatcar Loads | $14.99 | $9.71 | $10.50 | 3 | 1 h 20 m | 41 g |
+| Steel Mill Loads | $15.99 | $10.58 | $11.41 | 5 | 1 h 4 m | 41 g |
+| Pressure Vessel Load | $21.99 | $15.78 | $16.86 | 1 | 1 h 10 m | 40 g |
+| Ship Propeller Load | $16.99 | $12.18 | $13.05 | 1 | 11 m | 5 g |
+| Utility Pole Load | $17.99 | $12.00 | $12.96 | 1 | 1 h 0 m | 37 g |
+| Concrete Bridge Girder Load | $18.99 | $11.73 | $12.78 | 4 | 44 m | 34 g |
+| Lumber Load | $19.99 | $13.35 | $14.35 | 18 | 2 h 18 m | 74 g |
+| Wrapped Lumber Load | $19.99 | $13.36 | $14.35 | 18 | 2 h 7 m | 74 g |
+| Mining Truck Tire Load | $21.99 | $15.22 | $16.30 | 6 | 2 h 14 m | 54 g |
+| Sawlog Load | $15.99 | $10.62 | $11.45 | 2 | 1 h 18 m | 39 g |
+| Track Panel Load | $21.99 | $15.44 | $16.56 | 6 | 1 h 3 m | 38 g |
+| Concrete Crosstie Load | $21.99 | $14.71 | $15.83 | 21 | 2 h 11 m | 73 g |
+| Wood Crosstie Bundle Load | $19.99 | $13.04 | $14.07 | 6 | 2 h 17 m | 70 g |
+| Granite Block Load | $16.99 | $11.86 | $12.73 | 4 | 36 m | 21 g |
+| Brick Cube Load | $17.99 | $12.22 | $13.14 | 36 | 2 h 24 m | 44 g |
+| Ingot Mold Load | $15.99 | $11.14 | $11.98 | 4 | 43 m | 13 g |
+| HV Cable Reel Load | $19.99 | $13.50 | $14.53 | 21 | 1 h 31 m | 48 g |
+| Piggyback Trailer Load | $19.99 | $12.37 | $13.40 | 2 | 3 h 23 m | 103 g |
+| ISO Container Load | $15.99 | $9.53 | $10.36 | 4 | 3 h 55 m | 90 g |
+| Machinery Crate Load | $14.99 | $9.79 | $10.58 | 6 | 1 h 10 m | 37 g |
+| Air-Cooled Chiller Load | $21.99 | $14.88 | $16.00 | 2 | 2 h 47 m | 64 g |
+| Propane Tank Load | $16.99 | $11.69 | $12.57 | 3 | 51 m | 29 g |
+| Precast Box Culvert Load | $16.99 | $11.63 | $12.51 | 4 | 50 m | 32 g |
+| Concrete Pipe Load | $16.99 | $11.61 | $12.48 | 3 | 56 m | 33 g |
+| Jersey Barrier Load | $14.99 | $10.50 | $11.25 | 12 | 32 m | 21 g |
+| Precast Manhole Load | $15.99 | $11.14 | $11.97 | 8 | 25 m | 13 g |
+| Precast Double Tee Load | $17.99 | $12.08 | $13.03 | 3 | 39 m | 34 g |
+| Rebar Bundle Load | $14.99 | $9.85 | $10.64 | 2 | 50 m | 35 g |
+| Steel Sheet Piling Load | $15.99 | $10.43 | $11.26 | 2 | 1 h 5 m | 48 g |
+| Crushed Car Scrap Load | $16.99 | $11.90 | $12.77 | 3 | 37 m | 19 g |
+| Giant Log Load | $18.99 | $13.33 | $14.28 | 1 | 1 h 1 m | 33 g |
+| Pulpwood Load | $16.99 | $11.36 | $12.23 | 3 | 2 h 2 m | 44 g |
+| Pony Truss Bridge Load | $19.99 | $14.22 | $15.25 | 6 | 22 m | 13 g |
+| Generator Rotor Load | $17.99 | $12.83 | $13.74 | 1 | 27 m | 15 g |
+| Generator Stator Load | $24.99 | $16.47 | $17.77 | 1 | 1 h 43 m | 55 g |
+| Heat Exchanger Tube Bundle Load | $16.99 | $12.04 | $12.91 | 1 | 25 m | 12 g |
+| Distillation Column Load | $24.99 | $16.37 | $17.68 | 1 | 1 h 41 m | 60 g |
+| Girth Gear Load | $17.99 | $12.67 | $13.58 | 2 | 48 m | 23 g |
+| Diesel Genset Load | $18.99 | $12.61 | $13.61 | 1 | 1 h 29 m | 49 g |
+| Package Boiler Load | $17.99 | $12.61 | $13.53 | 1 | 45 m | 26 g |
+| Locomotive Boiler Load | $21.99 | $15.56 | $16.68 | 1 | 55 m | 32 g |
+| Freight Car Wheelset Load | $15.99 | $11.21 | $12.04 | 3 | 35 m | 10 g |
+| Plate Girder Span Load | $18.99 | $13.37 | $14.37 | 1 | 29 m | 12 g |
+| Wind Turbine Blade Load | $29.99 | $21.18 | $22.69 | 5 | 1 h 1 m | 36 g |
+| Mine Car Load | $15.99 | $11.24 | $12.07 | 8 | 25 m | 9 g |
+| Steel Joist Load | $15.99 | $10.73 | $11.56 | 2 | 1 h 10 m | 33 g |
+| Copper Cathode Load | $15.99 | $10.83 | $11.66 | 48 | 1 h 18 m | 28 g |
+| Steel-Wheel Tractor Load | $16.99 | $12.00 | $12.88 | 4 | 38 m | 13 g |
+| Excavator Bucket Load | $15.99 | $11.32 | $12.15 | 4 | 11 m | 5 g |
+| Locomotive Diesel Engine Load | $18.99 | $13.77 | $14.73 | 1 | 25 m | 11 g |
+| Transformer Radiator Load | $15.99 | $11.08 | $11.91 | 6 | 1 h 3 m | 16 g |
+| Ship Anchor and Chain Load | $17.99 | $12.98 | $13.89 | 4 | 20 m | 8 g |
+| Hydraulic Cylinder Load | $15.99 | $11.19 | $12.02 | 3 | 20 m | 11 g |
+| Turnout Frog and Switch Point Load | $15.99 | $11.31 | $12.14 | 3 | 10 m | 5 g |
+| Locomotive Engine and Main Generator Load | $34.99 | $26.96 | $28.59 | 4 | 3 h 59 m | 24 g |
+| Steam Locomotive Driver Load | $29.99 | $22.99 | $24.41 | 14 | 1 h 25 m | 9 g |
+| Truck Side Frame and Bolster Load | $24.99 | $18.91 | $20.11 | 6 | 2 h 23 m | 12 g |
+| Blowout Preventer Load | $34.99 | $27.50 | $29.11 | 5 | 2 h 1 m | 15 g |
+| Wellhead Christmas Tree Load | $27.99 | $21.59 | $22.91 | 6 | 1 h 44 m | 8 g |
+| Drilling Mast Section Load | $26.99 | $20.47 | $21.77 | 7 | 1 h 16 m | 6 g |
+| Pumpjack Load | $39.99 | $31.30 | $33.15 | 8 | 1 h 30 m | 10 g |
+| Triplex Mud Pump Load | $34.99 | $27.54 | $29.15 | 2 | 1 h 56 m | 12 g |
+| Drawworks Load | $32.99 | $25.81 | $27.34 | 1 | 2 h 6 m | 12 g |
+| Top Drive and Traveling Block Load | $36.99 | $28.88 | $30.59 | 8 | 2 h 26 m | 16 g |
+| Frac Iron and Manifold Load | $32.99 | $25.82 | $27.35 | 3 | 1 h 59 m | 12 g |
+| Pig Launcher and Pipeline Valve Load | $32.99 | $25.93 | $27.46 | 3 | 1 h 11 m | 8 g |
+| Production Separator Skid Load | $34.99 | $27.64 | $29.25 | 2 | 1 h 23 m | 8 g |
+| Gas Turbine Load | $44.99 | $35.31 | $37.37 | 3 | 3 h 27 m | 23 g |
+| Steam Turbine Rotor Load | $36.99 | $29.03 | $30.75 | 4 | 2 h 3 m | 8 g |
+| Hydro Turbine Runner Load | $34.99 | $27.69 | $29.30 | 2 | 54 m | 6 g |
+| High-Voltage Circuit Breaker Load | $32.99 | $25.96 | $27.49 | 3 | 1 h 5 m | 6 g |
+| Disconnect Switch and Insulator Load | $29.99 | $23.36 | $24.77 | 4 | 1 h 31 m | 6 g |
+| Transmission Tower Steel Load | $27.99 | $21.70 | $23.02 | 10 | 33 m | 4 g |
+| Capacitor Bank Load | $29.99 | $23.37 | $24.78 | 3 | 1 h 9 m | 6 g |
+| Cooling Tower Fan Load | $32.99 | $25.97 | $27.50 | 3 | 52 m | 6 g |
+| Spent Fuel Cask Load | $39.99 | $31.34 | $33.17 | 5 | 3 h 22 m | 21 g |
+| Wind Turbine Gearbox Load | $39.99 | $31.63 | $33.47 | 3 | 1 h 26 m | 9 g |
+| Steel Mill Ladle Load | $34.99 | $27.28 | $28.91 | 1 | 1 h 19 m | 11 g |
+| Mill Roll Load | $32.99 | $25.54 | $27.09 | 2 | 1 h 32 m | 11 g |
+| Wire Rod Coil Load | $29.99 | $23.22 | $24.62 | 4 | 2 h 14 m | 12 g |
+| Yankee Dryer Load | $42.99 | $33.61 | $35.59 | 3 | 3 h 5 m | 22 g |
+| Mill Engine Flywheel Load | $24.99 | $19.45 | $20.63 | 6 | 24 m | 3 g |
+| Jaw Crusher Load | $32.99 | $25.97 | $27.49 | 3 | 1 h 1 m | 6 g |
+| Tunnel Boring Machine Cutterhead Load | $34.99 | $27.41 | $29.04 | 2 | 46 m | 4 g |
+| Overhead Crane Load | $36.99 | $28.62 | $30.35 | 10 | 2 h 0 m | 13 g |
+| Rolling Mill Housing Load | $27.99 | $21.61 | $22.93 | 8 | 1 h 2 m | 8 g |
+| Conveyor Equipment Load | $29.99 | $23.41 | $24.82 | 5 | 49 m | 4 g |
+| Solid Rocket Booster Segment Load | $36.99 | $28.04 | $29.77 | 5 | 5 h 30 m | 39 g |
+| Heavy Rocket Engine Load | $29.99 | $23.34 | $24.75 | 1 | 1 h 12 m | 7 g |
+| Isogrid Interstage Load | $26.99 | $20.80 | $22.09 | 1 | 51 m | 5 g |
+| Landing Legs and Grid Fins Load | $27.99 | $21.54 | $22.87 | 12 | 1 h 52 m | 10 g |
+| Booster Aft Skirt and Nozzle Load | $29.99 | $22.88 | $24.31 | 2 | 1 h 43 m | 14 g |
+| Booster Forward Assembly Load | $27.99 | $21.51 | $22.83 | 3 | 1 h 39 m | 12 g |
+| Hydrogen Engine Trio Load | $32.99 | $25.92 | $27.45 | 3 | 1 h 22 m | 8 g |
+| Upper Stage Load | $29.99 | $23.15 | $24.56 | 5 | 2 h 16 m | 16 g |
+| Payload Fairing Load | $27.99 | $21.25 | $22.60 | 2 | 1 h 20 m | 9 g |
+| Tank Dome and Barrel Load | $26.99 | $20.72 | $22.00 | 2 | 1 h 14 m | 9 g |
+| Liquid Hydrogen Dewar Load | $29.99 | $22.75 | $24.16 | 4 | 4 h 42 m | 33 g |
+| Helium Tube Bank Load | $27.99 | $20.59 | $21.92 | 1 | 6 h 55 m | 53 g |
+| Launch Tower Module Load | $29.99 | $22.99 | $24.41 | 5 | 2 h 2 m | 8 g |
+| Crawler Tread Shoe Load | $24.99 | $19.02 | $20.20 | 6 | 1 h 48 m | 10 g |
+| Launch Pad Flame Deflector Load | $27.99 | $21.35 | $22.67 | 3 | 3 h 12 m | 19 g |
+| Satellite Shipping Container Load | $26.99 | $20.12 | $21.41 | 1 | 5 h 27 m | 34 g |
+| Solid Upper Stage Motor Load | $24.99 | $19.03 | $20.21 | 4 | 1 h 52 m | 9 g |
+| Vacuum-Jacketed Pipe Load | $24.99 | $18.99 | $20.17 | 2 | 1 h 39 m | 12 g |
+| Propellant Loading Skid Load | $27.99 | $21.58 | $22.88 | 3 | 1 h 43 m | 12 g |
+| Pressure Vessel Crate Load | $22.99 | $17.03 | $18.13 | 3 | 3 h 6 m | 22 g |
 
 - **Every load prints in its colours, with no painting.** Most need no assembly; the rest glue together on pegs and flat faces (each says so below). Say "printed in color" in every listing; most HO loads on eBay are kits or need paint.
 - **List first:** the coated line pipe (the steady Etsy seller), the wind tower section and the nacelle (no HO wind tower load is on the market; list the two together and offer both at a discount), and the transformer (big castings and transformers fetch the higher prices).
 - **Combine shipping.** Several loads ship in one small box for about the same postage, so offer a discount on two or more and set combined shipping in eBay.
-- **The packs-per-run column:** one run of the plates makes that many packs, so print two runs of the two-pack loads and keep a few in stock.
+- **Pieces per sale** is what one buyer gets. The print files make more than one sale's worth in a run for some loads (the last column of the costs table below), so keep the extras in stock.
 - **Treat these as launch prices.** No watchers after two weeks: drop 10%. Sells in days: raise the next one.
 
 ## What each load costs you
 
-| Load | Filament (with ~12% waste) | Print time per pack | Plates | Materials | Pieces (L x W x H) |
+| Load | Filament per sale (with ~12% waste) | Print time per sale | Materials per sale | In each sale (L x W x H) | One print run makes |
 |---|---|---|---|---|---|
-| Wind Tower Section Load | 58 g, $1.15 | 1 h 57 m | 2 | $3.69 | Tower section 245 x 46 x 46 mm; Frame big end 50 x 47 x 5 mm; Frame small end 48 x 42 x 5 mm |
-| Wind Turbine Nacelle and Hub Loads | 66 g, $1.32 | 2 h 5 m | 1 | $2.61 | Nacelle 110 x 46 x 39 mm; Rotor hub 42 x 38 x 38 mm |
-| Power Transformer Load | 33 g, $0.65 | 1 h 5 m | 1 | $1.93 | Transformer x2 83 x 40 x 34 mm |
-| Coated Line Pipe Load | 39 g, $0.78 | 1 h 0 m | 1 | $2.05 | Pipe load x2 141 x 34 x 21 mm |
-| Tarped Flatcar Loads | 41 g, $0.81 | 1 h 20 m | 3 | $2.09 | Tarp machine x2 57 x 29 x 23 mm; Tarp tall x2 33 x 29 x 29 mm; Tarp long x2 131 x 27 x 14 mm |
-| Steel Mill Loads | 41 g, $0.82 | 1 h 4 m | 3 | $2.09 | Steel coil x6 23 x 23 x 19 mm; Plate bundle x2 70 x 30 x 6 mm; Beam bundle x2 140 x 17 x 14 mm |
-| Pressure Vessel Load | 40 g, $0.80 | 1 h 10 m | 1 | $2.07 | Pressure vessel 132 x 45 x 27 mm |
-| Ship Propeller Load | 5 g, $0.10 | 11 m | 1 | $1.35 | Propeller x2 40 x 40 x 12 mm |
-| Utility Pole Load | 37 g, $0.74 | 1 h 0 m | 1 | $2.26 | Pole pile x2 159 x 27 x 12 mm |
-| Concrete Bridge Girder Load | 34 g, $0.68 | 44 m | 2 | $3.19 | Girder x4 247 x 18 x 8 mm; Girder bolster x4 32 x 6 x 4 mm |
-| Lumber Load | 74 g, $1.48 | 2 h 18 m | 1 | $2.77 | Bundle 2x4 x10 57 x 14 x 10 mm; Bundle 2x6 x10 57 x 14 x 10 mm; Bundle 2x10 x8 57 x 14 x 10 mm; Bundle 2x12 x8 57 x 14 x 10 mm |
-| Wrapped Lumber Load | 74 g, $1.47 | 2 h 7 m | 1 | $2.76 | Wrapped bundle x36 57 x 14 x 10 mm |
-| Mining Truck Tire Load | 54 g, $1.09 | 2 h 14 m | 1 | $2.63 | Mining tire x12 45 x 45 x 16 mm |
-| Sawlog Load | 39 g, $0.77 | 1 h 18 m | 1 | $2.05 | Log pile A x3 58 x 37 x 29 mm; Log pile B x3 58 x 37 x 29 mm |
-| Track Panel Load | 38 g, $0.75 | 1 h 3 m | 1 | $2.27 | Track panel x6 136 x 31 x 4 mm |
-| Concrete Crosstie Load | 73 g, $1.46 | 2 h 11 m | 3 | $3.00 | Tie layer x30 54 x 30 x 4 mm; Tie dunnage x12 53 x 1 x 1 mm |
-| Wood Crosstie Bundle Load | 70 g, $1.40 | 2 h 17 m | 1 | $2.95 | Tie bundle row x6 56 x 31 x 12 mm; Tie bundle row B x6 56 x 31 x 12 mm |
-| Granite Block Load | 21 g, $0.41 | 36 m | 2 | $1.68 | Granite block B 17 x3 35 x 20 x 19 mm; Granite block B 21 x3 32 x 20 x 17 mm; Granite block C 4 x3 28 x 21 x 19 mm; Granite block A 30 x3 39 x 19 x 18 mm |
-| Brick Cube Load | 44 g, $0.87 | 2 h 24 m | 3 | $2.17 | Brick cube red x24 14 x 12 x 10 mm; Brick cube buff x24 14 x 12 x 10 mm; Brick cube brown x24 14 x 12 x 10 mm |
-| Ingot Mold Load | 13 g, $0.26 | 43 m | 1 | $1.52 | Ingot mold x8 30 x 18 x 11 mm |
-| HV Cable Reel Load | 48 g, $0.96 | 1 h 31 m | 4 | $2.49 | Reel flange x12 40 x 40 x 3 mm; Reel cable x4 37 x 36 x 24 mm; Reel lagged x2 36 x 36 x 24 mm; Reel chock x24 7 x 3 x 3 mm |
-| Piggyback Trailer Load | 103 g, $2.05 | 3 h 23 m | 2 | $3.62 | Trailer silver 141 x 47 x 29 mm; Trailer white 141 x 47 x 29 mm |
-| ISO Container Load | 90 g, $1.81 | 3 h 55 m | 4 | $3.13 | Container red x2 71 x 30 x 28 mm; Container blue x2 71 x 30 x 28 mm; Container green x2 71 x 30 x 28 mm; Container grey x2 71 x 30 x 28 mm |
-| Machinery Crate Load | 37 g, $0.74 | 1 h 10 m | 3 | $2.01 | Crate 12 6 6 x2 43 x 23 x 22 mm; Crate 8 5 7 x2 29 x 26 x 18 mm; Crate 10 4 4 x2 36 x 16 x 16 mm; Crate 6 4 5 x2 22 x 19 x 15 mm; Crate 5 5 4 x2 18 x 18 x 16 mm; Crate 14 6 5 x2 50 x 22 x 19 mm |
-| Air-Cooled Chiller Load | 64 g, $1.28 | 2 h 47 m | 1 | $2.84 | Chiller x2 106 x 31 x 27 mm |
-| Propane Tank Load | 29 g, $0.57 | 51 m | 1 | $1.84 | Propane pair x6 56 x 29 x 17 mm |
-| Precast Box Culvert Load | 32 g, $0.63 | 50 m | 1 | $1.90 | Box culvert x8 34 x 27 x 23 mm |
-| Concrete Pipe Load | 33 g, $0.65 | 56 m | 1 | $1.92 | Concrete pipe row x6 62 x 28 x 21 mm |
-| Jersey Barrier Load | 21 g, $0.42 | 32 m | 1 | $1.43 | Jersey barrier x24 43 x 9 x 7 mm |
-| Precast Manhole Load | 13 g, $0.27 | 25 m | 1 | $1.53 | Manhole base x4 19 x 19 x 16 mm; Manhole riser 4ft x2 19 x 19 x 16 mm; Manhole riser 3ft x4 19 x 19 x 12 mm; Manhole riser 2ft x2 19 x 19 x 9 mm; Manhole cone x4 19 x 19 x 16 mm |
-| Precast Double Tee Load | 34 g, $0.67 | 39 m | 1 | $2.18 | Double tee x6 140 x 28 x 9 mm |
-| Rebar Bundle Load | 35 g, $0.69 | 50 m | 1 | $1.96 | Rebar lift x2 143 x 32 x 4 mm; Rebar lift B x2 142 x 32 x 4 mm |
-| Steel Sheet Piling Load | 48 g, $0.97 | 1 h 5 m | 1 | $2.24 | Sheet pile tier x2 140 x 35 x 9 mm; Sheet pile tier B x2 141 x 35 x 9 mm |
-| Crushed Car Scrap Load | 19 g, $0.37 | 37 m | 3 | $1.64 | Crushed stack red grey x2 58 x 22 x 10 mm; Crushed stack blue rust x2 57 x 21 x 10 mm; Crushed stack green black x2 57 x 22 x 10 mm |
-| Giant Log Load | 33 g, $0.66 | 1 h 1 m | 1 | $1.93 | Giant log x3 117 x 32 x 32 mm |
-| Pulpwood Load | 44 g, $0.88 | 2 h 2 m | 1 | $2.17 | Pulpwood section x4 41 x 30 x 29 mm; Pulpwood section B x2 41 x 30 x 29 mm |
-| Pony Truss Bridge Load | 13 g, $0.26 | 22 m | 3 | $1.77 | Truss side x4 179 x 28 x 2 mm; Floor beams x2 56 x 24 x 10 mm; Truss blocking x6 32 x 3 x 2 mm |
-| Generator Rotor Load | 15 g, $0.31 | 27 m | 1 | $1.57 | Generator rotor x2 99 x 21 x 19 mm |
-| Generator Stator Load | 55 g, $1.10 | 1 h 43 m | 1 | $3.64 | Generator stator 102 x 55 x 43 mm |
-| Heat Exchanger Tube Bundle Load | 12 g, $0.24 | 25 m | 1 | $1.50 | Tube bundle x2 76 x 24 x 18 mm |
-| Distillation Column Load | 60 g, $1.20 | 1 h 41 m | 1 | $3.73 | Column 204 x 37 x 30 mm |
-| Girth Gear Load | 23 g, $0.46 | 48 m | 1 | $1.73 | Girth gear half x4 70 x 35 x 10 mm |
-| Diesel Genset Load | 49 g, $0.98 | 1 h 29 m | 1 | $2.51 | Genset x2 141 x 43 x 29 mm |
-| Package Boiler Load | 26 g, $0.52 | 45 m | 1 | $1.78 | Package boiler x2 86 x 37 x 31 mm |
-| Locomotive Boiler Load | 32 g, $0.64 | 55 m | 1 | $2.15 | Locomotive boiler 142 x 30 x 29 mm |
-| Freight Car Wheelset Load | 10 g, $0.19 | 35 m | 1 | $1.46 | Wheelset row x6 48 x 22 x 13 mm |
-| Plate Girder Span Load | 12 g, $0.24 | 29 m | 1 | $1.75 | Plate girder span x2 176 x 28 x 19 mm |
-| Wind Turbine Blade Load | 36 g, $0.72 | 1 h 1 m | 2 | $3.24 | Blade root 145 x 36 x 20 mm; Blade middle 145 x 30 x 10 mm; Blade tip 142 x 19 x 4 mm; Root fixture 35 x 27 x 2 mm; Tip cradle 25 x 10 x 2 mm |
-| Mine Car Load | 9 g, $0.17 | 25 m | 1 | $1.43 | Mine car x16 22 x 15 x 14 mm |
-| Steel Joist Load | 33 g, $0.66 | 1 h 10 m | 1 | $1.93 | Joist tier x4 140 x 31 x 9 mm |
-| Copper Cathode Load | 28 g, $0.56 | 1 h 18 m | 1 | $1.84 | Cathode bundle x24 12 x 12 x 5 mm; Cathode bundle B x24 12 x 12 x 5 mm |
-| Steel-Wheel Tractor Load | 13 g, $0.26 | 38 m | 2 | $1.53 | Tractor grey x4 33 x 21 x 20 mm; Tractor green x4 33 x 21 x 20 mm |
-| Excavator Bucket Load | 5 g, $0.10 | 11 m | 1 | $1.35 | Bucket digging large x2 22 x 22 x 19 mm; Bucket digging medium x2 18 x 16 x 15 mm; Bucket ditching x2 26 x 16 x 13 mm; Bucket rock x2 21 x 18 x 18 mm |
-| Locomotive Diesel Engine Load | 11 g, $0.23 | 25 m | 1 | $1.49 | Diesel engine x2 70 x 23 x 18 mm |
-| Transformer Radiator Load | 16 g, $0.31 | 1 h 3 m | 1 | $1.59 | Radiator bank x12 31 x 25 x 10 mm |
-| Ship Anchor and Chain Load | 8 g, $0.16 | 20 m | 1 | $1.42 | Anchor x2 49 x 31 x 5 mm; Anchor chain x2 44 x 16 x 4 mm |
-| Hydraulic Cylinder Load | 11 g, $0.22 | 20 m | 1 | $1.47 | Cylinder large x2 80 x 15 x 10 mm; Cylinder medium x4 62 x 13 x 8 mm |
-| Turnout Frog and Switch Point Load | 5 g, $0.10 | 10 m | 1 | $1.35 | Frog x4 56 x 13 x 3 mm; Switch points x2 91 x 15 x 3 mm |
-| Locomotive Engine and Main Generator Load | 24 g, $0.48 | 3 h 59 m | 4 | $2.06 | Skid x2 92 x 30 x 10 mm; Engine x2 66 x 22 x 22 mm; Turbocharger x8 12 x 11 x 9 mm; Main generator x2 23 x 19 x 18 mm |
-| Steam Locomotive Driver Load | 9 g, $0.18 | 1 h 25 m | 4 | $1.71 | Driver x12 19 x 19 x 4 mm; Main driver x4 19 x 19 x 5 mm; Axle x8 19 x 4 x 3 mm; Cradle x2 90 x 14 x 10 mm; Rod pallet x2 47 x 27 x 3 mm |
-| Truck Side Frame and Bolster Load | 12 g, $0.23 | 2 h 23 m | 1 | $1.53 | Side frame stacks x4 27 x 17 x 8 mm; Bolster bundle x2 29 x 15 x 8 mm |
-| Blowout Preventer Load | 15 g, $0.29 | 2 h 1 m | 2 | $1.58 | BOP skid 124 x 26 x 6 mm; Annular 16 x 16 x 15 mm; Double ram 31 x 14 x 13 mm; Drilling spool 30 x 12 x 10 mm; Single ram 31 x 11 x 9 mm |
-| Wellhead Christmas Tree Load | 8 g, $0.16 | 1 h 44 m | 1 | $1.45 | Tree x3 27 x 16 x 10 mm; Tree SSV x3 27 x 16 x 11 mm |
-| Drilling Mast Section Load | 6 g, $0.11 | 1 h 16 m | 2 | $1.64 | Mast lower 100 x 22 x 15 mm; Mast upper 60 x 22 x 15 mm; Mast sill x5 27 x 3 x 2 mm |
-| Pumpjack Load | 10 g, $0.19 | 1 h 30 m | 3 | $1.97 | Base and gearbox 105 x 25 x 18 mm; Samson post 67 x 20 x 2 mm; Walking beam 78 x 10 x 3 mm; Horsehead 31 x 15 x 6 mm; Pitman arms 37 x 19 x 2 mm; Blocking x3 24 x 3 x 2 mm |
-| Triplex Mud Pump Load | 12 g, $0.25 | 1 h 56 m | 2 | $1.54 | Mud pump 58 x 31 x 30 mm; Charging pump 25 x 13 x 11 mm |
-| Drawworks Load | 12 g, $0.25 | 2 h 6 m | 1 | $1.54 | Drawworks 76 x 28 x 25 mm |
-| Top Drive and Traveling Block Load | 16 g, $0.31 | 2 h 26 m | 3 | $1.86 | Top drive skid 75 x 32 x 21 mm; Traveling block 41 x 19 x 15 mm; Hook 32 x 10 x 9 mm; Blocking x5 22 x 2 x 2 mm |
-| Frac Iron and Manifold Load | 12 g, $0.24 | 1 h 59 m | 2 | $1.53 | Missile manifold 69 x 23 x 13 mm; Iron basket x2 34 x 13 x 9 mm |
-| Pig Launcher and Pipeline Valve Load | 8 g, $0.15 | 1 h 11 m | 2 | $1.43 | Pig launcher 63 x 18 x 18 mm; Ball valve x2 23 x 15 x 11 mm |
-| Production Separator Skid Load | 8 g, $0.17 | 1 h 23 m | 2 | $1.45 | Separator 67 x 26 x 22 mm; Meter run 33 x 14 x 9 mm |
-| Gas Turbine Load | 23 g, $0.46 | 3 h 27 m | 2 | $2.28 | Upper casing 93 x 31 x 15 mm; Lower casing 93 x 31 x 15 mm; Shipping frame 96 x 18 x 11 mm |
-| Steam Turbine Rotor Load | 8 g, $0.17 | 2 h 3 m | 3 | $1.71 | Rotor upper 74 x 18 x 9 mm; Rotor lower 74 x 18 x 9 mm; Cradle 78 x 15 x 14 mm; Diaphragm rack 22 x 17 x 11 mm |
-| Hydro Turbine Runner Load | 6 g, $0.13 | 54 m | 2 | $1.40 | Runner 37 x 34 x 14 mm; Wicket gates 30 x 26 x 3 mm |
-| High-Voltage Circuit Breaker Load | 6 g, $0.12 | 1 h 5 m | 1 | $1.39 | Breaker x3 27 x 26 x 12 mm |
-| Disconnect Switch and Insulator Load | 6 g, $0.12 | 1 h 31 m | 2 | $1.40 | Insulator crate x3 16 x 16 x 15 mm; Switch bundle 31 x 18 x 5 mm |
-| Transmission Tower Steel Load | 4 g, $0.07 | 33 m | 3 | $1.34 | Tower panel A x2 66 x 15 x 1 mm; Tower panel B 66 x 14 x 1 mm; Angle bundle x2 44 x 10 x 4 mm; Dunnage x5 18 x 2 x 2 mm |
-| Capacitor Bank Load | 6 g, $0.12 | 1 h 9 m | 1 | $1.39 | Capacitor rack x3 29 x 14 x 11 mm |
-| Cooling Tower Fan Load | 6 g, $0.12 | 52 m | 3 | $1.38 | Blade rack 47 x 19 x 8 mm; Gearbox 33 x 14 x 12 mm; Hub 18 x 18 x 4 mm |
-| Spent Fuel Cask Load | 21 g, $0.43 | 3 h 22 m | 3 | $2.00 | Cask upper 68 x 27 x 11 mm; Cask lower 68 x 27 x 11 mm; Impact limiter x2 27 x 27 x 13 mm; Cradle 62 x 27 x 16 mm |
-| Wind Turbine Gearbox Load | 9 g, $0.18 | 1 h 26 m | 2 | $1.70 | Gearbox upper 38 x 36 x 14 mm; Gearbox lower 36 x 33 x 12 mm; Transport frame 40 x 36 x 12 mm |
-| Steel Mill Ladle Load | 11 g, $0.21 | 1 h 19 m | 1 | $1.74 | Ladle 39 x 38 x 30 mm |
-| Mill Roll Load | 11 g, $0.22 | 1 h 32 m | 1 | $1.75 | Work rolls 47 x 22 x 12 mm; Backup roll 47 x 22 x 22 mm |
-| Wire Rod Coil Load | 12 g, $0.25 | 2 h 14 m | 1 | $1.54 | Coil pallet x4 38 x 14 x 14 mm |
-| Yankee Dryer Load | 22 g, $0.44 | 3 h 5 m | 2 | $2.25 | Yankee upper 66 x 36 x 18 mm; Yankee lower 66 x 36 x 18 mm; Frame 52 x 24 x 7 mm |
-| Mill Engine Flywheel Load | 3 g, $0.06 | 24 m | 2 | $1.06 | Flywheel half x2 36 x 18 x 5 mm; Cribbing x4 26 x 2 x 2 mm |
-| Jaw Crusher Load | 6 g, $0.12 | 1 h 1 m | 2 | $1.39 | Crusher 29 x 25 x 20 mm; Flywheel x2 14 x 14 x 3 mm |
-| Tunnel Boring Machine Cutterhead Load | 4 g, $0.09 | 46 m | 2 | $1.60 | Cutterhead 40 x 40 x 6 mm; Cradle 36 x 9 x 8 mm |
-| Overhead Crane Load | 13 g, $0.27 | 2 h 0 m | 3 | $2.06 | Girder x2 122 x 9 x 8 mm; End truck x2 32 x 10 x 9 mm; Hoist crate 23 x 14 x 10 mm; Dunnage x5 18 x 2 x 2 mm |
-| Rolling Mill Housing Load | 8 g, $0.16 | 1 h 2 m | 2 | $1.43 | Housing x2 40 x 25 x 8 mm; Cribbing x6 28 x 2 x 2 mm |
-| Conveyor Equipment Load | 4 g, $0.08 | 49 m | 3 | $1.35 | Pulley upper 28 x 13 x 6 mm; Pulley lower 28 x 13 x 6 mm; Pulley skid 35 x 12 x 4 mm; Idler pallet x2 17 x 16 x 8 mm |
-| Solid Rocket Booster Segment Load | 39 g, $0.78 | 5 h 30 m | 3 | $2.64 | Segment upper 80 x 39 x 20 mm; Segment lower 80 x 39 x 20 mm; End cover 41 x 41 x 7 mm; Saddle x2 34 x 7 x 4 mm |
-| Heavy Rocket Engine Load | 7 g, $0.15 | 1 h 12 m | 1 | $1.42 | Engine 49 x 35 x 35 mm |
-| Isogrid Interstage Load | 5 g, $0.10 | 51 m | 1 | $1.37 | Interstage 41 x 41 x 24 mm |
-| Landing Legs and Grid Fins Load | 10 g, $0.21 | 1 h 52 m | 3 | $1.49 | Landing leg x4 87 x 11 x 3 mm; Grid fin x4 18 x 17 x 4 mm; Fin crate 20 x 16 x 5 mm; Dunnage x3 28 x 2 x 2 mm |
-| Booster Aft Skirt and Nozzle Load | 14 g, $0.28 | 1 h 43 m | 2 | $1.82 | Aft skirt 52 x 52 x 22 mm; Nozzle 38 x 38 x 34 mm |
-| Booster Forward Assembly Load | 12 g, $0.25 | 1 h 39 m | 1 | $1.53 | Nose cone 27 x 25 x 24 mm; Frustum 42 x 42 x 14 mm; Forward skirt 42 x 42 x 14 mm |
-| Hydrogen Engine Trio Load | 8 g, $0.16 | 1 h 22 m | 1 | $1.44 | Engine x3 32 x 23 x 23 mm |
-| Upper Stage Load | 16 g, $0.32 | 2 h 16 m | 3 | $1.61 | Stage upper 53 x 27 x 14 mm; Stage lower 53 x 27 x 14 mm; Engine cover 19 x 19 x 16 mm; Saddle x2 26 x 6 x 4 mm |
-| Payload Fairing Load | 9 g, $0.19 | 1 h 20 m | 1 | $1.71 | Fairing half x2 53 x 34 x 24 mm |
-| Tank Dome and Barrel Load | 9 g, $0.18 | 1 h 14 m | 1 | $1.45 | Dome 36 x 36 x 16 mm; Barrel 36 x 36 x 20 mm |
-| Liquid Hydrogen Dewar Load | 33 g, $0.67 | 4 h 42 m | 2 | $2.01 | Container upper 140 x 28 x 19 mm; Container lower 140 x 28 x 15 mm; Bolster x2 30 x 3 x 2 mm |
-| Helium Tube Bank Load | 53 g, $1.05 | 6 h 55 m | 1 | $2.44 | Tube bank 140 x 30 x 30 mm |
-| Launch Tower Module Load | 8 g, $0.17 | 2 h 2 m | 3 | $1.71 | Tower module 56 x 35 x 35 mm; Swing arm 102 x 20 x 3 mm; Dunnage x3 22 x 3 x 2 mm |
-| Crawler Tread Shoe Load | 10 g, $0.21 | 1 h 48 m | 1 | $1.49 | Shoe pallet x5 28 x 15 x 6 mm; Roller pallet 19 x 19 x 8 mm |
-| Launch Pad Flame Deflector Load | 19 g, $0.38 | 3 h 12 m | 2 | $1.69 | Deflector 80 x 35 x 33 mm; Brick pallet x2 16 x 14 x 12 mm |
-| Satellite Shipping Container Load | 34 g, $0.69 | 5 h 27 m | 1 | $2.05 | Container 105 x 36 x 33 mm |
-| Solid Upper Stage Motor Load | 9 g, $0.19 | 1 h 52 m | 3 | $1.48 | Sphere motor large 30 x 23 x 23 mm; Sphere motor small x2 24 x 20 x 20 mm; Cylinder motor 43 x 20 x 20 mm |
-| Vacuum-Jacketed Pipe Load | 12 g, $0.23 | 1 h 39 m | 1 | $1.52 | Spool pallet 82 x 24 x 7 mm; Bend pallet 46 x 30 x 19 mm |
-| Propellant Loading Skid Load | 12 g, $0.24 | 1 h 43 m | 2 | $1.52 | Loading skid 70 x 28 x 26 mm; Hose pallet x2 21 x 21 x 5 mm |
-| Pressure Vessel Crate Load | 22 g, $0.44 | 3 h 6 m | 1 | $1.75 | Cylinder case x2 44 x 31 x 12 mm; Sphere case 44 x 31 x 17 mm |
+| Wind Tower Section Load | 58 g, $1.15 | 1 h 57 m | $3.69 | 1 x Tower section 245 x 46 x 46 mm; 1 x Frame big end 50 x 47 x 5 mm; 1 x Frame small end 48 x 42 x 5 mm | 1 sale |
+| Wind Turbine Nacelle and Hub Loads | 66 g, $1.32 | 2 h 5 m | $2.61 | 1 x Nacelle 110 x 46 x 39 mm; 1 x Rotor hub 42 x 38 x 38 mm | 1 sale |
+| Power Transformer Load | 33 g, $0.65 | 1 h 5 m | $1.93 | 1 x Transformer 83 x 40 x 34 mm | 2 sales |
+| Coated Line Pipe Load | 39 g, $0.78 | 1 h 0 m | $2.05 | 1 x Pipe load 141 x 34 x 21 mm | 2 sales |
+| Tarped Flatcar Loads | 41 g, $0.81 | 1 h 20 m | $2.09 | 1 x Tarp machine 57 x 29 x 23 mm; 1 x Tarp tall 33 x 29 x 29 mm; 1 x Tarp long 131 x 27 x 14 mm | 2 sales |
+| Steel Mill Loads | 41 g, $0.82 | 1 h 4 m | $2.09 | 3 x Steel coil 23 x 23 x 19 mm; 1 x Plate bundle 70 x 30 x 6 mm; 1 x Beam bundle 140 x 17 x 14 mm | 2 sales |
+| Pressure Vessel Load | 40 g, $0.80 | 1 h 10 m | $2.07 | 1 x Pressure vessel 132 x 45 x 27 mm | 1 sale |
+| Ship Propeller Load | 5 g, $0.10 | 11 m | $1.35 | 1 x Propeller 40 x 40 x 12 mm | 2 sales |
+| Utility Pole Load | 37 g, $0.74 | 1 h 0 m | $2.26 | 1 x Pole pile 159 x 27 x 12 mm | 2 sales |
+| Concrete Bridge Girder Load | 34 g, $0.68 | 44 m | $3.19 | 2 x Girder 247 x 18 x 8 mm; 2 x Girder bolster 32 x 6 x 4 mm | 2 sales |
+| Lumber Load | 74 g, $1.48 | 2 h 18 m | $2.77 | 5 x Bundle 2x4 57 x 14 x 10 mm; 5 x Bundle 2x6 57 x 14 x 10 mm; 4 x Bundle 2x10 57 x 14 x 10 mm; 4 x Bundle 2x12 57 x 14 x 10 mm | 2 sales |
+| Wrapped Lumber Load | 74 g, $1.47 | 2 h 7 m | $2.76 | 18 x Wrapped bundle 57 x 14 x 10 mm | 2 sales |
+| Mining Truck Tire Load | 54 g, $1.09 | 2 h 14 m | $2.63 | 6 x Mining tire 45 x 45 x 16 mm | 2 sales |
+| Sawlog Load | 39 g, $0.77 | 1 h 18 m | $2.05 | 1 x Log pile A 58 x 37 x 29 mm; 1 x Log pile B 58 x 37 x 29 mm | 3 sales |
+| Track Panel Load | 38 g, $0.75 | 1 h 3 m | $2.27 | 6 x Track panel 136 x 31 x 4 mm | 1 sale |
+| Concrete Crosstie Load | 73 g, $1.46 | 2 h 11 m | $3.00 | 15 x Tie layer 54 x 30 x 4 mm; 6 x Tie dunnage 53 x 1 x 1 mm | 2 sales |
+| Wood Crosstie Bundle Load | 70 g, $1.40 | 2 h 17 m | $2.95 | 3 x Tie bundle row 56 x 31 x 12 mm; 3 x Tie bundle row B 56 x 31 x 12 mm | 2 sales |
+| Granite Block Load | 21 g, $0.41 | 36 m | $1.68 | 1 x Granite block B 17 35 x 20 x 19 mm; 1 x Granite block B 21 32 x 20 x 17 mm; 1 x Granite block C 4 28 x 21 x 19 mm; 1 x Granite block A 30 39 x 19 x 18 mm | 3 sales |
+| Brick Cube Load | 44 g, $0.87 | 2 h 24 m | $2.17 | 12 x Brick cube red 14 x 12 x 10 mm; 12 x Brick cube buff 14 x 12 x 10 mm; 12 x Brick cube brown 14 x 12 x 10 mm | 2 sales |
+| Ingot Mold Load | 13 g, $0.26 | 43 m | $1.52 | 4 x Ingot mold 30 x 18 x 11 mm | 2 sales |
+| HV Cable Reel Load | 48 g, $0.96 | 1 h 31 m | $2.49 | 6 x Reel flange 40 x 40 x 3 mm; 2 x Reel cable 37 x 36 x 24 mm; 1 x Reel lagged 36 x 36 x 24 mm; 12 x Reel chock 7 x 3 x 3 mm | 2 sales |
+| Piggyback Trailer Load | 103 g, $2.05 | 3 h 23 m | $3.62 | 1 x Trailer silver 141 x 47 x 29 mm; 1 x Trailer white 141 x 47 x 29 mm | 1 sale |
+| ISO Container Load | 90 g, $1.81 | 3 h 55 m | $3.13 | 1 x Container red 71 x 30 x 28 mm; 1 x Container blue 71 x 30 x 28 mm; 1 x Container green 71 x 30 x 28 mm; 1 x Container grey 71 x 30 x 28 mm | 2 sales |
+| Machinery Crate Load | 37 g, $0.74 | 1 h 10 m | $2.01 | 1 x Crate 12 6 6 43 x 23 x 22 mm; 1 x Crate 8 5 7 29 x 26 x 18 mm; 1 x Crate 10 4 4 36 x 16 x 16 mm; 1 x Crate 6 4 5 22 x 19 x 15 mm; 1 x Crate 5 5 4 18 x 18 x 16 mm; 1 x Crate 14 6 5 50 x 22 x 19 mm | 2 sales |
+| Air-Cooled Chiller Load | 64 g, $1.28 | 2 h 47 m | $2.84 | 2 x Chiller 106 x 31 x 27 mm | 1 sale |
+| Propane Tank Load | 29 g, $0.57 | 51 m | $1.84 | 3 x Propane pair 56 x 29 x 17 mm | 2 sales |
+| Precast Box Culvert Load | 32 g, $0.63 | 50 m | $1.90 | 4 x Box culvert 34 x 27 x 23 mm | 2 sales |
+| Concrete Pipe Load | 33 g, $0.65 | 56 m | $1.92 | 3 x Concrete pipe row 62 x 28 x 21 mm | 2 sales |
+| Jersey Barrier Load | 21 g, $0.42 | 32 m | $1.43 | 12 x Jersey barrier 43 x 9 x 7 mm | 2 sales |
+| Precast Manhole Load | 13 g, $0.27 | 25 m | $1.53 | 2 x Manhole base 19 x 19 x 16 mm; 1 x Manhole riser 4ft 19 x 19 x 16 mm; 2 x Manhole riser 3ft 19 x 19 x 12 mm; 1 x Manhole riser 2ft 19 x 19 x 9 mm; 2 x Manhole cone 19 x 19 x 16 mm | 2 sales |
+| Precast Double Tee Load | 34 g, $0.67 | 39 m | $2.18 | 3 x Double tee 140 x 28 x 9 mm | 2 sales |
+| Rebar Bundle Load | 35 g, $0.69 | 50 m | $1.96 | 1 x Rebar lift 143 x 32 x 4 mm; 1 x Rebar lift B 142 x 32 x 4 mm | 2 sales |
+| Steel Sheet Piling Load | 48 g, $0.97 | 1 h 5 m | $2.24 | 1 x Sheet pile tier 140 x 35 x 9 mm; 1 x Sheet pile tier B 141 x 35 x 9 mm | 2 sales |
+| Crushed Car Scrap Load | 19 g, $0.37 | 37 m | $1.64 | 1 x Crushed stack red grey 58 x 22 x 10 mm; 1 x Crushed stack blue rust 57 x 21 x 10 mm; 1 x Crushed stack green black 57 x 22 x 10 mm | 2 sales |
+| Giant Log Load | 33 g, $0.66 | 1 h 1 m | $1.93 | 1 x Giant log 117 x 32 x 32 mm | 3 sales |
+| Pulpwood Load | 44 g, $0.88 | 2 h 2 m | $2.17 | 2 x Pulpwood section 41 x 30 x 29 mm; 1 x Pulpwood section B 41 x 30 x 29 mm | 2 sales |
+| Pony Truss Bridge Load | 13 g, $0.26 | 22 m | $1.77 | 2 x Truss side 179 x 28 x 2 mm; 1 x Floor beams 56 x 24 x 10 mm; 3 x Truss blocking 32 x 3 x 2 mm | 2 sales |
+| Generator Rotor Load | 15 g, $0.31 | 27 m | $1.57 | 1 x Generator rotor 99 x 21 x 19 mm | 2 sales |
+| Generator Stator Load | 55 g, $1.10 | 1 h 43 m | $3.64 | 1 x Generator stator 102 x 55 x 43 mm | 1 sale |
+| Heat Exchanger Tube Bundle Load | 12 g, $0.24 | 25 m | $1.50 | 1 x Tube bundle 76 x 24 x 18 mm | 2 sales |
+| Distillation Column Load | 60 g, $1.20 | 1 h 41 m | $3.73 | 1 x Column 204 x 37 x 30 mm | 1 sale |
+| Girth Gear Load | 23 g, $0.46 | 48 m | $1.73 | 2 x Girth gear half 70 x 35 x 10 mm | 2 sales |
+| Diesel Genset Load | 49 g, $0.98 | 1 h 29 m | $2.51 | 1 x Genset 141 x 43 x 29 mm | 2 sales |
+| Package Boiler Load | 26 g, $0.52 | 45 m | $1.78 | 1 x Package boiler 86 x 37 x 31 mm | 2 sales |
+| Locomotive Boiler Load | 32 g, $0.64 | 55 m | $2.15 | 1 x Locomotive boiler 142 x 30 x 29 mm | 1 sale |
+| Freight Car Wheelset Load | 10 g, $0.19 | 35 m | $1.46 | 3 x Wheelset row 48 x 22 x 13 mm | 2 sales |
+| Plate Girder Span Load | 12 g, $0.24 | 29 m | $1.75 | 1 x Plate girder span 176 x 28 x 19 mm | 2 sales |
+| Wind Turbine Blade Load | 36 g, $0.72 | 1 h 1 m | $3.24 | 1 x Blade root 145 x 36 x 20 mm; 1 x Blade middle 145 x 30 x 10 mm; 1 x Blade tip 142 x 19 x 4 mm; 1 x Root fixture 35 x 27 x 2 mm; 1 x Tip cradle 25 x 10 x 2 mm | 1 sale |
+| Mine Car Load | 9 g, $0.17 | 25 m | $1.43 | 8 x Mine car 22 x 15 x 14 mm | 2 sales |
+| Steel Joist Load | 33 g, $0.66 | 1 h 10 m | $1.93 | 2 x Joist tier 140 x 31 x 9 mm | 2 sales |
+| Copper Cathode Load | 28 g, $0.56 | 1 h 18 m | $1.84 | 24 x Cathode bundle 12 x 12 x 5 mm; 24 x Cathode bundle B 12 x 12 x 5 mm | 1 sale |
+| Steel-Wheel Tractor Load | 13 g, $0.26 | 38 m | $1.53 | 2 x Tractor grey 33 x 21 x 20 mm; 2 x Tractor green 33 x 21 x 20 mm | 2 sales |
+| Excavator Bucket Load | 5 g, $0.10 | 11 m | $1.35 | 1 x Bucket digging large 22 x 22 x 19 mm; 1 x Bucket digging medium 18 x 16 x 15 mm; 1 x Bucket ditching 26 x 16 x 13 mm; 1 x Bucket rock 21 x 18 x 18 mm | 2 sales |
+| Locomotive Diesel Engine Load | 11 g, $0.23 | 25 m | $1.49 | 1 x Diesel engine 70 x 23 x 18 mm | 2 sales |
+| Transformer Radiator Load | 16 g, $0.31 | 1 h 3 m | $1.59 | 6 x Radiator bank 31 x 25 x 10 mm | 2 sales |
+| Ship Anchor and Chain Load | 8 g, $0.16 | 20 m | $1.42 | 2 x Anchor 49 x 31 x 5 mm; 2 x Anchor chain 44 x 16 x 4 mm | 1 sale |
+| Hydraulic Cylinder Load | 11 g, $0.22 | 20 m | $1.47 | 1 x Cylinder large 80 x 15 x 10 mm; 2 x Cylinder medium 62 x 13 x 8 mm | 2 sales |
+| Turnout Frog and Switch Point Load | 5 g, $0.10 | 10 m | $1.35 | 2 x Frog 56 x 13 x 3 mm; 1 x Switch points 91 x 15 x 3 mm | 2 sales |
+| Locomotive Engine and Main Generator Load | 24 g, $0.48 | 3 h 59 m | $2.06 | 1 x Skid 92 x 30 x 10 mm; 1 x Engine 66 x 22 x 22 mm; 1 x Turbocharger 12 x 11 x 9 mm; 1 x Main generator 23 x 19 x 18 mm | 2 sales |
+| Steam Locomotive Driver Load | 9 g, $0.18 | 1 h 25 m | $1.71 | 6 x Driver 19 x 19 x 4 mm; 2 x Main driver 19 x 19 x 5 mm; 4 x Axle 19 x 4 x 3 mm; 1 x Cradle 90 x 14 x 10 mm; 1 x Rod pallet 47 x 27 x 3 mm | 2 sales |
+| Truck Side Frame and Bolster Load | 12 g, $0.23 | 2 h 23 m | $1.53 | 4 x Side frame stacks 27 x 17 x 8 mm; 2 x Bolster bundle 29 x 15 x 8 mm | 1 sale |
+| Blowout Preventer Load | 15 g, $0.29 | 2 h 1 m | $1.58 | 1 x BOP skid 124 x 26 x 6 mm; 1 x Annular 16 x 16 x 15 mm; 1 x Double ram 31 x 14 x 13 mm; 1 x Drilling spool 30 x 12 x 10 mm; 1 x Single ram 31 x 11 x 9 mm | 1 sale |
+| Wellhead Christmas Tree Load | 8 g, $0.16 | 1 h 44 m | $1.45 | 3 x Tree 27 x 16 x 10 mm; 3 x Tree SSV 27 x 16 x 11 mm | 1 sale |
+| Drilling Mast Section Load | 6 g, $0.11 | 1 h 16 m | $1.64 | 1 x Mast lower 100 x 22 x 15 mm; 1 x Mast upper 60 x 22 x 15 mm; 5 x Mast sill 27 x 3 x 2 mm | 1 sale |
+| Pumpjack Load | 10 g, $0.19 | 1 h 30 m | $1.97 | 1 x Base and gearbox 105 x 25 x 18 mm; 1 x Samson post 67 x 20 x 2 mm; 1 x Walking beam 78 x 10 x 3 mm; 1 x Horsehead 31 x 15 x 6 mm; 1 x Pitman arms 37 x 19 x 2 mm; 3 x Blocking 24 x 3 x 2 mm | 1 sale |
+| Triplex Mud Pump Load | 12 g, $0.25 | 1 h 56 m | $1.54 | 1 x Mud pump 58 x 31 x 30 mm; 1 x Charging pump 25 x 13 x 11 mm | 1 sale |
+| Drawworks Load | 12 g, $0.25 | 2 h 6 m | $1.54 | 1 x Drawworks 76 x 28 x 25 mm | 1 sale |
+| Top Drive and Traveling Block Load | 16 g, $0.31 | 2 h 26 m | $1.86 | 1 x Top drive skid 75 x 32 x 21 mm; 1 x Traveling block 41 x 19 x 15 mm; 1 x Hook 32 x 10 x 9 mm; 5 x Blocking 22 x 2 x 2 mm | 1 sale |
+| Frac Iron and Manifold Load | 12 g, $0.24 | 1 h 59 m | $1.53 | 1 x Missile manifold 69 x 23 x 13 mm; 2 x Iron basket 34 x 13 x 9 mm | 1 sale |
+| Pig Launcher and Pipeline Valve Load | 8 g, $0.15 | 1 h 11 m | $1.43 | 1 x Pig launcher 63 x 18 x 18 mm; 2 x Ball valve 23 x 15 x 11 mm | 1 sale |
+| Production Separator Skid Load | 8 g, $0.17 | 1 h 23 m | $1.45 | 1 x Separator 67 x 26 x 22 mm; 1 x Meter run 33 x 14 x 9 mm | 1 sale |
+| Gas Turbine Load | 23 g, $0.46 | 3 h 27 m | $2.28 | 1 x Upper casing 93 x 31 x 15 mm; 1 x Lower casing 93 x 31 x 15 mm; 1 x Shipping frame 96 x 18 x 11 mm | 1 sale |
+| Steam Turbine Rotor Load | 8 g, $0.17 | 2 h 3 m | $1.71 | 1 x Rotor upper 74 x 18 x 9 mm; 1 x Rotor lower 74 x 18 x 9 mm; 1 x Cradle 78 x 15 x 14 mm; 1 x Diaphragm rack 22 x 17 x 11 mm | 1 sale |
+| Hydro Turbine Runner Load | 6 g, $0.13 | 54 m | $1.40 | 1 x Runner 37 x 34 x 14 mm; 1 x Wicket gates 30 x 26 x 3 mm | 1 sale |
+| High-Voltage Circuit Breaker Load | 6 g, $0.12 | 1 h 5 m | $1.39 | 3 x Breaker 27 x 26 x 12 mm | 1 sale |
+| Disconnect Switch and Insulator Load | 6 g, $0.12 | 1 h 31 m | $1.40 | 3 x Insulator crate 16 x 16 x 15 mm; 1 x Switch bundle 31 x 18 x 5 mm | 1 sale |
+| Transmission Tower Steel Load | 4 g, $0.07 | 33 m | $1.34 | 2 x Tower panel A 66 x 15 x 1 mm; 1 x Tower panel B 66 x 14 x 1 mm; 2 x Angle bundle 44 x 10 x 4 mm; 5 x Dunnage 18 x 2 x 2 mm | 1 sale |
+| Capacitor Bank Load | 6 g, $0.12 | 1 h 9 m | $1.39 | 3 x Capacitor rack 29 x 14 x 11 mm | 1 sale |
+| Cooling Tower Fan Load | 6 g, $0.12 | 52 m | $1.38 | 1 x Blade rack 47 x 19 x 8 mm; 1 x Gearbox 33 x 14 x 12 mm; 1 x Hub 18 x 18 x 4 mm | 1 sale |
+| Spent Fuel Cask Load | 21 g, $0.43 | 3 h 22 m | $2.00 | 1 x Cask upper 68 x 27 x 11 mm; 1 x Cask lower 68 x 27 x 11 mm; 2 x Impact limiter 27 x 27 x 13 mm; 1 x Cradle 62 x 27 x 16 mm | 1 sale |
+| Wind Turbine Gearbox Load | 9 g, $0.18 | 1 h 26 m | $1.70 | 1 x Gearbox upper 38 x 36 x 14 mm; 1 x Gearbox lower 36 x 33 x 12 mm; 1 x Transport frame 40 x 36 x 12 mm | 1 sale |
+| Steel Mill Ladle Load | 11 g, $0.21 | 1 h 19 m | $1.74 | 1 x Ladle 39 x 38 x 30 mm | 1 sale |
+| Mill Roll Load | 11 g, $0.22 | 1 h 32 m | $1.75 | 1 x Work rolls 47 x 22 x 12 mm; 1 x Backup roll 47 x 22 x 22 mm | 1 sale |
+| Wire Rod Coil Load | 12 g, $0.25 | 2 h 14 m | $1.54 | 4 x Coil pallet 38 x 14 x 14 mm | 1 sale |
+| Yankee Dryer Load | 22 g, $0.44 | 3 h 5 m | $2.25 | 1 x Yankee upper 66 x 36 x 18 mm; 1 x Yankee lower 66 x 36 x 18 mm; 1 x Frame 52 x 24 x 7 mm | 1 sale |
+| Mill Engine Flywheel Load | 3 g, $0.06 | 24 m | $1.06 | 2 x Flywheel half 36 x 18 x 5 mm; 4 x Cribbing 26 x 2 x 2 mm | 1 sale |
+| Jaw Crusher Load | 6 g, $0.12 | 1 h 1 m | $1.39 | 1 x Crusher 29 x 25 x 20 mm; 2 x Flywheel 14 x 14 x 3 mm | 1 sale |
+| Tunnel Boring Machine Cutterhead Load | 4 g, $0.09 | 46 m | $1.60 | 1 x Cutterhead 40 x 40 x 6 mm; 1 x Cradle 36 x 9 x 8 mm | 1 sale |
+| Overhead Crane Load | 13 g, $0.27 | 2 h 0 m | $2.06 | 2 x Girder 122 x 9 x 8 mm; 2 x End truck 32 x 10 x 9 mm; 1 x Hoist crate 23 x 14 x 10 mm; 5 x Dunnage 18 x 2 x 2 mm | 1 sale |
+| Rolling Mill Housing Load | 8 g, $0.16 | 1 h 2 m | $1.43 | 2 x Housing 40 x 25 x 8 mm; 6 x Cribbing 28 x 2 x 2 mm | 1 sale |
+| Conveyor Equipment Load | 4 g, $0.08 | 49 m | $1.35 | 1 x Pulley upper 28 x 13 x 6 mm; 1 x Pulley lower 28 x 13 x 6 mm; 1 x Pulley skid 35 x 12 x 4 mm; 2 x Idler pallet 17 x 16 x 8 mm | 1 sale |
+| Solid Rocket Booster Segment Load | 39 g, $0.78 | 5 h 30 m | $2.64 | 1 x Segment upper 80 x 39 x 20 mm; 1 x Segment lower 80 x 39 x 20 mm; 1 x End cover 41 x 41 x 7 mm; 2 x Saddle 34 x 7 x 4 mm | 1 sale |
+| Heavy Rocket Engine Load | 7 g, $0.15 | 1 h 12 m | $1.42 | 1 x Engine 49 x 35 x 35 mm | 1 sale |
+| Isogrid Interstage Load | 5 g, $0.10 | 51 m | $1.37 | 1 x Interstage 41 x 41 x 24 mm | 1 sale |
+| Landing Legs and Grid Fins Load | 10 g, $0.21 | 1 h 52 m | $1.49 | 4 x Landing leg 87 x 11 x 3 mm; 4 x Grid fin 18 x 17 x 4 mm; 1 x Fin crate 20 x 16 x 5 mm; 3 x Dunnage 28 x 2 x 2 mm | 1 sale |
+| Booster Aft Skirt and Nozzle Load | 14 g, $0.28 | 1 h 43 m | $1.82 | 1 x Aft skirt 52 x 52 x 22 mm; 1 x Nozzle 38 x 38 x 34 mm | 1 sale |
+| Booster Forward Assembly Load | 12 g, $0.25 | 1 h 39 m | $1.53 | 1 x Nose cone 27 x 25 x 24 mm; 1 x Frustum 42 x 42 x 14 mm; 1 x Forward skirt 42 x 42 x 14 mm | 1 sale |
+| Hydrogen Engine Trio Load | 8 g, $0.16 | 1 h 22 m | $1.44 | 3 x Engine 32 x 23 x 23 mm | 1 sale |
+| Upper Stage Load | 16 g, $0.32 | 2 h 16 m | $1.61 | 1 x Stage upper 53 x 27 x 14 mm; 1 x Stage lower 53 x 27 x 14 mm; 1 x Engine cover 19 x 19 x 16 mm; 2 x Saddle 26 x 6 x 4 mm | 1 sale |
+| Payload Fairing Load | 9 g, $0.19 | 1 h 20 m | $1.71 | 2 x Fairing half 53 x 34 x 24 mm | 1 sale |
+| Tank Dome and Barrel Load | 9 g, $0.18 | 1 h 14 m | $1.45 | 1 x Dome 36 x 36 x 16 mm; 1 x Barrel 36 x 36 x 20 mm | 1 sale |
+| Liquid Hydrogen Dewar Load | 33 g, $0.67 | 4 h 42 m | $2.01 | 1 x Container upper 140 x 28 x 19 mm; 1 x Container lower 140 x 28 x 15 mm; 2 x Bolster 30 x 3 x 2 mm | 1 sale |
+| Helium Tube Bank Load | 53 g, $1.05 | 6 h 55 m | $2.44 | 1 x Tube bank 140 x 30 x 30 mm | 1 sale |
+| Launch Tower Module Load | 8 g, $0.17 | 2 h 2 m | $1.71 | 1 x Tower module 56 x 35 x 35 mm; 1 x Swing arm 102 x 20 x 3 mm; 3 x Dunnage 22 x 3 x 2 mm | 1 sale |
+| Crawler Tread Shoe Load | 10 g, $0.21 | 1 h 48 m | $1.49 | 5 x Shoe pallet 28 x 15 x 6 mm; 1 x Roller pallet 19 x 19 x 8 mm | 1 sale |
+| Launch Pad Flame Deflector Load | 19 g, $0.38 | 3 h 12 m | $1.69 | 1 x Deflector 80 x 35 x 33 mm; 2 x Brick pallet 16 x 14 x 12 mm | 1 sale |
+| Satellite Shipping Container Load | 34 g, $0.69 | 5 h 27 m | $2.05 | 1 x Container 105 x 36 x 33 mm | 1 sale |
+| Solid Upper Stage Motor Load | 9 g, $0.19 | 1 h 52 m | $1.48 | 1 x Sphere motor large 30 x 23 x 23 mm; 2 x Sphere motor small 24 x 20 x 20 mm; 1 x Cylinder motor 43 x 20 x 20 mm | 1 sale |
+| Vacuum-Jacketed Pipe Load | 12 g, $0.23 | 1 h 39 m | $1.52 | 1 x Spool pallet 82 x 24 x 7 mm; 1 x Bend pallet 46 x 30 x 19 mm | 1 sale |
+| Propellant Loading Skid Load | 12 g, $0.24 | 1 h 43 m | $1.52 | 1 x Loading skid 70 x 28 x 26 mm; 2 x Hose pallet 21 x 21 x 5 mm | 1 sale |
+| Pressure Vessel Crate Load | 22 g, $0.44 | 3 h 6 m | $1.75 | 2 x Cylinder case 44 x 31 x 12 mm; 1 x Sphere case 44 x 31 x 17 mm | 1 sale |
 
 Filament at $20/kg, power about $0.02 a print hour, packing $1.25 a load ($2.50 for the wind tower's long box). eBay: 13.6% of item + shipping, plus $0.40 an order. Etsy: 6.5% transaction and 3% + $0.25 payment processing on item + shipping, plus the $0.20 listing fee. Shipping charged at cost (about $5.50 USPS Ground Advantage for a small box, $8 for the wind tower).
 
@@ -277,6 +279,12 @@ Type "model train" into the Category box and pick the model train category under
 ## Wind Tower Section Load
 
 **Price:** $27.99. **Suits:** an 89 ft heavy-duty flatcar.
+
+**In each sale (3 pieces):**
+
+- 1 x Tower section (245 x 46 x 46 mm)
+- 1 x Frame big end (50 x 47 x 5 mm)
+- 1 x Frame small end (48 x 42 x 5 mm)
 
 ### eBay
 
@@ -320,6 +328,11 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $29.99. **Suits:** a heavy-duty flatcar (one load each, or both on one long car).
 
+**In each sale (2 pieces):**
+
+- 1 x Nacelle (110 x 46 x 39 mm)
+- 1 x Rotor hub (42 x 38 x 38 mm)
+
 ### eBay
 
 - **Title** (78/80): `HO Scale Wind Turbine Nacelle and Rotor Hub Flatcar Load 1:87 Printed in Color`
@@ -360,6 +373,10 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $22.99. **Suits:** a depressed-centre flatcar (it sits in the well).
 
+**In each sale (1 piece):**
+
+- 1 x Transformer (83 x 40 x 34 mm)
+
 ### eBay
 
 - **Title** (74/80): `HO Scale Power Transformer Load for Depressed Center Flatcar 1:87 in Color`
@@ -386,7 +403,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Transformer (x2): 3.3 x 1.6 x 1.3 in (83 x 40 x 34 mm)
+- Transformer: 3.3 x 1.6 x 1.3 in (83 x 40 x 34 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -397,6 +414,10 @@ Not a toy: small parts, for ages 14+.
 ## Coated Line Pipe Load
 
 **Price:** $14.99. **Suits:** a 53 ft bulkhead flatcar, or any flatcar 42 ft and longer.
+
+**In each sale (1 piece):**
+
+- 1 x Pipe load (141 x 34 x 21 mm)
 
 ### eBay
 
@@ -424,7 +445,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Pipe load (x2): 5.6 x 1.4 x 0.8 in (141 x 34 x 21 mm)
+- Pipe load: 5.6 x 1.4 x 0.8 in (141 x 34 x 21 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -435,6 +456,12 @@ Not a toy: small parts, for ages 14+.
 ## Tarped Flatcar Loads
 
 **Price:** $14.99. **Suits:** any flatcar (all three fit a 50 ft car; one each on shorter cars).
+
+**In each sale (3 pieces):**
+
+- 1 x Tarp machine (57 x 29 x 23 mm)
+- 1 x Tarp tall (33 x 29 x 29 mm)
+- 1 x Tarp long (131 x 27 x 14 mm)
 
 ### eBay
 
@@ -464,9 +491,9 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Tarp machine (x2): 2.2 x 1.1 x 0.9 in (57 x 29 x 23 mm)
-- Tarp tall (x2): 1.3 x 1.2 x 1.1 in (33 x 29 x 29 mm)
-- Tarp long (x2): 5.2 x 1.1 x 0.6 in (131 x 27 x 14 mm)
+- Tarp machine: 2.2 x 1.1 x 0.9 in (57 x 29 x 23 mm)
+- Tarp tall: 1.3 x 1.2 x 1.1 in (33 x 29 x 29 mm)
+- Tarp long: 5.2 x 1.1 x 0.6 in (131 x 27 x 14 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -477,6 +504,12 @@ Not a toy: small parts, for ages 14+.
 ## Steel Mill Loads
 
 **Price:** $15.99. **Suits:** flatcars and gondolas (the coils also suit a coil car).
+
+**In each sale (5 pieces):**
+
+- 3 x Steel coil (23 x 23 x 19 mm)
+- 1 x Plate bundle (70 x 30 x 6 mm)
+- 1 x Beam bundle (140 x 17 x 14 mm)
 
 ### eBay
 
@@ -506,9 +539,9 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Steel coil (x6): 0.9 x 0.9 x 0.8 in (23 x 23 x 19 mm)
-- Plate bundle (x2): 2.8 x 1.2 x 0.3 in (70 x 30 x 6 mm)
-- Beam bundle (x2): 5.5 x 0.7 x 0.5 in (140 x 17 x 14 mm)
+- Steel coil (each of 3): 0.9 x 0.9 x 0.8 in (23 x 23 x 19 mm)
+- Plate bundle: 2.8 x 1.2 x 0.3 in (70 x 30 x 6 mm)
+- Beam bundle: 5.5 x 0.7 x 0.5 in (140 x 17 x 14 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -519,6 +552,10 @@ Not a toy: small parts, for ages 14+.
 ## Pressure Vessel Load
 
 **Price:** $21.99. **Suits:** a 60 ft flatcar.
+
+**In each sale (1 piece):**
+
+- 1 x Pressure vessel (132 x 45 x 27 mm)
 
 ### eBay
 
@@ -558,6 +595,10 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $16.99. **Suits:** a 40 ft flatcar, or a dockside or shipyard scene.
 
+**In each sale (1 piece):**
+
+- 1 x Propeller (40 x 40 x 12 mm)
+
 ### eBay
 
 - **Title** (75/80): `HO Scale Bronze Ship Propeller Flatcar Load 1:87 Shipyard Harbor Port Scene`
@@ -584,7 +625,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Propeller (x2): 1.6 x 1.6 x 0.5 in (40 x 40 x 12 mm)
+- Propeller: 1.6 x 1.6 x 0.5 in (40 x 40 x 12 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -595,6 +636,10 @@ Not a toy: small parts, for ages 14+.
 ## Utility Pole Load
 
 **Price:** $17.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (1 piece):**
+
+- 1 x Pole pile (159 x 27 x 12 mm)
 
 ### eBay
 
@@ -622,7 +667,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Pole pile (x2): 6.3 x 1.1 x 0.5 in (159 x 27 x 12 mm)
+- Pole pile: 6.3 x 1.1 x 0.5 in (159 x 27 x 12 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -633,6 +678,11 @@ Not a toy: small parts, for ages 14+.
 ## Concrete Bridge Girder Load
 
 **Price:** $18.99. **Suits:** an 89 ft flatcar (both girders side by side).
+
+**In each sale (4 pieces):**
+
+- 2 x Girder (247 x 18 x 8 mm)
+- 2 x Girder bolster (32 x 6 x 4 mm)
 
 ### eBay
 
@@ -661,8 +711,8 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Girder (x4): 9.7 x 0.7 x 0.3 in (247 x 18 x 8 mm)
-- Girder bolster (x4): 1.2 x 0.2 x 0.1 in (32 x 6 x 4 mm)
+- Girder (each of 2): 9.7 x 0.7 x 0.3 in (247 x 18 x 8 mm)
+- Girder bolster (each of 2): 1.2 x 0.2 x 0.1 in (32 x 6 x 4 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -673,6 +723,13 @@ Not a toy: small parts, for ages 14+.
 ## Lumber Load
 
 **Price:** $19.99. **Suits:** a 53 ft bulkhead flatcar (18 bundles), or fewer on any flat or in a gondola.
+
+**In each sale (18 pieces):**
+
+- 5 x Bundle 2x4 (57 x 14 x 10 mm)
+- 5 x Bundle 2x6 (57 x 14 x 10 mm)
+- 4 x Bundle 2x10 (57 x 14 x 10 mm)
+- 4 x Bundle 2x12 (57 x 14 x 10 mm)
 
 ### eBay
 
@@ -703,10 +760,10 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Bundle 2x4 (x10): 2.2 x 0.6 x 0.4 in (57 x 14 x 10 mm)
-- Bundle 2x6 (x10): 2.2 x 0.5 x 0.4 in (57 x 14 x 10 mm)
-- Bundle 2x10 (x8): 2.2 x 0.6 x 0.4 in (57 x 14 x 10 mm)
-- Bundle 2x12 (x8): 2.2 x 0.6 x 0.4 in (57 x 14 x 10 mm)
+- Bundle 2x4 (each of 5): 2.2 x 0.6 x 0.4 in (57 x 14 x 10 mm)
+- Bundle 2x6 (each of 5): 2.2 x 0.5 x 0.4 in (57 x 14 x 10 mm)
+- Bundle 2x10 (each of 4): 2.2 x 0.6 x 0.4 in (57 x 14 x 10 mm)
+- Bundle 2x12 (each of 4): 2.2 x 0.6 x 0.4 in (57 x 14 x 10 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -717,6 +774,10 @@ Not a toy: small parts, for ages 14+.
 ## Wrapped Lumber Load
 
 **Price:** $19.99. **Suits:** a 53 ft bulkhead flatcar or a centerbeam flat.
+
+**In each sale (18 pieces):**
+
+- 18 x Wrapped bundle (57 x 14 x 10 mm)
 
 ### eBay
 
@@ -744,7 +805,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Wrapped bundle (x36): 2.2 x 0.6 x 0.4 in (57 x 14 x 10 mm)
+- Wrapped bundle (each of 18): 2.2 x 0.6 x 0.4 in (57 x 14 x 10 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -755,6 +816,10 @@ Not a toy: small parts, for ages 14+.
 ## Mining Truck Tire Load
 
 **Price:** $21.99. **Suits:** a 50-53 ft flatcar (two rows of three).
+
+**In each sale (6 pieces):**
+
+- 6 x Mining tire (45 x 45 x 16 mm)
 
 ### eBay
 
@@ -782,7 +847,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Mining tire (x12): 1.8 x 1.8 x 0.6 in (45 x 45 x 16 mm)
+- Mining tire (each of 6): 1.8 x 1.8 x 0.6 in (45 x 45 x 16 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -793,6 +858,11 @@ Not a toy: small parts, for ages 14+.
 ## Sawlog Load
 
 **Price:** $15.99. **Suits:** a 40 ft flatcar (two piles), or one pile on a short log car.
+
+**In each sale (2 pieces):**
+
+- 1 x Log pile A (58 x 37 x 29 mm)
+- 1 x Log pile B (58 x 37 x 29 mm)
 
 ### eBay
 
@@ -821,8 +891,8 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Log pile A (x3): 2.3 x 1.5 x 1.1 in (58 x 37 x 29 mm)
-- Log pile B (x3): 2.3 x 1.5 x 1.1 in (58 x 37 x 29 mm)
+- Log pile A: 2.3 x 1.5 x 1.1 in (58 x 37 x 29 mm)
+- Log pile B: 2.3 x 1.5 x 1.1 in (58 x 37 x 29 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -833,6 +903,10 @@ Not a toy: small parts, for ages 14+.
 ## Track Panel Load
 
 **Price:** $21.99. **Suits:** an 89 ft flatcar (two stacks of three), or three on a 42 ft flat.
+
+**In each sale (6 pieces):**
+
+- 6 x Track panel (136 x 31 x 4 mm)
 
 ### eBay
 
@@ -860,7 +934,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Track panel (x6): 5.4 x 1.2 x 0.2 in (136 x 31 x 4 mm)
+- Track panel (each of 6): 5.4 x 1.2 x 0.2 in (136 x 31 x 4 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -871,6 +945,11 @@ Not a toy: small parts, for ages 14+.
 ## Concrete Crosstie Load
 
 **Price:** $21.99. **Suits:** a 53 ft bulkhead flatcar (three stacks), or one stack on a short flat.
+
+**In each sale (21 pieces):**
+
+- 15 x Tie layer (54 x 30 x 4 mm)
+- 6 x Tie dunnage (53 x 1 x 1 mm)
 
 ### eBay
 
@@ -899,8 +978,8 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Tie layer (x30): 2.1 x 1.2 x 0.1 in (54 x 30 x 4 mm)
-- Tie dunnage (x12): 2.1 x 0.0 x 0.0 in (53 x 1 x 1 mm)
+- Tie layer (each of 15): 2.1 x 1.2 x 0.1 in (54 x 30 x 4 mm)
+- Tie dunnage (each of 6): 2.1 x 0.0 x 0.0 in (53 x 1 x 1 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -911,6 +990,11 @@ Not a toy: small parts, for ages 14+.
 ## Wood Crosstie Bundle Load
 
 **Price:** $19.99. **Suits:** a 53 ft bulkhead flatcar (two tiers), a flat or a gondola.
+
+**In each sale (6 pieces):**
+
+- 3 x Tie bundle row (56 x 31 x 12 mm)
+- 3 x Tie bundle row B (56 x 31 x 12 mm)
 
 ### eBay
 
@@ -939,8 +1023,8 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Tie bundle row (x6): 2.2 x 1.2 x 0.5 in (56 x 31 x 12 mm)
-- Tie bundle row B (x6): 2.2 x 1.2 x 0.5 in (56 x 31 x 12 mm)
+- Tie bundle row (each of 3): 2.2 x 1.2 x 0.5 in (56 x 31 x 12 mm)
+- Tie bundle row B (each of 3): 2.2 x 1.2 x 0.5 in (56 x 31 x 12 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -951,6 +1035,13 @@ Not a toy: small parts, for ages 14+.
 ## Granite Block Load
 
 **Price:** $16.99. **Suits:** a 40 to 50 ft flatcar.
+
+**In each sale (4 pieces):**
+
+- 1 x Granite block B 17 (35 x 20 x 19 mm)
+- 1 x Granite block B 21 (32 x 20 x 17 mm)
+- 1 x Granite block C 4 (28 x 21 x 19 mm)
+- 1 x Granite block A 30 (39 x 19 x 18 mm)
 
 ### eBay
 
@@ -981,10 +1072,10 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Granite block B 17 (x3): 1.4 x 0.8 x 0.8 in (35 x 20 x 19 mm)
-- Granite block B 21 (x3): 1.3 x 0.8 x 0.7 in (32 x 20 x 17 mm)
-- Granite block C 4 (x3): 1.1 x 0.8 x 0.7 in (28 x 21 x 19 mm)
-- Granite block A 30 (x3): 1.5 x 0.7 x 0.7 in (39 x 19 x 18 mm)
+- Granite block B 17: 1.4 x 0.8 x 0.8 in (35 x 20 x 19 mm)
+- Granite block B 21: 1.3 x 0.8 x 0.7 in (32 x 20 x 17 mm)
+- Granite block C 4: 1.1 x 0.8 x 0.7 in (28 x 21 x 19 mm)
+- Granite block A 30: 1.5 x 0.7 x 0.7 in (39 x 19 x 18 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -995,6 +1086,12 @@ Not a toy: small parts, for ages 14+.
 ## Brick Cube Load
 
 **Price:** $17.99. **Suits:** a 40 ft flatcar (36 cubes), or a dock or yard scene.
+
+**In each sale (36 pieces):**
+
+- 12 x Brick cube red (14 x 12 x 10 mm)
+- 12 x Brick cube buff (14 x 12 x 10 mm)
+- 12 x Brick cube brown (14 x 12 x 10 mm)
 
 ### eBay
 
@@ -1024,9 +1121,9 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Brick cube red (x24): 0.6 x 0.5 x 0.4 in (14 x 12 x 10 mm)
-- Brick cube buff (x24): 0.6 x 0.5 x 0.4 in (14 x 12 x 10 mm)
-- Brick cube brown (x24): 0.6 x 0.5 x 0.4 in (14 x 12 x 10 mm)
+- Brick cube red (each of 12): 0.6 x 0.5 x 0.4 in (14 x 12 x 10 mm)
+- Brick cube buff (each of 12): 0.6 x 0.5 x 0.4 in (14 x 12 x 10 mm)
+- Brick cube brown (each of 12): 0.6 x 0.5 x 0.4 in (14 x 12 x 10 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1037,6 +1134,10 @@ Not a toy: small parts, for ages 14+.
 ## Ingot Mold Load
 
 **Price:** $15.99. **Suits:** a 40 ft flatcar, or an ingot buggy in the mill.
+
+**In each sale (4 pieces):**
+
+- 4 x Ingot mold (30 x 18 x 11 mm)
 
 ### eBay
 
@@ -1064,7 +1165,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Ingot mold (x8): 1.2 x 0.7 x 0.4 in (30 x 18 x 11 mm)
+- Ingot mold (each of 4): 1.2 x 0.7 x 0.4 in (30 x 18 x 11 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1075,6 +1176,13 @@ Not a toy: small parts, for ages 14+.
 ## HV Cable Reel Load
 
 **Price:** $19.99. **Suits:** a 53 ft flatcar (three drums).
+
+**In each sale (21 pieces):**
+
+- 6 x Reel flange (40 x 40 x 3 mm)
+- 2 x Reel cable (37 x 36 x 24 mm)
+- 1 x Reel lagged (36 x 36 x 24 mm)
+- 12 x Reel chock (7 x 3 x 3 mm)
 
 ### eBay
 
@@ -1105,10 +1213,10 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Reel flange (x12): 1.6 x 1.6 x 0.1 in (40 x 40 x 3 mm)
-- Reel cable (x4): 1.4 x 1.4 x 0.9 in (37 x 36 x 24 mm)
-- Reel lagged (x2): 1.4 x 1.4 x 0.9 in (36 x 36 x 24 mm)
-- Reel chock (x24): 0.3 x 0.1 x 0.1 in (7 x 3 x 3 mm)
+- Reel flange (each of 6): 1.6 x 1.6 x 0.1 in (40 x 40 x 3 mm)
+- Reel cable (each of 2): 1.4 x 1.4 x 0.9 in (37 x 36 x 24 mm)
+- Reel lagged: 1.4 x 1.4 x 0.9 in (36 x 36 x 24 mm)
+- Reel chock (each of 12): 0.3 x 0.1 x 0.1 in (7 x 3 x 3 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1119,6 +1227,11 @@ Not a toy: small parts, for ages 14+.
 ## Piggyback Trailer Load
 
 **Price:** $19.99. **Suits:** an 85-89 ft piggyback (TOFC) flatcar.
+
+**In each sale (2 pieces):**
+
+- 1 x Trailer silver (141 x 47 x 29 mm)
+- 1 x Trailer white (141 x 47 x 29 mm)
 
 ### eBay
 
@@ -1160,6 +1273,13 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $15.99. **Suits:** an 89 ft flatcar (four), or two on a 40 ft flat.
 
+**In each sale (4 pieces):**
+
+- 1 x Container red (71 x 30 x 28 mm)
+- 1 x Container blue (71 x 30 x 28 mm)
+- 1 x Container green (71 x 30 x 28 mm)
+- 1 x Container grey (71 x 30 x 28 mm)
+
 ### eBay
 
 - **Title** (77/80): `HO Scale 20 ft ISO Shipping Containers 4 pc Intermodal COFC Flatcar Load 1:87`
@@ -1189,10 +1309,10 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Container red (x2): 2.8 x 1.2 x 1.1 in (71 x 30 x 28 mm)
-- Container blue (x2): 2.8 x 1.2 x 1.1 in (71 x 30 x 28 mm)
-- Container green (x2): 2.8 x 1.2 x 1.1 in (71 x 30 x 28 mm)
-- Container grey (x2): 2.8 x 1.2 x 1.1 in (71 x 30 x 28 mm)
+- Container red: 2.8 x 1.2 x 1.1 in (71 x 30 x 28 mm)
+- Container blue: 2.8 x 1.2 x 1.1 in (71 x 30 x 28 mm)
+- Container green: 2.8 x 1.2 x 1.1 in (71 x 30 x 28 mm)
+- Container grey: 2.8 x 1.2 x 1.1 in (71 x 30 x 28 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1203,6 +1323,15 @@ Not a toy: small parts, for ages 14+.
 ## Machinery Crate Load
 
 **Price:** $14.99. **Suits:** a 40 ft flatcar, a gondola or a freight dock.
+
+**In each sale (6 pieces):**
+
+- 1 x Crate 12 6 6 (43 x 23 x 22 mm)
+- 1 x Crate 8 5 7 (29 x 26 x 18 mm)
+- 1 x Crate 10 4 4 (36 x 16 x 16 mm)
+- 1 x Crate 6 4 5 (22 x 19 x 15 mm)
+- 1 x Crate 5 5 4 (18 x 18 x 16 mm)
+- 1 x Crate 14 6 5 (50 x 22 x 19 mm)
 
 ### eBay
 
@@ -1235,12 +1364,12 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Crate 12 6 6 (x2): 1.7 x 0.9 x 0.9 in (43 x 23 x 22 mm)
-- Crate 8 5 7 (x2): 1.1 x 1.0 x 0.7 in (29 x 26 x 18 mm)
-- Crate 10 4 4 (x2): 1.4 x 0.6 x 0.6 in (36 x 16 x 16 mm)
-- Crate 6 4 5 (x2): 0.9 x 0.7 x 0.6 in (22 x 19 x 15 mm)
-- Crate 5 5 4 (x2): 0.7 x 0.7 x 0.6 in (18 x 18 x 16 mm)
-- Crate 14 6 5 (x2): 2.0 x 0.9 x 0.7 in (50 x 22 x 19 mm)
+- Crate 12 6 6: 1.7 x 0.9 x 0.9 in (43 x 23 x 22 mm)
+- Crate 8 5 7: 1.1 x 1.0 x 0.7 in (29 x 26 x 18 mm)
+- Crate 10 4 4: 1.4 x 0.6 x 0.6 in (36 x 16 x 16 mm)
+- Crate 6 4 5: 0.9 x 0.7 x 0.6 in (22 x 19 x 15 mm)
+- Crate 5 5 4: 0.7 x 0.7 x 0.6 in (18 x 18 x 16 mm)
+- Crate 14 6 5: 2.0 x 0.9 x 0.7 in (50 x 22 x 19 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1251,6 +1380,10 @@ Not a toy: small parts, for ages 14+.
 ## Air-Cooled Chiller Load
 
 **Price:** $21.99. **Suits:** an 89 ft flatcar (two), or one on a 40 ft flat.
+
+**In each sale (2 pieces):**
+
+- 2 x Chiller (106 x 31 x 27 mm)
 
 ### eBay
 
@@ -1278,7 +1411,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Chiller (x2): 4.2 x 1.2 x 1.1 in (106 x 31 x 27 mm)
+- Chiller (each of 2): 4.2 x 1.2 x 1.1 in (106 x 31 x 27 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1289,6 +1422,10 @@ Not a toy: small parts, for ages 14+.
 ## Propane Tank Load
 
 **Price:** $16.99. **Suits:** a 53 ft bulkhead flatcar (six), or a fuel dealer's yard.
+
+**In each sale (3 pieces):**
+
+- 3 x Propane pair (56 x 29 x 17 mm)
 
 ### eBay
 
@@ -1316,7 +1453,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Propane pair (x6): 2.2 x 1.1 x 0.7 in (56 x 29 x 17 mm)
+- Propane pair (each of 3): 2.2 x 1.1 x 0.7 in (56 x 29 x 17 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1327,6 +1464,10 @@ Not a toy: small parts, for ages 14+.
 ## Precast Box Culvert Load
 
 **Price:** $16.99. **Suits:** a 40 ft flatcar (four).
+
+**In each sale (4 pieces):**
+
+- 4 x Box culvert (34 x 27 x 23 mm)
 
 ### eBay
 
@@ -1354,7 +1495,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Box culvert (x8): 1.4 x 1.1 x 0.9 in (34 x 27 x 23 mm)
+- Box culvert (each of 4): 1.4 x 1.1 x 0.9 in (34 x 27 x 23 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1365,6 +1506,10 @@ Not a toy: small parts, for ages 14+.
 ## Concrete Pipe Load
 
 **Price:** $16.99. **Suits:** a 40 ft flatcar (three rows).
+
+**In each sale (3 pieces):**
+
+- 3 x Concrete pipe row (62 x 28 x 21 mm)
 
 ### eBay
 
@@ -1392,7 +1537,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Concrete pipe row (x6): 2.5 x 1.1 x 0.8 in (62 x 28 x 21 mm)
+- Concrete pipe row (each of 3): 2.5 x 1.1 x 0.8 in (62 x 28 x 21 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1403,6 +1548,10 @@ Not a toy: small parts, for ages 14+.
 ## Jersey Barrier Load
 
 **Price:** $14.99. **Suits:** a 53 ft flatcar (twelve), or any road scene.
+
+**In each sale (12 pieces):**
+
+- 12 x Jersey barrier (43 x 9 x 7 mm)
 
 ### eBay
 
@@ -1430,7 +1579,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Jersey barrier (x24): 1.7 x 0.4 x 0.3 in (43 x 9 x 7 mm)
+- Jersey barrier (each of 12): 1.7 x 0.4 x 0.3 in (43 x 9 x 7 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1441,6 +1590,14 @@ Not a toy: small parts, for ages 14+.
 ## Precast Manhole Load
 
 **Price:** $15.99. **Suits:** a 40 ft flatcar (eight).
+
+**In each sale (8 pieces):**
+
+- 2 x Manhole base (19 x 19 x 16 mm)
+- 1 x Manhole riser 4ft (19 x 19 x 16 mm)
+- 2 x Manhole riser 3ft (19 x 19 x 12 mm)
+- 1 x Manhole riser 2ft (19 x 19 x 9 mm)
+- 2 x Manhole cone (19 x 19 x 16 mm)
 
 ### eBay
 
@@ -1472,11 +1629,11 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Manhole base (x4): 0.8 x 0.8 x 0.6 in (19 x 19 x 16 mm)
-- Manhole riser 4ft (x2): 0.8 x 0.8 x 0.6 in (19 x 19 x 16 mm)
-- Manhole riser 3ft (x4): 0.8 x 0.8 x 0.5 in (19 x 19 x 12 mm)
-- Manhole riser 2ft (x2): 0.8 x 0.8 x 0.3 in (19 x 19 x 9 mm)
-- Manhole cone (x4): 0.8 x 0.8 x 0.6 in (19 x 19 x 16 mm)
+- Manhole base (each of 2): 0.8 x 0.8 x 0.6 in (19 x 19 x 16 mm)
+- Manhole riser 4ft: 0.8 x 0.8 x 0.6 in (19 x 19 x 16 mm)
+- Manhole riser 3ft (each of 2): 0.8 x 0.8 x 0.5 in (19 x 19 x 12 mm)
+- Manhole riser 2ft: 0.8 x 0.8 x 0.3 in (19 x 19 x 9 mm)
+- Manhole cone (each of 2): 0.8 x 0.8 x 0.6 in (19 x 19 x 16 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1487,6 +1644,10 @@ Not a toy: small parts, for ages 14+.
 ## Precast Double Tee Load
 
 **Price:** $17.99. **Suits:** a 53 ft flatcar (three stacked).
+
+**In each sale (3 pieces):**
+
+- 3 x Double tee (140 x 28 x 9 mm)
 
 ### eBay
 
@@ -1514,7 +1675,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Double tee (x6): 5.5 x 1.1 x 0.3 in (140 x 28 x 9 mm)
+- Double tee (each of 3): 5.5 x 1.1 x 0.3 in (140 x 28 x 9 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1525,6 +1686,11 @@ Not a toy: small parts, for ages 14+.
 ## Rebar Bundle Load
 
 **Price:** $14.99. **Suits:** a 53 ft flatcar or a gondola.
+
+**In each sale (2 pieces):**
+
+- 1 x Rebar lift (143 x 32 x 4 mm)
+- 1 x Rebar lift B (142 x 32 x 4 mm)
 
 ### eBay
 
@@ -1553,8 +1719,8 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Rebar lift (x2): 5.6 x 1.3 x 0.2 in (143 x 32 x 4 mm)
-- Rebar lift B (x2): 5.6 x 1.3 x 0.2 in (142 x 32 x 4 mm)
+- Rebar lift: 5.6 x 1.3 x 0.2 in (143 x 32 x 4 mm)
+- Rebar lift B: 5.6 x 1.3 x 0.2 in (142 x 32 x 4 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1565,6 +1731,11 @@ Not a toy: small parts, for ages 14+.
 ## Steel Sheet Piling Load
 
 **Price:** $15.99. **Suits:** a 42 ft flatcar (two tiers) or a gondola.
+
+**In each sale (2 pieces):**
+
+- 1 x Sheet pile tier (140 x 35 x 9 mm)
+- 1 x Sheet pile tier B (141 x 35 x 9 mm)
 
 ### eBay
 
@@ -1593,8 +1764,8 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Sheet pile tier (x2): 5.5 x 1.4 x 0.4 in (140 x 35 x 9 mm)
-- Sheet pile tier B (x2): 5.5 x 1.4 x 0.4 in (141 x 35 x 9 mm)
+- Sheet pile tier: 5.5 x 1.4 x 0.4 in (140 x 35 x 9 mm)
+- Sheet pile tier B: 5.5 x 1.4 x 0.4 in (141 x 35 x 9 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1605,6 +1776,12 @@ Not a toy: small parts, for ages 14+.
 ## Crushed Car Scrap Load
 
 **Price:** $16.99. **Suits:** a 53 ft flatcar or a gondola.
+
+**In each sale (3 pieces):**
+
+- 1 x Crushed stack red grey (58 x 22 x 10 mm)
+- 1 x Crushed stack blue rust (57 x 21 x 10 mm)
+- 1 x Crushed stack green black (57 x 22 x 10 mm)
 
 ### eBay
 
@@ -1634,9 +1811,9 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Crushed stack red grey (x2): 2.3 x 0.8 x 0.4 in (58 x 22 x 10 mm)
-- Crushed stack blue rust (x2): 2.2 x 0.8 x 0.4 in (57 x 21 x 10 mm)
-- Crushed stack green black (x2): 2.2 x 0.8 x 0.4 in (57 x 22 x 10 mm)
+- Crushed stack red grey: 2.3 x 0.8 x 0.4 in (58 x 22 x 10 mm)
+- Crushed stack blue rust: 2.2 x 0.8 x 0.4 in (57 x 21 x 10 mm)
+- Crushed stack green black: 2.2 x 0.8 x 0.4 in (57 x 22 x 10 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1647,6 +1824,10 @@ Not a toy: small parts, for ages 14+.
 ## Giant Log Load
 
 **Price:** $18.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (1 piece):**
+
+- 1 x Giant log (117 x 32 x 32 mm)
 
 ### eBay
 
@@ -1674,7 +1855,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Giant log (x3): 4.6 x 1.3 x 1.2 in (117 x 32 x 32 mm)
+- Giant log: 4.6 x 1.3 x 1.2 in (117 x 32 x 32 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1685,6 +1866,11 @@ Not a toy: small parts, for ages 14+.
 ## Pulpwood Load
 
 **Price:** $16.99. **Suits:** a 40 ft pulpwood car or a flat with end racks.
+
+**In each sale (3 pieces):**
+
+- 2 x Pulpwood section (41 x 30 x 29 mm)
+- 1 x Pulpwood section B (41 x 30 x 29 mm)
 
 ### eBay
 
@@ -1713,8 +1899,8 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Pulpwood section (x4): 1.6 x 1.2 x 1.2 in (41 x 30 x 29 mm)
-- Pulpwood section B (x2): 1.6 x 1.2 x 1.2 in (41 x 30 x 29 mm)
+- Pulpwood section (each of 2): 1.6 x 1.2 x 1.2 in (41 x 30 x 29 mm)
+- Pulpwood section B: 1.6 x 1.2 x 1.2 in (41 x 30 x 29 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1725,6 +1911,12 @@ Not a toy: small parts, for ages 14+.
 ## Pony Truss Bridge Load
 
 **Price:** $19.99. **Suits:** a 53 ft flatcar (the beams ride on a second flat or a gondola).
+
+**In each sale (6 pieces):**
+
+- 2 x Truss side (179 x 28 x 2 mm)
+- 1 x Floor beams (56 x 24 x 10 mm)
+- 3 x Truss blocking (32 x 3 x 2 mm)
 
 ### eBay
 
@@ -1754,9 +1946,9 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Truss side (x4): 7.0 x 1.1 x 0.1 in (179 x 28 x 2 mm)
-- Floor beams (x2): 2.2 x 0.9 x 0.4 in (56 x 24 x 10 mm)
-- Truss blocking (x6): 1.2 x 0.1 x 0.1 in (32 x 3 x 2 mm)
+- Truss side (each of 2): 7.0 x 1.1 x 0.1 in (179 x 28 x 2 mm)
+- Floor beams: 2.2 x 0.9 x 0.4 in (56 x 24 x 10 mm)
+- Truss blocking (each of 3): 1.2 x 0.1 x 0.1 in (32 x 3 x 2 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1767,6 +1959,10 @@ Not a toy: small parts, for ages 14+.
 ## Generator Rotor Load
 
 **Price:** $17.99. **Suits:** a 53 ft flatcar.
+
+**In each sale (1 piece):**
+
+- 1 x Generator rotor (99 x 21 x 19 mm)
 
 ### eBay
 
@@ -1794,7 +1990,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Generator rotor (x2): 3.9 x 0.8 x 0.7 in (99 x 21 x 19 mm)
+- Generator rotor: 3.9 x 0.8 x 0.7 in (99 x 21 x 19 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1805,6 +2001,10 @@ Not a toy: small parts, for ages 14+.
 ## Generator Stator Load
 
 **Price:** $24.99. **Suits:** a depressed-centre flatcar (it sits in the well).
+
+**In each sale (1 piece):**
+
+- 1 x Generator stator (102 x 55 x 43 mm)
 
 ### eBay
 
@@ -1844,6 +2044,10 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $16.99. **Suits:** a 42 ft flatcar.
 
+**In each sale (1 piece):**
+
+- 1 x Tube bundle (76 x 24 x 18 mm)
+
 ### eBay
 
 - **Title** (77/80): `HO Scale Heat Exchanger Tube Bundle Flatcar Load Refinery Chemical Plant 1:87`
@@ -1870,7 +2074,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Tube bundle (x2): 3.0 x 0.9 x 0.7 in (76 x 24 x 18 mm)
+- Tube bundle: 3.0 x 0.9 x 0.7 in (76 x 24 x 18 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1881,6 +2085,10 @@ Not a toy: small parts, for ages 14+.
 ## Distillation Column Load
 
 **Price:** $24.99. **Suits:** a 60 ft flatcar.
+
+**In each sale (1 piece):**
+
+- 1 x Column (204 x 37 x 30 mm)
 
 ### eBay
 
@@ -1920,6 +2128,10 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $17.99. **Suits:** a 40 ft flatcar (both halves).
 
+**In each sale (2 pieces):**
+
+- 2 x Girth gear half (70 x 35 x 10 mm)
+
 ### eBay
 
 - **Title** (74/80): `HO Scale Girth Gear Halves Cement Kiln Mill Gear Flatcar Load 1:87 Printed`
@@ -1946,7 +2158,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Girth gear half (x4): 2.8 x 1.4 x 0.4 in (70 x 35 x 10 mm)
+- Girth gear half (each of 2): 2.8 x 1.4 x 0.4 in (70 x 35 x 10 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1957,6 +2169,10 @@ Not a toy: small parts, for ages 14+.
 ## Diesel Genset Load
 
 **Price:** $18.99. **Suits:** a 53 ft flatcar.
+
+**In each sale (1 piece):**
+
+- 1 x Genset (141 x 43 x 29 mm)
 
 ### eBay
 
@@ -1984,7 +2200,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Genset (x2): 5.5 x 1.7 x 1.1 in (141 x 43 x 29 mm)
+- Genset: 5.5 x 1.7 x 1.1 in (141 x 43 x 29 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -1995,6 +2211,10 @@ Not a toy: small parts, for ages 14+.
 ## Package Boiler Load
 
 **Price:** $17.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (1 piece):**
+
+- 1 x Package boiler (86 x 37 x 31 mm)
 
 ### eBay
 
@@ -2022,7 +2242,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Package boiler (x2): 3.4 x 1.4 x 1.2 in (86 x 37 x 31 mm)
+- Package boiler: 3.4 x 1.4 x 1.2 in (86 x 37 x 31 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2033,6 +2253,10 @@ Not a toy: small parts, for ages 14+.
 ## Locomotive Boiler Load
 
 **Price:** $21.99. **Suits:** a 42 ft flatcar.
+
+**In each sale (1 piece):**
+
+- 1 x Locomotive boiler (142 x 30 x 29 mm)
 
 ### eBay
 
@@ -2072,6 +2296,10 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $15.99. **Suits:** a 40 ft flatcar or a gondola.
 
+**In each sale (3 pieces):**
+
+- 3 x Wheelset row (48 x 22 x 13 mm)
+
 ### eBay
 
 - **Title** (71/80): `HO Scale Freight Car Wheelsets 12 pc Flatcar Load Shop MOW 1:87 Printed`
@@ -2098,7 +2326,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Wheelset row (x6): 1.9 x 0.9 x 0.5 in (48 x 22 x 13 mm)
+- Wheelset row (each of 3): 1.9 x 0.9 x 0.5 in (48 x 22 x 13 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2109,6 +2337,10 @@ Not a toy: small parts, for ages 14+.
 ## Plate Girder Span Load
 
 **Price:** $18.99. **Suits:** a 53 ft flatcar.
+
+**In each sale (1 piece):**
+
+- 1 x Plate girder span (176 x 28 x 19 mm)
 
 ### eBay
 
@@ -2136,7 +2368,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Plate girder span (x2): 6.9 x 1.1 x 0.7 in (176 x 28 x 19 mm)
+- Plate girder span: 6.9 x 1.1 x 0.7 in (176 x 28 x 19 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2147,6 +2379,14 @@ Not a toy: small parts, for ages 14+.
 ## Wind Turbine Blade Load
 
 **Price:** $29.99. **Suits:** an 89 ft flatcar and a 60 ft flat (or an idler).
+
+**In each sale (5 pieces):**
+
+- 1 x Blade root (145 x 36 x 20 mm)
+- 1 x Blade middle (145 x 30 x 10 mm)
+- 1 x Blade tip (142 x 19 x 4 mm)
+- 1 x Root fixture (35 x 27 x 2 mm)
+- 1 x Tip cradle (25 x 10 x 2 mm)
 
 ### eBay
 
@@ -2194,6 +2434,10 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $15.99. **Suits:** a 40 ft flatcar (eight), or a mine scene.
 
+**In each sale (8 pieces):**
+
+- 8 x Mine car (22 x 15 x 14 mm)
+
 ### eBay
 
 - **Title** (68/80): `HO Scale Narrow Gauge V-Dump Mine Cars 8 pc Flatcar Load Mining 1:87`
@@ -2220,7 +2464,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Mine car (x16): 0.9 x 0.6 x 0.5 in (22 x 15 x 14 mm)
+- Mine car (each of 8): 0.9 x 0.6 x 0.5 in (22 x 15 x 14 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2231,6 +2475,10 @@ Not a toy: small parts, for ages 14+.
 ## Steel Joist Load
 
 **Price:** $15.99. **Suits:** a 42 ft flatcar (two tiers).
+
+**In each sale (2 pieces):**
+
+- 2 x Joist tier (140 x 31 x 9 mm)
 
 ### eBay
 
@@ -2258,7 +2506,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Joist tier (x4): 5.5 x 1.2 x 0.4 in (140 x 31 x 9 mm)
+- Joist tier (each of 2): 5.5 x 1.2 x 0.4 in (140 x 31 x 9 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2269,6 +2517,11 @@ Not a toy: small parts, for ages 14+.
 ## Copper Cathode Load
 
 **Price:** $15.99. **Suits:** three 40 ft flatcars or gondolas (16 bundles each, two high).
+
+**In each sale (48 pieces):**
+
+- 24 x Cathode bundle (12 x 12 x 5 mm)
+- 24 x Cathode bundle B (12 x 12 x 5 mm)
 
 ### eBay
 
@@ -2297,8 +2550,8 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Cathode bundle (x24): 0.5 x 0.5 x 0.2 in (12 x 12 x 5 mm)
-- Cathode bundle B (x24): 0.5 x 0.5 x 0.2 in (12 x 12 x 5 mm)
+- Cathode bundle (each of 24): 0.5 x 0.5 x 0.2 in (12 x 12 x 5 mm)
+- Cathode bundle B (each of 24): 0.5 x 0.5 x 0.2 in (12 x 12 x 5 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2309,6 +2562,11 @@ Not a toy: small parts, for ages 14+.
 ## Steel-Wheel Tractor Load
 
 **Price:** $16.99. **Suits:** a 40 ft flatcar (four in line).
+
+**In each sale (4 pieces):**
+
+- 2 x Tractor grey (33 x 21 x 20 mm)
+- 2 x Tractor green (33 x 21 x 20 mm)
 
 ### eBay
 
@@ -2337,8 +2595,8 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Tractor grey (x4): 1.3 x 0.8 x 0.8 in (33 x 21 x 20 mm)
-- Tractor green (x4): 1.3 x 0.8 x 0.8 in (33 x 21 x 20 mm)
+- Tractor grey (each of 2): 1.3 x 0.8 x 0.8 in (33 x 21 x 20 mm)
+- Tractor green (each of 2): 1.3 x 0.8 x 0.8 in (33 x 21 x 20 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2349,6 +2607,13 @@ Not a toy: small parts, for ages 14+.
 ## Excavator Bucket Load
 
 **Price:** $15.99. **Suits:** a 40 ft flatcar, or a dealer's yard or job site.
+
+**In each sale (4 pieces):**
+
+- 1 x Bucket digging large (22 x 22 x 19 mm)
+- 1 x Bucket digging medium (18 x 16 x 15 mm)
+- 1 x Bucket ditching (26 x 16 x 13 mm)
+- 1 x Bucket rock (21 x 18 x 18 mm)
 
 ### eBay
 
@@ -2379,10 +2644,10 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Bucket digging large (x2): 0.9 x 0.9 x 0.8 in (22 x 22 x 19 mm)
-- Bucket digging medium (x2): 0.7 x 0.6 x 0.6 in (18 x 16 x 15 mm)
-- Bucket ditching (x2): 1.0 x 0.6 x 0.5 in (26 x 16 x 13 mm)
-- Bucket rock (x2): 0.8 x 0.7 x 0.7 in (21 x 18 x 18 mm)
+- Bucket digging large: 0.9 x 0.9 x 0.8 in (22 x 22 x 19 mm)
+- Bucket digging medium: 0.7 x 0.6 x 0.6 in (18 x 16 x 15 mm)
+- Bucket ditching: 1.0 x 0.6 x 0.5 in (26 x 16 x 13 mm)
+- Bucket rock: 0.8 x 0.7 x 0.7 in (21 x 18 x 18 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2393,6 +2658,10 @@ Not a toy: small parts, for ages 14+.
 ## Locomotive Diesel Engine Load
 
 **Price:** $18.99. **Suits:** a 40 ft flatcar, or a diesel shop scene.
+
+**In each sale (1 piece):**
+
+- 1 x Diesel engine (70 x 23 x 18 mm)
 
 ### eBay
 
@@ -2420,7 +2689,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Diesel engine (x2): 2.8 x 0.9 x 0.7 in (70 x 23 x 18 mm)
+- Diesel engine: 2.8 x 0.9 x 0.7 in (70 x 23 x 18 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2431,6 +2700,10 @@ Not a toy: small parts, for ages 14+.
 ## Transformer Radiator Load
 
 **Price:** $15.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (6 pieces):**
+
+- 6 x Radiator bank (31 x 25 x 10 mm)
 
 ### eBay
 
@@ -2458,7 +2731,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Radiator bank (x12): 1.2 x 1.0 x 0.4 in (31 x 25 x 10 mm)
+- Radiator bank (each of 6): 1.2 x 1.0 x 0.4 in (31 x 25 x 10 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2469,6 +2742,11 @@ Not a toy: small parts, for ages 14+.
 ## Ship Anchor and Chain Load
 
 **Price:** $17.99. **Suits:** a 53 ft flatcar, or a shipyard or dock.
+
+**In each sale (4 pieces):**
+
+- 2 x Anchor (49 x 31 x 5 mm)
+- 2 x Anchor chain (44 x 16 x 4 mm)
 
 ### eBay
 
@@ -2497,8 +2775,8 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Anchor (x2): 1.9 x 1.2 x 0.2 in (49 x 31 x 5 mm)
-- Anchor chain (x2): 1.7 x 0.6 x 0.2 in (44 x 16 x 4 mm)
+- Anchor (each of 2): 1.9 x 1.2 x 0.2 in (49 x 31 x 5 mm)
+- Anchor chain (each of 2): 1.7 x 0.6 x 0.2 in (44 x 16 x 4 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2509,6 +2787,11 @@ Not a toy: small parts, for ages 14+.
 ## Hydraulic Cylinder Load
 
 **Price:** $15.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (3 pieces):**
+
+- 1 x Cylinder large (80 x 15 x 10 mm)
+- 2 x Cylinder medium (62 x 13 x 8 mm)
 
 ### eBay
 
@@ -2537,8 +2820,8 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Cylinder large (x2): 3.1 x 0.6 x 0.4 in (80 x 15 x 10 mm)
-- Cylinder medium (x4): 2.4 x 0.5 x 0.3 in (62 x 13 x 8 mm)
+- Cylinder large: 3.1 x 0.6 x 0.4 in (80 x 15 x 10 mm)
+- Cylinder medium (each of 2): 2.4 x 0.5 x 0.3 in (62 x 13 x 8 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2549,6 +2832,11 @@ Not a toy: small parts, for ages 14+.
 ## Turnout Frog and Switch Point Load
 
 **Price:** $15.99. **Suits:** a 53 ft flatcar or a gondola.
+
+**In each sale (3 pieces):**
+
+- 2 x Frog (56 x 13 x 3 mm)
+- 1 x Switch points (91 x 15 x 3 mm)
 
 ### eBay
 
@@ -2577,8 +2865,8 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Frog (x4): 2.2 x 0.5 x 0.1 in (56 x 13 x 3 mm)
-- Switch points (x2): 3.6 x 0.6 x 0.1 in (91 x 15 x 3 mm)
+- Frog (each of 2): 2.2 x 0.5 x 0.1 in (56 x 13 x 3 mm)
+- Switch points: 3.6 x 0.6 x 0.1 in (91 x 15 x 3 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2589,6 +2877,13 @@ Not a toy: small parts, for ages 14+.
 ## Locomotive Engine and Main Generator Load
 
 **Price:** $34.99. **Suits:** a 40 ft flatcar, or a diesel shop scene.
+
+**In each sale (4 pieces):**
+
+- 1 x Skid (92 x 30 x 10 mm)
+- 1 x Engine (66 x 22 x 22 mm)
+- 1 x Turbocharger (12 x 11 x 9 mm)
+- 1 x Main generator (23 x 19 x 18 mm)
 
 ### eBay
 
@@ -2619,10 +2914,10 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
 
 SIZE
-- Skid (x2): 3.6 x 1.2 x 0.4 in (92 x 30 x 10 mm)
-- Engine (x2): 2.6 x 0.9 x 0.9 in (66 x 22 x 22 mm)
-- Turbocharger (x8): 0.5 x 0.4 x 0.4 in (12 x 11 x 9 mm)
-- Main generator (x2): 0.9 x 0.7 x 0.7 in (23 x 19 x 18 mm)
+- Skid: 3.6 x 1.2 x 0.4 in (92 x 30 x 10 mm)
+- Engine: 2.6 x 0.9 x 0.9 in (66 x 22 x 22 mm)
+- Turbocharger: 0.5 x 0.4 x 0.4 in (12 x 11 x 9 mm)
+- Main generator: 0.9 x 0.7 x 0.7 in (23 x 19 x 18 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2633,6 +2928,14 @@ Not a toy: small parts, for ages 14+.
 ## Steam Locomotive Driver Load
 
 **Price:** $29.99. **Suits:** a 50 ft flatcar, or a back shop scene.
+
+**In each sale (14 pieces):**
+
+- 6 x Driver (19 x 19 x 4 mm)
+- 2 x Main driver (19 x 19 x 5 mm)
+- 4 x Axle (19 x 4 x 3 mm)
+- 1 x Cradle (90 x 14 x 10 mm)
+- 1 x Rod pallet (47 x 27 x 3 mm)
 
 ### eBay
 
@@ -2664,11 +2967,11 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
 
 SIZE
-- Driver (x12): 0.8 x 0.8 x 0.2 in (19 x 19 x 4 mm)
-- Main driver (x4): 0.8 x 0.8 x 0.2 in (19 x 19 x 5 mm)
-- Axle (x8): 0.7 x 0.2 x 0.1 in (19 x 4 x 3 mm)
-- Cradle (x2): 3.5 x 0.6 x 0.4 in (90 x 14 x 10 mm)
-- Rod pallet (x2): 1.9 x 1.1 x 0.1 in (47 x 27 x 3 mm)
+- Driver (each of 6): 0.8 x 0.8 x 0.2 in (19 x 19 x 4 mm)
+- Main driver (each of 2): 0.8 x 0.8 x 0.2 in (19 x 19 x 5 mm)
+- Axle (each of 4): 0.7 x 0.2 x 0.1 in (19 x 4 x 3 mm)
+- Cradle: 3.5 x 0.6 x 0.4 in (90 x 14 x 10 mm)
+- Rod pallet: 1.9 x 1.1 x 0.1 in (47 x 27 x 3 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2679,6 +2982,11 @@ Not a toy: small parts, for ages 14+.
 ## Truck Side Frame and Bolster Load
 
 **Price:** $24.99. **Suits:** a 40 ft flatcar or a gondola.
+
+**In each sale (6 pieces):**
+
+- 4 x Side frame stacks (27 x 17 x 8 mm)
+- 2 x Bolster bundle (29 x 15 x 8 mm)
 
 ### eBay
 
@@ -2707,8 +3015,8 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Side frame stacks (x4): 1.1 x 0.7 x 0.3 in (27 x 17 x 8 mm)
-- Bolster bundle (x2): 1.1 x 0.6 x 0.3 in (29 x 15 x 8 mm)
+- Side frame stacks (each of 4): 1.1 x 0.7 x 0.3 in (27 x 17 x 8 mm)
+- Bolster bundle (each of 2): 1.1 x 0.6 x 0.3 in (29 x 15 x 8 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2719,6 +3027,14 @@ Not a toy: small parts, for ages 14+.
 ## Blowout Preventer Load
 
 **Price:** $34.99. **Suits:** a 40 ft flatcar, or an oilfield or pipe yard scene.
+
+**In each sale (5 pieces):**
+
+- 1 x BOP skid (124 x 26 x 6 mm)
+- 1 x Annular (16 x 16 x 15 mm)
+- 1 x Double ram (31 x 14 x 13 mm)
+- 1 x Drilling spool (30 x 12 x 10 mm)
+- 1 x Single ram (31 x 11 x 9 mm)
 
 ### eBay
 
@@ -2766,6 +3082,11 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $27.99. **Suits:** a 40 ft flatcar, or a wellsite or pipe yard.
 
+**In each sale (6 pieces):**
+
+- 3 x Tree (27 x 16 x 10 mm)
+- 3 x Tree SSV (27 x 16 x 11 mm)
+
 ### eBay
 
 - **Title** (71/80): `HO Scale Wellhead Christmas Tree Valves Oilfield Flatcar Load 6 pc 1:87`
@@ -2793,8 +3114,8 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Tree (x3): 1.1 x 0.6 x 0.4 in (27 x 16 x 10 mm)
-- Tree SSV (x3): 1.1 x 0.6 x 0.4 in (27 x 16 x 11 mm)
+- Tree (each of 3): 1.1 x 0.6 x 0.4 in (27 x 16 x 10 mm)
+- Tree SSV (each of 3): 1.1 x 0.6 x 0.4 in (27 x 16 x 11 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2805,6 +3126,12 @@ Not a toy: small parts, for ages 14+.
 ## Drilling Mast Section Load
 
 **Price:** $26.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (7 pieces):**
+
+- 1 x Mast lower (100 x 22 x 15 mm)
+- 1 x Mast upper (60 x 22 x 15 mm)
+- 5 x Mast sill (27 x 3 x 2 mm)
 
 ### eBay
 
@@ -2836,7 +3163,7 @@ Printed in colour: every piece comes off the printer in its finished colours. No
 SIZE
 - Mast lower: 3.9 x 0.9 x 0.6 in (100 x 22 x 15 mm)
 - Mast upper: 2.4 x 0.9 x 0.6 in (60 x 22 x 15 mm)
-- Mast sill (x5): 1.1 x 0.1 x 0.1 in (27 x 3 x 2 mm)
+- Mast sill (each of 5): 1.1 x 0.1 x 0.1 in (27 x 3 x 2 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2847,6 +3174,15 @@ Not a toy: small parts, for ages 14+.
 ## Pumpjack Load
 
 **Price:** $39.99. **Suits:** a 60 ft flatcar.
+
+**In each sale (8 pieces):**
+
+- 1 x Base and gearbox (105 x 25 x 18 mm)
+- 1 x Samson post (67 x 20 x 2 mm)
+- 1 x Walking beam (78 x 10 x 3 mm)
+- 1 x Horsehead (31 x 15 x 6 mm)
+- 1 x Pitman arms (37 x 19 x 2 mm)
+- 3 x Blocking (24 x 3 x 2 mm)
 
 ### eBay
 
@@ -2884,7 +3220,7 @@ SIZE
 - Walking beam: 3.1 x 0.4 x 0.1 in (78 x 10 x 3 mm)
 - Horsehead: 1.2 x 0.6 x 0.2 in (31 x 15 x 6 mm)
 - Pitman arms: 1.4 x 0.8 x 0.1 in (37 x 19 x 2 mm)
-- Blocking (x3): 0.9 x 0.1 x 0.1 in (24 x 3 x 2 mm)
+- Blocking (each of 3): 0.9 x 0.1 x 0.1 in (24 x 3 x 2 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -2895,6 +3231,11 @@ Not a toy: small parts, for ages 14+.
 ## Triplex Mud Pump Load
 
 **Price:** $34.99. **Suits:** a 40 ft flatcar, or a rig yard scene.
+
+**In each sale (2 pieces):**
+
+- 1 x Mud pump (58 x 31 x 30 mm)
+- 1 x Charging pump (25 x 13 x 11 mm)
 
 ### eBay
 
@@ -2936,6 +3277,10 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $32.99. **Suits:** a 40 ft flatcar, or a rig yard scene.
 
+**In each sale (1 piece):**
+
+- 1 x Drawworks (76 x 28 x 25 mm)
+
 ### eBay
 
 - **Title** (74/80): `HO Scale Drilling Rig Drawworks on Skid Oilfield Flatcar Load 1:87 Printed`
@@ -2974,6 +3319,13 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $36.99. **Suits:** a 50 ft flatcar, or a rig yard scene.
 
+**In each sale (8 pieces):**
+
+- 1 x Top drive skid (75 x 32 x 21 mm)
+- 1 x Traveling block (41 x 19 x 15 mm)
+- 1 x Hook (32 x 10 x 9 mm)
+- 5 x Blocking (22 x 2 x 2 mm)
+
 ### eBay
 
 - **Title** (75/80): `HO Scale Top Drive Traveling Block Hook Oilfield Drilling Flatcar Load 1:87`
@@ -3006,7 +3358,7 @@ SIZE
 - Top drive skid: 2.9 x 1.3 x 0.8 in (75 x 32 x 21 mm)
 - Traveling block: 1.6 x 0.7 x 0.6 in (41 x 19 x 15 mm)
 - Hook: 1.2 x 0.4 x 0.4 in (32 x 10 x 9 mm)
-- Blocking (x5): 0.9 x 0.1 x 0.1 in (22 x 2 x 2 mm)
+- Blocking (each of 5): 0.9 x 0.1 x 0.1 in (22 x 2 x 2 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -3017,6 +3369,11 @@ Not a toy: small parts, for ages 14+.
 ## Frac Iron and Manifold Load
 
 **Price:** $32.99. **Suits:** a 40 ft flatcar, or a frac site scene.
+
+**In each sale (3 pieces):**
+
+- 1 x Missile manifold (69 x 23 x 13 mm)
+- 2 x Iron basket (34 x 13 x 9 mm)
 
 ### eBay
 
@@ -3046,7 +3403,7 @@ Printed in colour: every piece comes off the printer in its finished colours. No
 
 SIZE
 - Missile manifold: 2.7 x 0.9 x 0.5 in (69 x 23 x 13 mm)
-- Iron basket (x2): 1.3 x 0.5 x 0.4 in (34 x 13 x 9 mm)
+- Iron basket (each of 2): 1.3 x 0.5 x 0.4 in (34 x 13 x 9 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -3057,6 +3414,11 @@ Not a toy: small parts, for ages 14+.
 ## Pig Launcher and Pipeline Valve Load
 
 **Price:** $32.99. **Suits:** a 40 ft flatcar, or a pipeline yard scene.
+
+**In each sale (3 pieces):**
+
+- 1 x Pig launcher (63 x 18 x 18 mm)
+- 2 x Ball valve (23 x 15 x 11 mm)
 
 ### eBay
 
@@ -3086,7 +3448,7 @@ Printed in colour: every piece comes off the printer in its finished colours. No
 
 SIZE
 - Pig launcher: 2.5 x 0.7 x 0.7 in (63 x 18 x 18 mm)
-- Ball valve (x2): 0.9 x 0.6 x 0.4 in (23 x 15 x 11 mm)
+- Ball valve (each of 2): 0.9 x 0.6 x 0.4 in (23 x 15 x 11 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -3097,6 +3459,11 @@ Not a toy: small parts, for ages 14+.
 ## Production Separator Skid Load
 
 **Price:** $34.99. **Suits:** a 40 ft flatcar, or a lease or wellsite scene.
+
+**In each sale (2 pieces):**
+
+- 1 x Separator (67 x 26 x 22 mm)
+- 1 x Meter run (33 x 14 x 9 mm)
 
 ### eBay
 
@@ -3137,6 +3504,12 @@ Not a toy: small parts, for ages 14+.
 ## Gas Turbine Load
 
 **Price:** $44.99. **Suits:** a depressed-centre flatcar (30 ft well), or a power plant scene.
+
+**In each sale (3 pieces):**
+
+- 1 x Upper casing (93 x 31 x 15 mm)
+- 1 x Lower casing (93 x 31 x 15 mm)
+- 1 x Shipping frame (96 x 18 x 11 mm)
 
 ### eBay
 
@@ -3179,6 +3552,13 @@ Not a toy: small parts, for ages 14+.
 ## Steam Turbine Rotor Load
 
 **Price:** $36.99. **Suits:** a 50 ft flatcar, or a power plant scene.
+
+**In each sale (4 pieces):**
+
+- 1 x Rotor upper (74 x 18 x 9 mm)
+- 1 x Rotor lower (74 x 18 x 9 mm)
+- 1 x Cradle (78 x 15 x 14 mm)
+- 1 x Diaphragm rack (22 x 17 x 11 mm)
 
 ### eBay
 
@@ -3224,6 +3604,11 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $34.99. **Suits:** a depressed-centre flatcar, or a dam or power plant scene.
 
+**In each sale (2 pieces):**
+
+- 1 x Runner (37 x 34 x 14 mm)
+- 1 x Wicket gates (30 x 26 x 3 mm)
+
 ### eBay
 
 - **Title** (80/80): `HO Scale Francis Hydro Turbine Runner and Wicket Gates Flatcar Load 1:87 Printed`
@@ -3264,6 +3649,10 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $32.99. **Suits:** a 40 ft flatcar, or a substation scene.
 
+**In each sale (3 pieces):**
+
+- 3 x Breaker (27 x 26 x 12 mm)
+
 ### eBay
 
 - **Title** (80/80): `HO Scale High Voltage Circuit Breakers 3 pc Substation Flatcar Load 1:87 Printed`
@@ -3290,7 +3679,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Breaker (x3): 1.1 x 1.0 x 0.5 in (27 x 26 x 12 mm)
+- Breaker (each of 3): 1.1 x 1.0 x 0.5 in (27 x 26 x 12 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -3301,6 +3690,11 @@ Not a toy: small parts, for ages 14+.
 ## Disconnect Switch and Insulator Load
 
 **Price:** $29.99. **Suits:** a 40 ft flatcar, or a substation scene.
+
+**In each sale (4 pieces):**
+
+- 3 x Insulator crate (16 x 16 x 15 mm)
+- 1 x Switch bundle (31 x 18 x 5 mm)
 
 ### eBay
 
@@ -3329,7 +3723,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Insulator crate (x3): 0.6 x 0.6 x 0.6 in (16 x 16 x 15 mm)
+- Insulator crate (each of 3): 0.6 x 0.6 x 0.6 in (16 x 16 x 15 mm)
 - Switch bundle: 1.2 x 0.7 x 0.2 in (31 x 18 x 5 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
@@ -3341,6 +3735,13 @@ Not a toy: small parts, for ages 14+.
 ## Transmission Tower Steel Load
 
 **Price:** $27.99. **Suits:** a bulkhead flatcar (50 ft), or a line construction scene.
+
+**In each sale (10 pieces):**
+
+- 2 x Tower panel A (66 x 15 x 1 mm)
+- 1 x Tower panel B (66 x 14 x 1 mm)
+- 2 x Angle bundle (44 x 10 x 4 mm)
+- 5 x Dunnage (18 x 2 x 2 mm)
 
 ### eBay
 
@@ -3371,10 +3772,10 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Tower panel A (x2): 2.6 x 0.6 x 0.0 in (66 x 15 x 1 mm)
+- Tower panel A (each of 2): 2.6 x 0.6 x 0.0 in (66 x 15 x 1 mm)
 - Tower panel B: 2.6 x 0.5 x 0.0 in (66 x 14 x 1 mm)
-- Angle bundle (x2): 1.7 x 0.4 x 0.1 in (44 x 10 x 4 mm)
-- Dunnage (x5): 0.7 x 0.1 x 0.1 in (18 x 2 x 2 mm)
+- Angle bundle (each of 2): 1.7 x 0.4 x 0.1 in (44 x 10 x 4 mm)
+- Dunnage (each of 5): 0.7 x 0.1 x 0.1 in (18 x 2 x 2 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -3385,6 +3786,10 @@ Not a toy: small parts, for ages 14+.
 ## Capacitor Bank Load
 
 **Price:** $29.99. **Suits:** a 40 ft flatcar, or a substation scene.
+
+**In each sale (3 pieces):**
+
+- 3 x Capacitor rack (29 x 14 x 11 mm)
 
 ### eBay
 
@@ -3412,7 +3817,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Capacitor rack (x3): 1.1 x 0.5 x 0.4 in (29 x 14 x 11 mm)
+- Capacitor rack (each of 3): 1.1 x 0.5 x 0.4 in (29 x 14 x 11 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -3423,6 +3828,12 @@ Not a toy: small parts, for ages 14+.
 ## Cooling Tower Fan Load
 
 **Price:** $32.99. **Suits:** a 40 ft flatcar, or a power plant or refinery scene.
+
+**In each sale (3 pieces):**
+
+- 1 x Blade rack (47 x 19 x 8 mm)
+- 1 x Gearbox (33 x 14 x 12 mm)
+- 1 x Hub (18 x 18 x 4 mm)
 
 ### eBay
 
@@ -3466,6 +3877,13 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $39.99. **Suits:** a heavy-duty flatcar (50 ft), or a power plant scene.
 
+**In each sale (5 pieces):**
+
+- 1 x Cask upper (68 x 27 x 11 mm)
+- 1 x Cask lower (68 x 27 x 11 mm)
+- 2 x Impact limiter (27 x 27 x 13 mm)
+- 1 x Cradle (62 x 27 x 16 mm)
+
 ### eBay
 
 - **Title** (77/80): `HO Scale Nuclear Spent Fuel Cask with Impact Limiters Heavy Flatcar Load 1:87`
@@ -3497,7 +3915,7 @@ Printed in colour: every piece comes off the printer in its finished colours. No
 SIZE
 - Cask upper: 2.7 x 1.0 x 0.4 in (68 x 27 x 11 mm)
 - Cask lower: 2.7 x 1.0 x 0.4 in (68 x 27 x 11 mm)
-- Impact limiter (x2): 1.1 x 1.1 x 0.5 in (27 x 27 x 13 mm)
+- Impact limiter (each of 2): 1.1 x 1.1 x 0.5 in (27 x 27 x 13 mm)
 - Cradle: 2.4 x 1.1 x 0.6 in (62 x 27 x 16 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
@@ -3509,6 +3927,12 @@ Not a toy: small parts, for ages 14+.
 ## Wind Turbine Gearbox Load
 
 **Price:** $39.99. **Suits:** a 40 ft flatcar, or a wind farm scene.
+
+**In each sale (3 pieces):**
+
+- 1 x Gearbox upper (38 x 36 x 14 mm)
+- 1 x Gearbox lower (36 x 33 x 12 mm)
+- 1 x Transport frame (40 x 36 x 12 mm)
 
 ### eBay
 
@@ -3552,6 +3976,10 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $34.99. **Suits:** a depressed-centre flatcar, or a steel mill scene.
 
+**In each sale (1 piece):**
+
+- 1 x Ladle (39 x 38 x 30 mm)
+
 ### eBay
 
 - **Title** (80/80): `HO Scale Steel Mill Teeming Ladle Steel Plant Depressed Center Flatcar Load 1:87`
@@ -3589,6 +4017,11 @@ Not a toy: small parts, for ages 14+.
 ## Mill Roll Load
 
 **Price:** $32.99. **Suits:** a 46 ft flatcar, or a steel mill scene.
+
+**In each sale (2 pieces):**
+
+- 1 x Work rolls (47 x 22 x 12 mm)
+- 1 x Backup roll (47 x 22 x 22 mm)
 
 ### eBay
 
@@ -3630,6 +4063,10 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $29.99. **Suits:** a 40 ft flatcar or a gondola, or a steel mill scene.
 
+**In each sale (4 pieces):**
+
+- 4 x Coil pallet (38 x 14 x 14 mm)
+
 ### eBay
 
 - **Title** (77/80): `HO Scale Wire Rod Coils 12 pc on Pallets Steel Mill Flatcar Load 1:87 Printed`
@@ -3656,7 +4093,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Coil pallet (x4): 1.5 x 0.6 x 0.6 in (38 x 14 x 14 mm)
+- Coil pallet (each of 4): 1.5 x 0.6 x 0.6 in (38 x 14 x 14 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -3667,6 +4104,12 @@ Not a toy: small parts, for ages 14+.
 ## Yankee Dryer Load
 
 **Price:** $42.99. **Suits:** a depressed-centre flatcar, or a paper mill scene.
+
+**In each sale (3 pieces):**
+
+- 1 x Yankee upper (66 x 36 x 18 mm)
+- 1 x Yankee lower (66 x 36 x 18 mm)
+- 1 x Frame (52 x 24 x 7 mm)
 
 ### eBay
 
@@ -3710,6 +4153,11 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $24.99. **Suits:** a 40 ft flatcar, or a mill or power house scene.
 
+**In each sale (6 pieces):**
+
+- 2 x Flywheel half (36 x 18 x 5 mm)
+- 4 x Cribbing (26 x 2 x 2 mm)
+
 ### eBay
 
 - **Title** (75/80): `HO Scale Mill Engine Split Flywheel Halves Heavy Industry Flatcar Load 1:87`
@@ -3737,8 +4185,8 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
 
 SIZE
-- Flywheel half (x2): 1.4 x 0.7 x 0.2 in (36 x 18 x 5 mm)
-- Cribbing (x4): 1.0 x 0.1 x 0.1 in (26 x 2 x 2 mm)
+- Flywheel half (each of 2): 1.4 x 0.7 x 0.2 in (36 x 18 x 5 mm)
+- Cribbing (each of 4): 1.0 x 0.1 x 0.1 in (26 x 2 x 2 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -3749,6 +4197,11 @@ Not a toy: small parts, for ages 14+.
 ## Jaw Crusher Load
 
 **Price:** $32.99. **Suits:** a 40 ft flatcar, or a quarry scene.
+
+**In each sale (3 pieces):**
+
+- 1 x Crusher (29 x 25 x 20 mm)
+- 2 x Flywheel (14 x 14 x 3 mm)
 
 ### eBay
 
@@ -3778,7 +4231,7 @@ Printed in colour: every piece comes off the printer in its finished colours. No
 
 SIZE
 - Crusher: 1.1 x 1.0 x 0.8 in (29 x 25 x 20 mm)
-- Flywheel (x2): 0.6 x 0.6 x 0.1 in (14 x 14 x 3 mm)
+- Flywheel (each of 2): 0.6 x 0.6 x 0.1 in (14 x 14 x 3 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -3789,6 +4242,11 @@ Not a toy: small parts, for ages 14+.
 ## Tunnel Boring Machine Cutterhead Load
 
 **Price:** $34.99. **Suits:** a depressed-centre flatcar, or a tunnel portal scene.
+
+**In each sale (2 pieces):**
+
+- 1 x Cutterhead (40 x 40 x 6 mm)
+- 1 x Cradle (36 x 9 x 8 mm)
 
 ### eBay
 
@@ -3830,6 +4288,13 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $36.99. **Suits:** a 60 ft flatcar, or a factory or mill scene.
 
+**In each sale (10 pieces):**
+
+- 2 x Girder (122 x 9 x 8 mm)
+- 2 x End truck (32 x 10 x 9 mm)
+- 1 x Hoist crate (23 x 14 x 10 mm)
+- 5 x Dunnage (18 x 2 x 2 mm)
+
 ### eBay
 
 - **Title** (78/80): `HO Scale Overhead Bridge Crane Girders End Trucks and Hoist 60 ft Flatcar Load`
@@ -3859,10 +4324,10 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Girder (x2): 4.8 x 0.3 x 0.3 in (122 x 9 x 8 mm)
-- End truck (x2): 1.3 x 0.4 x 0.4 in (32 x 10 x 9 mm)
+- Girder (each of 2): 4.8 x 0.3 x 0.3 in (122 x 9 x 8 mm)
+- End truck (each of 2): 1.3 x 0.4 x 0.4 in (32 x 10 x 9 mm)
 - Hoist crate: 0.9 x 0.5 x 0.4 in (23 x 14 x 10 mm)
-- Dunnage (x5): 0.7 x 0.1 x 0.1 in (18 x 2 x 2 mm)
+- Dunnage (each of 5): 0.7 x 0.1 x 0.1 in (18 x 2 x 2 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -3873,6 +4338,11 @@ Not a toy: small parts, for ages 14+.
 ## Rolling Mill Housing Load
 
 **Price:** $27.99. **Suits:** a 40 ft flatcar, or a steel mill or foundry scene.
+
+**In each sale (8 pieces):**
+
+- 2 x Housing (40 x 25 x 8 mm)
+- 6 x Cribbing (28 x 2 x 2 mm)
 
 ### eBay
 
@@ -3901,8 +4371,8 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Housing (x2): 1.6 x 1.0 x 0.3 in (40 x 25 x 8 mm)
-- Cribbing (x6): 1.1 x 0.1 x 0.1 in (28 x 2 x 2 mm)
+- Housing (each of 2): 1.6 x 1.0 x 0.3 in (40 x 25 x 8 mm)
+- Cribbing (each of 6): 1.1 x 0.1 x 0.1 in (28 x 2 x 2 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -3913,6 +4383,13 @@ Not a toy: small parts, for ages 14+.
 ## Conveyor Equipment Load
 
 **Price:** $29.99. **Suits:** a 40 ft flatcar, or a mine or quarry scene.
+
+**In each sale (5 pieces):**
+
+- 1 x Pulley upper (28 x 13 x 6 mm)
+- 1 x Pulley lower (28 x 13 x 6 mm)
+- 1 x Pulley skid (35 x 12 x 4 mm)
+- 2 x Idler pallet (17 x 16 x 8 mm)
 
 ### eBay
 
@@ -3946,7 +4423,7 @@ SIZE
 - Pulley upper: 1.1 x 0.5 x 0.3 in (28 x 13 x 6 mm)
 - Pulley lower: 1.1 x 0.5 x 0.3 in (28 x 13 x 6 mm)
 - Pulley skid: 1.4 x 0.5 x 0.2 in (35 x 12 x 4 mm)
-- Idler pallet (x2): 0.7 x 0.6 x 0.3 in (17 x 16 x 8 mm)
+- Idler pallet (each of 2): 0.7 x 0.6 x 0.3 in (17 x 16 x 8 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -3957,6 +4434,13 @@ Not a toy: small parts, for ages 14+.
 ## Solid Rocket Booster Segment Load
 
 **Price:** $36.99. **Suits:** a 60 ft flatcar.
+
+**In each sale (5 pieces):**
+
+- 1 x Segment upper (80 x 39 x 20 mm)
+- 1 x Segment lower (80 x 39 x 20 mm)
+- 1 x End cover (41 x 41 x 7 mm)
+- 2 x Saddle (34 x 7 x 4 mm)
 
 ### eBay
 
@@ -3990,7 +4474,7 @@ SIZE
 - Segment upper: 3.1 x 1.5 x 0.8 in (80 x 39 x 20 mm)
 - Segment lower: 3.1 x 1.5 x 0.8 in (80 x 39 x 20 mm)
 - End cover: 1.6 x 1.6 x 0.3 in (41 x 41 x 7 mm)
-- Saddle (x2): 1.3 x 0.3 x 0.2 in (34 x 7 x 4 mm)
+- Saddle (each of 2): 1.3 x 0.3 x 0.2 in (34 x 7 x 4 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -4001,6 +4485,10 @@ Not a toy: small parts, for ages 14+.
 ## Heavy Rocket Engine Load
 
 **Price:** $29.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (1 piece):**
+
+- 1 x Engine (49 x 35 x 35 mm)
 
 ### eBay
 
@@ -4040,6 +4528,10 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $26.99. **Suits:** a depressed-centre flatcar.
 
+**In each sale (1 piece):**
+
+- 1 x Interstage (41 x 41 x 24 mm)
+
 ### eBay
 
 - **Title** (80/80): `HO Scale Rocket Isogrid Interstage on Fixture Depressed Center Flatcar Load 1:87`
@@ -4078,6 +4570,13 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $27.99. **Suits:** a 50 ft flatcar.
 
+**In each sale (12 pieces):**
+
+- 4 x Landing leg (87 x 11 x 3 mm)
+- 4 x Grid fin (18 x 17 x 4 mm)
+- 1 x Fin crate (20 x 16 x 5 mm)
+- 3 x Dunnage (28 x 2 x 2 mm)
+
 ### eBay
 
 - **Title** (70/80): `HO Scale Reusable Booster Landing Legs and Grid Fins Flatcar Load 1:87`
@@ -4107,10 +4606,10 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Landing leg (x4): 3.4 x 0.4 x 0.1 in (87 x 11 x 3 mm)
-- Grid fin (x4): 0.7 x 0.7 x 0.1 in (18 x 17 x 4 mm)
+- Landing leg (each of 4): 3.4 x 0.4 x 0.1 in (87 x 11 x 3 mm)
+- Grid fin (each of 4): 0.7 x 0.7 x 0.1 in (18 x 17 x 4 mm)
 - Fin crate: 0.8 x 0.6 x 0.2 in (20 x 16 x 5 mm)
-- Dunnage (x3): 1.1 x 0.1 x 0.1 in (28 x 2 x 2 mm)
+- Dunnage (each of 3): 1.1 x 0.1 x 0.1 in (28 x 2 x 2 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -4121,6 +4620,11 @@ Not a toy: small parts, for ages 14+.
 ## Booster Aft Skirt and Nozzle Load
 
 **Price:** $29.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (2 pieces):**
+
+- 1 x Aft skirt (52 x 52 x 22 mm)
+- 1 x Nozzle (38 x 38 x 34 mm)
 
 ### eBay
 
@@ -4161,6 +4665,12 @@ Not a toy: small parts, for ages 14+.
 ## Booster Forward Assembly Load
 
 **Price:** $27.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (3 pieces):**
+
+- 1 x Nose cone (27 x 25 x 24 mm)
+- 1 x Frustum (42 x 42 x 14 mm)
+- 1 x Forward skirt (42 x 42 x 14 mm)
 
 ### eBay
 
@@ -4204,6 +4714,10 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $32.99. **Suits:** a 40 ft flatcar.
 
+**In each sale (3 pieces):**
+
+- 3 x Engine (32 x 23 x 23 mm)
+
 ### eBay
 
 - **Title** (76/80): `HO Scale Hydrogen Rocket Engines 3 pc in Fixtures Space Program Flatcar Load`
@@ -4230,7 +4744,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Engine (x3): 1.3 x 0.9 x 0.9 in (32 x 23 x 23 mm)
+- Engine (each of 3): 1.3 x 0.9 x 0.9 in (32 x 23 x 23 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -4241,6 +4755,13 @@ Not a toy: small parts, for ages 14+.
 ## Upper Stage Load
 
 **Price:** $29.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (5 pieces):**
+
+- 1 x Stage upper (53 x 27 x 14 mm)
+- 1 x Stage lower (53 x 27 x 14 mm)
+- 1 x Engine cover (19 x 19 x 16 mm)
+- 2 x Saddle (26 x 6 x 4 mm)
 
 ### eBay
 
@@ -4274,7 +4795,7 @@ SIZE
 - Stage upper: 2.1 x 1.1 x 0.5 in (53 x 27 x 14 mm)
 - Stage lower: 2.1 x 1.1 x 0.5 in (53 x 27 x 14 mm)
 - Engine cover: 0.7 x 0.7 x 0.6 in (19 x 19 x 16 mm)
-- Saddle (x2): 1.0 x 0.3 x 0.2 in (26 x 6 x 4 mm)
+- Saddle (each of 2): 1.0 x 0.3 x 0.2 in (26 x 6 x 4 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -4285,6 +4806,10 @@ Not a toy: small parts, for ages 14+.
 ## Payload Fairing Load
 
 **Price:** $27.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (2 pieces):**
+
+- 2 x Fairing half (53 x 34 x 24 mm)
 
 ### eBay
 
@@ -4312,7 +4837,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Fairing half (x2): 2.1 x 1.3 x 0.9 in (53 x 34 x 24 mm)
+- Fairing half (each of 2): 2.1 x 1.3 x 0.9 in (53 x 34 x 24 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -4323,6 +4848,11 @@ Not a toy: small parts, for ages 14+.
 ## Tank Dome and Barrel Load
 
 **Price:** $26.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (2 pieces):**
+
+- 1 x Dome (36 x 36 x 16 mm)
+- 1 x Barrel (36 x 36 x 20 mm)
 
 ### eBay
 
@@ -4364,6 +4894,12 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $29.99. **Suits:** a 50 ft flatcar.
 
+**In each sale (4 pieces):**
+
+- 1 x Container upper (140 x 28 x 19 mm)
+- 1 x Container lower (140 x 28 x 15 mm)
+- 2 x Bolster (30 x 3 x 2 mm)
+
 ### eBay
 
 - **Title** (76/80): `HO Scale Liquid Hydrogen Cryogenic Tank Container Space Program Flatcar Load`
@@ -4394,7 +4930,7 @@ Printed in colour: every piece comes off the printer in its finished colours. No
 SIZE
 - Container upper: 5.5 x 1.1 x 0.7 in (140 x 28 x 19 mm)
 - Container lower: 5.5 x 1.1 x 0.6 in (140 x 28 x 15 mm)
-- Bolster (x2): 1.2 x 0.1 x 0.1 in (30 x 3 x 2 mm)
+- Bolster (each of 2): 1.2 x 0.1 x 0.1 in (30 x 3 x 2 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -4405,6 +4941,10 @@ Not a toy: small parts, for ages 14+.
 ## Helium Tube Bank Load
 
 **Price:** $27.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (1 piece):**
+
+- 1 x Tube bank (140 x 30 x 30 mm)
 
 ### eBay
 
@@ -4444,6 +4984,12 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $29.99. **Suits:** a 50 ft flatcar, or a launch pad scene.
 
+**In each sale (5 pieces):**
+
+- 1 x Tower module (56 x 35 x 35 mm)
+- 1 x Swing arm (102 x 20 x 3 mm)
+- 3 x Dunnage (22 x 3 x 2 mm)
+
 ### eBay
 
 - **Title** (76/80): `HO Scale Launch Tower Module and Umbilical Swing Arm Launch Pad Flatcar Load`
@@ -4474,7 +5020,7 @@ Printed in colour: every piece comes off the printer in its finished colours. No
 SIZE
 - Tower module: 2.2 x 1.4 x 1.4 in (56 x 35 x 35 mm)
 - Swing arm: 4.0 x 0.8 x 0.1 in (102 x 20 x 3 mm)
-- Dunnage (x3): 0.9 x 0.1 x 0.1 in (22 x 3 x 2 mm)
+- Dunnage (each of 3): 0.9 x 0.1 x 0.1 in (22 x 3 x 2 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -4485,6 +5031,11 @@ Not a toy: small parts, for ages 14+.
 ## Crawler Tread Shoe Load
 
 **Price:** $24.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (6 pieces):**
+
+- 5 x Shoe pallet (28 x 15 x 6 mm)
+- 1 x Roller pallet (19 x 19 x 8 mm)
 
 ### eBay
 
@@ -4513,7 +5064,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Shoe pallet (x5): 1.1 x 0.6 x 0.2 in (28 x 15 x 6 mm)
+- Shoe pallet (each of 5): 1.1 x 0.6 x 0.2 in (28 x 15 x 6 mm)
 - Roller pallet: 0.7 x 0.7 x 0.3 in (19 x 19 x 8 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
@@ -4525,6 +5076,11 @@ Not a toy: small parts, for ages 14+.
 ## Launch Pad Flame Deflector Load
 
 **Price:** $27.99. **Suits:** a 40 ft flatcar, or a launch pad scene.
+
+**In each sale (3 pieces):**
+
+- 1 x Deflector (80 x 35 x 33 mm)
+- 2 x Brick pallet (16 x 14 x 12 mm)
 
 ### eBay
 
@@ -4554,7 +5110,7 @@ Printed in colour: every piece comes off the printer in its finished colours. No
 
 SIZE
 - Deflector: 3.2 x 1.4 x 1.3 in (80 x 35 x 33 mm)
-- Brick pallet (x2): 0.6 x 0.6 x 0.5 in (16 x 14 x 12 mm)
+- Brick pallet (each of 2): 0.6 x 0.6 x 0.5 in (16 x 14 x 12 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -4565,6 +5121,10 @@ Not a toy: small parts, for ages 14+.
 ## Satellite Shipping Container Load
 
 **Price:** $26.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (1 piece):**
+
+- 1 x Container (105 x 36 x 33 mm)
 
 ### eBay
 
@@ -4604,6 +5164,12 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $24.99. **Suits:** a 40 ft flatcar.
 
+**In each sale (4 pieces):**
+
+- 1 x Sphere motor large (30 x 23 x 23 mm)
+- 2 x Sphere motor small (24 x 20 x 20 mm)
+- 1 x Cylinder motor (43 x 20 x 20 mm)
+
 ### eBay
 
 - **Title** (79/80): `HO Scale Solid Rocket Kick Stage Motors 4 pc in Cups Space Program Flatcar Load`
@@ -4633,7 +5199,7 @@ Printed in colour: every piece comes off the printer in its finished colours. No
 
 SIZE
 - Sphere motor large: 1.2 x 0.9 x 0.9 in (30 x 23 x 23 mm)
-- Sphere motor small (x2): 1.0 x 0.8 x 0.8 in (24 x 20 x 20 mm)
+- Sphere motor small (each of 2): 1.0 x 0.8 x 0.8 in (24 x 20 x 20 mm)
 - Cylinder motor: 1.7 x 0.8 x 0.8 in (43 x 20 x 20 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
@@ -4645,6 +5211,11 @@ Not a toy: small parts, for ages 14+.
 ## Vacuum-Jacketed Pipe Load
 
 **Price:** $24.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (2 pieces):**
+
+- 1 x Spool pallet (82 x 24 x 7 mm)
+- 1 x Bend pallet (46 x 30 x 19 mm)
 
 ### eBay
 
@@ -4686,6 +5257,11 @@ Not a toy: small parts, for ages 14+.
 
 **Price:** $27.99. **Suits:** a 40 ft flatcar.
 
+**In each sale (3 pieces):**
+
+- 1 x Loading skid (70 x 28 x 26 mm)
+- 2 x Hose pallet (21 x 21 x 5 mm)
+
 ### eBay
 
 - **Title** (75/80): `HO Scale Cryogenic Propellant Loading Skid and Hose Launch Pad Flatcar Load`
@@ -4714,7 +5290,7 @@ Printed in colour: every piece comes off the printer in its finished colours. No
 
 SIZE
 - Loading skid: 2.8 x 1.1 x 1.0 in (70 x 28 x 26 mm)
-- Hose pallet (x2): 0.8 x 0.8 x 0.2 in (21 x 21 x 5 mm)
+- Hose pallet (each of 2): 0.8 x 0.8 x 0.2 in (21 x 21 x 5 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
@@ -4725,6 +5301,11 @@ Not a toy: small parts, for ages 14+.
 ## Pressure Vessel Crate Load
 
 **Price:** $22.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (3 pieces):**
+
+- 2 x Cylinder case (44 x 31 x 12 mm)
+- 1 x Sphere case (44 x 31 x 17 mm)
 
 ### eBay
 
@@ -4753,7 +5334,7 @@ Load only: the flatcar shown is not included. The load stands on its own blockin
 Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
-- Cylinder case (x2): 1.7 x 1.2 x 0.5 in (44 x 31 x 12 mm)
+- Cylinder case (each of 2): 1.7 x 1.2 x 0.5 in (44 x 31 x 12 mm)
 - Sphere case: 1.7 x 1.2 x 0.7 in (44 x 31 x 17 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
