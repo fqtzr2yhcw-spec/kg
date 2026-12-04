@@ -1,6 +1,6 @@
 # HO Flatcar Loads: Pricing and Listings
 
-_The eight flatcar loads. Prepared November 2026. Prices are the ones in each load's LISTING.txt; costs use the houses' sheets' assumptions, scaled to a small parcel._
+_All 111 flatcar loads. Updated 4 December 2026. Prices are the ones in each load's LISTING.txt; costs use the houses' sheets' assumptions, scaled to a small parcel. The loads made for the 0.2 mm nozzle print at 0.1 mm layers on the H2C; the rest at 0.2 mm._
 
 ## The short version
 
@@ -118,7 +118,7 @@ _The eight flatcar loads. Prepared November 2026. Prices are the ones in each lo
 | Propellant Loading Skid Load | $27.99 | $21.58 | $22.88 | 1 h 43 m | 12 g | 1 |
 | Pressure Vessel Crate Load | $22.99 | $17.03 | $18.13 | 3 h 6 m | 22 g | 1 |
 
-- **Every load prints in its colours, with no painting and no assembly.** Say "printed in color" and "ready to place" in every listing; most HO loads on eBay are kits or need paint.
+- **Every load prints in its colours, with no painting.** Most need no assembly; the rest glue together on pegs and flat faces (each says so below). Say "printed in color" in every listing; most HO loads on eBay are kits or need paint.
 - **List first:** the coated line pipe (the steady Etsy seller), the wind tower section and the nacelle (no HO wind tower load is on the market; list the two together and offer both at a discount), and the transformer (big castings and transformers fetch the higher prices).
 - **Combine shipping.** Several loads ship in one small box for about the same postage, so offer a discount on two or more and set combined shipping in eBay.
 - **The packs-per-run column:** one run of the plates makes that many packs, so print two runs of the two-pack loads and keep a few in stock.
@@ -242,7 +242,7 @@ _The eight flatcar loads. Prepared November 2026. Prices are the ones in each lo
 
 Filament at $20/kg, power about $0.02 a print hour, packing $1.25 a load ($2.50 for the wind tower's long box). eBay: 13.6% of item + shipping, plus $0.40 an order. Etsy: 6.5% transaction and 3% + $0.25 payment processing on item + shipping, plus the $0.20 listing fee. Shipping charged at cost (about $5.50 USPS Ground Advantage for a small box, $8 for the wind tower).
 
-## eBay: category and item specifics (all eight)
+## eBay: category and item specifics (every load)
 
 **Category:** Toys & Hobbies > Model Railroads & Trains > HO Scale > **Freight Cars** (category 262302), where HO flat car loads sold on their own are listed. If the menu reads differently, type "HO flat car load" into the category picker and choose Freight Cars.
 
@@ -254,7 +254,7 @@ Filament at $20/kg, power about $0.02 a print hour, packing $1.25 a load ($2.50 
 | Material | Plastic (PLA) |
 | Railroad / Corporate Roadname | None (no railroad or maker lettering) |
 | Features | Printed in color, Detailed, Load only (car not included) |
-| Assembly Required | No |
+| Assembly Required | per load, below |
 | Handmade | Yes |
 | Country/Region of Manufacture | United States |
 | Modified Item / Custom Bundle | No |
@@ -281,7 +281,7 @@ Type "model train" into the Category box and pick the model train category under
 ### eBay
 
 - **Title** (76/80): `HO Scale Wind Turbine Tower Section Flatcar Load 1:87 Transport Frames 89 ft`
-- **Item specifics for this load:** Era: Modern (2000-present). Color: Gray, Blue. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (2000-present). Color: Gray, Blue. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -303,7 +303,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits an 89 ft heavy-duty flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Tower section: 9.6 x 1.8 x 1.8 in (245 x 46 x 46 mm)
@@ -323,7 +323,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (78/80): `HO Scale Wind Turbine Nacelle and Rotor Hub Flatcar Load 1:87 Printed in Color`
-- **Item specifics for this load:** Era: Modern (2000-present). Color: Yellow, White. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (2000-present). Color: Yellow, White. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -344,7 +344,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a heavy-duty flatcar (one load each, or both on one long car).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Nacelle: 4.4 x 1.8 x 1.5 in (110 x 46 x 39 mm)
@@ -363,7 +363,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (74/80): `HO Scale Power Transformer Load for Depressed Center Flatcar 1:87 in Color`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Gray, Brown. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Gray, Brown. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -383,7 +383,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a depressed-centre flatcar (it sits in the well).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Transformer (x2): 3.3 x 1.6 x 1.3 in (83 x 40 x 34 mm)
@@ -401,7 +401,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (75/80): `HO Scale Coated Line Pipe Flatcar Load 1:87 Pipeline Pipe Bulkhead Flat Car`
-- **Item specifics for this load:** Era: Modern (1980s-present). Color: Green, Brown. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1980s-present). Color: Green, Brown. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -421,7 +421,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft bulkhead flatcar, or any flatcar 42 ft and longer.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Pipe load (x2): 5.6 x 1.4 x 0.8 in (141 x 34 x 21 mm)
@@ -439,7 +439,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (75/80): `HO Scale Tarped Flatcar Loads 3 Pack 1:87 Covered Machinery Crate Long Load`
-- **Item specifics for this load:** Era: Any (steam to modern). Color: Tan, Blue, Black, Brown. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Tan, Blue, Black, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -461,7 +461,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits any flatcar (all three fit a 50 ft car; one each on shorter cars).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Tarp machine (x2): 2.2 x 1.1 x 0.9 in (57 x 29 x 23 mm)
@@ -481,7 +481,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (77/80): `HO Scale Steel Loads 5 pc Coils Plate I-Beam Bundle 1:87 Flatcar Gondola Load`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Silver, Gray, Rust Brown, Brown. Number of Pieces: 5. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Silver, Gray, Rust Brown, Brown. Number of Pieces: 5. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -503,7 +503,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits flatcars and gondolas (the coils also suit a coil car).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Steel coil (x6): 0.9 x 0.9 x 0.8 in (23 x 23 x 19 mm)
@@ -523,7 +523,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale Pressure Vessel Flatcar Load 1:87 Refinery Chemical Plant Tank Skid`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: White, Black. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: White, Black. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -543,7 +543,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 60 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Pressure vessel: 5.2 x 1.8 x 1.1 in (132 x 45 x 27 mm)
@@ -561,7 +561,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (75/80): `HO Scale Bronze Ship Propeller Flatcar Load 1:87 Shipyard Harbor Port Scene`
-- **Item specifics for this load:** Era: Any (steam to modern). Color: Bronze Gold, Brown. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Bronze Gold, Brown. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -581,7 +581,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a dockside or shipyard scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Propeller (x2): 1.6 x 1.6 x 0.5 in (40 x 40 x 12 mm)
@@ -599,7 +599,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (73/80): `HO Scale Treated Wood Utility Pole Flatcar Load 45 ft Poles on Bunks 1:87`
-- **Item specifics for this load:** Era: Any (steam to modern). Color: Dark Brown, Tan. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Dark Brown, Tan. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -619,7 +619,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Pole pile (x2): 6.3 x 1.1 x 0.5 in (159 x 27 x 12 mm)
@@ -637,7 +637,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (72/80): `HO Scale Prestressed Concrete Bridge Girder Flatcar Load 2 pc 70 ft 1:87`
-- **Item specifics for this load:** Era: Transition / Modern (1960s-present). Color: Light Gray, Brown. Number of Pieces: 4. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1960s-present). Color: Light Gray, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -658,7 +658,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits an 89 ft flatcar (both girders side by side).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Girder (x4): 9.7 x 0.7 x 0.3 in (247 x 18 x 8 mm)
@@ -677,7 +677,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale Lumber Load 18 Bundles for Bulkhead Flatcar 1:87 Fresh Sawn Printed`
-- **Item specifics for this load:** Era: Any (steam to modern). Color: Tan, Brown. Number of Pieces: 18. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Tan, Brown. Number of Pieces: 18. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -700,7 +700,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft bulkhead flatcar (18 bundles), or fewer on any flat or in a gondola.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Bundle 2x4 (x10): 2.2 x 0.6 x 0.4 in (57 x 14 x 10 mm)
@@ -721,7 +721,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (72/80): `HO Scale Wrapped Lumber Load 18 Bundles Bulkhead Centerbeam Flatcar 1:87`
-- **Item specifics for this load:** Era: Modern (1980s-present). Color: White, Brown. Number of Pieces: 18. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1980s-present). Color: White, Brown. Number of Pieces: 18. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -741,7 +741,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft bulkhead flatcar or a centerbeam flat.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Wrapped bundle (x36): 2.2 x 0.6 x 0.4 in (57 x 14 x 10 mm)
@@ -759,7 +759,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (73/80): `HO Scale Giant Mining Truck Tires Flatcar Load 6 pc in Steel Cradles 1:87`
-- **Item specifics for this load:** Era: Modern (1980s-present). Color: Black, Yellow. Number of Pieces: 6. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1980s-present). Color: Black, Yellow. Number of Pieces: 6. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -779,7 +779,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50-53 ft flatcar (two rows of three).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Mining tire (x12): 1.8 x 1.8 x 0.6 in (45 x 45 x 16 mm)
@@ -797,7 +797,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (71/80): `HO Scale Sawlog Load 2 Piles 16 ft Logs on Bunks for 40 ft Flatcar 1:87`
-- **Item specifics for this load:** Era: Steam / Transition (1890s-1960s). Color: Brown. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Steam / Transition (1890s-1960s). Color: Brown. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -818,7 +818,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar (two piles), or one pile on a short log car.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Log pile A (x3): 2.3 x 1.5 x 1.1 in (58 x 37 x 29 mm)
@@ -837,7 +837,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (72/80): `HO Scale Track Panel Flatcar Load 6 pc 39 ft MOW Work Train 1:87 Printed`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Brown, Gray. Number of Pieces: 6. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Brown, Gray. Number of Pieces: 6. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -857,7 +857,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits an 89 ft flatcar (two stacks of three), or three on a 42 ft flat.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Track panel (x6): 5.4 x 1.2 x 0.2 in (136 x 31 x 4 mm)
@@ -875,7 +875,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (80/80): `HO Scale Concrete Crosstie Load 225 Ties in Stacks for Bulkhead Flatcar MOW 1:87`
-- **Item specifics for this load:** Era: Modern (1980s-present). Color: Light Gray, Dark Brown. Number of Pieces: 21. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1980s-present). Color: Light Gray, Dark Brown. Number of Pieces: 21. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -896,7 +896,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft bulkhead flatcar (three stacks), or one stack on a short flat.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Tie layer (x30): 2.1 x 1.2 x 0.1 in (54 x 30 x 4 mm)
@@ -915,7 +915,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (80/80): `HO Scale Creosote Wood Crosstie Bundles 24 Flatcar Gondola MOW Load 1:87 Printed`
-- **Item specifics for this load:** Era: Any (steam to modern). Color: Dark Brown, Tan. Number of Pieces: 6. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Dark Brown, Tan. Number of Pieces: 6. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -936,7 +936,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft bulkhead flatcar (two tiers), a flat or a gondola.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Tie bundle row (x6): 2.2 x 1.2 x 0.5 in (56 x 31 x 12 mm)
@@ -955,7 +955,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale Granite Quarry Block Flatcar Load 4 pc Dimension Stone 1:87 Printed`
-- **Item specifics for this load:** Era: Any (steam to modern). Color: Light Gray, Brown. Number of Pieces: 4. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Light Gray, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -978,7 +978,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 to 50 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Granite block B 17 (x3): 1.4 x 0.8 x 0.8 in (35 x 20 x 19 mm)
@@ -999,7 +999,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (79/80): `HO Scale Packaged Brick Cubes 36 pc Flatcar Load Brickyard Building Supply 1:87`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Red, Tan, Brown. Number of Pieces: 36. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Red, Tan, Brown. Number of Pieces: 36. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1021,7 +1021,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar (36 cubes), or a dock or yard scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Brick cube red (x24): 0.6 x 0.5 x 0.4 in (14 x 12 x 10 mm)
@@ -1041,7 +1041,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (71/80): `HO Scale Steel Mill Ingot Mold Flatcar Load 4 pc on Stools 1:87 Printed`
-- **Item specifics for this load:** Era: Steam / Transition (1900s-1980s). Color: Rust, Iron Gray. Number of Pieces: 4. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Steam / Transition (1900s-1980s). Color: Rust, Iron Gray. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1061,7 +1061,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or an ingot buggy in the mill.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Ingot mold (x8): 1.2 x 0.7 x 0.4 in (30 x 18 x 11 mm)
@@ -1079,7 +1079,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale Steel Cable Reel Flatcar Load 3 Drums HV Cable Wind Farm Substation`
-- **Item specifics for this load:** Era: Transition / Modern (1960s-present). Color: Blue, Black, Tan, Brown. Number of Pieces: 21. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1960s-present). Color: Blue, Black, Tan, Brown. Number of Pieces: 21. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1102,7 +1102,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft flatcar (three drums).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Reel flange (x12): 1.6 x 1.6 x 0.1 in (40 x 40 x 3 mm)
@@ -1123,7 +1123,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (79/80): `HO Scale 40 ft Van Trailers 2 pc Piggyback TOFC Flatcar Load 1960s 1:87 Printed`
-- **Item specifics for this load:** Era: Transition (1955-1980). Color: Silver, White, Black. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition (1955-1980). Color: Silver, White, Black. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1144,7 +1144,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits an 85-89 ft piggyback (TOFC) flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Trailer silver: 5.5 x 1.9 x 1.1 in (141 x 47 x 29 mm)
@@ -1163,7 +1163,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (77/80): `HO Scale 20 ft ISO Shipping Containers 4 pc Intermodal COFC Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Modern (1970s-present). Color: Red, Blue, Green, Gray. Number of Pieces: 4. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1970s-present). Color: Red, Blue, Green, Gray. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1186,7 +1186,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits an 89 ft flatcar (four), or two on a 40 ft flat.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Container red (x2): 2.8 x 1.2 x 1.1 in (71 x 30 x 28 mm)
@@ -1207,7 +1207,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale Wooden Machinery Crates 6 pc Flatcar Load Freight Dock 1:87 Printed`
-- **Item specifics for this load:** Era: Any (steam to modern). Color: Tan, Light Brown. Number of Pieces: 6. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Tan, Light Brown. Number of Pieces: 6. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1232,7 +1232,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, a gondola or a freight dock.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Crate 12 6 6 (x2): 1.7 x 0.9 x 0.9 in (43 x 23 x 22 mm)
@@ -1255,7 +1255,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (72/80): `HO Scale Air-Cooled Chiller HVAC Units 2 pc Flatcar Load Industrial 1:87`
-- **Item specifics for this load:** Era: Modern (1980s-present). Color: Light Gray, Iron Gray. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1980s-present). Color: Light Gray, Iron Gray. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1275,7 +1275,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits an 89 ft flatcar (two), or one on a 40 ft flat.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Chiller (x2): 4.2 x 1.2 x 1.1 in (106 x 31 x 27 mm)
@@ -1293,7 +1293,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (74/80): `HO Scale 1000 Gallon Propane Tanks 6 pc Bulkhead Flatcar Load 1:87 Printed`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: White, Brown. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: White, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1313,7 +1313,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft bulkhead flatcar (six), or a fuel dealer's yard.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Propane pair (x6): 2.2 x 1.1 x 0.7 in (56 x 29 x 17 mm)
@@ -1331,7 +1331,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (79/80): `HO Scale Precast Concrete Box Culverts 4 pc Flatcar Load Road Construction 1:87`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Light Gray, Brown. Number of Pieces: 4. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Light Gray, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1351,7 +1351,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar (four).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Box culvert (x8): 1.4 x 1.1 x 0.9 in (34 x 27 x 23 mm)
@@ -1369,7 +1369,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale 48 in Reinforced Concrete Pipe 9 pc Flatcar Load Sewer Culvert 1:87`
-- **Item specifics for this load:** Era: Any (steam to modern). Color: Light Gray, Brown. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Light Gray, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1389,7 +1389,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar (three rows).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Concrete pipe row (x6): 2.5 x 1.1 x 0.8 in (62 x 28 x 21 mm)
@@ -1407,7 +1407,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (75/80): `HO Scale Concrete Jersey Barriers 12 pc Flatcar Load Highway Work Zone 1:87`
-- **Item specifics for this load:** Era: Transition / Modern (1960s-present). Color: Light Gray. Number of Pieces: 12. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1960s-present). Color: Light Gray. Number of Pieces: 12. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1427,7 +1427,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft flatcar (twelve), or any road scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Jersey barrier (x24): 1.7 x 0.4 x 0.3 in (43 x 9 x 7 mm)
@@ -1445,7 +1445,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale Precast Concrete Manhole Sections 8 pc on Pallets Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Light Gray, Brown. Number of Pieces: 8. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Light Gray, Brown. Number of Pieces: 8. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1469,7 +1469,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar (eight).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Manhole base (x4): 0.8 x 0.8 x 0.6 in (19 x 19 x 16 mm)
@@ -1491,7 +1491,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (71/80): `HO Scale Precast Concrete Double Tee Beams 3 pc 40 ft Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Modern (1970s-present). Color: Light Gray, Brown. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1970s-present). Color: Light Gray, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1511,7 +1511,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft flatcar (three stacked).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Double tee (x6): 5.5 x 1.1 x 0.3 in (140 x 28 x 9 mm)
@@ -1529,7 +1529,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (77/80): `HO Scale Rebar Bundle Load 2 Lifts Steel Reinforcing Bar Flatcar Gondola 1:87`
-- **Item specifics for this load:** Era: Any (steam to modern). Color: Rust, Brown. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Rust, Brown. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1550,7 +1550,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft flatcar or a gondola.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Rebar lift (x2): 5.6 x 1.3 x 0.2 in (143 x 32 x 4 mm)
@@ -1569,7 +1569,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (73/80): `HO Scale Steel Sheet Piling Z-Pile Bundles Flatcar Load Construction 1:87`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Dark Gray, Brown. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Dark Gray, Brown. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1590,7 +1590,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 42 ft flatcar (two tiers) or a gondola.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Sheet pile tier (x2): 5.5 x 1.4 x 0.4 in (140 x 35 x 9 mm)
@@ -1609,7 +1609,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (79/80): `HO Scale Crushed Car Scrap Load 3 Stacks 18 Cars Flatcar Gondola Scrapyard 1:87`
-- **Item specifics for this load:** Era: Transition / Modern (1960s-present). Color: Red, Blue, Green, Gray, Rust, Black. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1960s-present). Color: Red, Blue, Green, Gray, Rust, Black. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1631,7 +1631,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft flatcar or a gondola.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Crushed stack red grey (x2): 2.3 x 0.8 x 0.4 in (58 x 22 x 10 mm)
@@ -1651,7 +1651,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (72/80): `HO Scale Giant Old Growth Log One Log Flatcar Load Logging Railroad 1:87`
-- **Item specifics for this load:** Era: Steam (1890s-1940s). Color: Dark Brown, Brown. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Steam (1890s-1940s). Color: Dark Brown, Brown. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1671,7 +1671,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Giant log (x3): 4.6 x 1.3 x 1.2 in (117 x 32 x 32 mm)
@@ -1689,7 +1689,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (78/80): `HO Scale Pulpwood Load 3 Sections 8 ft Sticks for Pulpwood Car Paper Mill 1:87`
-- **Item specifics for this load:** Era: Steam / Transition (1920s-1990s). Color: Tan, Dark Brown. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Steam / Transition (1920s-1990s). Color: Tan, Dark Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1710,7 +1710,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft pulpwood car or a flat with end racks.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Pulpwood section (x4): 1.6 x 1.2 x 1.2 in (41 x 30 x 29 mm)
@@ -1729,7 +1729,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale 50 ft Pony Truss Bridge Steel Flatcar Load Warren Truss Bridge 1:87`
-- **Item specifics for this load:** Era: Steam / Transition (1900s-1960s). Color: Black, Brown. Number of Pieces: 6. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Steam / Transition (1900s-1960s). Color: Black, Brown. Number of Pieces: 6. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1751,7 +1751,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft flatcar (the beams ride on a second flat or a gondola).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Truss side (x4): 7.0 x 1.1 x 0.1 in (179 x 28 x 2 mm)
@@ -1771,7 +1771,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (70/80): `HO Scale Turbine Generator Rotor Flatcar Load Power Plant 1:87 Printed`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Silver, Black. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Silver, Black. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1791,7 +1791,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Generator rotor (x2): 3.9 x 0.8 x 0.7 in (99 x 21 x 19 mm)
@@ -1809,7 +1809,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale Generator Stator Load for Depressed Center Flatcar Power Plant 1:87`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Gray, Black. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Gray, Black. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1829,7 +1829,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a depressed-centre flatcar (it sits in the well).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Generator stator: 4.0 x 2.2 x 1.7 in (102 x 55 x 43 mm)
@@ -1847,7 +1847,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (77/80): `HO Scale Heat Exchanger Tube Bundle Flatcar Load Refinery Chemical Plant 1:87`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Copper, Black. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Copper, Black. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1867,7 +1867,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 42 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Tube bundle (x2): 3.0 x 0.9 x 0.7 in (76 x 24 x 18 mm)
@@ -1885,7 +1885,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (72/80): `HO Scale Refinery Distillation Column 56 ft Flatcar Load on Cradles 1:87`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Light Gray, Black. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Light Gray, Black. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1905,7 +1905,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 60 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Column: 8.0 x 1.4 x 1.2 in (204 x 37 x 30 mm)
@@ -1923,7 +1923,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (74/80): `HO Scale Girth Gear Halves Cement Kiln Mill Gear Flatcar Load 1:87 Printed`
-- **Item specifics for this load:** Era: Any (steam to modern). Color: Gray, Brown. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Gray, Brown. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1943,7 +1943,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar (both halves).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Girth gear half (x4): 2.8 x 1.4 x 0.4 in (70 x 35 x 10 mm)
@@ -1961,7 +1961,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (75/80): `HO Scale 40 ft Enclosed Diesel Generator Set Flatcar Load Power Module 1:87`
-- **Item specifics for this load:** Era: Modern (1980s-present). Color: White, Black. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1980s-present). Color: White, Black. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -1981,7 +1981,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Genset (x2): 5.5 x 1.7 x 1.1 in (141 x 43 x 29 mm)
@@ -1999,7 +1999,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (77/80): `HO Scale Industrial Firetube Package Boiler Flatcar Load Factory 1:87 Printed`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Green, Black. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Green, Black. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2019,7 +2019,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Package boiler (x2): 3.4 x 1.4 x 1.2 in (86 x 37 x 31 mm)
@@ -2037,7 +2037,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (72/80): `HO Scale Steam Locomotive Boiler Flatcar Load Restoration Shop Move 1:87`
-- **Item specifics for this load:** Era: Any (steam to museum days). Color: Iron Gray, Brown. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (steam to museum days). Color: Iron Gray, Brown. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2057,7 +2057,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 42 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Locomotive boiler: 5.6 x 1.2 x 1.1 in (142 x 30 x 29 mm)
@@ -2075,7 +2075,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (71/80): `HO Scale Freight Car Wheelsets 12 pc Flatcar Load Shop MOW 1:87 Printed`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Rust, Brown. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Rust, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2095,7 +2095,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar or a gondola.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Wheelset row (x6): 1.9 x 0.9 x 0.5 in (48 x 22 x 13 mm)
@@ -2113,7 +2113,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (78/80): `HO Scale 50 ft Deck Plate Girder Bridge Span Flatcar Load Railroad Bridge 1:87`
-- **Item specifics for this load:** Era: Any (steam to modern). Color: Black, Brown. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Black, Brown. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2133,7 +2133,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Plate girder span (x2): 6.9 x 1.1 x 0.7 in (176 x 28 x 19 mm)
@@ -2151,7 +2151,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale Wind Turbine Blade Load 37 m Blade Root Fixture and Tip Cradle 1:87`
-- **Item specifics for this load:** Era: Modern (2000-present). Color: White, Blue. Number of Pieces: 5. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (2000-present). Color: White, Blue. Number of Pieces: 5. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2175,7 +2175,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits an 89 ft flatcar and a 60 ft flat (or an idler).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Blade root: 5.7 x 1.4 x 0.8 in (145 x 36 x 20 mm)
@@ -2197,7 +2197,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (68/80): `HO Scale Narrow Gauge V-Dump Mine Cars 8 pc Flatcar Load Mining 1:87`
-- **Item specifics for this load:** Era: Steam / Transition (1880s-1960s). Color: Red, Brown. Number of Pieces: 8. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Steam / Transition (1880s-1960s). Color: Red, Brown. Number of Pieces: 8. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2217,7 +2217,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar (eight), or a mine scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Mine car (x16): 0.9 x 0.6 x 0.5 in (22 x 15 x 14 mm)
@@ -2235,7 +2235,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (72/80): `HO Scale Open Web Steel Bar Joist Bundles Flatcar Load Construction 1:87`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Gray, Brown. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Gray, Brown. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2255,7 +2255,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 42 ft flatcar (two tiers).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Joist tier (x4): 5.5 x 1.2 x 0.4 in (140 x 31 x 9 mm)
@@ -2273,7 +2273,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (77/80): `HO Scale Copper Cathode Bundles 48 pc 3 Carloads Smelter Flatcar Gondola 1:87`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Copper, Brown. Number of Pieces: 48. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Copper, Brown. Number of Pieces: 48. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2294,7 +2294,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits three 40 ft flatcars or gondolas (16 bundles each, two high).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Cathode bundle (x24): 0.5 x 0.5 x 0.2 in (12 x 12 x 5 mm)
@@ -2313,7 +2313,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (73/80): `HO Scale 1920s Steel Wheel Farm Tractors 4 pc Flatcar Load Steam Era 1:87`
-- **Item specifics for this load:** Era: Steam (1915-1940). Color: Gray, Green, Brown. Number of Pieces: 4. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Steam (1915-1940). Color: Gray, Green, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2334,7 +2334,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar (four in line).
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Tractor grey (x4): 1.3 x 0.8 x 0.8 in (33 x 21 x 20 mm)
@@ -2353,7 +2353,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (73/80): `HO Scale Excavator Buckets 4 pc Construction Attachment Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Modern (1970s-present). Color: Yellow, Steel Gray. Number of Pieces: 4. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1970s-present). Color: Yellow, Steel Gray. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2376,7 +2376,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a dealer's yard or job site.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Bucket digging large (x2): 0.9 x 0.9 x 0.8 in (22 x 22 x 19 mm)
@@ -2397,7 +2397,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (75/80): `HO Scale V16 Locomotive Diesel Engine Prime Mover on Skid Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Gray, Black. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Gray, Black. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2417,7 +2417,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a diesel shop scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Diesel engine (x2): 2.8 x 0.9 x 0.7 in (70 x 23 x 18 mm)
@@ -2435,7 +2435,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (75/80): `HO Scale Power Transformer Radiator Banks 6 pc Substation Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Light Gray, Brown. Number of Pieces: 6. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Light Gray, Brown. Number of Pieces: 6. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2455,7 +2455,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Radiator bank (x12): 1.2 x 1.0 x 0.4 in (31 x 25 x 10 mm)
@@ -2473,7 +2473,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (73/80): `HO Scale Ship Anchors and Stud Link Chain Flatcar Load Shipyard Port 1:87`
-- **Item specifics for this load:** Era: Any (steam to modern). Color: Black, Brown. Number of Pieces: 4. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Black, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2494,7 +2494,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft flatcar, or a shipyard or dock.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Anchor (x2): 1.9 x 1.2 x 0.2 in (49 x 31 x 5 mm)
@@ -2513,7 +2513,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (75/80): `HO Scale Large Hydraulic Cylinders 3 pc Mining Industrial Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Yellow, Brown. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Yellow, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2534,7 +2534,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Cylinder large (x2): 3.1 x 0.6 x 0.4 in (80 x 15 x 10 mm)
@@ -2553,7 +2553,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (77/80): `HO Scale Turnout Frogs and Switch Points MOW Track Material Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Any (steam to modern). Color: Steel Gray, Brown. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Steel Gray, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2574,7 +2574,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 53 ft flatcar or a gondola.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Frog (x4): 2.2 x 0.5 x 0.1 in (56 x 13 x 3 mm)
@@ -2593,7 +2593,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (77/80): `HO Scale Locomotive V16 Diesel Engine and Main Generator on Skid Flatcar Load`
-- **Item specifics for this load:** Era: Transition / Modern (1960s-present). Color: Gray, Black, Iron Gray, Brown. Number of Pieces: 4. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1960s-present). Color: Gray, Black, Iron Gray, Brown. Number of Pieces: 4. Assembly Required: Yes. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2616,7 +2616,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a diesel shop scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
 
 SIZE
 - Skid (x2): 3.6 x 1.2 x 0.4 in (92 x 30 x 10 mm)
@@ -2624,7 +2624,7 @@ SIZE
 - Turbocharger (x8): 0.5 x 0.4 x 0.4 in (12 x 11 x 9 mm)
 - Main generator (x2): 0.9 x 0.7 x 0.7 in (23 x 19 x 18 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -2637,7 +2637,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (74/80): `HO Scale Steam Locomotive Driver Sets and Rods Flatcar Load 1:87 Back Shop`
-- **Item specifics for this load:** Era: Steam (1900s-1950s). Color: Black, Silver, Steel Gray, Brown. Number of Pieces: 14. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Steam (1900s-1950s). Color: Black, Silver, Steel Gray, Brown. Number of Pieces: 14. Assembly Required: Yes. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2661,7 +2661,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar, or a back shop scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
 
 SIZE
 - Driver (x12): 0.8 x 0.8 x 0.2 in (19 x 19 x 4 mm)
@@ -2670,7 +2670,7 @@ SIZE
 - Cradle (x2): 3.5 x 0.6 x 0.4 in (90 x 14 x 10 mm)
 - Rod pallet (x2): 1.9 x 1.1 x 0.1 in (47 x 27 x 3 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -2683,7 +2683,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (77/80): `HO Scale Freight Car Truck Side Frames and Bolsters Foundry Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Black, Brown. Number of Pieces: 6. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Transition / Modern (1950s-present). Color: Black, Brown. Number of Pieces: 6. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2704,13 +2704,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar or a gondola.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Side frame stacks (x4): 1.1 x 0.7 x 0.3 in (27 x 17 x 8 mm)
 - Bolster bundle (x2): 1.1 x 0.6 x 0.3 in (29 x 15 x 8 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -2723,7 +2723,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale Blowout Preventer BOP Stack Oilfield Flatcar Load 1:87 Drilling Rig`
-- **Item specifics for this load:** Era: Modern (1970s-present). Color: Red, Black, Brown. Number of Pieces: 5. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1970s-present). Color: Red, Black, Brown. Number of Pieces: 5. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2747,7 +2747,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or an oilfield or pipe yard scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - BOP skid: 4.9 x 1.0 x 0.2 in (124 x 26 x 6 mm)
@@ -2756,7 +2756,7 @@ SIZE
 - Drilling spool: 1.2 x 0.5 x 0.4 in (30 x 12 x 10 mm)
 - Single ram: 1.2 x 0.4 x 0.4 in (31 x 11 x 9 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -2769,7 +2769,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (71/80): `HO Scale Wellhead Christmas Tree Valves Oilfield Flatcar Load 6 pc 1:87`
-- **Item specifics for this load:** Era: Modern (1950s-present). Color: Blue, Brown. Number of Pieces: 6. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1950s-present). Color: Blue, Brown. Number of Pieces: 6. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2790,13 +2790,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a wellsite or pipe yard.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Tree (x3): 1.1 x 0.6 x 0.4 in (27 x 16 x 10 mm)
 - Tree SSV (x3): 1.1 x 0.6 x 0.4 in (27 x 16 x 11 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -2809,7 +2809,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (78/80): `HO Scale Drilling Rig Mast Sections Oilfield Lattice Derrick Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Modern (1950s-present). Color: Yellow, Brown. Number of Pieces: 7. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1950s-present). Color: Yellow, Brown. Number of Pieces: 7. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2831,14 +2831,14 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Mast lower: 3.9 x 0.9 x 0.6 in (100 x 22 x 15 mm)
 - Mast upper: 2.4 x 0.9 x 0.6 in (60 x 22 x 15 mm)
 - Mast sill (x5): 1.1 x 0.1 x 0.1 in (27 x 3 x 2 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -2851,7 +2851,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (70/80): `HO Scale Pumpjack Oil Well Pumping Unit Knocked Down Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Any (1930s-present). Color: Green, Black, Brown. Number of Pieces: 8. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (1930s-present). Color: Green, Black, Brown. Number of Pieces: 8. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2876,7 +2876,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 60 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Base and gearbox: 4.1 x 1.0 x 0.7 in (105 x 25 x 18 mm)
@@ -2886,7 +2886,7 @@ SIZE
 - Pitman arms: 1.4 x 0.8 x 0.1 in (37 x 19 x 2 mm)
 - Blocking (x3): 0.9 x 0.1 x 0.1 in (24 x 3 x 2 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -2899,7 +2899,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (73/80): `HO Scale Triplex Mud Pump Oilfield Drilling Rig Flatcar Load 1:87 Printed`
-- **Item specifics for this load:** Era: Modern (1970s-present). Color: Red, Black. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1970s-present). Color: Red, Black. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2920,13 +2920,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a rig yard scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Mud pump: 2.3 x 1.2 x 1.2 in (58 x 31 x 30 mm)
 - Charging pump: 1.0 x 0.5 x 0.4 in (25 x 13 x 11 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -2939,7 +2939,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (74/80): `HO Scale Drilling Rig Drawworks on Skid Oilfield Flatcar Load 1:87 Printed`
-- **Item specifics for this load:** Era: Modern (1970s-present). Color: Gray, Black. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1970s-present). Color: Gray, Black. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -2959,12 +2959,12 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a rig yard scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Drawworks: 3.0 x 1.1 x 1.0 in (76 x 28 x 25 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -2977,7 +2977,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (75/80): `HO Scale Top Drive Traveling Block Hook Oilfield Drilling Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Modern (1980s-present). Color: Yellow, Black, Brown. Number of Pieces: 8. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1980s-present). Color: Yellow, Black, Brown. Number of Pieces: 8. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3000,7 +3000,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar, or a rig yard scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Top drive skid: 2.9 x 1.3 x 0.8 in (75 x 32 x 21 mm)
@@ -3008,7 +3008,7 @@ SIZE
 - Hook: 1.2 x 0.4 x 0.4 in (32 x 10 x 9 mm)
 - Blocking (x5): 0.9 x 0.1 x 0.1 in (22 x 2 x 2 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3021,7 +3021,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (79/80): `HO Scale Frac Missile Manifold and Frac Iron Baskets Oilfield Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Modern (1990s-present). Color: Orange, Black. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1990s-present). Color: Orange, Black. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3042,13 +3042,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a frac site scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Missile manifold: 2.7 x 0.9 x 0.5 in (69 x 23 x 13 mm)
 - Iron basket (x2): 1.3 x 0.5 x 0.4 in (34 x 13 x 9 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3061,7 +3061,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (77/80): `HO Scale Pipeline Pig Launcher and Ball Valves Gas Pipeline Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Modern (1960s-present). Color: Blue, Black. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1960s-present). Color: Blue, Black. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3082,13 +3082,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a pipeline yard scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Pig launcher: 2.5 x 0.7 x 0.7 in (63 x 18 x 18 mm)
 - Ball valve (x2): 0.9 x 0.6 x 0.4 in (23 x 15 x 11 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3101,7 +3101,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (78/80): `HO Scale Oil Production Separator and Gas Meter Run Oilfield Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Modern (1950s-present). Color: Tan, Black. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1950s-present). Color: Tan, Black. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3122,13 +3122,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a lease or wellsite scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Separator: 2.6 x 1.0 x 0.9 in (67 x 26 x 22 mm)
 - Meter run: 1.3 x 0.5 x 0.4 in (33 x 14 x 9 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3141,7 +3141,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (79/80): `HO Scale Industrial Gas Turbine in Shipping Frame Power Plant Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Modern (1960s-present). Color: Steel Gray, Black. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1960s-present). Color: Steel Gray, Black. Number of Pieces: 3. Assembly Required: Yes. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3163,14 +3163,14 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a depressed-centre flatcar (30 ft well), or a power plant scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
 
 SIZE
 - Upper casing: 3.7 x 1.2 x 0.6 in (93 x 31 x 15 mm)
 - Lower casing: 3.7 x 1.2 x 0.6 in (93 x 31 x 15 mm)
 - Shipping frame: 3.8 x 0.7 x 0.4 in (96 x 18 x 11 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3183,7 +3183,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (73/80): `HO Scale Steam Turbine Rotor and Diaphragms Power Plant Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Any (1920s-present). Color: Silver, Black, Brown. Number of Pieces: 4. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (1920s-present). Color: Silver, Black, Brown. Number of Pieces: 4. Assembly Required: Yes. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3206,7 +3206,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar, or a power plant scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
 
 SIZE
 - Rotor upper: 2.9 x 0.7 x 0.4 in (74 x 18 x 9 mm)
@@ -3214,7 +3214,7 @@ SIZE
 - Cradle: 3.1 x 0.6 x 0.5 in (78 x 15 x 14 mm)
 - Diaphragm rack: 0.9 x 0.7 x 0.4 in (22 x 17 x 11 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3227,7 +3227,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (80/80): `HO Scale Francis Hydro Turbine Runner and Wicket Gates Flatcar Load 1:87 Printed`
-- **Item specifics for this load:** Era: Any (1920s-present). Color: Silver, Black, Brown. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (1920s-present). Color: Silver, Black, Brown. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3248,13 +3248,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a depressed-centre flatcar, or a dam or power plant scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Runner: 1.4 x 1.3 x 0.6 in (37 x 34 x 14 mm)
 - Wicket gates: 1.2 x 1.0 x 0.1 in (30 x 26 x 3 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3267,7 +3267,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (80/80): `HO Scale High Voltage Circuit Breakers 3 pc Substation Flatcar Load 1:87 Printed`
-- **Item specifics for this load:** Era: Modern (1960s-present). Color: Gray, Brown. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1960s-present). Color: Gray, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3287,12 +3287,12 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a substation scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Breaker (x3): 1.1 x 1.0 x 0.5 in (27 x 26 x 12 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3305,7 +3305,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (78/80): `HO Scale Substation Insulator Crates and Disconnect Switches Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Modern (1950s-present). Color: Gray, Silver, Brown. Number of Pieces: 4. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1950s-present). Color: Gray, Silver, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3326,13 +3326,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a substation scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Insulator crate (x3): 0.6 x 0.6 x 0.6 in (16 x 16 x 15 mm)
 - Switch bundle: 1.2 x 0.7 x 0.2 in (31 x 18 x 5 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3345,7 +3345,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale Transmission Tower Steel Panels and Angle Bundles Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Any (1920s-present). Color: Silver, Brown. Number of Pieces: 10. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (1920s-present). Color: Silver, Brown. Number of Pieces: 10. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3368,7 +3368,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a bulkhead flatcar (50 ft), or a line construction scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Tower panel A (x2): 2.6 x 0.6 x 0.0 in (66 x 15 x 1 mm)
@@ -3376,7 +3376,7 @@ SIZE
 - Angle bundle (x2): 1.7 x 0.4 x 0.1 in (44 x 10 x 4 mm)
 - Dunnage (x5): 0.7 x 0.1 x 0.1 in (18 x 2 x 2 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3389,7 +3389,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (74/80): `HO Scale Substation Capacitor Bank Racks 3 pc Electrical Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Modern (1960s-present). Color: Light Gray, Black. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1960s-present). Color: Light Gray, Black. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3409,12 +3409,12 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a substation scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Capacitor rack (x3): 1.1 x 0.5 x 0.4 in (29 x 14 x 11 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3427,7 +3427,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (79/80): `HO Scale Cooling Tower Fan Blades Gearbox and Hub Power Plant Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Modern (1950s-present). Color: Light Gray, Blue, Silver, Brown. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1950s-present). Color: Light Gray, Blue, Silver, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3449,14 +3449,14 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a power plant or refinery scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Blade rack: 1.9 x 0.7 x 0.3 in (47 x 19 x 8 mm)
 - Gearbox: 1.3 x 0.6 x 0.5 in (33 x 14 x 12 mm)
 - Hub: 0.7 x 0.7 x 0.1 in (18 x 18 x 4 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3469,7 +3469,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (77/80): `HO Scale Nuclear Spent Fuel Cask with Impact Limiters Heavy Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Modern (1970s-present). Color: Silver, Light Gray, Black. Number of Pieces: 5. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1970s-present). Color: Silver, Light Gray, Black. Number of Pieces: 5. Assembly Required: Yes. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3492,7 +3492,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a heavy-duty flatcar (50 ft), or a power plant scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
 
 SIZE
 - Cask upper: 2.7 x 1.0 x 0.4 in (68 x 27 x 11 mm)
@@ -3500,7 +3500,7 @@ SIZE
 - Impact limiter (x2): 1.1 x 1.1 x 0.5 in (27 x 27 x 13 mm)
 - Cradle: 2.4 x 1.1 x 0.6 in (62 x 27 x 16 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3513,7 +3513,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (78/80): `HO Scale Wind Turbine Gearbox on Transport Frame Wind Energy Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Modern (1990s-present). Color: Light Gray, Yellow. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1990s-present). Color: Light Gray, Yellow. Number of Pieces: 3. Assembly Required: Yes. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3535,14 +3535,14 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a wind farm scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
 
 SIZE
 - Gearbox upper: 1.5 x 1.4 x 0.5 in (38 x 36 x 14 mm)
 - Gearbox lower: 1.4 x 1.3 x 0.5 in (36 x 33 x 12 mm)
 - Transport frame: 1.6 x 1.4 x 0.5 in (40 x 36 x 12 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3555,7 +3555,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (80/80): `HO Scale Steel Mill Teeming Ladle Steel Plant Depressed Center Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Any (1900s-present). Color: Gray, Brown. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (1900s-present). Color: Gray, Brown. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3575,12 +3575,12 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a depressed-centre flatcar, or a steel mill scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Ladle: 1.5 x 1.5 x 1.2 in (39 x 38 x 30 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3593,7 +3593,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (77/80): `HO Scale Rolling Mill Work Rolls and Backup Roll Steel Mill Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Any (1900s-present). Color: Silver, Brown. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (1900s-present). Color: Silver, Brown. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3614,13 +3614,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 46 ft flatcar, or a steel mill scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Work rolls: 1.9 x 0.9 x 0.5 in (47 x 22 x 12 mm)
 - Backup roll: 1.8 x 0.9 x 0.9 in (47 x 22 x 22 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3633,7 +3633,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (77/80): `HO Scale Wire Rod Coils 12 pc on Pallets Steel Mill Flatcar Load 1:87 Printed`
-- **Item specifics for this load:** Era: Any (1920s-present). Color: Dark Steel, Brown. Number of Pieces: 4. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (1920s-present). Color: Dark Steel, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3653,12 +3653,12 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar or a gondola, or a steel mill scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Coil pallet (x4): 1.5 x 0.6 x 0.6 in (38 x 14 x 14 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3671,7 +3671,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (80/80): `HO Scale Paper Mill Yankee Dryer in Shipping Frame Depressed Center Flatcar Load`
-- **Item specifics for this load:** Era: Any (1930s-present). Color: Silver, Black. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (1930s-present). Color: Silver, Black. Number of Pieces: 3. Assembly Required: Yes. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3693,14 +3693,14 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a depressed-centre flatcar, or a paper mill scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
 
 SIZE
 - Yankee upper: 2.6 x 1.4 x 0.7 in (66 x 36 x 18 mm)
 - Yankee lower: 2.6 x 1.4 x 0.7 in (66 x 36 x 18 mm)
 - Frame: 2.1 x 0.9 x 0.3 in (52 x 24 x 7 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3713,7 +3713,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (75/80): `HO Scale Mill Engine Split Flywheel Halves Heavy Industry Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Steam (1880s-1950s). Color: Black, Brown. Number of Pieces: 6. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Steam (1880s-1950s). Color: Black, Brown. Number of Pieces: 6. Assembly Required: Yes. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3734,13 +3734,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a mill or power house scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
 
 SIZE
 - Flywheel half (x2): 1.4 x 0.7 x 0.2 in (36 x 18 x 5 mm)
 - Cribbing (x4): 1.0 x 0.1 x 0.1 in (26 x 2 x 2 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3753,7 +3753,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (77/80): `HO Scale Quarry Jaw Crusher with Flywheels Mining Aggregate Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Any (1900s-present). Color: Yellow, Black. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (1900s-present). Color: Yellow, Black. Number of Pieces: 3. Assembly Required: Yes. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3774,13 +3774,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a quarry scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
 
 SIZE
 - Crusher: 1.1 x 1.0 x 0.8 in (29 x 25 x 20 mm)
 - Flywheel (x2): 0.6 x 0.6 x 0.1 in (14 x 14 x 3 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3793,7 +3793,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (80/80): `HO Scale Tunnel Boring Machine Cutterhead TBM Depressed Center Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Modern (1970s-present). Color: Red, Black. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1970s-present). Color: Red, Black. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3814,13 +3814,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a depressed-centre flatcar, or a tunnel portal scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Cutterhead: 1.6 x 1.6 x 0.2 in (40 x 40 x 6 mm)
 - Cradle: 1.4 x 0.4 x 0.3 in (36 x 9 x 8 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3833,7 +3833,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (78/80): `HO Scale Overhead Bridge Crane Girders End Trucks and Hoist 60 ft Flatcar Load`
-- **Item specifics for this load:** Era: Any (1920s-present). Color: Yellow, Brown. Number of Pieces: 10. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (1920s-present). Color: Yellow, Brown. Number of Pieces: 10. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3856,7 +3856,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 60 ft flatcar, or a factory or mill scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Girder (x2): 4.8 x 0.3 x 0.3 in (122 x 9 x 8 mm)
@@ -3864,7 +3864,7 @@ SIZE
 - Hoist crate: 0.9 x 0.5 x 0.4 in (23 x 14 x 10 mm)
 - Dunnage (x5): 0.7 x 0.1 x 0.1 in (18 x 2 x 2 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3877,7 +3877,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (79/80): `HO Scale Rolling Mill Stand Housings Pair Steel Mill Castings Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Any (1900s-present). Color: Gray, Brown. Number of Pieces: 8. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (1900s-present). Color: Gray, Brown. Number of Pieces: 8. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3898,13 +3898,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a steel mill or foundry scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Housing (x2): 1.6 x 1.0 x 0.3 in (40 x 25 x 8 mm)
 - Cribbing (x6): 1.1 x 0.1 x 0.1 in (28 x 2 x 2 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3917,7 +3917,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (75/80): `HO Scale Conveyor Head Pulley and Troughing Idlers Mining Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Any (1930s-present). Color: Black, Gray, Green, Brown. Number of Pieces: 5. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Any (1930s-present). Color: Black, Gray, Green, Brown. Number of Pieces: 5. Assembly Required: Yes. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3940,7 +3940,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a mine or quarry scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
 
 SIZE
 - Pulley upper: 1.1 x 0.5 x 0.3 in (28 x 13 x 6 mm)
@@ -3948,7 +3948,7 @@ SIZE
 - Pulley skid: 1.4 x 0.5 x 0.2 in (35 x 12 x 4 mm)
 - Idler pallet (x2): 0.7 x 0.6 x 0.3 in (17 x 16 x 8 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -3961,7 +3961,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (75/80): `HO Scale Solid Rocket Booster Segment Space Program 60 ft Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: Light Gray, Yellow, Black. Number of Pieces: 5. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Light Gray, Yellow, Black. Number of Pieces: 5. Assembly Required: Yes. Item size: see SIZE below.
 
 ### Etsy
 
@@ -3984,7 +3984,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 60 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
 
 SIZE
 - Segment upper: 3.1 x 1.5 x 0.8 in (80 x 39 x 20 mm)
@@ -3992,7 +3992,7 @@ SIZE
 - End cover: 1.6 x 1.6 x 0.3 in (41 x 41 x 7 mm)
 - Saddle (x2): 1.3 x 0.3 x 0.2 in (34 x 7 x 4 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4005,7 +4005,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (78/80): `HO Scale Heavy Rocket Engine in Transport Ring Space Program Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: Yellow, Dark Steel. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Yellow, Dark Steel. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4025,12 +4025,12 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Engine: 1.9 x 1.4 x 1.4 in (49 x 35 x 35 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4043,7 +4043,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (80/80): `HO Scale Rocket Isogrid Interstage on Fixture Depressed Center Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: Yellow, Black. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Yellow, Black. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4063,12 +4063,12 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a depressed-centre flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Interstage: 1.6 x 1.6 x 1.0 in (41 x 41 x 24 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4081,7 +4081,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (70/80): `HO Scale Reusable Booster Landing Legs and Grid Fins Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Modern (2010s-present). Color: Black, Dark Steel, Brown. Number of Pieces: 12. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (2010s-present). Color: Black, Dark Steel, Brown. Number of Pieces: 12. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4104,7 +4104,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Landing leg (x4): 3.4 x 0.4 x 0.1 in (87 x 11 x 3 mm)
@@ -4112,7 +4112,7 @@ SIZE
 - Fin crate: 0.8 x 0.6 x 0.2 in (20 x 16 x 5 mm)
 - Dunnage (x3): 1.1 x 0.1 x 0.1 in (28 x 2 x 2 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4125,7 +4125,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale Rocket Booster Aft Skirt and Nozzle Space Program Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: Light Gray, Black, Yellow. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Light Gray, Black, Yellow. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4146,13 +4146,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Aft skirt: 2.0 x 2.0 x 0.9 in (52 x 52 x 22 mm)
 - Nozzle: 1.5 x 1.5 x 1.3 in (38 x 38 x 34 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4165,7 +4165,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (79/80): `HO Scale Rocket Booster Nose Cone Frustum Forward Skirt Space Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: Light Gray, Yellow. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Light Gray, Yellow. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4187,14 +4187,14 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Nose cone: 1.1 x 1.0 x 1.0 in (27 x 25 x 24 mm)
 - Frustum: 1.7 x 1.7 x 0.6 in (42 x 42 x 14 mm)
 - Forward skirt: 1.7 x 1.7 x 0.6 in (42 x 42 x 14 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4207,7 +4207,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale Hydrogen Rocket Engines 3 pc in Fixtures Space Program Flatcar Load`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Yellow. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Yellow. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4227,12 +4227,12 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Engine (x3): 1.3 x 0.9 x 0.9 in (32 x 23 x 23 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4245,7 +4245,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (75/80): `HO Scale Rocket Upper Stage in Transport Saddles Space Program Flatcar Load`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Black, Yellow. Number of Pieces: 5. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Black, Yellow. Number of Pieces: 5. Assembly Required: Yes. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4268,7 +4268,7 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
 
 SIZE
 - Stage upper: 2.1 x 1.1 x 0.5 in (53 x 27 x 14 mm)
@@ -4276,7 +4276,7 @@ SIZE
 - Engine cover: 0.7 x 0.7 x 0.6 in (19 x 19 x 16 mm)
 - Saddle (x2): 1.0 x 0.3 x 0.2 in (26 x 6 x 4 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4289,7 +4289,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (77/80): `HO Scale Rocket Payload Fairing Halves on Fixtures Space Program Flatcar Load`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: White, Yellow. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: White, Yellow. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4309,12 +4309,12 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Fairing half (x2): 2.1 x 1.3 x 0.9 in (53 x 34 x 24 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4327,7 +4327,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (78/80): `HO Scale Rocket Tank Dome and Orthogrid Barrel Space Program Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Yellow. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Yellow. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4348,13 +4348,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Dome: 1.4 x 1.4 x 0.6 in (36 x 36 x 16 mm)
 - Barrel: 1.4 x 1.4 x 0.8 in (36 x 36 x 20 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4367,7 +4367,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale Liquid Hydrogen Cryogenic Tank Container Space Program Flatcar Load`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: White, Black. Number of Pieces: 4. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: White, Black. Number of Pieces: 4. Assembly Required: Yes. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4389,14 +4389,14 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
 
 SIZE
 - Container upper: 5.5 x 1.1 x 0.7 in (140 x 28 x 19 mm)
 - Container lower: 5.5 x 1.1 x 0.6 in (140 x 28 x 15 mm)
 - Bolster (x2): 1.2 x 0.1 x 0.1 in (30 x 3 x 2 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4409,7 +4409,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (68/80): `HO Scale Helium Tube Bank Module Space Program Gas Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: Light Gray, Black. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Light Gray, Black. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4429,12 +4429,12 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Tube bank: 5.5 x 1.2 x 1.2 in (140 x 30 x 30 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4447,7 +4447,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale Launch Tower Module and Umbilical Swing Arm Launch Pad Flatcar Load`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: Red, Light Gray, Black, Brown. Number of Pieces: 5. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Red, Light Gray, Black, Brown. Number of Pieces: 5. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4469,14 +4469,14 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar, or a launch pad scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Tower module: 2.2 x 1.4 x 1.4 in (56 x 35 x 35 mm)
 - Swing arm: 4.0 x 0.8 x 0.1 in (102 x 20 x 3 mm)
 - Dunnage (x3): 0.9 x 0.1 x 0.1 in (22 x 3 x 2 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4489,7 +4489,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (79/80): `HO Scale Crawler Transporter Tread Shoes and Rollers Space Program Flatcar Load`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: Dark Steel, Brown. Number of Pieces: 6. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Dark Steel, Brown. Number of Pieces: 6. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4510,13 +4510,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Shoe pallet (x5): 1.1 x 0.6 x 0.2 in (28 x 15 x 6 mm)
 - Roller pallet: 0.7 x 0.7 x 0.3 in (19 x 19 x 8 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4529,7 +4529,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (75/80): `HO Scale Launch Pad Flame Deflector and Refractory Brick Space Flatcar Load`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: Gray, Black, Tan, Brown. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Gray, Black, Tan, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4550,13 +4550,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a launch pad scene.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Deflector: 3.2 x 1.4 x 1.3 in (80 x 35 x 33 mm)
 - Brick pallet (x2): 0.6 x 0.6 x 0.5 in (16 x 14 x 12 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4569,7 +4569,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (78/80): `HO Scale Satellite Environmental Shipping Container Space Program Flatcar Load`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: White, Blue. Number of Pieces: 1. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: White, Blue. Number of Pieces: 1. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4589,12 +4589,12 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Container: 4.1 x 1.4 x 1.3 in (105 x 36 x 33 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4607,7 +4607,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (79/80): `HO Scale Solid Rocket Kick Stage Motors 4 pc in Cups Space Program Flatcar Load`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Black, Yellow. Number of Pieces: 4. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Black, Yellow. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4629,14 +4629,14 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Sphere motor large: 1.2 x 0.9 x 0.9 in (30 x 23 x 23 mm)
 - Sphere motor small (x2): 1.0 x 0.8 x 0.8 in (24 x 20 x 20 mm)
 - Cylinder motor: 1.7 x 0.8 x 0.8 in (43 x 20 x 20 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4649,7 +4649,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (75/80): `HO Scale Vacuum Jacketed Cryogenic Pipe Spools Launch Pad Flatcar Load 1:87`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Brown. Number of Pieces: 2. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Brown. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4670,13 +4670,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Spool pallet: 3.2 x 0.9 x 0.3 in (82 x 24 x 7 mm)
 - Bend pallet: 1.8 x 1.2 x 0.8 in (46 x 30 x 19 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4689,7 +4689,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (75/80): `HO Scale Cryogenic Propellant Loading Skid and Hose Launch Pad Flatcar Load`
-- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Black, Brown. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Space age (1960s-present). Color: Silver, Black, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4710,13 +4710,13 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Loading skid: 2.8 x 1.1 x 1.0 in (70 x 28 x 26 mm)
 - Hose pallet (x2): 0.8 x 0.8 x 0.2 in (21 x 21 x 5 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```
 
@@ -4729,7 +4729,7 @@ Not a toy: small parts, for ages 14+.
 ### eBay
 
 - **Title** (76/80): `HO Scale Composite Pressure Vessels in Foam Cases Space Program Flatcar Load`
-- **Item specifics for this load:** Era: Modern (1990s-present). Color: Black, Gray. Number of Pieces: 3. Item size: see SIZE below.
+- **Item specifics for this load:** Era: Modern (1990s-present). Color: Black, Gray. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
 
 ### Etsy
 
@@ -4750,12 +4750,12 @@ What's in the pack:
 
 Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
 
-Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting, no assembly.
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
 
 SIZE
 - Cylinder case (x2): 1.7 x 1.2 x 0.5 in (44 x 31 x 12 mm)
 - Sphere case: 1.7 x 1.2 x 0.7 in (44 x 31 x 17 mm)
 
-HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with chalks or washes if you like.
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
 ```

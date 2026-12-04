@@ -88,7 +88,7 @@ PACKS = {
                 _piece("Drum-green", lambda: D._drum(0, 0, 0), "Mistletoe Green", 6),
                 _piece("Barrel", P.barrel, "Cocoa Brown", 6)],
         listing=dict(price="11.99", title="HO Scale 55 Gallon Oil Drums 24 + Wooden Barrels 6 | Printed in Color | 1:87 Model Railroad",
-                     tags=["ho scale oil drums", "ho scale barrels", "55 gallon drum", "model railroad details", "1:87 scale",
+                     tags=["ho scale oil drums", "ho scale barrels", "55 gallon drum", "railroad details", "1:87 scale",
                            "diorama barrels", "train layout", "ho scale details", "industrial scenery", "gas station details",
                            "3d printed", "railroad scenery", "model train gift"])),
     "walls": dict(
@@ -101,7 +101,7 @@ PACKS = {
                 _piece("Wall-concrete", P.concrete_wall, "Light Gray", 2, show="stand"),
                 _piece("Culvert-headwall", D.culvert_headwall, "Gray", 1)],
         listing=dict(price="16.99", title="HO Scale Retaining Wall Set | Tie Wall, Concrete Crib, Board-Form Concrete, Culvert | 1:87",
-                     tags=["ho scale retaining wall", "model railroad walls", "ho culvert", "crib wall", "tie wall",
+                     tags=["ho retaining wall", "model railroad walls", "ho culvert", "crib wall", "tie wall",
                            "1:87 scenery", "train layout", "ho scale details", "railroad scenery", "diorama wall",
                            "3d printed scenery", "model train gift", "concrete wall"])),
     "clutter": dict(
@@ -118,7 +118,7 @@ PACKS = {
                 _piece("Cable-reel", P.cable_reel, "Caramel", 1, (P.REEL_FLANGE, "Black")),
                 _piece("Cable-reel-flange", P.reel_flange, "Caramel", 1, note="glue onto the reel's cable end")],
         listing=dict(price="13.99", title="HO Scale Industrial Clutter Set | Crates Barrels Tires Pipe Cable Reel | Color Printed 1:87",
-                     tags=["ho scale clutter", "ho scale crates", "junkyard details", "model railroad details", "1:87 diorama",
+                     tags=["ho scale clutter", "ho scale crates", "junkyard details", "railroad details", "1:87 diorama",
                            "industrial scenery", "ho scale tires", "cable reel", "pipe load", "train layout", "3d printed scenery",
                            "model train gift", "ho scale barrels"])),
     "military": dict(
@@ -149,8 +149,8 @@ PACKS = {
                 _piece("Rail-rack", P.rail_rack, "Black Walnut", 1, (P.RACK_TOP, "Iron Gray Metallic")),
                 _piece("Kegs", P.keg_cluster, "Cocoa Brown", 2)],
         listing=dict(price="12.99", title="HO Scale Railroad Tie Piles, Rail Rack, Spike Kegs | Maintenance of Way Details | 1:87",
-                     tags=["ho scale ties", "tie pile", "maintenance of way", "mow details", "model railroad details",
-                           "ho scale rail", "1:87 scale", "railroad scenery", "section house details", "train layout",
+                     tags=["ho scale ties", "tie pile", "maintenance of way", "mow details", "railroad details",
+                           "ho scale rail", "1:87 scale", "railroad scenery", "section house", "train layout",
                            "3d printed", "model train gift", "right of way"])),
     "modern": dict(
         title="EV Chargers and Rooftop Solar", zipname="EV_Chargers_and_Solar_Pack", per_run=2,
@@ -164,8 +164,8 @@ PACKS = {
                 _piece("AC-condenser", P.ac_condenser, "Gray", 4, (P.AC_PAD, "Light Gray")),
                 _piece("Rooftop-unit", P.rooftop_unit, "Light Gray", 2)],
         listing=dict(price="14.99", title="HO Scale EV Charging Stations + Rooftop Solar Panels + AC Units | Modern 1:87 Details",
-                     tags=["ho scale ev charger", "ho scale solar panels", "modern layout", "ac unit", "rooftop details",
-                           "1:87 scale", "model railroad details", "diorama", "electric car charger", "train layout",
+                     tags=["ho scale ev charger", "ho solar panels", "modern layout", "ac unit", "rooftop details",
+                           "1:87 scale", "railroad details", "diorama", "electric car charger", "train layout",
                            "3d printed scenery", "model train gift", "hvac"])),
     "cemetery": dict(
         title="Old Cemetery", zipname="Old_Cemetery_Pack", per_run=1,
@@ -199,7 +199,7 @@ PACKS = {
                 _piece("Sign-TREES", lambda: S.station_sign("TREES", 3.2), "White", 1, (S.ZS, "Red"), show="plant")],
         listing=dict(price="16.99", title="HO Scale Christmas Tree Lot | 9 Trees, Sales Shack, Fence, Sign | Christmas Village 1:87",
                      tags=["ho scale christmas", "christmas tree lot", "christmas village", "winter layout", "1:87 scale",
-                           "model railroad christmas", "holiday diorama", "christmas trees", "train layout", "village accessories",
+                           "christmas railroad", "holiday diorama", "christmas trees", "train layout", "village accessories",
                            "3d printed", "model train gift", "snow scene"])),
     "signs": dict(
         title="Trackside Signs", zipname="Trackside_Signs_Pack", per_run=3,
@@ -220,7 +220,7 @@ PACKS = {
                 _piece("Station-FAIRVIEW", lambda: S.station_sign("FAIRVIEW"), "White", 1, (S.ZS, "Black"), show="plant"),
                 _piece("Station-CEDAR-GAP", lambda: S.station_sign("CEDAR GAP"), "White", 1, (S.ZS, "Black"), show="plant")],
         listing=dict(price="10.99", title="HO Scale Railroad Signs 20 pc | Whistle Posts Mileposts Speed Boards Yard Limit | 1:87",
-                     tags=["ho scale signs", "railroad signs", "whistle post", "milepost", "model railroad details",
+                     tags=["ho scale signs", "railroad signs", "whistle post", "milepost", "railroad details",
                            "trackside details", "1:87 scale", "yard limit sign", "train layout", "station sign",
                            "3d printed", "model train gift", "transition era"])),
     "poles": dict(
@@ -233,7 +233,7 @@ PACKS = {
                 _piece("Crossarm-6pin", lambda: P.crossarm(6), "Cocoa Brown", 2, (P.ARM_TOP, "Turquoise")),
                 _piece("Transformer", P.transformer, "Gray", 2)],
         listing=dict(price="13.99", title="HO Scale Telephone Poles 6 pc with Crossarms, Glass Insulators, Transformers | 1:87",
-                     tags=["ho scale telephone poles", "utility poles", "model railroad details", "1:87 scale", "power lines",
+                     tags=["ho scale telephone poles", "utility poles", "railroad details", "1:87 scale", "power lines",
                            "telegraph poles", "train layout", "ho scale details", "railroad scenery", "crossarm",
                            "3d printed", "model train gift", "trackside"])),
     "lamps": dict(
@@ -244,7 +244,7 @@ PACKS = {
                 _piece("Lamp-boulevard", S.lamp_boulevard, "Iron Gray Metallic", 2, (S.ZG, "Ivory White"), note="print with a brim"),
                 _piece("Lamp-platform", S.lamp_platform, "Iron Gray Metallic", 2, (S.ZG, "Ivory White"), note="print with a brim")],
         listing=dict(price="12.99", title="HO Scale Victorian Street Lamps 6 pc | Acorn, Boulevard, Platform | Cast Iron Look | 1:87",
-                     tags=["ho scale street lamps", "victorian lamp posts", "gas lamps", "model railroad", "1:87 scale",
+                     tags=["ho street lamps", "victorian lamp posts", "gas lamps", "model railroad", "1:87 scale",
                            "street lights", "victorian village", "train layout", "dickens village", "diorama",
                            "3d printed", "model train gift", "lamp post"])),
     "ironfence": dict(

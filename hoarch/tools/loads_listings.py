@@ -9,8 +9,10 @@ usage: python3 tools/loads_listings.py
 import json
 import os
 import re
+import time
 
 from _common import OUT
+from hoarch.loadnames import LAYER
 from hoarch.packs import PACKS
 
 LOADS = ["windtower", "nacelle", "transformer", "linepipe", "tarps", "steel", "vessel", "propeller"]
@@ -95,8 +97,15 @@ def data(key):
     ex = EXTRA.get(key) or dict(pk["extra"], tags=pk["listing"]["tags"])
     man = json.load(open(os.path.join(OUT, key, "kit", "manifest.json")))
     runs = max(pk["per_run"], 1)
-    grams = sum((p.get("slice") or {}).get("grams") or 0.0 for p in man["plates"]) / runs
-    mins = sum(_minutes((p.get("slice") or {}).get("time") or "0s") for p in man["plates"]) / runs
+    share = {}                                         # a piece printed by the batch (batch=) counts only
+    for pc in pk["pieces"]:                            # the copies one run needs
+        if pc.get("batch"):
+            share[pc["name"]] = min(1.0, pc["qty"] * runs / pc["batch"])
+    def part_share(pl):
+        names = {re.sub(r"-\d+$", "", n) for n in pl.get("parts", [])}
+        return min((share.get(n, 1.0) for n in names), default=1.0) if names and names <= set(share) else 1.0
+    grams = sum(((p.get("slice") or {}).get("grams") or 0.0) * part_share(p) for p in man["plates"]) / runs
+    mins = sum(_minutes((p.get("slice") or {}).get("time") or "0s") * part_share(p) for p in man["plates"]) / runs
     fil = grams * WASTE / 1000 * FIL
     mat = fil + POWER * mins / 60 + ex["pack"]
     price = float(pk["listing"]["price"])
@@ -122,8 +131,9 @@ def sheet():
     for k, d in D.items():
         check(k, d)
     L = ["# HO Flatcar Loads: Pricing and Listings", "",
-         "_The eight flatcar loads. Prepared November 2026. Prices are the ones in each load's LISTING.txt; costs use "
-         "the houses' sheets' assumptions, scaled to a small parcel._", "",
+         f"_All {len(D)} flatcar loads. Updated {time.strftime('%d %B %Y').lstrip('0')}. Prices are the ones in each load's "
+         "LISTING.txt; costs use the houses' sheets' assumptions, scaled to a small parcel. The loads made for the 0.2 mm "
+         "nozzle print at 0.1 mm layers on the H2C; the rest at 0.2 mm._", "",
          "## The short version", "",
          "| Load | Price | Your net, eBay | Your net, Etsy | Print time per pack | Filament per pack | Packs per run |",
          "|---|---|---|---|---|---|---|"]
@@ -131,8 +141,9 @@ def sheet():
         L.append(f"| {d['pk']['title']} | ${d['price']:.2f} | ${d['net_e']:.2f} | ${d['net_y']:.2f} | {hm(d['mins'])} | "
                  f"{d['grams'] * WASTE:.0f} g | {d['pk']['per_run']} |")
     L += ["",
-          "- **Every load prints in its colours, with no painting and no assembly.** Say \"printed in color\" and "
-          "\"ready to place\" in every listing; most HO loads on eBay are kits or need paint.",
+          "- **Every load prints in its colours, with no painting.** Most need no assembly; the rest glue together on "
+          "pegs and flat faces (each says so below). Say \"printed in color\" in every listing; most HO loads on eBay "
+          "are kits or need paint.",
           "- **List first:** the coated line pipe (the steady Etsy seller), the wind tower section and the nacelle "
           "(no HO wind tower load is on the market; list the two together and offer both at a discount), and the "
           "transformer (big castings and transformers fetch the higher prices).",
@@ -155,7 +166,7 @@ def sheet():
           "wind tower's long box). eBay: 13.6% of item + shipping, plus $0.40 an order. Etsy: 6.5% transaction and "
           "3% + $0.25 payment processing on item + shipping, plus the $0.20 listing fee. Shipping charged at cost "
           "(about $5.50 USPS Ground Advantage for a small box, $8 for the wind tower).", "",
-          "## eBay: category and item specifics (all eight)", "",
+          "## eBay: category and item specifics (every load)", "",
           "**Category:** Toys & Hobbies > Model Railroads & Trains > HO Scale > **Freight Cars** (category 262302), "
           "where HO flat car loads sold on their own are listed. If the menu reads differently, type \"HO flat car load\" "
           "into the category picker and choose Freight Cars.", "",
@@ -166,7 +177,7 @@ def sheet():
           "| Material | Plastic (PLA) |",
           "| Railroad / Corporate Roadname | None (no railroad or maker lettering) |",
           "| Features | Printed in color, Detailed, Load only (car not included) |",
-          "| Assembly Required | No |",
+          "| Assembly Required | per load, below |",
           "| Handmade | Yes |",
           "| Country/Region of Manufacture | United States |",
           "| Modified Item / Custom Bundle | No |",
@@ -190,12 +201,15 @@ def sheet():
         sizes = "\n".join(f"- {n.replace('-', ' ')}{f' (x{q})' if q > 1 else ''}: {s[0] / 25.4:.1f} x {s[1] / 25.4:.1f} x "
                           f"{s[2] / 25.4:.1f} in ({s[0]:.0f} x {s[1]:.0f} x {s[2]:.0f} mm)" for n, q, s in d["sizes"])
         npieces = sum(pc["qty"] for pc in pk["pieces"])
+        glue = bool(re.search(r"together|halves|socket|pegs? |spigot|slides onto|onto the shaft|onto its|into the",
+                              " ".join(pk.get("assembly") or []).lower()))   # parts glue to each other, not just to the car
+        layer = "0.1 mm" if LAYER.get(k) == 0.1 else "0.2 mm"
         L += ["---", "", f"## {pk['title']}", "",
               f"**Price:** ${d['price']:.2f}. **Suits:** {ex['car']}.", "",
               "### eBay", "",
               f"- **Title** ({len(ex['ebay'])}/80): `{ex['ebay']}`",
               f"- **Item specifics for this load:** Era: {ex['era']}. Color: {ex['colors']}. Number of Pieces: {npieces}. "
-              f"Item size: see SIZE below.", "",
+              f"Assembly Required: {'Yes' if glue else 'No'}. Item size: see SIZE below.", "",
               "### Etsy", "",
               f"- **Title** ({len(pk['listing']['title'])}/140): `{pk['listing']['title']}`",
               f"- **Tags (13):** `{', '.join(ex['tags'])}`",
@@ -207,11 +221,11 @@ def sheet():
               "What's in the pack:", pieces, "",
               "Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. "
               f"It suits {ex['car']}.", "",
-              "Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. "
-              "No painting, no assembly.", "",
+              "Printed in colour: every piece comes off the printer in its finished colours. No painting"
+              + ("; a few pieces glue together, and the steps come with it." if glue else ", no assembly: ready to place."), "",
               "SIZE", sizes, "",
-              "HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.2 mm layers. Weather it with "
-              "chalks or washes if you like.",
+              f"HO scale (1:87). An original design, drawn and 3D printed by us in PLA at {layer} layers. Weather it "
+              "with chalks or washes if you like.",
               "Not a toy: small parts, for ages 14+.",
               "```", ""]
     path = os.path.join(OUT, "listings", "HO_Flatcar_Loads_Pricing_and_Listings.md")
