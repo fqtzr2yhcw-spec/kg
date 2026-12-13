@@ -140,12 +140,13 @@ def check(key, d):
     assert len(ex["tags"]) == 13 and all(len(t) <= 20 for t in ex["tags"]), (key, "tags")
 
 
-def sheet():
-    D = {k: data(k) for k in LOADS}
+def sheet(keys=None, out=None):
+    """keys: only these (a batch's own sheet, written to out/listings/<out>)."""
+    D = {k: data(k) for k in (keys or LOADS)}
     for k, d in D.items():
         check(k, d)
     L = ["# HO Flatcar Loads: Pricing and Listings", "",
-         f"_All {len(D)} flatcar loads. Updated {time.strftime('%d %B %Y').lstrip('0')}. Prices are the ones in each load's "
+         f"_{'All ' if not keys else ''}{len(D)} flatcar loads{' (this batch)' if keys else ''}. Updated {time.strftime('%d %B %Y').lstrip('0')}. Prices are the ones in each load's "
          "LISTING.txt; costs use the houses' sheets' assumptions, scaled to a small parcel. The loads made for the 0.2 mm "
          "nozzle print at 0.1 mm layers on the H2C; the rest at 0.2 mm._", "",
          "## The short version", "",
@@ -245,7 +246,7 @@ def sheet():
               "with chalks or washes if you like.",
               "Not a toy: small parts, for ages 14+.",
               "```", ""]
-    path = os.path.join(OUT, "listings", "HO_Flatcar_Loads_Pricing_and_Listings.md")
+    path = os.path.join(OUT, "listings", out or "HO_Flatcar_Loads_Pricing_and_Listings.md")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w").write("\n".join(L))
     print(path)
@@ -256,4 +257,6 @@ def sheet():
 
 
 if __name__ == "__main__":
-    sheet()
+    import sys
+    a = sys.argv[1:]
+    sheet([k for k in a if not k.endswith(".md")] or None, next((k for k in a if k.endswith(".md")), None))
