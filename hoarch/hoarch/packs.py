@@ -18,6 +18,7 @@ import zipfile
 import numpy as np
 
 from . import details as D, flatloads as F, packparts as P, scenery as S
+from . import flatloads5 as F5, packparts2 as P2
 from .core import mesh_arrays
 from .kit import Kit
 
@@ -260,6 +261,49 @@ PACKS = {
                      tags=["ho scale fence", "wrought iron fence", "victorian fence", "model railroad", "1:87 scale",
                            "iron gate", "train layout", "victorian house", "diorama fence", "ho scale details",
                            "3d printed", "model train gift", "garden fence"])),
+    # ---------------------------------------------------------------- second series of scenery packs (hoarch.packparts2)
+    "hayfeed": dict(
+        title="Hay and Feed", zipname="Hay_and_Feed_Pack", per_run=2,
+        blurb="Everything a farm or feedlot scene needs to look worked: six 5 x 5 ft round bales in net wrap, the spiral "
+              "in their ends and the net's tail hanging down; two stacks of small square bales, cross-tied three courses "
+              "high with their twines and flakes; two galvanized round-end stock tanks with the water in them; two wooden "
+              "feed bunks on skid runners; and two round-bale ring feeders.",
+        pieces=[_piece("Round-bale", F5.bale_net, "Desert Tan", 6),
+                _piece("Square-bale-stack", P2.square_bale_stack, "Desert Tan", 2),
+                _piece("Stock-tank", P2.stock_tank, "Silver", 2),
+                _piece("Feed-bunk", P2.feed_bunk, "Black Walnut", 2, (P2.BUNK_RUNNER, "Caramel")),
+                _piece("Bale-feeder", P2.bale_feeder, "Mistletoe Green", 2)],
+        listing=dict(price="13.99", title="HO Scale Hay and Feed Set 14 pc | Round Bales, Square Bale Stacks, Stock Tanks, Feeders | 1:87",
+                     tags=["ho scale farm", "hay bales", "round bales", "farm scene", "feedlot", "stock tank", "farm details",
+                           "1:87 scale", "train layout", "rural diorama", "3d printed", "model train gift", "cattle ranch"])),
+    "lineside": dict(
+        title="Lineside Signal Details", zipname="Lineside_Signal_Details_Pack", per_run=2,
+        blurb="The signal department's hardware that stands beside every modern main line and grade crossing: an 8 x 10 ft "
+              "aluminium relay house on its pad with a double door, louvred vents, a wall air conditioner, the conduit "
+              "riser and a low gable roof; two pairs of relay cases with a battery box on their concrete pads; and two "
+              "propane tanks for the switch heaters, bedded in their concrete cradles.",
+        pieces=[_piece("Relay-house", P2.relay_bungalow, "Light Gray", 1, (P2.BUNGALOW_PAD, "Silver")),
+                _piece("Relay-case-pair", P2.relay_case_pair, "Light Gray", 2, (P2.CASE_PAD, "Silver")),
+                _piece("Switch-heater-tank", P2.lpg_tank, "Light Gray", 2, (P2.LPG_PLINTH, "White"))],
+        listing=dict(price="12.99", title="HO Scale Signal Relay House, Relay Cases, Switch Heater Tanks | Grade Crossing Details | 1:87",
+                     tags=["ho relay house", "signal bungalow", "relay case", "grade crossing", "railroad details",
+                           "trackside details", "modern railroad", "1:87 scale", "switch heater", "train layout",
+                           "3d printed", "model train gift", "ho scale details"])),
+    "gasstation": dict(
+        title="Vintage Gas Station Details", zipname="Vintage_Gas_Station_Pack", per_run=2,
+        blurb="A 1950s filling station's forecourt: two curbed pump islands, each with two pumps with their rounded crowns, "
+              "dial and price windows, lamp globes and hoses holstered at the side, a trash barrel and end bollards (one "
+              "island with red pumps, one with blue); a stepped motor-oil rack with every quart can on it; an ice chest with "
+              "ICE in raised letters; and two stacks of tyres. No brands, so it suits any town.",
+        pieces=[_piece("Pump-island-red", P2.pump_island, "Light Gray", 1, (P2.ISLAND, "Red")),
+                _piece("Pump-island-blue", P2.pump_island, "Light Gray", 1, (P2.ISLAND, "Cobalt Blue")),
+                _piece("Oil-rack", P2.oil_rack, "Iron Gray Metallic", 1),
+                _piece("Ice-chest", P2.ice_chest, "White", 1),
+                _piece("Tyre-stack", P.tire_stack, "Black", 2)],
+        listing=dict(price="13.99", title="HO Scale Vintage Gas Station Details | 1950s Pump Islands, Oil Rack, Ice Chest, Tires | 1:87",
+                     tags=["ho gas station", "gas pumps", "vintage gas pump", "1950s diorama", "service station", "filling station",
+                           "1:87 scale", "transition era", "train layout", "ho scale details", "3d printed", "model train gift",
+                           "small town scene"])),
     # ---------------------------------------------------------------- flatcar loads (hoarch.flatloads)
     "windtower": dict(
         title="Wind Tower Section Load", zipname="Wind_Tower_Section_Load", per_run=1, kind="flatcar load",
@@ -364,6 +408,8 @@ from .loads3 import PACKS3 as _PACKS3      # the third series: fine-nozzle loads
 PACKS.update(_PACKS3)
 from .loads4 import PACKS4 as _PACKS4      # the rocketry series: fine-nozzle loads (hoarch.flatloads4)
 PACKS.update(_PACKS4)
+from .loads5 import PACKS5 as _PACKS5      # the farm, grain and brewery series (hoarch.flatloads5)
+PACKS.update(_PACKS5)
 
 
 def zipnames():

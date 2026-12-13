@@ -105,6 +105,10 @@ ZIPNAMES = {
     "vjpipe": "Vacuum_Jacketed_Pipe_Load",
     "loadskid": "Propellant_Loading_Skid_Load",
     "copv": "Pressure_Vessel_Crate_Load",
+    "hay": "Round_Hay_Bale_Load",                             # farm, grain and brewery batch (hoarch.flatloads5), 0.4 mm nozzle
+    "cornhead": "Corn_Head_Load",
+    "binkit": "Grain_Bin_Kit_Load",
+    "fermenter": "Brewery_Fermenter_Load",
 }
 
 # Loads made for the 0.2 mm nozzle (0.10 mm layers): finer detail than a 0.4 nozzle can draw.

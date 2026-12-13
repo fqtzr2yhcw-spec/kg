@@ -30,6 +30,9 @@ EBAY = {
     "signs": "HO Scale Railroad Signs 20 pc Whistle Posts Mileposts Speed Boards Yard Limit",
     "lamps": "HO Scale Victorian Street Lamps 6 pc Acorn Boulevard Platform Cast Iron Look",
     "ironfence": "HO Scale Wrought Iron Fence with Gate Stone Curb Spear Bars Victorian 1:87",
+    "hayfeed": "HO Scale Hay and Feed Set Round Bales Square Bale Stacks Stock Tanks Feeders",
+    "lineside": "HO Scale Signal Relay House Relay Cases Switch Heater Tanks Grade Crossing",
+    "gasstation": "HO Scale Vintage Gas Station 1950s Pump Islands Oil Rack Ice Chest Tires",
 }
 SCENERY = list(EBAY)
 
@@ -67,12 +70,13 @@ def check(key, d):
     assert len(tags) == 13 and len(set(tags)) == 13 and all(len(t) <= 20 for t in tags), (key, "tags")
 
 
-def sheet():
-    D = {k: data(k) for k in SCENERY}
+def sheet(keys=None, out=None):
+    """keys: only these (a batch's own sheet, written to out/listings/<out>)."""
+    D = {k: data(k) for k in (keys or SCENERY)}
     for k, d in D.items():
         check(k, d)
     L = ["# HO Scenery Packs: Pricing and Listings", "",
-         f"_All {len(D)} scenery packs. Updated {time.strftime('%d %B %Y').lstrip('0')}. Prices are the ones in each pack's "
+         f"_{'All ' if not keys else ''}{len(D)} scenery packs{' (this batch)' if keys else ''}. Updated {time.strftime('%d %B %Y').lstrip('0')}. Prices are the ones in each pack's "
          "LISTING.txt; costs use the flatcar loads' sheet's assumptions for a small parcel._", "",
          "## The short version", "",
          "Every count in this sheet is **per sale**: what goes in the box for one buyer. Each pack's section below lists "
@@ -157,7 +161,7 @@ def sheet():
               "if you like.",
               "Not a toy: small parts, for ages 14+.",
               "```", ""]
-    path = os.path.join(OUT, "listings", "HO_Scenery_Packs_Pricing_and_Listings.md")
+    path = os.path.join(OUT, "listings", out or "HO_Scenery_Packs_Pricing_and_Listings.md")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w").write("\n".join(L))
     print(path)
@@ -168,4 +172,6 @@ def sheet():
 
 
 if __name__ == "__main__":
-    sheet()
+    import sys
+    a = sys.argv[1:]
+    sheet([k for k in a if not k.endswith(".md")] or None, next((k for k in a if k.endswith(".md")), None))
