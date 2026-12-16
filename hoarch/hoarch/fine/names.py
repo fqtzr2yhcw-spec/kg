@@ -134,6 +134,27 @@ ITEMS = {
     "recovery": ("space", "Recovery_Gear_Pallets_Pack"),
     "dollies": ("space", "Spacecraft_Dollies_Pack"),
     "dewars": ("space", "Dewars_and_Cylinder_Rack_Pack"),
+    # automotive (hoarch.fine.automotive)
+    "engineblocks": ("automotive", "Engine_Block_Racks_Load"),
+    "transmissions": ("automotive", "Transmission_Pallets_Load"),
+    "axles": ("automotive", "Truck_Axle_Housings_Load"),
+    "framerails": ("automotive", "Truck_Frame_Rails_Load"),
+    "stampdies": ("automotive", "Stamping_Dies_Load"),
+    "crankshafts": ("automotive", "Crankshafts_in_Cradles_Load"),
+    "tirepress": ("automotive", "Tire_Curing_Press_Load"),
+    "doorracks": ("automotive", "Stamped_Door_Panel_Racks_Load"),
+    "carwash": ("automotive", "Tunnel_Car_Wash"),
+    "servicegarage": ("automotive", "Two_Bay_Service_Garage"),
+    "tireshop": ("automotive", "Quonset_Tire_Shop"),
+    "showroom": ("automotive", "Dealer_Showroom"),
+    "salvageyard": ("automotive", "Salvage_Yard_Crusher_and_Scale"),
+    "plantdock": ("automotive", "Sawtooth_Auto_Plant_Rail_Dock"),
+    "wheelstires": ("automotive", "Wheels_and_Tires_Pack"),
+    "shopcranes": ("automotive", "Crate_Engines_and_Shop_Cranes_Pack"),
+    "lifts": ("automotive", "Garage_Lifts_and_Tire_Machines_Pack"),
+    "partsracks": ("automotive", "Returnable_Racks_and_Bulk_Bins_Pack"),
+    "shopgear": ("automotive", "Garage_Shop_Equipment_Pack"),
+    "brakeparts": ("automotive", "Brake_and_Spring_Pallets_Pack"),
 }
 
 ZIPNAMES = {k: v[1] for k, v in ITEMS.items()}
