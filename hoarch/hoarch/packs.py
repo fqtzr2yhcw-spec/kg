@@ -410,6 +410,8 @@ from .loads4 import PACKS4 as _PACKS4      # the rocketry series: fine-nozzle lo
 PACKS.update(_PACKS4)
 from .loads5 import PACKS5 as _PACKS5      # the farm, grain and brewery series (hoarch.flatloads5)
 PACKS.update(_PACKS5)
+from .fine.registry import PACKS_FINE as _PACKS_FINE      # the fine-detail series (hoarch.fine), 0.2 mm nozzle
+PACKS.update(_PACKS_FINE)
 
 
 def zipnames():

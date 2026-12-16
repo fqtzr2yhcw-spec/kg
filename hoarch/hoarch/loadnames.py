@@ -122,3 +122,10 @@ FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack"
         "dewar", "tubebank", "tower", "treads", "deflector", "satcon", "motors", "vjpipe", "loadskid", "copv")
 NOZZLE = {k: 0.2 for k in FINE}
 LAYER = {k: 0.1 for k in FINE}
+
+# The fine-detail series (hoarch.fine, LOADS_FINE.md): loads, scenery and detail packs, all for the 0.2 mm nozzle.
+from .fine.names import ZIPNAMES as _FINE_ZIP
+ZIPNAMES.update(_FINE_ZIP)
+FINE = FINE + tuple(_FINE_ZIP)
+NOZZLE.update({k: 0.2 for k in _FINE_ZIP})
+LAYER.update({k: 0.1 for k in _FINE_ZIP})
