@@ -73,10 +73,10 @@ def capsule_fixture():
     the base."""
     R, H = 12.0, 14.0
     ms = [B(-15.0, -15.0, 0, 15.0, 15.0, 1.0)]
-    ms.append(D(C(0, 0, 1.0 - EPS, 4.0, R, 96), C(0, 0, 0.0, 5.0, R - 2.6, 96)))       # the fixture's ring pedestal
+    ms.append(C(0, 0, 1.0 - EPS, 4.0, R, 96))                                   # the fixture's drum pedestal
     for a in np.linspace(0, 2 * math.pi, 7)[:-1]:
         ms.append(Bc((R + 0.2) * math.cos(a), (R + 0.2) * math.sin(a), 1.0 - EPS, 1.6, 1.6, 3.0))
-    ms.append(D(C(0, 0, 4.0 - EPS, 5.0, R + 1.5, 96), C(0, 0, 3.0, 6.0, R - 2.0, 96)))
+    ms.append(C(0, 0, 4.0 - EPS, 5.0, R + 1.5, 96))
     zs = 5.0
     ms.append(C(0, 0, zs - EPS, zs + 1.2, R, 96, R - 0.6))                 # heat shield rim
     ms.append(C(0, 0, zs + 1.2 - EPS, zs + H, R - 0.6, 96, 4.4))           # the cone (about 30 degrees)
@@ -282,7 +282,7 @@ def docking_adapter():
     """A docking adapter on its handling stand: the conical adapter with the active docking ring and its guide
     petals, the hatch tunnel, the berthing ring at the base, the stand's legs and ring."""
     ms = [B(-9.0, -9.0, 0, 9.0, 9.0, 1.0)]
-    ms.append(D(C(0, 0, 1.0 - EPS, 4.0, 7.6, 72), C(0, 0, 0, 5.0, 5.6, 72)))     # the stand's ring
+    ms.append(C(0, 0, 1.0 - EPS, 4.0, 7.6, 72))                                  # the stand's drum
     for a in np.linspace(0, 2 * math.pi, 5)[:-1] + math.pi / 4:
         ms.append(Bc(7.6 * math.cos(a), 7.6 * math.sin(a), 1.0 - EPS, 1.6, 1.6, 3.0))
     ms.append(C(0, 0, 4.0 - EPS, 5.2, 8.6, 72))
@@ -547,10 +547,11 @@ def ground_dish(R=7.0):
     pad and the cable box."""
     hub = 0.75 * R + 0.7
     z1 = 2.4
-    zd = z1 + hub - 1.2
+    zd = z1 + max(hub - max(2.8, 0.42 * R), 0.0)
     ms = [Bc(0, 0, 0, 2 * R + 2.0, 2 * R + 2.0, 0.8)]
-    ms.append(C(0, 0, 0.8 - EPS, z1 + EPS, 1.2, 24))                     # king post and its 45 degree cone
-    ms.append(rev([(0.0, z1), (1.2, z1), (hub, zd), (0.0, zd)], 48))
+    rp = max(2.8, 0.42 * R)                                              # a stout pedestal, not a pin
+    ms.append(C(0, 0, 0.8 - EPS, z1 + EPS, rp, 32))                      # king post and its 45 degree cone
+    ms.append(rev([(0.0, z1), (rp, z1), (max(hub, rp), z1 + max(hub - rp, 0.0)), (0.0, z1 + max(hub - rp, 0.0))], 48))
     ms.append(dish_up(R, R * 0.25, hub, 0.6).translate([0, 0, zd - EPS]))
     ms.append(bar((0, 0, zd + 0.4), (0, 0, zd + R * 0.95), 0.5))           # the feed on its mast
     ms.append(C(0, 0, zd + R * 0.9, zd + R * 1.0, 0.8, 16))
