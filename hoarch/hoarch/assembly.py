@@ -2054,7 +2054,9 @@ ZIPNAME.update({"pallets": "Loaded_Pallets_Pack", "drums": "Oil_Drums_and_Barrel
                 "clutter": "Industrial_Clutter_Pack", "military": "HO_Military_Defences_Pack", "mow": "Track_Crew_Stock_Pack",
                 "modern": "EV_Chargers_and_Solar_Pack", "cemetery": "Old_Cemetery_Pack", "treelot": "Christmas_Tree_Lot_Pack",
                 "signs": "Trackside_Signs_Pack", "poles": "Telephone_Poles_Pack", "lamps": "Victorian_Street_Lamps_Pack",
-                "ironfence": "Wrought_Iron_Fence_Pack"})
+                "ironfence": "Wrought_Iron_Fence_Pack",
+                "hayfeed": "Hay_and_Feed_Pack", "lineside": "Lineside_Signal_Details_Pack",       # second series (hoarch.packparts2)
+                "gasstation": "Vintage_Gas_Station_Pack"})
 # the flatcar loads (hoarch.flatloads, packaged by hoarch.packs)
 ZIPNAME.update({"windtower": "Wind_Tower_Section_Load", "nacelle": "Wind_Nacelle_and_Hub_Load", "transformer": "Power_Transformer_Load",
                 "linepipe": "Coated_Line_Pipe_Load", "tarps": "Tarped_Flatcar_Loads", "steel": "Steel_Mill_Loads",
