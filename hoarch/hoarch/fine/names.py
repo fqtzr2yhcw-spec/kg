@@ -176,6 +176,27 @@ ITEMS = {
     "lances": ("steel", "Oxygen_Lances_and_Tuyeres_Pack"),
     "refractory": ("steel", "Refractory_Brick_and_Bags_Pack"),
     "scrapboxes": ("steel", "Scrap_Boxes_and_Charging_Pans_Pack"),
+    # electrical (hoarch.fine.electrical)
+    "bigmotor": ("electrical", "Large_Induction_Motor_Load"),
+    "tractionmotors": ("electrical", "Traction_Motors_Load"),
+    "switchgear": ("electrical", "Metal_Clad_Switchgear_Load"),
+    "reactors": ("electrical", "Air_Core_Reactors_Load"),
+    "syncondenser": ("electrical", "Synchronous_Condenser_Load"),
+    "mgset": ("electrical", "Motor_Generator_Set_Load"),
+    "batteries": ("electrical", "Battery_Storage_Containers_Load"),
+    "isophase": ("electrical", "Iso_Phase_Bus_Duct_Load"),
+    "ehouse": ("electrical", "E_House_Module_Load"),
+    "drytx": ("electrical", "Dry_Type_Transformers_Load"),
+    "bushings": ("electrical", "HV_Bushings_in_Crates_Load"),
+    "deadend": ("electrical", "Substation_Dead_End_Structure"),
+    "txtower": ("electrical", "Lattice_Transmission_Tower"),
+    "rotarysub": ("electrical", "Rotary_Converter_Substation"),
+    "polesub": ("electrical", "Wood_Pole_Substation"),
+    "padmounts": ("electrical", "Pad_Mount_Transformers_Pack"),
+    "cans": ("electrical", "Pole_Transformer_Cans_Pack"),
+    "arresters": ("electrical", "Arresters_and_CTs_Pack"),
+    "traycond": ("electrical", "Cable_Tray_and_Conduit_Pack"),
+    "mcc": ("electrical", "Motor_Control_Centers_Pack"),
 }
 
 ZIPNAMES = {k: v[1] for k, v in ITEMS.items()}
