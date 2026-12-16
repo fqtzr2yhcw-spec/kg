@@ -823,7 +823,7 @@ ENTRIES = [
            "aircraft plant", "ho scale load"],
           _x("HO Scale Aircraft Flaps and Ailerons in Fixtures Aerospace Flatcar Load 1:87", "a 50 ft flatcar",
              "Modern (1960s-present)", "Light Gray"), scene=scene_flaps),
-    entry("tower", "S", "Airfield Control Tower", 1,
+    entry("ctltower", "S", "Airfield Control Tower", 1,
           "A small airfield control tower: the square shaft with its stair windows, the base building with door, windows "
           "and equipment room, the cab with sloped glass and mullions, the catwalk and its rail, the roof beacon and "
           "antenna mast. About 45 mm tall.",

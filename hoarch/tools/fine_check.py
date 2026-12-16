@@ -15,10 +15,8 @@ from strength_audit import audit, flagged
 def keys_of(args):
     out = []
     for a in args:
-        if a in PACKS:
-            out.append(a)
-        else:
-            out += [k for k, p in PACKS.items() if p.get("subject") == a]
+        subj = [k for k, p in PACKS.items() if p.get("subject") == a]
+        out += subj if subj else ([a] if a in PACKS else [])
     return out
 
 

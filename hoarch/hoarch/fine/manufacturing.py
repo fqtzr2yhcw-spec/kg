@@ -880,7 +880,7 @@ ENTRIES = [
            "conveyor oven", "ho scale load"],
           _x("HO Scale Industrial Conveyor Oven Modules Pair Factory Flatcar Load 1:87", "a 53 ft flatcar",
              "Modern (1960s-present)", "Silver"), scene=scene_ovenload),
-    entry("castings", "L", "Machine Tool Castings Load", 1,
+    entry("mfgcastings", "L", "Machine Tool Castings Load", 1,
           "Six raw machine tool castings on pallets for a 50 ft flatcar: three base castings with their cored pockets, side "
           "coring holes and way pads, and three column castings on their backs with ribs, ways and head pads. Foundry to "
           "machine builder.",
