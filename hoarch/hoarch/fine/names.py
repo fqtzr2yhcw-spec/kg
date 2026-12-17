@@ -1,10 +1,15 @@
 """Zip names and subjects of the fine-detail series (hoarch.fine). Plain data, so hoarch.loadnames and
 hoarch.assembly can read it without building any geometry."""
 
-SUBJECTS = ["rockets", "mining", "indequip", "manufacturing", "aerospace", "space", "automotive", "steel", "electrical"]
+SUBJECTS = ["rockets", "mining", "indequip", "manufacturing", "aerospace", "space", "automotive", "steel", "electrical",
+            "dropin", "bridges"]
+# Subjects made for the 0.4 mm nozzle at 0.20 mm layers (P2S projects), not the 0.2 mm nozzle; per-key exceptions in FINE_KEYS.
+STANDARD = ("dropin", "bridges")
+FINE_KEYS = ("shoes",)
 TITLES = {"rockets": "Rockets", "mining": "Mining", "indequip": "Industrial Equipment",
           "manufacturing": "Industrial Manufacturing", "aerospace": "Aerospace", "space": "Space",
-          "automotive": "Automotive", "steel": "Steel Industry", "electrical": "Electrical Machinery"}
+          "automotive": "Automotive", "steel": "Steel Industry", "electrical": "Electrical Machinery",
+          "dropin": "Hopper and Gondola Drop-In Loads", "bridges": "Bridge Parts and Waterfront"}
 
 # key -> (subject, zip name)
 ITEMS = {
@@ -197,6 +202,30 @@ ITEMS = {
     "arresters": ("electrical", "Arresters_and_CTs_Pack"),
     "traycond": ("electrical", "Cable_Tray_and_Conduit_Pack"),
     "mcc": ("electrical", "Motor_Control_Centers_Pack"),
+    # hopper and gondola drop-in loads (hoarch.fine.dropin), 0.4 mm nozzle
+    "coal34": ("dropin", "Coal_Load_Pair_34ft_2_Bay_Hopper"),
+    "coal40": ("dropin", "Coal_Load_Pair_40ft_3_Bay_Hopper"),
+    "coal100": ("dropin", "Coal_Load_Pair_100_Ton_3_Bay_Hopper"),
+    "coalg52": ("dropin", "Coal_Load_Pair_52ft_Mill_Gondola"),
+    "ballast34": ("dropin", "Ballast_Load_Pair_34ft_2_Bay_Hopper"),
+    "ballast40": ("dropin", "Ballast_Load_Pair_40ft_3_Bay_Hopper"),
+    "stone40": ("dropin", "Limestone_Load_Pair_40ft_3_Bay_Hopper"),
+    "stone100": ("dropin", "Limestone_Load_Pair_100_Ton_3_Bay_Hopper"),
+    "ore34": ("dropin", "Iron_Ore_Load_Pair_34ft_2_Bay_Hopper"),
+    "ore100": ("dropin", "Iron_Ore_Load_Pair_100_Ton_3_Bay_Hopper"),
+    "scrap41": ("dropin", "Scrap_Metal_Load_Pair_41ft_Gondola"),
+    "scrap52": ("dropin", "Scrap_Metal_Load_Pair_52ft_Mill_Gondola"),
+    "ties41": ("dropin", "Old_Crossties_Load_Pair_41ft_Gondola"),
+    "ties52": ("dropin", "Old_Crossties_Load_Pair_52ft_Mill_Gondola"),
+    # bridge parts and waterfront (hoarch.fine.bridges, hoarch.fine.waterfront), 0.4 mm nozzle except the shoes
+    "abutstone": ("bridges", "Cut_Stone_Abutments_Deck_Girder_Pair"),
+    "abutstonethru": ("bridges", "Cut_Stone_Abutments_Through_Girder_Pair"),
+    "abutconc": ("bridges", "Concrete_Abutments_Deck_Girder_Pair"),
+    "abutconcthru": ("bridges", "Concrete_Abutments_Through_Girder_Pair"),
+    "pierstone": ("bridges", "Cut_Stone_Bridge_Pier"),
+    "pierconc": ("bridges", "Concrete_Bridge_Pier"),
+    "shoes": ("bridges", "Bridge_Shoes_Pack"),
+    "boatpier": ("bridges", "Boat_Pier_and_Floating_Dock"),
 }
 
 ZIPNAMES = {k: v[1] for k, v in ITEMS.items()}

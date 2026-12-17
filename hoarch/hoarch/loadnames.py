@@ -124,8 +124,10 @@ NOZZLE = {k: 0.2 for k in FINE}
 LAYER = {k: 0.1 for k in FINE}
 
 # The fine-detail series (hoarch.fine, LOADS_FINE.md): loads, scenery and detail packs, all for the 0.2 mm nozzle.
-from .fine.names import ZIPNAMES as _FINE_ZIP
+from .fine.names import ZIPNAMES as _FINE_ZIP, ITEMS as _FINE_ITEMS, STANDARD as _STD, FINE_KEYS as _FK
 ZIPNAMES.update(_FINE_ZIP)
-FINE = FINE + tuple(_FINE_ZIP)
-NOZZLE.update({k: 0.2 for k in _FINE_ZIP})
-LAYER.update({k: 0.1 for k in _FINE_ZIP})
+# the drop-in loads and bridge parts (December 2026) are for the 0.4 mm nozzle at 0.20 mm layers, except FINE_KEYS
+_FINE_NOZ = tuple(k for k in _FINE_ZIP if _FINE_ITEMS[k][0] not in _STD or k in _FK)
+FINE = FINE + _FINE_NOZ
+NOZZLE.update({k: 0.2 for k in _FINE_NOZ})
+LAYER.update({k: 0.1 for k in _FINE_NOZ})

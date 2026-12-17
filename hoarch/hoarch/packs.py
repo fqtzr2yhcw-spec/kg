@@ -545,7 +545,8 @@ def render(key, samples=36, res="1600x1000"):
         r, mt = FINISH.get(name, (0.75, 0.0))
         mats[name.replace(" ", "_").lower()] = [hexc, r, mt]
     mats.update(F.CAR_COLOURS)
-    views = {"hero": [-30, 24, 60, 0.95, [0, 0, 0]], "rear": [150, 26, 60, 0.95, [0, 0, 0]]}
+    mats.update(PACKS[key].get("mats") or {})
+    views = PACKS[key].get("views") or {"hero": [-30, 24, 60, 0.95, [0, 0, 0]], "rear": [150, 26, 60, 0.95, [0, 0, 0]]}
     json.dump({"materials": mats, "views": views}, open(os.path.join(out, "palette.json"), "w"), indent=1)
     r = subprocess.run([sys.executable, "-m", "hoarch.render", "--npz", npz, "--palette", os.path.join(out, "palette.json"),
                         "--views", "hero,rear", "--samples", str(samples), "--res", res, "--out", os.path.join(out, "renders")],
@@ -590,6 +591,8 @@ def readme(key, man):
         lines += ["  The project is set for the Textured PEI plate. On a smooth (cool) plate, pick that plate in Bambu Studio",
                   "  so the bed runs at its temperature, wash a new plate with dish soap first, and use a glue stick for the",
                   "  long loads. " + pk.get("base_note", "Each load stands on a 0.6 mm sheet that fills its footprint, so its ends stay down."), ""]
+    if pk.get("fit_note"):
+        lines += ["FIT", ""] + [f"  {t}" for t in pk["fit_note"]] + [""]
     if pk.get("assembly"):
         lines += ["ASSEMBLY", ""] + [f"  {i}. {t}" for i, t in enumerate(pk["assembly"], start=1)] + [""]
     return "\n".join(lines)
@@ -604,6 +607,8 @@ def listing_text(key, man):
         lines.append(f"  - {pc['qty']} x {pc['name'].replace('-', ' ')}")
     if pk.get("kind") == "flatcar load":
         lines += ["", "Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck."]
+    if pk.get("load_note"):
+        lines += ["", pk["load_note"]]
     lines += ["", "Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place.",
               "HO scale (1:87). Designed and printed by us. Weather them with chalks or washes if you like.", "",
               "TAGS (13): " + ", ".join(L["tags"])]
