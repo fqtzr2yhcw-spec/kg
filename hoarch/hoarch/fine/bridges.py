@@ -361,7 +361,8 @@ ENTRIES = [
     entry("abutstone", "S", "Cut Stone Bridge Abutments, Deck Girder", 1,
           "A pair of rock-faced cut stone abutments for a deck girder bridge, 68 mm tall: the breast in pillowed ashlar "
           "courses with long-and-short quoins, a dressed coping under the bridge seat, two pairs of bearing blocks, the "
-          "backwall in ashlar to its coping, and stepped wing walls splayed back into the bank, every step capped.",
+          "backwall in ashlar, and U wing walls running straight back into the bank, ashlar on their faces and a coping "
+          "all round; the seat sits in a 46 mm notch between them.",
           [_p("Abutment-stone-deck", abutment_stone, STONE, 2)],
           "32.99", "HO Scale Cut Stone Bridge Abutments, Pair | For Deck Girder Bridges | Printed | 1:87",
           ["bridge abutment", "stone abutment", "deck girder", "bridge parts", "railroad bridge", "cut stone",
@@ -371,7 +372,7 @@ ENTRIES = [
     entry("abutstonethru", "S", "Cut Stone Bridge Abutments, Through Girder", 1,
           "A pair of rock-faced cut stone abutments for a through girder or truss bridge, 52 mm tall: the breast in "
           "pillowed ashlar with long-and-short quoins, a dressed coping and bridge seat with two pairs of bearing blocks, "
-          "a low backwall level with the bridge floor, and stepped wing walls splayed back into the bank.",
+          "a low backwall level with the bridge floor, and U wing walls running straight back into the bank under a coping.",
           [_p("Abutment-stone-thru", lambda: abutment_stone(BACK_THRU, 13), STONE, 2)],
           "29.99", "HO Scale Cut Stone Bridge Abutments, Pair | For Through Girder and Truss Bridges | Printed | 1:87",
           ["bridge abutment", "stone abutment", "through girder", "truss bridge", "bridge parts", "railroad bridge",
