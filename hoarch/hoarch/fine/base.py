@@ -9,12 +9,13 @@ from .names import ITEMS
 
 _TAIL_LOAD = ["ho flatcar load", "model railroad load", "1:87 scale", "gift for railfan"]
 _TAIL_SCENE = ["ho scale scenery", "model railroad", "1:87 scale", "gift for railfan"]
-KINDS = {"L": "flatcar load", "S": "scenery", "D": "detail pack"}
+_TAIL_DROP = ["drop in load", "model railroad load", "1:87 scale", "gift for railfan"]
+KINDS = {"L": "flatcar load", "S": "scenery", "D": "detail pack", "H": "drop-in load"}
 
 
 def entry(key, kind, title, per_run, blurb, pieces, price, title_listing, tags, extra, scene=None, **more):
-    """One design: kind L (flatcar load), S (scenery piece) or D (detail pack)."""
-    tags = tags + (_TAIL_LOAD if kind == "L" else _TAIL_SCENE)
+    """One design: kind L (flatcar load), S (scenery piece), D (detail pack) or H (drop-in hopper or gondola load)."""
+    tags = tags + (_TAIL_LOAD if kind == "L" else _TAIL_DROP if kind == "H" else _TAIL_SCENE)
     assert len(tags) == 13 and all(len(t) <= 20 for t in tags), (key, len(tags), [t for t in tags if len(t) > 20])
     assert len(extra["ebay"]) <= 80, (key, len(extra["ebay"]))
     assert len(title_listing) <= 140, key
