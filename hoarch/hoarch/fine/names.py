@@ -2,14 +2,15 @@
 hoarch.assembly can read it without building any geometry."""
 
 SUBJECTS = ["rockets", "mining", "indequip", "manufacturing", "aerospace", "space", "automotive", "steel", "electrical",
-            "dropin", "bridges"]
+            "dropin", "bridges", "maritime"]
 # Subjects made for the 0.4 mm nozzle at 0.20 mm layers (P2S projects), not the 0.2 mm nozzle; per-key exceptions in FINE_KEYS.
 STANDARD = ("dropin", "bridges")
 FINE_KEYS = ("shoes",)
 TITLES = {"rockets": "Rockets", "mining": "Mining", "indequip": "Industrial Equipment",
           "manufacturing": "Industrial Manufacturing", "aerospace": "Aerospace", "space": "Space",
           "automotive": "Automotive", "steel": "Steel Industry", "electrical": "Electrical Machinery",
-          "dropin": "Hopper and Gondola Drop-In Loads", "bridges": "Bridge Parts and Waterfront"}
+          "dropin": "Hopper and Gondola Drop-In Loads", "bridges": "Bridge Parts and Waterfront",
+          "maritime": "Ship and Maritime"}
 
 # key -> (subject, zip name)
 ITEMS = {
@@ -226,6 +227,22 @@ ITEMS = {
     "pierconc": ("bridges", "Concrete_Bridge_Pier"),
     "shoes": ("bridges", "Bridge_Shoes_Pack"),
     "boatpier": ("bridges", "Boat_Pier_and_Floating_Dock"),
+    # ship and maritime (hoarch.fine.maritime), 0.2 mm nozzle
+    "buoys": ("maritime", "Channel_Buoy_Load"),
+    "hullblock": ("maritime", "Ship_Hull_Block_Load"),
+    "marinediesel": ("maritime", "Marine_Diesel_and_Reduction_Gear_Load"),
+    "rudder": ("maritime", "Ship_Rudder_and_Tailshaft_Load"),
+    "kortnozzle": ("maritime", "Kort_Nozzles_Load"),
+    "windlass": ("maritime", "Anchor_Windlass_and_Mooring_Winch_Load"),
+    "pilothouse": ("maritime", "Towboat_Pilothouse_and_Stacks_Load"),
+    "scotchboiler": ("maritime", "Scotch_Marine_Boilers_Load"),
+    "cutterhead": ("maritime", "Dredge_Cutterhead_and_Pontoon_Pipe_Load"),
+    "whirley": ("maritime", "Dockside_Whirley_Crane"),
+    "rangelight": ("maritime", "Channel_Range_Light_Towers"),
+    "fishhouse": ("maritime", "Fish_House_on_Pilings"),
+    "dockgear": ("maritime", "Dock_Hardware_Pack"),
+    "lobstergear": ("maritime", "Lobster_and_Fishing_Gear_Pack"),
+    "shipyard": ("maritime", "Shipyard_Keel_Blocks_and_Steel_Pack"),
 }
 
 ZIPNAMES = {k: v[1] for k, v in ITEMS.items()}
