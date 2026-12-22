@@ -13,6 +13,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 import zipfile
 
 import numpy as np
@@ -574,6 +575,16 @@ def listing_text(key, man):
     return "\n".join(lines) + "\n"
 
 
+def photo(png):
+    """A render as the JPEG that goes in the zip: a quarter of the PNG's size, the difference not visible (as PNGs the
+    photos were half of the master zip, and took it over the 500 MB that can be sent)."""
+    import io
+    from PIL import Image
+    out = io.BytesIO()
+    Image.open(png).convert("RGB").save(out, "JPEG", quality=95, subsampling=0, optimize=True)
+    return out.getvalue()
+
+
 def export(key):
     """Plates, slicing, the print package zip (released as v1.0+), and the Bambu project."""
     from .kit import slice_check
@@ -603,7 +614,7 @@ def export(key):
         for v in ("hero", "rear"):
             p = os.path.join(out, "renders", f"{v}.png")
             if os.path.exists(p):
-                z.write(p, f"{top}/renders/{v}.png")
+                z.writestr(zipfile.ZipInfo(f"{top}/renders/{v}.jpg", time.localtime()[:6]), photo(p))
     rel = V.release(key)
     proj = B.write_project(key, verbose=False)[0]
     return rel, proj

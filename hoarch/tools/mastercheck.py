@@ -140,8 +140,8 @@ def check(key):
                 i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)) - 1)
                 bad.append(f"{name[:-4].lower()}: line {i + 1}, zip {a[i][:150]!r} now {b[i][:150]!r}")
         for v in ("hero", "rear"):
-            if f"{stem}/renders/{v}.png" not in names:
-                bad.append(f"renders: no {v}.png")
+            if f"{stem}/renders/{v}.jpg" not in names:
+                bad.append(f"renders: no {v}.jpg")
     with zipfile.ZipFile(projs[0]) as z:
         for soup in _objects(z):
             near = [(n, zs, a) for n, (zs, a) in want.items() if abs(soup[:, :, 2].max() - zs[-1]) < 2 * lay + 0.15]
