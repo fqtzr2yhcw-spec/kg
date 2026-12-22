@@ -1,6 +1,6 @@
 # HO Flatcar Loads: Pricing and Listings
 
-_All 123 flatcar loads. Updated 22 December 2026. Prices are the ones in each load's LISTING.txt; costs use the houses' sheets' assumptions, scaled to a small parcel. The loads made for the 0.2 mm nozzle print at 0.1 mm layers on the H2C; the rest at 0.2 mm._
+_All 135 flatcar loads. Updated 22 December 2026. Prices are the ones in each load's LISTING.txt; costs use the houses' sheets' assumptions, scaled to a small parcel. The loads made for the 0.2 mm nozzle print at 0.1 mm layers on the H2C; the rest at 0.2 mm._
 
 ## The short version
 
@@ -131,6 +131,18 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Six-Wheel Passenger Truck Load | $36.99 | $29.22 | $30.91 | 2 | 2 h 36 m | 14 g |
 | Coupler and Draft Gear Load | $29.99 | $23.37 | $24.75 | 6 | 1 h 44 m | 9 g |
 | Air Brake Equipment Load | $32.99 | $25.82 | $27.35 | 6 | 2 h 16 m | 12 g |
+| Machine Tool Load | $44.99 | $36.21 | $38.23 | 4 | 1 h 55 m | 11 g |
+| Locomotive Wheel Lathe Load | $39.99 | $31.51 | $33.34 | 3 | 2 h 19 m | 14 g |
+| Forging Hammer and Press Load | $39.99 | $31.44 | $33.28 | 5 | 2 h 44 m | 17 g |
+| Planer and Boring Mill Load | $39.99 | $31.47 | $33.31 | 2 | 2 h 30 m | 16 g |
+| Radial Aircraft Engine Load | $39.99 | $31.84 | $33.65 | 6 | 2 h 52 m | 13 g |
+| Jet Engine Load | $44.99 | $35.42 | $37.48 | 4 | 3 h 10 m | 18 g |
+| Landing Gear Load | $39.99 | $31.41 | $33.25 | 5 | 3 h 34 m | 18 g |
+| Helicopter Rotor Load | $39.99 | $31.43 | $33.27 | 4 | 2 h 31 m | 18 g |
+| Ship's Windlass Load | $36.99 | $28.93 | $30.65 | 4 | 2 h 17 m | 13 g |
+| Marine Diesel Load | $44.99 | $35.40 | $37.47 | 3 | 3 h 11 m | 18 g |
+| Rudder and Shafting Load | $34.99 | $27.24 | $28.87 | 3 | 1 h 52 m | 12 g |
+| Deck Winch and Ventilator Load | $39.99 | $31.54 | $33.37 | 5 | 2 h 20 m | 13 g |
 
 - **Every load prints in its colours, with no painting.** Most need no assembly; the rest glue together on pegs and flat faces (each says so below). Say "printed in color" in every listing; most HO loads on eBay are kits or need paint.
 - **List first:** the coated line pipe (the steady Etsy seller), the wind tower section and the nacelle (no HO wind tower load is on the market; list the two together and offer both at a discount), and the transformer (big castings and transformers fetch the higher prices).
@@ -265,6 +277,18 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Six-Wheel Passenger Truck Load | 14 g, $0.29 | 2 h 36 m | $1.59 | 2 x Truck 57 x 26 x 13 mm | 1 sale |
 | Coupler and Draft Gear Load | 9 g, $0.18 | 1 h 44 m | $1.46 | 2 x Coupler pallet 25 x 13 x 10 mm; 2 x Yoke pallet 25 x 14 x 5 mm; 2 x Knuckle tote 15 x 12 x 8 mm | 1 sale |
 | Air Brake Equipment Load | 12 g, $0.24 | 2 h 16 m | $1.53 | 2 x Reservoir bed 25 x 18 x 7 mm; 2 x Brake cylinder pallet 25 x 18 x 10 mm; 1 x Control valve pallet 25 x 18 x 6 mm; 1 x Hose pallet 25 x 18 x 4 mm | 1 sale |
+| Machine Tool Load | 11 g, $0.23 | 1 h 55 m | $1.52 | 1 x Lathe 47 x 18 x 14 mm; 1 x Shaper 23 x 19 x 14 mm; 1 x Milling machine 22 x 20 x 14 mm; 1 x Radial drill 28 x 26 x 14 mm | 1 sale |
+| Locomotive Wheel Lathe Load | 14 g, $0.28 | 2 h 19 m | $1.83 | 1 x Wheel lathe 62 x 24 x 21 mm; 1 x Wheelset skid 27 x 25 x 13 mm; 1 x Chuck pallet 25 x 24 x 6 mm | 1 sale |
+| Forging Hammer and Press Load | 17 g, $0.34 | 2 h 44 m | $1.89 | 2 x Steam hammer 35 x 27 x 15 mm; 2 x Punch press 26 x 18 x 17 mm; 1 x Die pallet 25 x 24 x 5 mm | 1 sale |
+| Planer and Boring Mill Load | 16 g, $0.31 | 2 h 30 m | $1.86 | 1 x Planer 74 x 33 x 21 mm; 1 x Boring mill 32 x 25 x 25 mm | 1 sale |
+| Radial Aircraft Engine Load | 13 g, $0.26 | 2 h 52 m | $1.57 | 4 x Radial engine 18 x 18 x 18 mm; 1 x Blade pallet 25 x 25 x 5 mm; 1 x Hub pallet 26 x 22 x 9 mm | 1 sale |
+| Jet Engine Load | 18 g, $0.35 | 3 h 10 m | $2.17 | 3 x Jet engine 39 x 22 x 19 mm; 1 x Cowl pallet 25 x 24 x 14 mm | 1 sale |
+| Landing Gear Load | 18 g, $0.35 | 3 h 34 m | $1.93 | 4 x Gear leg 37 x 25 x 21 mm; 1 x Wheel pallet 25 x 22 x 6 mm | 1 sale |
+| Helicopter Rotor Load | 18 g, $0.35 | 2 h 31 m | $1.90 | 3 x Rotor head 26 x 17 x 17 mm; 1 x Blade rack 94 x 25 x 9 mm | 1 sale |
+| Ship's Windlass Load | 13 g, $0.26 | 2 h 17 m | $1.81 | 1 x Windlass 54 x 21 x 15 mm; 2 x Capstan pallet 25 x 14 x 13 mm; 1 x Mooring pallet 26 x 25 x 10 mm | 1 sale |
+| Marine Diesel Load | 18 g, $0.37 | 3 h 11 m | $2.18 | 1 x Marine diesel 79 x 24 x 18 mm; 1 x Piston pallet 24 x 22 x 17 mm; 1 x Receiver pallet 24 x 20 x 13 mm | 1 sale |
+| Rudder and Shafting Load | 12 g, $0.24 | 1 h 52 m | $1.78 | 1 x Rudder 62 x 25 x 8 mm; 1 x Shaft bed 66 x 25 x 7 mm; 1 x Bearing pallet 28 x 25 x 11 mm | 1 sale |
+| Deck Winch and Ventilator Load | 13 g, $0.25 | 2 h 20 m | $1.80 | 2 x Cargo winch 27 x 23 x 14 mm; 1 x Ventilator pallet 25 x 21 x 21 mm; 1 x Bridge pallet 25 x 19 x 15 mm; 1 x Davit pallet 25 x 24 x 4 mm | 1 sale |
 
 Filament at $20/kg, power about $0.02 a print hour, packing $1.25 a load ($2.50 for the wind tower's long box). eBay: 13.6% of item + shipping, plus $0.40 an order. Etsy: 6.5% transaction and 3% + $0.25 payment processing on item + shipping, plus the $0.20 listing fee. Shipping charged at cost (about $5.50 USPS Ground Advantage for a small box, $8 for the wind tower).
 
@@ -5915,6 +5939,576 @@ SIZE
 - Brake cylinder pallet (each of 2): 1.0 x 0.7 x 0.4 in (25 x 18 x 10 mm)
 - Control valve pallet: 1.0 x 0.7 x 0.2 in (25 x 18 x 6 mm)
 - Hose pallet: 1.0 x 0.7 x 0.2 in (25 x 18 x 4 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Machine Tool Load
+
+**Price:** $44.99. **Suits:** a 40 ft flatcar, or a machine shop interior.
+
+**In each sale (4 pieces):**
+
+- 1 x Lathe (47 x 18 x 14 mm)
+- 1 x Shaper (23 x 19 x 14 mm)
+- 1 x Milling machine (22 x 20 x 14 mm)
+- 1 x Radial drill (28 x 26 x 14 mm)
+
+### eBay
+
+- **Title** (77/80): `HO Scale Machine Tools Lathe Mill Drill Shaper 4 pc Machine Shop Flatcar Load`
+- **Item specifics for this load:** Era: Transition / Modern (1930s-present). Color: Gray, Green, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (104/140): `HO Scale Machine Tools Lathe Milling Machine Drill Shaper | Machine Shop Interior or Flatcar Load | 1:87`
+- **Tags (13):** `machine shop, ho scale lathe, milling machine, drill press, machine tools, shop interior, factory interior, roundhouse, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Gray, Green, Brown
+
+### Description (paste on both)
+
+```
+MACHINE TOOL LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Four machine tools on their skids, on the way to or from the shop on a 40 ft flatcar, or ready to stand on a machine shop floor. A 12 ft geared-head engine lathe with its shift levers, four-jaw chuck, carriage, tool post and tailstock; a crank shaper with its ram, tool head and vise; a horizontal milling machine with its arbor, cutter, knee and slotted table; and a radial drill with its arm swung in over the box table. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Lathe
+  - 1 x Shaper
+  - 1 x Milling machine
+  - 1 x Radial drill
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a machine shop interior.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Lathe: 1.9 x 0.7 x 0.5 in (47 x 18 x 14 mm)
+- Shaper: 0.9 x 0.7 x 0.5 in (23 x 19 x 14 mm)
+- Milling machine: 0.9 x 0.8 x 0.5 in (22 x 20 x 14 mm)
+- Radial drill: 1.1 x 1.0 x 0.5 in (28 x 26 x 14 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Locomotive Wheel Lathe Load
+
+**Price:** $39.99. **Suits:** a 40 ft flatcar, or a railroad shop interior.
+
+**In each sale (3 pieces):**
+
+- 1 x Wheel lathe (62 x 24 x 21 mm)
+- 1 x Wheelset skid (27 x 25 x 13 mm)
+- 1 x Chuck pallet (25 x 24 x 6 mm)
+
+### eBay
+
+- **Title** (76/80): `HO Scale Locomotive Wheel Lathe w/ Wheelsets Railroad Machine Shop Load 1:87`
+- **Item specifics for this load:** Era: Transition / Modern (1930s-present). Color: Green, Silver, Gray, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (100/140): `HO Scale Locomotive Wheel Lathe with Wheelsets | Railroad Machine Shop Flatcar Load | Printed | 1:87`
+- **Tags (13):** `wheel lathe, machine shop, locomotive wheels, railroad shop, roundhouse, machine tools, shop interior, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Green, Silver, Gray, Brown
+
+### Description (paste on both)
+
+```
+LOCOMOTIVE WHEEL LATHE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A double-headed locomotive wheel lathe on a 40 ft flatcar, with a 40 in wheelset between its faceplates: the bed with its T slots, two geared headstocks with their guards, control panels and motors, slotted faceplates with drivers against the wheels, and two tool rests at the treads. With it go two turned wheelsets on a skid, and a pallet of chucks, a faceplate, driver dogs and boring bars. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Wheel lathe
+  - 1 x Wheelset skid
+  - 1 x Chuck pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a railroad shop interior.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Wheel lathe: 2.4 x 0.9 x 0.8 in (62 x 24 x 21 mm)
+- Wheelset skid: 1.1 x 1.0 x 0.5 in (27 x 25 x 13 mm)
+- Chuck pallet: 1.0 x 0.9 x 0.2 in (25 x 24 x 6 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Forging Hammer and Press Load
+
+**Price:** $39.99. **Suits:** a 40 ft flatcar, or a forge shop interior.
+
+**In each sale (5 pieces):**
+
+- 2 x Steam hammer (35 x 27 x 15 mm)
+- 2 x Punch press (26 x 18 x 17 mm)
+- 1 x Die pallet (25 x 24 x 5 mm)
+
+### eBay
+
+- **Title** (77/80): `HO Scale Steam Forging Hammers and Punch Presses Forge Shop Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Transition / Modern (1930s-present). Color: Gray, Red, Brown. Number of Pieces: 5. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (103/140): `HO Scale Steam Forging Hammers and Punch Presses | Forge Shop Interior or Flatcar Load | Printed | 1:87`
+- **Tags (13):** `steam hammer, forging hammer, punch press, forge shop, blacksmith shop, machine shop, factory interior, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Gray, Red, Brown
+
+### Description (paste on both)
+
+```
+FORGING HAMMER AND PRESS LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A forge shop's heavy tools on a 40 ft flatcar: two double-frame steam hammers, each with its anvil, dies, ram, lagged cylinder and steam chest; two gap-frame punch presses with their die sets, slides and guarded flywheels; and a pallet of six forging dies, their impressions sunk in the blocks, with four finished forgings. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 2 x Steam hammer
+  - 2 x Punch press
+  - 1 x Die pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a forge shop interior.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Steam hammer (each of 2): 1.4 x 1.1 x 0.6 in (35 x 27 x 15 mm)
+- Punch press (each of 2): 1.0 x 0.7 x 0.7 in (26 x 18 x 17 mm)
+- Die pallet: 1.0 x 0.9 x 0.2 in (25 x 24 x 5 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Planer and Boring Mill Load
+
+**Price:** $39.99. **Suits:** a 40 ft flatcar, or a machine shop interior.
+
+**In each sale (2 pieces):**
+
+- 1 x Planer (74 x 33 x 21 mm)
+- 1 x Boring mill (32 x 25 x 25 mm)
+
+### eBay
+
+- **Title** (80/80): `HO Scale Planer and Vertical Boring Mill Machine Shop Interior Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Transition / Modern (1930s-present). Color: Gray, Blue, Brown. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (97/140): `HO Scale Planer and Vertical Boring Mill | Machine Shop Interior or Flatcar Load | Printed | 1:87`
+- **Tags (13):** `machine shop, metal planer, boring mill, machine tools, shop interior, factory interior, heavy machinery, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Gray, Blue, Brown
+
+### Description (paste on both)
+
+```
+PLANER AND BORING MILL LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Two big machine tools on a 40 ft flatcar. A double-housing planer with its long slotted table, flared housings, crossrail and two tool heads down on packing blocks, and its drive motor; and a vertical boring mill with a gear blank clamped on its round table, the bridge across its housings, two ram heads and the feed boxes with their handwheels. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Planer
+  - 1 x Boring mill
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a machine shop interior.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Planer: 2.9 x 1.3 x 0.8 in (74 x 33 x 21 mm)
+- Boring mill: 1.2 x 1.0 x 1.0 in (32 x 25 x 25 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Radial Aircraft Engine Load
+
+**Price:** $39.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (6 pieces):**
+
+- 4 x Radial engine (18 x 18 x 18 mm)
+- 1 x Blade pallet (25 x 25 x 5 mm)
+- 1 x Hub pallet (26 x 22 x 9 mm)
+
+### eBay
+
+- **Title** (80/80): `HO Scale Radial Aircraft Engines and Propellers Airplane Parts Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Transition (1940s-1960s). Color: Yellow, Gray, Black, Silver, Brown. Number of Pieces: 6. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (104/140): `HO Scale Radial Aircraft Engines and Propellers 4 Engines | Airplane Parts Flatcar Load | Printed | 1:87`
+- **Tags (13):** `radial engine, aircraft engine, airplane parts, propeller, aviation, aircraft factory, airport diorama, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Yellow, Gray, Black, Silver, Brown
+
+### Description (paste on both)
+
+```
+RADIAL AIRCRAFT ENGINE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Four eighteen-cylinder radial aircraft engines standing nose up on yellow stands on a 40 ft flatcar. Each has two rows of nine finned cylinders with their rocker boxes and pushrods, eighteen intake pipes, the ignition ring, magnetos and governor, and the splined propeller shaft. With them go twelve propeller blades on a pallet, and four hubs with their pitch domes and four spinners on another. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 4 x Radial engine
+  - 1 x Blade pallet
+  - 1 x Hub pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Radial engine (each of 4): 0.7 x 0.7 x 0.7 in (18 x 18 x 18 mm)
+- Blade pallet: 1.0 x 1.0 x 0.2 in (25 x 25 x 5 mm)
+- Hub pallet: 1.0 x 0.9 x 0.3 in (26 x 22 x 9 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Jet Engine Load
+
+**Price:** $44.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (4 pieces):**
+
+- 3 x Jet engine (39 x 22 x 19 mm)
+- 1 x Cowl pallet (25 x 24 x 14 mm)
+
+### eBay
+
+- **Title** (78/80): `HO Scale Jet Engines on Transport Stands 3 pc Airplane Parts Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Modern (1970s-present). Color: Blue, Light Gray, White, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (101/140): `HO Scale Jet Engines on Transport Stands 3 pc | Aircraft Parts Flatcar Load | Printed in Color | 1:87`
+- **Tags (13):** `jet engine, turbofan engine, aircraft engine, airplane parts, aviation, airport diorama, aircraft factory, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Blue, Light Gray, White, Brown
+
+### Description (paste on both)
+
+```
+JET ENGINE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Three high-bypass jet engines on blue transport stands on a 50 ft flatcar. Each has its fan in the inlet, twenty-two swept blades round the spinner, the bolted fan case with its oil tank, and the core with its compressor, combustor and turbine flanges wrapped in pipes and fuel nozzles, the accessory gearbox underneath, and the exhaust cone in its nozzle. A pallet carries four white fan cowl halves, nested in pairs. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 3 x Jet engine
+  - 1 x Cowl pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Jet engine (each of 3): 1.5 x 0.9 x 0.8 in (39 x 22 x 19 mm)
+- Cowl pallet: 1.0 x 0.9 x 0.6 in (25 x 24 x 14 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Landing Gear Load
+
+**Price:** $39.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (5 pieces):**
+
+- 4 x Gear leg (37 x 25 x 21 mm)
+- 1 x Wheel pallet (25 x 22 x 6 mm)
+
+### eBay
+
+- **Title** (79/80): `HO Scale Airliner Landing Gear 4 pc w/ Spare Wheels Aircraft Parts Flatcar Load`
+- **Item specifics for this load:** Era: Modern (1970s-present). Color: Black, Silver, Brown. Number of Pieces: 5. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (100/140): `HO Scale Airliner Landing Gear 4 pc with Spare Wheels | Aircraft Parts Flatcar Load | Printed | 1:87`
+- **Tags (13):** `landing gear, airplane parts, aircraft wheels, airliner parts, aviation, aircraft factory, airport diorama, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Black, Silver, Brown
+
+### Description (paste on both)
+
+```
+LANDING GEAR LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Four airliner main landing gear legs standing on their wheels in shipping frames on a 40 ft flatcar. Each has a four-wheel truck with treaded tires, hubs and brake housings, the piston, torque links, outer cylinder with its hydraulic lines, side brace and retraction jack, up to the trunnion. Between them is a pallet of four spare wheels and three carbon brake stacks. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 4 x Gear leg
+  - 1 x Wheel pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Gear leg (each of 4): 1.5 x 1.0 x 0.8 in (37 x 25 x 21 mm)
+- Wheel pallet: 1.0 x 0.9 x 0.2 in (25 x 22 x 6 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Helicopter Rotor Load
+
+**Price:** $39.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (4 pieces):**
+
+- 3 x Rotor head (26 x 17 x 17 mm)
+- 1 x Blade rack (94 x 25 x 9 mm)
+
+### eBay
+
+- **Title** (79/80): `HO Scale Helicopter Rotor Heads Gearboxes and Blades Aircraft Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Modern (1960s-present). Color: Orange, Gray, Black, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (99/140): `HO Scale Helicopter Rotor Heads Gearboxes and Blades | Aircraft Parts Flatcar Load | Printed | 1:87`
+- **Tags (13):** `helicopter parts, rotor blades, helicopter rotor, aircraft parts, aviation, airport diorama, aircraft factory, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Orange, Gray, Black, Brown
+
+### Description (paste on both)
+
+```
+HELICOPTER ROTOR LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+The top end of three helicopters on a 50 ft flatcar. Three main gearboxes stand on orange shipping stands, each with its ribbed case, engine inputs, servo actuators and swashplate, and five pitch links up to the grips of the rotor head. Beside them a long rack holds eight rotor blades standing on their leading edges. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 3 x Rotor head
+  - 1 x Blade rack
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Rotor head (each of 3): 1.0 x 0.7 x 0.7 in (26 x 17 x 17 mm)
+- Blade rack: 3.7 x 1.0 x 0.3 in (94 x 25 x 9 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Ship's Windlass Load
+
+**Price:** $36.99. **Suits:** a 40 ft flatcar, or a dock scene.
+
+**In each sale (4 pieces):**
+
+- 1 x Windlass (54 x 21 x 15 mm)
+- 2 x Capstan pallet (25 x 14 x 13 mm)
+- 1 x Mooring pallet (26 x 25 x 10 mm)
+
+### eBay
+
+- **Title** (76/80): `HO Scale Ship Anchor Windlass Capstans Bollards Shipyard Harbor Flatcar Load`
+- **Item specifics for this load:** Era: Transition / Modern (1930s-present). Color: Gray, Black, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (99/140): `HO Scale Ship Anchor Windlass Capstans and Bollards | Shipyard Harbor Flatcar Load | Printed | 1:87`
+- **Tags (13):** `anchor windlass, ship capstan, bollards, shipyard, harbor diorama, dock scene, ship parts, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Gray, Black, Brown
+
+### Description (paste on both)
+
+```
+SHIP'S WINDLASS LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Deck machinery for a ship, on a 40 ft flatcar. An anchor windlass on its bedplate, with its gear case, two wildcats with the chain over them and down the deck pipes, brake drums with their handwheels, a warping head at each end and the motor behind; four capstans on two pallets; and a pallet of mooring gear: four pairs of bitts, two roller fairleads, two chocks and three cleats. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Windlass
+  - 2 x Capstan pallet
+  - 1 x Mooring pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a dock scene.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Windlass: 2.1 x 0.8 x 0.6 in (54 x 21 x 15 mm)
+- Capstan pallet (each of 2): 1.0 x 0.6 x 0.5 in (25 x 14 x 13 mm)
+- Mooring pallet: 1.0 x 1.0 x 0.4 in (26 x 25 x 10 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Marine Diesel Load
+
+**Price:** $44.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (3 pieces):**
+
+- 1 x Marine diesel (79 x 24 x 18 mm)
+- 1 x Piston pallet (24 x 22 x 17 mm)
+- 1 x Receiver pallet (24 x 20 x 13 mm)
+
+### eBay
+
+- **Title** (79/80): `HO Scale Marine Diesel Engine Tugboat Straight Eight Shipyard Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Transition / Modern (1930s-present). Color: Green, Silver, Gray, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (100/140): `HO Scale Marine Diesel Engine Tugboat Straight Eight | Shipyard Harbor Flatcar Load | Printed | 1:87`
+- **Tags (13):** `marine diesel, tugboat engine, ship engine, diesel engine, shipyard, harbor diorama, engine load, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Green, Silver, Gray, Brown
+
+### Description (paste on both)
+
+```
+MARINE DIESEL LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A tugboat's straight-eight diesel on its skid on a 40 ft flatcar: the bedplate and crankcase with sixteen doors, eight cylinders with their rockers and pushrods in the open, a fuel pump and line to each, the exhaust manifold, the control stand with its wheel and gauges, the toothed flywheel and the reverse gear. With it go eight pistons on their connecting rods and three starting-air receivers, each on a pallet. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Marine diesel
+  - 1 x Piston pallet
+  - 1 x Receiver pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Marine diesel: 3.1 x 0.9 x 0.7 in (79 x 24 x 18 mm)
+- Piston pallet: 0.9 x 0.9 x 0.7 in (24 x 22 x 17 mm)
+- Receiver pallet: 0.9 x 0.8 x 0.5 in (24 x 20 x 13 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Rudder and Shafting Load
+
+**Price:** $34.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (3 pieces):**
+
+- 1 x Rudder (62 x 25 x 8 mm)
+- 1 x Shaft bed (66 x 25 x 7 mm)
+- 1 x Bearing pallet (28 x 25 x 11 mm)
+
+### eBay
+
+- **Title** (75/80): `HO Scale Ship Rudder and Propeller Shafts Shipyard Harbor Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Transition / Modern (1930s-present). Color: Red Oxide, Silver, Gray, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (98/140): `HO Scale Ship Rudder and Propeller Shafts | Shipyard Harbor Flatcar Load | Printed in Color | 1:87`
+- **Tags (13):** `ship rudder, propeller shaft, ship parts, shipyard, harbor diorama, dock scene, shipbuilding, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Red Oxide, Silver, Gray, Brown
+
+### Description (paste on both)
+
+```
+RUDDER AND SHAFTING LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A ship's stern gear on a 50 ft flatcar. The rudder lies on cribbing in red-oxide primer, with its plate seams, rivet rows, anodes, lifting eyes and flanged stock; two lengths of propeller shafting lie bedded in timber, with their coupling flanges, journals and the tail shaft's taper; and a pallet carries the thrust block, two plummer blocks and the stern tube. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Rudder
+  - 1 x Shaft bed
+  - 1 x Bearing pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Rudder: 2.4 x 1.0 x 0.3 in (62 x 25 x 8 mm)
+- Shaft bed: 2.6 x 1.0 x 0.3 in (66 x 25 x 7 mm)
+- Bearing pallet: 1.1 x 1.0 x 0.4 in (28 x 25 x 11 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Deck Winch and Ventilator Load
+
+**Price:** $39.99. **Suits:** a 40 ft flatcar, or a shipyard scene.
+
+**In each sale (5 pieces):**
+
+- 2 x Cargo winch (27 x 23 x 14 mm)
+- 1 x Ventilator pallet (25 x 21 x 21 mm)
+- 1 x Bridge pallet (25 x 19 x 15 mm)
+- 1 x Davit pallet (25 x 24 x 4 mm)
+
+### eBay
+
+- **Title** (77/80): `HO Scale Steamship Cargo Winches Cowl Vents Telegraph Ship Wheel Flatcar Load`
+- **Item specifics for this load:** Era: Steam / Transition (1900s-1960s). Color: Gray, White, Brass, Brown. Number of Pieces: 5. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (97/140): `HO Scale Steamship Cargo Winches Cowl Vents Telegraph Ship's Wheel | Shipyard Flatcar Load | 1:87`
+- **Tags (13):** `cargo winch, cowl ventilator, ship telegraph, ship wheel, steamship, shipyard, harbor diorama, ship parts, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Gray, White, Brass, Brown
+
+### Description (paste on both)
+
+```
+DECK WINCH AND VENTILATOR LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Fittings for a steamship's decks on a 40 ft flatcar: two steam cargo winches with their roped drums, cylinders, rods and warping heads; four cowl ventilators, open-mouthed, on a pallet; the bridge's brass, with two engine telegraphs, the binnacle, the ship's wheel, the bell and four port lights; and four boat davits with their tackle blocks and rope. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 2 x Cargo winch
+  - 1 x Ventilator pallet
+  - 1 x Bridge pallet
+  - 1 x Davit pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a shipyard scene.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Cargo winch (each of 2): 1.1 x 0.9 x 0.5 in (27 x 23 x 14 mm)
+- Ventilator pallet: 1.0 x 0.8 x 0.8 in (25 x 21 x 21 mm)
+- Bridge pallet: 1.0 x 0.7 x 0.6 in (25 x 19 x 15 mm)
+- Davit pallet: 1.0 x 0.9 x 0.2 in (25 x 24 x 4 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
