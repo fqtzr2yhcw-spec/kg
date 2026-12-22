@@ -690,6 +690,10 @@ reads. What they added to the rules:
 - Check with `lint.overhangs` on every piece: the big spots should all be bridges under 30 mm
   (bundle bottoms between dunnage, bellies between tracks, a culvert's roof), and anything else is
   a fix.
+- Never read a finished mesh back in as a manifold3d solid (`Manifold(Mesh(...))`) on its way to a file: the
+  library "tidies" nearly flat triangles and bends the piece (the wood tie bundles lost up to 12 % of a
+  layer). Move points with `warp_batch` (`kit.unmid`) and cut with `bambu._cut`. `tools/mastercheck.py`
+  compares every released file with its model, layer by layer.
 - Nothing missing: `python3 tools/emptycheck.py <pack>` lists every section or solid that came out empty.
   A profile drawn clockwise (`CS([points])`) has no area, so its part is simply not there, and the strength
   and floating checks still pass. Draw profiles with `core.poly`, which takes them either way round.

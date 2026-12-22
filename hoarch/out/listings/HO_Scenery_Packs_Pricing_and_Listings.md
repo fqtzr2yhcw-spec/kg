@@ -36,7 +36,7 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Industrial Clutter | 11 g, $0.23 | 30 m | $1.24 | 1 x Crate large 14 x 11 x 11 mm; 1 x Crate long 18 x 11 x 9 mm; 1 x Crate medium 11 x 7 x 7 mm; 1 x Crate small 7 x 7 x 7 mm; 4 x Barrel 10 x 7 x 7 mm; 2 x Tyre stack 12 x 8 x 8 mm; 1 x Pipe stack 35 x 18 x 10 mm; 1 x Cable reel 18 x 18 x 13 mm; 1 x Cable reel flange 18 x 18 x 1 mm | 3 sales |
 | HO Military Defences | 29 g, $0.58 | 1 h 20 m | $1.61 | 2 x Sandbag wall 41 x 8 x 8 mm; 1 x Sandbag corner 28 x 28 x 8 mm; 1 x Sandbag pit 40 x 36 x 8 mm; 1 x Dragons teeth 67 x 22 x 12 mm; 1 x Ammo boxes 27 x 9 x 7 mm; 1 x Jerrycans 18 x 6 x 4 mm; 2 x Revetment planks 40 x 24 x 2 mm; 2 x Revetment wattle 40 x 24 x 2 mm; 2 x Duckboard 40 x 8 x 1 mm | 1 sale |
 | Track Crew Stock | 18 g, $0.37 | 33 m | $1.38 | 1 x Tie pile 30 x 30 x 12 mm; 2 x Tie heap 34 x 33 x 4 mm; 1 x Rail rack 40 x 15 x 8 mm; 2 x Kegs 14 x 9 x 6 mm | 3 sales |
-| EV Chargers and Rooftop Solar | 14 g, $0.27 | 28 m | $1.28 | 2 x EV island 20 x 16 x 6 mm; 1 x Solar 2x2 39 x 25 x 1 mm; 1 x Solar 3x2 39 x 37 x 1 mm; 1 x Solar 4x2 48 x 39 x 1 mm; 4 x AC condenser 11 x 11 x 8 mm; 2 x Rooftop unit 26 x 12 x 10 mm | 2 sales |
+| EV Chargers and Rooftop Solar | 14 g, $0.27 | 28 m | $1.28 | 2 x EV island 20 x 16 x 6 mm; 1 x Solar 2x2 39 x 25 x 1 mm; 1 x Solar 3x2 39 x 37 x 1 mm; 1 x Solar 4x2 49 x 39 x 1 mm; 4 x AC condenser 11 x 11 x 8 mm; 2 x Rooftop unit 26 x 12 x 10 mm | 2 sales |
 | Old Cemetery | 10 g, $0.19 | 40 m | $1.20 | 3 x Headstone round 9 x 9 x 6 mm; 3 x Headstone gothic 10 x 9 x 6 mm; 3 x Headstone shouldered 10 x 8 x 6 mm; 3 x Headstone cross 11 x 9 x 6 mm; 3 x Headstone leaning 8 x 7 x 6 mm; 2 x Obelisk 16 x 8 x 8 mm; 1 x Mausoleum 24 x 23 x 23 mm; 2 x Railing 43 x 15 x 3 mm; 2 x Railing end 46 x 15 x 3 mm; 2 x Dead tree 24 x 10 x 10 mm | 1 sale |
 | Christmas Tree Lot | 9 g, $0.18 | 35 m | $1.19 | 4 x Tree 6ft 24 x 10 x 10 mm; 3 x Tree 7ft 28 x 12 x 12 mm; 2 x Tree 5ft 20 x 8 x 8 mm; 1 x Shack 16 x 16 x 13 mm; 3 x Lot fence 37 x 9 x 1 mm; 1 x Sign TREES 22 x 20 x 2 mm | 2 sales |
 | Trackside Signs | 3 g, $0.05 | 7 m | $1.06 | 4 x Whistle post 19 x 5 x 2 mm; 1 x Milepost 12 14 x 3 x 2 mm; 1 x Milepost 37 14 x 3 x 2 mm; 1 x Milepost 58 14 x 3 x 2 mm; 1 x Milepost 104 17 x 3 x 2 mm; 1 x Speed 10 20 x 6 x 2 mm; 1 x Speed 25 20 x 6 x 2 mm; 1 x Speed 40 20 x 6 x 2 mm; 1 x Speed 60 20 x 6 x 2 mm; 2 x Yard limit 25 x 19 x 2 mm; 4 x Flanger sign 18 x 6 x 2 mm; 1 x Station FAIRVIEW 24 x 22 x 2 mm; 1 x Station CEDAR GAP 29 x 22 x 2 mm | 3 sales |
@@ -411,7 +411,7 @@ Not a toy: small parts, for ages 14+.
 - 2 x EV island (20 x 16 x 6 mm)
 - 1 x Solar 2x2 (39 x 25 x 1 mm)
 - 1 x Solar 3x2 (39 x 37 x 1 mm)
-- 1 x Solar 4x2 (48 x 39 x 1 mm)
+- 1 x Solar 4x2 (49 x 39 x 1 mm)
 - 4 x AC condenser (11 x 11 x 8 mm)
 - 2 x Rooftop unit (26 x 12 x 10 mm)
 
@@ -447,7 +447,7 @@ SIZE
 - EV island (each of 2): 0.8 x 0.6 x 0.2 in (20 x 16 x 6 mm)
 - Solar 2x2: 1.5 x 1.0 x 0.0 in (39 x 25 x 1 mm)
 - Solar 3x2: 1.5 x 1.4 x 0.0 in (39 x 37 x 1 mm)
-- Solar 4x2: 1.9 x 1.5 x 0.0 in (48 x 39 x 1 mm)
+- Solar 4x2: 1.9 x 1.5 x 0.0 in (49 x 39 x 1 mm)
 - AC condenser (each of 4): 0.4 x 0.4 x 0.3 in (11 x 11 x 8 mm)
 - Rooftop unit (each of 2): 1.0 x 0.5 x 0.4 in (26 x 12 x 10 mm)
 

@@ -19,11 +19,11 @@ distillery), `flatloads7c.py` (Main Street) and `flatloads7d.py` (mining); the p
 | # | Line | Load | What is in one sale | Car | Status |
 |---|------|------|---------------------|-----|--------|
 | 1 | Brewery and distillery | Copper Pot Still Load | A wash still and a spirit still, a pallet with the copper worm, two condensers and the lyne arms, a pallet of still house brass with the spirit safe. | 40 ft flat | v1.0 (`stills`) |
-| 2 | Brewery and distillery | Brewhouse Kettle Load | A domed copper brew kettle, an open mash tun with its rakes, a pallet with the lauter grant, hop back and wort pump, a pallet of malt sacks. | 40 ft flat | v1.0 (`brewhouse`) |
+| 2 | Brewery and distillery | Brewhouse Kettle Load | A domed copper brew kettle, an open mash tun with its rakes, a pallet with the lauter grant, hop back and wort pump, a pallet of malt sacks. | 40 ft flat | v1.1 (`brewhouse`) |
 | 3 | Brewery and distillery | Column Still Load | A column still in four sections with sixteen trays of sight glasses, the doubler with its onion helmet, two spirit tanks with a pump and control panel, two pallets of four oak barrels. | 40 ft flat | v1.0 (`columnstill`) |
 | 4 | Brewery and distillery | Bottling Line Load | A bottle washer, a rotary filler with its conveyor, a crowner and a labeller on one skid, two pallets of wooden bottle cases. | 50 ft flat | v1.0 (`bottling`) |
 | 5 | Main Street | Bank Vault Load | Two round vault doors on an A-frame, bolt work out on one side and pressure wheel on the other; the round doorway, two banks of deposit boxes, three iron safes. | 40 ft flat | v1.0 (`vault`) |
-| 6 | Main Street | Church Bell and Tower Clock Load | The tenor bell, four smaller bells, the ringing ironwork, a tower clock movement, four dials in their rack. | 50 ft flat | v1.0 (`bells`) |
+| 6 | Main Street | Church Bell and Tower Clock Load | The tenor bell, four smaller bells, the ringing ironwork, a tower clock movement, four dials in their rack. | 50 ft flat | v1.1 (`bells`) |
 | 7 | Main Street | Newspaper Press Load | A two-tower web press unit with its folder, two line-casting typesetting machines, four rolls of newsprint. | 50 ft flat | v1.0 (`press`) |
 | 8 | Main Street | Theater Pipe Organ Load | The horseshoe console, two chests of pipes, six wooden bass pipes, a pallet of drums, xylophone, chimes and the blower. | 50 ft flat | v1.0 (`organ`) |
 | 9 | Mining | Steam Mine Hoist Load | A first-motion hoist with its two engines, rope drum, band brakes and depth dials; two headframe sheaves; a pallet with a two-deck cage, two ore buckets and a coil of rope. | 40 ft flat | v1.0 (`minehoist`) |

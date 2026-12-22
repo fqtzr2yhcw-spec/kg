@@ -18,7 +18,7 @@ The geometry is in `hoarch/flatloads8.py` (carnival), `flatloads8b.py` (lighthou
 
 | # | Line | Load | What is in one sale | Car | Status |
 |---|------|------|---------------------|-----|--------|
-| 1 | Carnival | Carousel and Band Organ Load | A band organ with its gold-carved front, six carved horses on two pallets, the mirrored centre casing, a rack of nine twisted poles. | 50 ft flat | v1.0 (`carousel`) |
+| 1 | Carnival | Carousel and Band Organ Load | A band organ with its gold-carved front, six carved horses on two pallets, the mirrored centre casing, a rack of nine twisted poles. | 50 ft flat | v1.1 (`carousel`) |
 | 2 | Carnival | Ferris Wheel Load | Six wheel panels stacked with their brace tubes, six seats on three skids in red, yellow and blue, the hub and engine, a ticket booth. | 50 ft flat | v1.0 (`ferris`) |
 | 3 | Carnival | Roller Coaster Load | A three-car train, two curved track sections, the lift hill's drive with its chain. | 50 ft flat | v1.0 (`coaster`) |
 | 4 | Lighthouse and harbor | Lighthouse Lens and Lantern Load | A Fresnel lens, its pedestal, the lantern room with its gallery, a pallet with the lamp, clockwork, two oil cans and the fog bell. | 40 ft flat | v1.0 (`lens`) |

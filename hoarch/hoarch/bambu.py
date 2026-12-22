@@ -370,29 +370,83 @@ def _volumes_xml(ids, meshes):
             ' </resources>\n <build/>\n</model>\n')
 
 
+def _volume(v, t):
+    a, b, c = v[t[:, 0]], v[t[:, 1]], v[t[:, 2]]
+    return float(np.einsum("ij,ij->i", a, np.cross(b, c)).sum()) / 6
+
+
+def _cut(v, t, z):
+    """A closed mesh cut by the plane at height z: (below, above), each a closed mesh (v, t). Every triangle that
+    crosses is split on the plane and both halves are capped, on the mesh as it is: reading it in as a manifold3d
+    solid first let that library "tidy" nearly flat triangles, which bent some pieces (the wood tie bundles lost up
+    to 12 % of a layer)."""
+    import manifold3d as m3
+    up = v[:, 2] > z
+    side = up[t].sum(1)
+    pts, new, nxt = [v], {}, {}
+    parts = {False: [t[side == 0]], True: [t[side == 3]]}
+
+    def on_edge(i, j):
+        k = (min(i, j), max(i, j))
+        if k not in new:
+            p, q = v[k[0]], v[k[1]]
+            f = (z - p[2]) / (q[2] - p[2])
+            new[k] = len(v) + len(new)
+            pts.append(np.array([[p[0] + f * (q[0] - p[0]), p[1] + f * (q[1] - p[1]), z]]))
+        return new[k]
+
+    lone, pair = {False: [], True: []}, {False: [], True: []}
+    for tri, n in zip(t[(side == 1) | (side == 2)], side[(side == 1) | (side == 2)]):
+        k = int(np.flatnonzero(up[tri] == (n == 1))[0])                        # the corner alone on its side
+        a, b, c = (int(tri[(k + d) % 3]) for d in range(3))
+        ab, ac = on_edge(a, b), on_edge(a, c)
+        s = bool(up[a])
+        lone[s].append((a, ab, ac))
+        pair[not s] += [(ab, b, c), (ab, c, ac)]
+        i, j = (ab, ac) if s else (ac, ab)                                       # the lower half's cap runs i -> j
+        nxt[i] = j
+    allv = np.concatenate(pts)
+    loops = []
+    while nxt:
+        i, j = nxt.popitem()
+        loop = [i]
+        while j != i:
+            loop.append(j)
+            j = nxt.pop(j)
+        loops.append(loop)
+    cap = np.zeros((0, 3), np.int64)
+    if loops:
+        flat = np.concatenate([np.array(q) for q in loops])
+        cap = flat[np.asarray(m3.triangulate([allv[q][:, :2] for q in loops]), np.int64)]
+    out = []
+    for s in (False, True):
+        tt = np.concatenate(parts[s] + [np.array(q, np.int64).reshape(-1, 3) for q in (lone[s], pair[s])] + [cap[:, ::-1] if s else cap])
+        used, inv = np.unique(tt, return_inverse=True)
+        out.append((allv[used], inv.reshape(-1, 3).astype(np.int64)))
+    return out
+
+
+def _closed(t):
+    """Every edge of the mesh is met once from each side."""
+    e = np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]])
+    n = int(t.max()) + 1
+    k = np.sort(e[:, 0] * n + e[:, 1])
+    return len(np.unique(k)) == len(k) and np.array_equal(k, np.sort(e[:, 1] * n + e[:, 0]))
+
+
 def _bands(v, t, zs):
     """A piece's mesh cut at the heights zs (rising): its parts from the bed up, None where a band
     holds nothing of it; None if the mesh can't be read as a solid."""
-    import manifold3d as m3
-    man = m3.Manifold(m3.Mesh(vert_properties=np.array(v, np.float32, order="C"), tri_verts=np.array(t, np.uint32, order="C")))
-    if man.is_empty() or man.status() != m3.Error.NoError:
+    if not len(t) or not _closed(t):
         return None
-    out, rest = [], man
+    out, rest = [], (np.asarray(v, float), np.asarray(t, np.int64))
     for z in zs:
         # cut a hair above the change: a face lying exactly on the cut plane would otherwise
         # leave a zero-thickness skin on the part above (the slicer ignores it, the viewer shows it)
-        above, below = rest.split_by_plane((0.0, 0.0, 1.0), z + 1e-3)
+        below, rest = _cut(*rest, z + 1e-3) if len(rest[1]) else (rest, rest)
         out.append(below)
-        rest = above
     out.append(rest)
-    res = []
-    for part in out:
-        if part.is_empty() or part.volume() < 1e-3:
-            res.append(None)
-            continue
-        mesh = part.to_mesh()
-        res.append((np.asarray(mesh.vert_properties)[:, :3].astype(float), np.asarray(mesh.tri_verts, np.int64)))
-    return res
+    return [None if not len(p[1]) or _volume(*p) < 1e-3 else p for p in out]
 
 
 def _esc(s):

@@ -2,7 +2,7 @@
 
 Titles, prices, descriptions and pieces come from the pack registry (hoarch/packs.py); print times,
 grams and sizes from each load's export (python3 -m hoarch.packs <key> export); the eBay titles,
-Etsy tags, era, colours and the car each load suits are below.
+eras, colours and the car each load suits are below.
 
 usage: python3 tools/loads_listings.py
 """
@@ -28,58 +28,34 @@ ETSY = 0.065 + 0.03, 0.20 + 0.25       # Etsy: transaction + payment processing,
 EXTRA = {
     "windtower": dict(
         ebay="HO Scale Wind Turbine Tower Section Flatcar Load 1:87 Transport Frames 89 ft",
-        car="an 89 ft heavy-duty flatcar", era="Modern (2000-present)", colors="Gray, Blue", ship=8.0, pack=2.50,
-        tags=["ho scale load", "wind turbine model", "wind tower load", "ho flatcar load", "flatcar load", "89 ft flatcar",
-              "dimensional load", "model railroad load", "ho train load", "modern railroad", "wind farm diorama",
-              "1:87 scale", "gift for railfan"]),
+        car="an 89 ft heavy-duty flatcar", era="Modern (2000-present)", colors="Gray, Blue", ship=8.0, pack=2.50),
     "nacelle": dict(
         ebay="HO Scale Wind Turbine Nacelle and Rotor Hub Flatcar Load 1:87 Printed in Color",
         car="a heavy-duty flatcar (one load each, or both on one long car)", era="Modern (2000-present)",
-        colors="Yellow, White", ship=5.5, pack=1.25,
-        tags=["ho scale load", "ho flatcar load", "wind turbine model", "turbine nacelle", "wind turbine hub",
-              "wind farm diorama", "flatcar load", "model railroad load", "ho train load", "modern railroad", "1:87 scale",
-              "train layout", "gift for railfan"]),
+        colors="Yellow, White", ship=5.5, pack=1.25),
     "transformer": dict(
         ebay="HO Scale Power Transformer Load for Depressed Center Flatcar 1:87 in Color",
         car="a depressed-centre flatcar (it sits in the well)", era="Transition / Modern (1950s-present)",
-        colors="Gray, Brown", ship=5.5, pack=1.25,
-        tags=["ho scale load", "transformer load", "depressed flatcar", "ho flatcar load", "flatcar load",
-              "model railroad load", "power plant", "substation", "heavy load", "electrical load", "ho train load",
-              "1:87 scale", "gift for railfan"]),
+        colors="Gray, Brown", ship=5.5, pack=1.25),
     "linepipe": dict(
         ebay="HO Scale Coated Line Pipe Flatcar Load 1:87 Pipeline Pipe Bulkhead Flat Car",
         car="a 53 ft bulkhead flatcar, or any flatcar 42 ft and longer", era="Modern (1980s-present)",
-        colors="Green, Brown", ship=5.5, pack=1.25,
-        tags=["ho scale pipe load", "pipe load", "line pipe", "pipeline", "ho flatcar load", "bulkhead flatcar",
-              "flatcar load", "model railroad load", "oil and gas", "ho scale pipes", "ho train load", "1:87 scale",
-              "gift for railfan"]),
+        colors="Green, Brown", ship=5.5, pack=1.25),
     "tarps": dict(
         ebay="HO Scale Tarped Flatcar Loads 3 Pack 1:87 Covered Machinery Crate Long Load",
         car="any flatcar (all three fit a 50 ft car; one each on shorter cars)", era="Any (steam to modern)",
-        colors="Tan, Blue, Black, Brown", ship=5.5, pack=1.25,
-        tags=["ho scale load", "tarped load", "covered load", "ho flatcar load", "flatcar load", "model railroad load",
-              "machinery load", "freight load", "ho scale freight", "flat car tarp", "ho train load", "1:87 scale",
-              "gift for railfan"]),
+        colors="Tan, Blue, Black, Brown", ship=5.5, pack=1.25),
     "steel": dict(
         ebay="HO Scale Steel Loads 5 pc Coils Plate I-Beam Bundle 1:87 Flatcar Gondola Load",
         car="flatcars and gondolas (the coils also suit a coil car)", era="Transition / Modern (1950s-present)",
-        colors="Silver, Gray, Rust Brown, Brown", ship=5.5, pack=1.25,
-        tags=["ho scale steel", "steel coils", "steel load", "i beam load", "steel plate", "ho flatcar load",
-              "gondola load", "flatcar load", "model railroad load", "steel mill", "ho train load", "1:87 scale",
-              "gift for railfan"]),
+        colors="Silver, Gray, Rust Brown, Brown", ship=5.5, pack=1.25),
     "vessel": dict(
         ebay="HO Scale Pressure Vessel Flatcar Load 1:87 Refinery Chemical Plant Tank Skid",
-        car="a 60 ft flatcar", era="Transition / Modern (1950s-present)", colors="White, Black", ship=5.5, pack=1.25,
-        tags=["ho scale load", "pressure vessel", "refinery load", "chemical plant", "oil refinery", "ho flatcar load",
-              "flatcar load", "model railroad load", "industrial load", "heavy load", "ho train load", "1:87 scale",
-              "gift for railfan"]),
+        car="a 60 ft flatcar", era="Transition / Modern (1950s-present)", colors="White, Black", ship=5.5, pack=1.25),
     "propeller": dict(
         ebay="HO Scale Bronze Ship Propeller Flatcar Load 1:87 Shipyard Harbor Port Scene",
         car="a 40 ft flatcar, or a dockside or shipyard scene", era="Any (steam to modern)",
-        colors="Bronze Gold, Brown", ship=5.5, pack=1.25,
-        tags=["ho scale load", "ship propeller", "bronze propeller", "shipyard", "harbor diorama", "port scene",
-              "ho flatcar load", "flatcar load", "model railroad load", "marine load", "ho train load", "1:87 scale",
-              "gift for railfan"]),
+        colors="Bronze Gold, Brown", ship=5.5, pack=1.25),
 }
 
 
@@ -89,6 +65,7 @@ def _minutes(t):
 
 
 def hm(minutes):
+    minutes = round(minutes)
     return f"{int(minutes // 60)} h {int(round(minutes % 60))} m" if minutes >= 60 else f"{int(round(minutes))} m"
 
 
@@ -107,7 +84,7 @@ def sale_lines(sale):
 
 def data(key):
     pk = PACKS[key]
-    ex = EXTRA.get(key) or dict(pk["extra"], tags=pk["listing"]["tags"])
+    ex = dict(EXTRA.get(key) or pk["extra"], tags=pk["listing"]["tags"])
     man = json.load(open(os.path.join(OUT, key, "kit", "manifest.json")))
     runs = max(pk["per_run"], 1)
     share = {}                                         # a piece printed by the batch (batch=) counts only

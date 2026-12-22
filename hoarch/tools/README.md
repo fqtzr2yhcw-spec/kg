@@ -66,3 +66,16 @@ first, so the version goes up (v1.1, v1.2, ...).
 5. `tools/check.py`, fix, then `tools/release.py`.
 
 The packs and flatcar loads have their own pipeline: `python3 -m hoarch.packs <key> render export`.
+
+## The master zip of scenery packs and flatcar loads
+
+    python3 tools/emptycheck.py            # no part silently missing
+    python3 tools/strength_audit.py        # no weak joins
+    python3 tools/floatcheck.py            # nothing starting in the air
+    python3 tools/loads_listings.py        # the two pricing and listings sheets
+    python3 tools/scenery_listings.py
+    python3 tools/mastercheck.py           # every zip and project is the latest and true to its model
+    python3 tools/bundle_packs.py          # out/HO_Master_Scenery_and_Flatcar_Loads_<date>.zip
+
+`mastercheck.py --part 1/4` to `--part 4/4` run side by side in about four minutes. A pack it lists needs
+`python3 -m hoarch.packs <pack> export` (and a line in `hoarch/versions.py`) first.

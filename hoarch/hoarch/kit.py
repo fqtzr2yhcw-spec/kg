@@ -47,22 +47,21 @@ def unmid(m, layer=0.2, tol=0.012, shift=None):
     its bottom at z = 0. Ornament on upright parts (cornice friezes and courses) meets the
     grid wherever its curves happen to fall; this settles all of it at export."""
     shift = 0.3 * layer if shift is None else shift      # 0.06 mm at 0.2 mm layers, 0.03 at 0.1
-    mesh = m.to_mesh()
-    v = np.asarray(mesh.vert_properties, dtype=np.float64).copy()
-    ph = (v[:, 2] - layer / 2) / layer
-    on = np.abs(ph - np.round(ph)) * layer < tol
-    if not on.any():
+
+    def on_plane(v):
+        ph = (v[:, 2] - layer / 2) / layer
+        return np.abs(ph - np.round(ph)) * layer < tol
+
+    def nudge(v):
+        v = np.array(v, dtype=np.float64)
+        v[on_plane(v), 2] += shift
+        return v
+
+    if not on_plane(np.asarray(m.to_mesh().vert_properties)).any():
         return m
-    v[on, 2] += shift
-    from manifold3d import Mesh
-    kw = {}
-    mf, mt = np.asarray(mesh.merge_from_vert), np.asarray(mesh.merge_to_vert)
-    if len(mf):
-        kw = dict(merge_from_vert=np.array(mf, dtype=np.uint32, order="C"),
-                  merge_to_vert=np.array(mt, dtype=np.uint32, order="C"))
-    # fresh writable copies: manifold3d 3.5 refuses the read-only arrays to_mesh() hands out
-    out = M(Mesh(vert_properties=np.array(v, dtype=np.float32, order="C"),
-                 tri_verts=np.array(mesh.tri_verts, dtype=np.uint32, order="C"), **kw))
+    # the points are moved in place: reading the moved mesh back in as a new solid let manifold3d
+    # "tidy" its nearly flat triangles, which bent some pieces (the wood tie bundles lost up to 8 % of a layer)
+    out = m.warp_batch(nudge)
     return out if not out.is_empty() else m
 
 

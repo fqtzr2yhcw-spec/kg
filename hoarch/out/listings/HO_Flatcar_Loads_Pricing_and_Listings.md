@@ -24,7 +24,7 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Sawlog Load | $15.99 | $10.62 | $11.45 | 2 | 1 h 18 m | 39 g |
 | Track Panel Load | $21.99 | $15.44 | $16.56 | 6 | 1 h 3 m | 38 g |
 | Concrete Crosstie Load | $21.99 | $14.71 | $15.83 | 21 | 2 h 11 m | 73 g |
-| Wood Crosstie Bundle Load | $19.99 | $13.04 | $14.07 | 6 | 2 h 17 m | 70 g |
+| Wood Crosstie Bundle Load | $19.99 | $13.10 | $14.14 | 6 | 2 h 10 m | 67 g |
 | Granite Block Load | $16.99 | $11.86 | $12.73 | 4 | 36 m | 21 g |
 | Brick Cube Load | $17.99 | $12.22 | $13.14 | 36 | 2 h 24 m | 44 g |
 | Ingot Mold Load | $15.99 | $11.14 | $11.98 | 4 | 43 m | 13 g |
@@ -69,13 +69,13 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Locomotive Engine and Main Generator Load | $34.99 | $26.96 | $28.59 | 4 | 3 h 59 m | 24 g |
 | Steam Locomotive Driver Load | $29.99 | $22.99 | $24.41 | 14 | 1 h 25 m | 9 g |
 | Truck Side Frame and Bolster Load | $24.99 | $18.91 | $20.11 | 6 | 2 h 23 m | 12 g |
-| Blowout Preventer Load | $34.99 | $27.50 | $29.11 | 5 | 2 h 1 m | 15 g |
+| Blowout Preventer Load | $34.99 | $27.50 | $29.11 | 5 | 2 h 0 m | 15 g |
 | Wellhead Christmas Tree Load | $27.99 | $21.59 | $22.91 | 6 | 1 h 44 m | 8 g |
 | Drilling Mast Section Load | $26.99 | $20.47 | $21.77 | 7 | 1 h 16 m | 6 g |
 | Pumpjack Load | $39.99 | $31.30 | $33.15 | 8 | 1 h 30 m | 10 g |
 | Triplex Mud Pump Load | $34.99 | $27.54 | $29.15 | 2 | 1 h 56 m | 12 g |
 | Drawworks Load | $32.99 | $25.81 | $27.34 | 1 | 2 h 6 m | 12 g |
-| Top Drive and Traveling Block Load | $36.99 | $28.88 | $30.59 | 8 | 2 h 26 m | 16 g |
+| Top Drive and Traveling Block Load | $36.99 | $28.88 | $30.59 | 8 | 2 h 24 m | 16 g |
 | Frac Iron and Manifold Load | $32.99 | $25.82 | $27.35 | 3 | 1 h 59 m | 12 g |
 | Pig Launcher and Pipeline Valve Load | $32.99 | $25.93 | $27.46 | 3 | 1 h 11 m | 8 g |
 | Production Separator Skid Load | $34.99 | $27.64 | $29.25 | 2 | 1 h 23 m | 8 g |
@@ -194,7 +194,7 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Sawlog Load | 39 g, $0.77 | 1 h 18 m | $2.05 | 1 x Log pile A 58 x 37 x 29 mm; 1 x Log pile B 58 x 37 x 29 mm | 3 sales |
 | Track Panel Load | 38 g, $0.75 | 1 h 3 m | $2.27 | 6 x Track panel 136 x 31 x 4 mm | 1 sale |
 | Concrete Crosstie Load | 73 g, $1.46 | 2 h 11 m | $3.00 | 15 x Tie layer 54 x 30 x 4 mm; 6 x Tie dunnage 53 x 1 x 1 mm | 2 sales |
-| Wood Crosstie Bundle Load | 70 g, $1.40 | 2 h 17 m | $2.95 | 3 x Tie bundle row 56 x 31 x 12 mm; 3 x Tie bundle row B 56 x 31 x 12 mm | 2 sales |
+| Wood Crosstie Bundle Load | 67 g, $1.34 | 2 h 10 m | $2.88 | 3 x Tie bundle row 56 x 31 x 12 mm; 3 x Tie bundle row B 56 x 31 x 12 mm | 2 sales |
 | Granite Block Load | 21 g, $0.41 | 36 m | $1.68 | 1 x Granite block B 17 35 x 20 x 19 mm; 1 x Granite block B 21 32 x 20 x 17 mm; 1 x Granite block C 4 28 x 21 x 19 mm; 1 x Granite block A 30 39 x 19 x 18 mm | 3 sales |
 | Brick Cube Load | 44 g, $0.87 | 2 h 24 m | $2.17 | 12 x Brick cube red 14 x 12 x 10 mm; 12 x Brick cube buff 14 x 12 x 10 mm; 12 x Brick cube brown 14 x 12 x 10 mm | 2 sales |
 | Ingot Mold Load | 13 g, $0.26 | 43 m | $1.52 | 4 x Ingot mold 30 x 18 x 11 mm | 2 sales |
@@ -239,13 +239,13 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Locomotive Engine and Main Generator Load | 24 g, $0.48 | 3 h 59 m | $2.06 | 1 x Skid 92 x 30 x 10 mm; 1 x Engine 66 x 22 x 22 mm; 1 x Turbocharger 12 x 11 x 9 mm; 1 x Main generator 23 x 19 x 18 mm | 2 sales |
 | Steam Locomotive Driver Load | 9 g, $0.18 | 1 h 25 m | $1.71 | 6 x Driver 19 x 19 x 4 mm; 2 x Main driver 19 x 19 x 5 mm; 4 x Axle 19 x 4 x 3 mm; 1 x Cradle 90 x 14 x 10 mm; 1 x Rod pallet 47 x 27 x 3 mm | 2 sales |
 | Truck Side Frame and Bolster Load | 12 g, $0.23 | 2 h 23 m | $1.53 | 4 x Side frame stacks 27 x 17 x 8 mm; 2 x Bolster bundle 29 x 15 x 8 mm | 1 sale |
-| Blowout Preventer Load | 15 g, $0.29 | 2 h 1 m | $1.58 | 1 x BOP skid 124 x 26 x 6 mm; 1 x Annular 16 x 16 x 15 mm; 1 x Double ram 31 x 14 x 13 mm; 1 x Drilling spool 30 x 12 x 10 mm; 1 x Single ram 31 x 11 x 9 mm | 1 sale |
+| Blowout Preventer Load | 15 g, $0.29 | 2 h 0 m | $1.58 | 1 x BOP skid 124 x 26 x 6 mm; 1 x Annular 16 x 16 x 15 mm; 1 x Double ram 31 x 14 x 13 mm; 1 x Drilling spool 30 x 12 x 10 mm; 1 x Single ram 31 x 11 x 9 mm | 1 sale |
 | Wellhead Christmas Tree Load | 8 g, $0.16 | 1 h 44 m | $1.45 | 3 x Tree 27 x 16 x 10 mm; 3 x Tree SSV 27 x 16 x 11 mm | 1 sale |
 | Drilling Mast Section Load | 6 g, $0.11 | 1 h 16 m | $1.64 | 1 x Mast lower 100 x 22 x 15 mm; 1 x Mast upper 60 x 22 x 15 mm; 5 x Mast sill 27 x 3 x 2 mm | 1 sale |
 | Pumpjack Load | 10 g, $0.19 | 1 h 30 m | $1.97 | 1 x Base and gearbox 105 x 25 x 18 mm; 1 x Samson post 67 x 20 x 2 mm; 1 x Walking beam 78 x 10 x 3 mm; 1 x Horsehead 31 x 15 x 6 mm; 1 x Pitman arms 37 x 19 x 2 mm; 3 x Blocking 24 x 3 x 2 mm | 1 sale |
 | Triplex Mud Pump Load | 12 g, $0.25 | 1 h 56 m | $1.54 | 1 x Mud pump 58 x 31 x 30 mm; 1 x Charging pump 25 x 13 x 11 mm | 1 sale |
 | Drawworks Load | 12 g, $0.25 | 2 h 6 m | $1.54 | 1 x Drawworks 76 x 28 x 25 mm | 1 sale |
-| Top Drive and Traveling Block Load | 16 g, $0.31 | 2 h 26 m | $1.86 | 1 x Top drive skid 75 x 32 x 21 mm; 1 x Traveling block 41 x 19 x 15 mm; 1 x Hook 32 x 10 x 9 mm; 5 x Blocking 22 x 2 x 2 mm | 1 sale |
+| Top Drive and Traveling Block Load | 16 g, $0.31 | 2 h 24 m | $1.86 | 1 x Top drive skid 75 x 32 x 21 mm; 1 x Traveling block 41 x 19 x 15 mm; 1 x Hook 32 x 10 x 9 mm; 5 x Blocking 22 x 2 x 2 mm | 1 sale |
 | Frac Iron and Manifold Load | 12 g, $0.24 | 1 h 59 m | $1.53 | 1 x Missile manifold 69 x 23 x 13 mm; 2 x Iron basket 34 x 13 x 9 mm | 1 sale |
 | Pig Launcher and Pipeline Valve Load | 8 g, $0.15 | 1 h 11 m | $1.43 | 1 x Pig launcher 63 x 18 x 18 mm; 2 x Ball valve 23 x 15 x 11 mm | 1 sale |
 | Production Separator Skid Load | 8 g, $0.17 | 1 h 23 m | $1.45 | 1 x Separator 67 x 26 x 22 mm; 1 x Meter run 33 x 14 x 9 mm | 1 sale |

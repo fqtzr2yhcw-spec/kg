@@ -1,6 +1,7 @@
-"""One zip of every scenery pack and flatcar load (everything in hoarch/packs.py, none of the
-buildings): each one's current print-file zip and Bambu Studio project, the loads' listings sheet,
-and an INDEX.txt. Run the packs' export first (python3 -m hoarch.packs all render export).
+"""The master zip of every scenery pack and flatcar load (everything in hoarch/packs.py, none of the
+buildings): each one's current print-file zip and Bambu Studio project, both pricing and listings sheets,
+and an INDEX.txt. The flatcar loads are in two folders, by nozzle. Run tools/mastercheck.py first (every file is
+the latest), then the two listings tools. An older master in out/ is removed: one current master is kept.
 
 usage: python3 tools/bundle_packs.py
 """
@@ -12,8 +13,12 @@ import time
 import zipfile
 
 from _common import OUT
+from hoarch.loadnames import FINE
 from hoarch.packs import PACKS
 from hoarch.versions import version
+
+
+SHEETS = [os.path.join(OUT, "listings", f"HO_{x}_Pricing_and_Listings.md") for x in ("Flatcar_Loads", "Scenery_Packs")]
 
 
 def current(pattern):
@@ -26,39 +31,45 @@ def current(pattern):
 
 
 def bundle():
-    name = f"HO_Scenery_Packs_and_Flatcar_Loads_{time.strftime('%Y-%m-%d')}.zip"
+    name = f"HO_Master_Scenery_and_Flatcar_Loads_{time.strftime('%Y-%m-%d')}.zip"
     top = name[:-4]
     path = os.path.join(OUT, name)
-    index = [f"{top.replace('_', ' ')}", "",
-             "Every scenery pack and flatcar load, each as its print-file zip (plates, README with the print",
-             "notes, LISTING with the listing text, renders) and its Bambu Studio project for the P2S (the 0.2 mm nozzle loads: for the H2C).", ""]
-    missing = []
-    with zipfile.ZipFile(path, "w", zipfile.ZIP_STORED) as z:            # (the zips inside are compressed already)
-        for kind, folder in (("scenery pack", "Scenery_Packs"), ("flatcar load", "Flatcar_Loads")):
-            index += [folder.replace("_", " ").upper(), ""]
-            for key, pk in PACKS.items():
-                if pk.get("kind", "scenery pack") != kind:
-                    continue
-                zp = current(f"{pk['zipname']}_Print_Files_v*.zip")
-                pj = current(f"{pk['zipname']}_P2S_v*.3mf") or current(f"{pk['zipname']}_H2C_v*.3mf")
-                if not zp:
+    groups = (("Scenery_Packs", [k for k in PACKS if PACKS[k].get("kind", "scenery pack") == "scenery pack"], "P2S, 0.4 mm nozzle"),
+              ("Flatcar_Loads_0.4mm_Nozzle", [k for k in PACKS if PACKS[k].get("kind") == "flatcar load" and k not in FINE], "P2S, 0.4 mm nozzle"),
+              ("Flatcar_Loads_0.2mm_Fine_Detail", [k for k in PACKS if k in FINE], "H2C, 0.2 mm nozzle"))
+    index = [top.replace("_", " "), "",
+             "The latest version of every scenery pack and flatcar load. Each has its print-file zip (plates, README with",
+             "the print notes, LISTING, VERSION history, renders) and its Bambu Studio project.",
+             "It replaces every earlier combined zip.", "",
+             "Prices, titles, tags, item specifics and descriptions, with what goes in each sale:"]
+    index += [f"  {os.path.basename(f)}" for f in SHEETS] + [""]
+    missing, n = [], 0
+    with zipfile.ZipFile(path + ".part", "w", zipfile.ZIP_STORED) as z:   # (the zips inside are compressed already)
+        for folder, keys, printer in groups:
+            index += [f"{folder.replace('_', ' ')} ({len(keys)}): Bambu projects for the {printer}", ""]
+            for key in sorted(keys, key=lambda k: PACKS[k]["title"]):
+                pk = PACKS[key]
+                files = [current(f"{pk['zipname']}_Print_Files_v*.zip"),
+                         current(f"{pk['zipname']}_{'H2C' if key in FINE else 'P2S'}_v*.3mf")]
+                if not all(f and f"_v{version(key)}." in f for f in files):
                     missing.append(key)
                     continue
-                for f in (zp, pj):
-                    if f:
-                        z.write(f, f"{top}/{folder}/{os.path.basename(f)}")
-                index.append(f"  {pk['title']:<40s} v{version(key):<5s} ${pk['listing']['price']:<6s} {os.path.basename(zp)}")
+                for f in files:
+                    z.write(f, f"{top}/{folder}/{os.path.basename(f)}")
+                n += 1
+                index.append(f"  {pk['title']:<44s} v{version(key):<5s} ${pk['listing']['price']:<6s} {pk['zipname']}")
             index.append("")
-        sheet = os.path.join(OUT, "listings", "HO_Flatcar_Loads_Pricing_and_Listings.md")
-        if os.path.exists(sheet):
-            z.write(sheet, f"{top}/{os.path.basename(sheet)}")
-            index += ["The flatcar loads' prices, eBay and Etsy titles, tags, item specifics and descriptions:",
-                      f"  {os.path.basename(sheet)}", ""]
+        for f in SHEETS:
+            z.write(f, f"{top}/{os.path.basename(f)}")
         z.writestr(f"{top}/INDEX.txt", "\n".join(index) + "\n")
-    print(path, f"{os.path.getsize(path) / 1e6:.1f} MB")
     if missing:
-        print("MISSING (export them first):", ", ".join(missing))
-        sys.exit(1)
+        os.remove(path + ".part")
+        sys.exit("no current files for (export them first): " + ", ".join(missing))
+    os.replace(path + ".part", path)
+    for f in glob.glob(os.path.join(OUT, "HO_Master_*.zip")) + glob.glob(os.path.join(OUT, "HO_Scenery_Packs_and_Flatcar_Loads_*.zip")):
+        if f != path:
+            os.remove(f)
+    print(path, f"{os.path.getsize(path) / 1e6:.1f} MB, {n} packs and loads")
     return path
 
 
