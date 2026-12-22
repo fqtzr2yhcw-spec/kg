@@ -408,7 +408,7 @@ def scene_radials():
     zd = F.deck()
     e = radial_engine()
     for x in (12.0, 31.5, 51.0, 70.5):
-        _place(s, e, "Sunflower Yellow", (RE_H, "Titan Gray"), x, zd)
+        _place(s, e, "Sunflower Yellow", (RE_H, "Gray"), x, zd)
     _place(s, blade_pallet(), "Cocoa Brown", (PB_H, "Black"), 95.0, zd)
     _place(s, hub_pallet(), "Cocoa Brown", (PB_H, "Silver"), 121.5, zd)
     return s
@@ -595,10 +595,10 @@ def scene_windlass():
     L = ft(40.0)
     s = F._car(L, "car_black")
     zd = F.deck()
-    _place(s, windlass(), "Cocoa Brown", (WL_H, "Gray"), 32.0, zd)
-    for x in (68.5, 84.5):
+    _place(s, windlass(), "Cocoa Brown", (WL_H, "Gray"), 35.0, zd)
+    for x in (72.0, 88.5):
         _place(s, capstan_pallet(), "Cocoa Brown", (WL_H, "Gray"), x, zd)
-    _place(s, mooring_pallet(), "Cocoa Brown", (WL_H, "Black"), 111.0, zd)
+    _place(s, mooring_pallet(), "Cocoa Brown", (WL_H, "Black"), 111.5, zd)
     return s
 
 

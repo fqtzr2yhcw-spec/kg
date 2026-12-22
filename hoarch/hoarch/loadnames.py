@@ -117,6 +117,18 @@ ZIPNAMES = {
     "couplers": "Coupler_and_Draft_Gear_Load",
     "airbrake": "Air_Brake_Equipment_Load",
     "v12": "V12_Locomotive_Engine_Load",
+    "machinetools": "Machine_Tool_Load",
+    "wheellathe": "Locomotive_Wheel_Lathe_Load",
+    "forging": "Forging_Hammer_and_Press_Load",
+    "planer": "Planer_and_Boring_Mill_Load",
+    "radials": "Radial_Aircraft_Engine_Load",
+    "jets": "Jet_Engine_Load",
+    "landinggear": "Landing_Gear_Load",
+    "helirotor": "Helicopter_Rotor_Load",
+    "windlass": "Ships_Windlass_Load",
+    "marinediesel": "Marine_Diesel_Load",
+    "rudder": "Rudder_and_Shafting_Load",
+    "deckwinch": "Deck_Winch_and_Ventilator_Load",
 }
 
 # Loads made for the 0.2 mm nozzle (0.10 mm layers): finer detail than a 0.4 nozzle can draw.
@@ -129,6 +141,8 @@ FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack"
         "srb", "heavyengine", "interstage", "legsfins", "aftskirt", "forward", "engines", "upperstage", "fairing", "tank",
         "dewar", "tubebank", "tower", "treads", "deflector", "satcon", "motors", "vjpipe", "loadskid", "copv",
         "trucks", "combos", "powerracks", "crankshaft", "radcores", "compressors", "saddle", "appliances", "sixwheel", "couplers",
-        "airbrake", "v12")
+        "airbrake", "v12",
+        "machinetools", "wheellathe", "forging", "planer", "radials", "jets", "landinggear", "helirotor", "windlass", "marinediesel",
+        "rudder", "deckwinch")
 NOZZLE = {k: 0.2 for k in FINE}
 LAYER = {k: 0.1 for k in FINE}
