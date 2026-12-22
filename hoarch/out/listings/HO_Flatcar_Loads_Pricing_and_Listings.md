@@ -1,6 +1,6 @@
 # HO Flatcar Loads: Pricing and Listings
 
-_All 147 flatcar loads. Updated 22 December 2026. Prices are the ones in each load's LISTING.txt; costs use the houses' sheets' assumptions, scaled to a small parcel. The loads made for the 0.2 mm nozzle print at 0.1 mm layers on the H2C; the rest at 0.2 mm._
+_All 159 flatcar loads. Updated 22 December 2026. Prices are the ones in each load's LISTING.txt; costs use the houses' sheets' assumptions, scaled to a small parcel. The loads made for the 0.2 mm nozzle print at 0.1 mm layers on the H2C; the rest at 0.2 mm._
 
 ## The short version
 
@@ -101,14 +101,14 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Conveyor Equipment Load | $29.99 | $23.41 | $24.82 | 5 | 49 m | 4 g |
 | Solid Rocket Booster Segment Load | $36.99 | $28.04 | $29.77 | 5 | 5 h 30 m | 39 g |
 | Heavy Rocket Engine Load | $29.99 | $23.34 | $24.75 | 1 | 1 h 12 m | 7 g |
-| Isogrid Interstage Load | $26.99 | $20.80 | $22.09 | 1 | 51 m | 5 g |
+| Isogrid Interstage Load | $26.99 | $20.79 | $22.07 | 1 | 53 m | 6 g |
 | Landing Legs and Grid Fins Load | $27.99 | $21.54 | $22.87 | 12 | 1 h 52 m | 10 g |
-| Booster Aft Skirt and Nozzle Load | $29.99 | $22.88 | $24.31 | 2 | 1 h 43 m | 14 g |
-| Booster Forward Assembly Load | $27.99 | $21.51 | $22.83 | 3 | 1 h 39 m | 12 g |
+| Booster Aft Skirt and Nozzle Load | $29.99 | $22.87 | $24.30 | 2 | 1 h 45 m | 14 g |
+| Booster Forward Assembly Load | $27.99 | $21.49 | $22.82 | 3 | 1 h 42 m | 13 g |
 | Hydrogen Engine Trio Load | $32.99 | $25.92 | $27.45 | 3 | 1 h 22 m | 8 g |
 | Upper Stage Load | $29.99 | $23.15 | $24.56 | 5 | 2 h 16 m | 16 g |
-| Payload Fairing Load | $27.99 | $21.25 | $22.60 | 2 | 1 h 20 m | 9 g |
-| Tank Dome and Barrel Load | $26.99 | $20.72 | $22.00 | 2 | 1 h 14 m | 9 g |
+| Payload Fairing Load | $27.99 | $21.25 | $22.59 | 2 | 1 h 21 m | 10 g |
+| Tank Dome and Barrel Load | $26.99 | $20.70 | $21.98 | 2 | 1 h 17 m | 10 g |
 | Liquid Hydrogen Dewar Load | $29.99 | $22.75 | $24.16 | 4 | 4 h 42 m | 33 g |
 | Helium Tube Bank Load | $27.99 | $20.59 | $21.92 | 1 | 6 h 55 m | 53 g |
 | Launch Tower Module Load | $29.99 | $22.99 | $24.41 | 5 | 2 h 2 m | 8 g |
@@ -155,6 +155,18 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Stamp Mill Load | $39.99 | $31.44 | $33.28 | 7 | 2 h 53 m | 17 g |
 | Ball Mill Load | $39.99 | $30.96 | $32.82 | 3 | 3 h 52 m | 24 g |
 | Cone Crusher and Flotation Load | $39.99 | $31.04 | $32.90 | 3 | 3 h 17 m | 20 g |
+| Carousel and Band Organ Load | $44.99 | $35.39 | $37.46 | 6 | 3 h 25 m | 19 g |
+| Ferris Wheel Load | $44.99 | $35.37 | $37.43 | 6 | 3 h 24 m | 20 g |
+| Roller Coaster Load | $39.99 | $31.13 | $32.99 | 3 | 2 h 45 m | 17 g |
+| Lighthouse Lens and Lantern Load | $44.99 | $35.81 | $37.85 | 4 | 2 h 43 m | 15 g |
+| Channel Buoy Load | $39.99 | $31.42 | $33.26 | 4 | 2 h 49 m | 18 g |
+| Salvage Diving Gear Load | $44.99 | $35.80 | $37.84 | 4 | 2 h 41 m | 15 g |
+| Sawmill Band Mill Load | $39.99 | $31.57 | $33.41 | 3 | 1 h 54 m | 11 g |
+| Log Carriage and Edger Load | $39.99 | $31.13 | $32.98 | 3 | 2 h 41 m | 17 g |
+| Steam Donkey Load | $39.99 | $31.38 | $33.22 | 3 | 3 h 19 m | 19 g |
+| Observatory Telescope Load | $44.99 | $35.43 | $37.49 | 3 | 2 h 57 m | 18 g |
+| Radar Station Load | $44.99 | $35.35 | $37.41 | 4 | 3 h 20 m | 21 g |
+| Cyclotron Load | $44.99 | $35.10 | $37.16 | 3 | 5 h 4 m | 32 g |
 
 - **Every load prints in its colours, with no painting.** Most need no assembly; the rest glue together on pegs and flat faces (each says so below). Say "printed in color" in every listing; most HO loads on eBay are kits or need paint.
 - **List first:** the coated line pipe (the steady Etsy seller), the wind tower section and the nacelle (no HO wind tower load is on the market; list the two together and offer both at a discount), and the transformer (big castings and transformers fetch the higher prices).
@@ -259,14 +271,14 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Conveyor Equipment Load | 4 g, $0.08 | 49 m | $1.35 | 1 x Pulley upper 28 x 13 x 6 mm; 1 x Pulley lower 28 x 13 x 6 mm; 1 x Pulley skid 35 x 12 x 4 mm; 2 x Idler pallet 17 x 16 x 8 mm | 1 sale |
 | Solid Rocket Booster Segment Load | 39 g, $0.78 | 5 h 30 m | $2.64 | 1 x Segment upper 80 x 39 x 20 mm; 1 x Segment lower 80 x 39 x 20 mm; 1 x End cover 41 x 41 x 7 mm; 2 x Saddle 34 x 7 x 4 mm | 1 sale |
 | Heavy Rocket Engine Load | 7 g, $0.15 | 1 h 12 m | $1.42 | 1 x Engine 49 x 35 x 35 mm | 1 sale |
-| Isogrid Interstage Load | 5 g, $0.10 | 51 m | $1.37 | 1 x Interstage 41 x 41 x 24 mm | 1 sale |
+| Isogrid Interstage Load | 6 g, $0.11 | 53 m | $1.38 | 1 x Interstage 41 x 41 x 24 mm | 1 sale |
 | Landing Legs and Grid Fins Load | 10 g, $0.21 | 1 h 52 m | $1.49 | 4 x Landing leg 87 x 11 x 3 mm; 4 x Grid fin 18 x 17 x 4 mm; 1 x Fin crate 20 x 16 x 5 mm; 3 x Dunnage 28 x 2 x 2 mm | 1 sale |
-| Booster Aft Skirt and Nozzle Load | 14 g, $0.28 | 1 h 43 m | $1.82 | 1 x Aft skirt 52 x 52 x 22 mm; 1 x Nozzle 38 x 38 x 34 mm | 1 sale |
-| Booster Forward Assembly Load | 12 g, $0.25 | 1 h 39 m | $1.53 | 1 x Nose cone 27 x 25 x 24 mm; 1 x Frustum 42 x 42 x 14 mm; 1 x Forward skirt 42 x 42 x 14 mm | 1 sale |
+| Booster Aft Skirt and Nozzle Load | 14 g, $0.29 | 1 h 45 m | $1.82 | 1 x Aft skirt 52 x 52 x 22 mm; 1 x Nozzle 38 x 38 x 34 mm | 1 sale |
+| Booster Forward Assembly Load | 13 g, $0.26 | 1 h 42 m | $1.54 | 1 x Nose cone 27 x 25 x 24 mm; 1 x Frustum 42 x 42 x 14 mm; 1 x Forward skirt 42 x 42 x 14 mm | 1 sale |
 | Hydrogen Engine Trio Load | 8 g, $0.16 | 1 h 22 m | $1.44 | 3 x Engine 32 x 23 x 23 mm | 1 sale |
 | Upper Stage Load | 16 g, $0.32 | 2 h 16 m | $1.61 | 1 x Stage upper 53 x 27 x 14 mm; 1 x Stage lower 53 x 27 x 14 mm; 1 x Engine cover 19 x 19 x 16 mm; 2 x Saddle 26 x 6 x 4 mm | 1 sale |
-| Payload Fairing Load | 9 g, $0.19 | 1 h 20 m | $1.71 | 2 x Fairing half 53 x 34 x 24 mm | 1 sale |
-| Tank Dome and Barrel Load | 9 g, $0.18 | 1 h 14 m | $1.45 | 1 x Dome 36 x 36 x 16 mm; 1 x Barrel 36 x 36 x 20 mm | 1 sale |
+| Payload Fairing Load | 10 g, $0.19 | 1 h 21 m | $1.72 | 2 x Fairing half 53 x 34 x 24 mm | 1 sale |
+| Tank Dome and Barrel Load | 10 g, $0.20 | 1 h 17 m | $1.47 | 1 x Dome 36 x 36 x 16 mm; 1 x Barrel 36 x 36 x 20 mm | 1 sale |
 | Liquid Hydrogen Dewar Load | 33 g, $0.67 | 4 h 42 m | $2.01 | 1 x Container upper 140 x 28 x 19 mm; 1 x Container lower 140 x 28 x 15 mm; 2 x Bolster 30 x 3 x 2 mm | 1 sale |
 | Helium Tube Bank Load | 53 g, $1.05 | 6 h 55 m | $2.44 | 1 x Tube bank 140 x 30 x 30 mm | 1 sale |
 | Launch Tower Module Load | 8 g, $0.17 | 2 h 2 m | $1.71 | 1 x Tower module 56 x 35 x 35 mm; 1 x Swing arm 102 x 20 x 3 mm; 3 x Dunnage 22 x 3 x 2 mm | 1 sale |
@@ -313,6 +325,18 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Stamp Mill Load | 17 g, $0.33 | 2 h 53 m | $1.89 | 2 x Battery frame 30 x 23 x 21 mm; 2 x Battery ironwork 27 x 16 x 6 mm; 2 x Bull wheel 23 x 23 x 8 mm; 1 x Mill iron pallet 23 x 20 x 13 mm | 1 sale |
 | Ball Mill Load | 24 g, $0.48 | 3 h 52 m | $2.31 | 1 x Ball mill 76 x 28 x 25 mm; 1 x Mill drive 36 x 19 x 18 mm; 1 x Liner pallet 24 x 23 x 13 mm | 1 sale |
 | Cone Crusher and Flotation Load | 20 g, $0.41 | 3 h 17 m | $2.22 | 1 x Cone crusher 33 x 26 x 25 mm; 1 x Flotation cells 56 x 25 x 24 mm; 1 x Shaking table 46 x 20 x 11 mm | 1 sale |
+| Carousel and Band Organ Load | 19 g, $0.37 | 3 h 25 m | $2.19 | 1 x Organ case 39 x 23 x 16 mm; 1 x Organ front 36 x 27 x 2 mm; 2 x Horse pallet 3 horses 25 x 22 x 20 mm; 1 x Carousel center 29 x 23 x 23 mm; 1 x Pole rack 9 poles 34 x 15 x 4 mm | 1 sale |
+| Ferris Wheel Load | 20 g, $0.40 | 3 h 24 m | $2.21 | 1 x Wheel panel stack 6 panels 58 x 29 x 11 mm; 1 x Red seats pair 26 x 14 x 13 mm; 1 x Yellow seats pair 26 x 14 x 13 mm; 1 x Blue seats pair 26 x 14 x 13 mm; 1 x Wheel drive 31 x 25 x 21 mm; 1 x Ticket booth 27 x 18 x 15 mm | 1 sale |
+| Roller Coaster Load | 17 g, $0.33 | 2 h 45 m | $2.14 | 1 x Coaster train 63 x 16 x 13 mm; 1 x Track sections pair 60 x 29 x 12 mm; 1 x Lift drive 33 x 22 x 16 mm | 1 sale |
+| Lighthouse Lens and Lantern Load | 15 g, $0.29 | 2 h 43 m | $1.85 | 1 x Fresnel lens 36 x 23 x 23 mm; 1 x Lens pedestal 23 x 23 x 18 mm; 1 x Lantern room 36 x 26 x 26 mm; 1 x Lamp pallet 22 x 22 x 18 mm | 1 sale |
+| Channel Buoy Load | 18 g, $0.36 | 2 h 49 m | $1.92 | 1 x Bell buoy 34 x 25 x 25 mm; 1 x Green can buoys pair 32 x 28 x 15 mm; 1 x Red nun buoys pair 33 x 28 x 15 mm; 1 x Sinker and chain pallet 28 x 24 x 11 mm | 1 sale |
+| Salvage Diving Gear Load | 15 g, $0.30 | 2 h 41 m | $1.85 | 1 x Diving sphere 24 x 23 x 23 mm; 1 x Recompression chamber 47 x 21 x 19 mm; 1 x Helmet pallet 6 helmets 24 x 24 x 11 mm; 1 x Diver stage 24 x 23 x 22 mm | 1 sale |
+| Sawmill Band Mill Load | 11 g, $0.22 | 1 h 54 m | $1.76 | 1 x Band mill 36 x 27 x 25 mm; 1 x Circular saw stacks 8 saws 37 x 20 x 9 mm; 1 x Coiled band saws 3 saws 25 x 25 x 8 mm | 1 sale |
+| Log Carriage and Edger Load | 17 g, $0.34 | 2 h 41 m | $2.14 | 1 x Log carriage 62 x 24 x 21 mm; 1 x Gang edger 37 x 24 x 22 mm; 1 x Steam feed 58 x 17 x 11 mm | 1 sale |
+| Steam Donkey Load | 19 g, $0.39 | 3 h 19 m | $1.96 | 1 x Steam donkey 70 x 36 x 26 mm; 1 x Rigging pallet 27 x 25 x 16 mm; 1 x Cordwood 22 x 17 x 15 mm | 1 sale |
+| Observatory Telescope Load | 18 g, $0.35 | 2 h 57 m | $2.16 | 1 x Telescope tube 94 x 18 x 17 mm; 1 x Telescope mount 34 x 28 x 24 mm; 1 x Mirror blank 28 x 28 x 8 mm | 1 sale |
+| Radar Station Load | 21 g, $0.42 | 3 h 20 m | $2.24 | 1 x Radar dish 28 x 28 x 17 mm; 1 x Radar mount 27 x 26 x 25 mm; 1 x Search antenna 51 x 26 x 22 mm; 1 x Scope consoles 29 x 20 x 18 mm | 1 sale |
+| Cyclotron Load | 32 g, $0.64 | 5 h 4 m | $2.49 | 1 x Cyclotron magnet 58 x 36 x 26 mm; 1 x Beam magnets set of 3 48 x 20 x 16 mm; 1 x Control desk 31 x 22 x 21 mm | 1 sale |
 
 Filament at $20/kg, power about $0.02 a print hour, packing $1.25 a load ($2.50 for the wind tower's long box). eBay: 13.6% of item + shipping, plus $0.40 an order. Etsy: 6.5% transaction and 3% + $0.25 payment processing on item + shipping, plus the $0.20 listing fee. Shipping charged at cost (about $5.50 USPS Ground Advantage for a small box, $8 for the wind tower).
 
@@ -7145,6 +7169,609 @@ SIZE
 - Cone crusher: 1.3 x 1.0 x 1.0 in (33 x 26 x 25 mm)
 - Flotation cells: 2.2 x 1.0 x 0.9 in (56 x 25 x 24 mm)
 - Shaking table: 1.8 x 0.8 x 0.4 in (46 x 20 x 11 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Carousel and Band Organ Load
+
+**Price:** $44.99. **Suits:** a 50 ft flatcar, or a carnival lot.
+
+**In each sale (6 pieces):**
+
+- 1 x Organ case (39 x 23 x 16 mm)
+- 1 x Organ front (36 x 27 x 2 mm)
+- 2 x Horse pallet 3 horses (25 x 22 x 20 mm)
+- 1 x Carousel center (29 x 23 x 23 mm)
+- 1 x Pole rack 9 poles (34 x 15 x 4 mm)
+
+### eBay
+
+- **Title** (75/80): `HO Scale Carousel Horses Band Organ Center Poles Carnival Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Ivory, Gold, Turquoise, Maroon, Brown. Number of Pieces: 6. Assembly Required: Yes. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (102/140): `HO Scale Carousel Horses and Fairground Band Organ Load | Carnival or Circus Train Flatcar Load | 1:87`
+- **Tags (13):** `carousel horses, merry go round, band organ, carnival train, circus train, amusement park, fairground, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Ivory, Gold, Turquoise, Maroon, Brown
+
+### Description (paste on both)
+
+```
+CAROUSEL AND BAND ORGAN LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A carousel on the move, packed on a 50 ft flatcar. The fairground band organ comes first, its white front carved in gold: three arched bays of pipes between twisted columns, the drums in the wings, a scrolled cornice and a shell crest, on a maroon case with the bellows and crank wheel behind. Then six carved horses standing three to a pallet, each on its pole with its saddle and mane; the eight-sided centre casing with its mirrors, bulbs and bevel gear; and a rack of nine twisted brass poles. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Organ case
+  - 1 x Organ front
+  - 2 x Horse pallet 3 horses
+  - 1 x Carousel center
+  - 1 x Pole rack 9 poles
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar, or a carnival lot.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
+
+SIZE
+- Organ case: 1.5 x 0.9 x 0.6 in (39 x 23 x 16 mm)
+- Organ front: 1.4 x 1.1 x 0.1 in (36 x 27 x 2 mm)
+- Horse pallet 3 horses (each of 2): 1.0 x 0.9 x 0.8 in (25 x 22 x 20 mm)
+- Carousel center: 1.2 x 0.9 x 0.9 in (29 x 23 x 23 mm)
+- Pole rack 9 poles: 1.3 x 0.6 x 0.2 in (34 x 15 x 4 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Ferris Wheel Load
+
+**Price:** $44.99. **Suits:** a 50 ft flatcar, or a carnival lot.
+
+**In each sale (6 pieces):**
+
+- 1 x Wheel panel stack 6 panels (58 x 29 x 11 mm)
+- 1 x Red seats pair (26 x 14 x 13 mm)
+- 1 x Yellow seats pair (26 x 14 x 13 mm)
+- 1 x Blue seats pair (26 x 14 x 13 mm)
+- 1 x Wheel drive (31 x 25 x 21 mm)
+- 1 x Ticket booth (27 x 18 x 15 mm)
+
+### eBay
+
+- **Title** (79/80): `HO Scale Ferris Wheel Parts Seats Ticket Booth Carnival Train Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Ivory, Red, Yellow, Blue, Green, Brown. Number of Pieces: 6. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (104/140): `HO Scale Ferris Wheel Knocked Down Load with Seats and Ticket Booth | Carnival Train Flatcar Load | 1:87`
+- **Tags (13):** `ferris wheel, carnival train, circus train, amusement park, ticket booth, carnival ride, fairground, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Ivory, Red, Yellow, Blue, Green, Brown
+
+### Description (paste on both)
+
+```
+FERRIS WHEEL LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A Ferris wheel knocked down for the road on a 50 ft flatcar. Six of its pie-shaped panels lie stacked on one skid, trusses of tube from the hub out to the double rim with the bulbs along the top one, and the bundles of brace tubes beside them. Three skids carry six of its seats, scalloped tubs with slatted benches and lap bars, in red, yellow and blue. Another has the hub, axle and spider with the engine and clutch that turn it, and at the end stands the six-sided ticket booth. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Wheel panel stack 6 panels
+  - 1 x Red seats pair
+  - 1 x Yellow seats pair
+  - 1 x Blue seats pair
+  - 1 x Wheel drive
+  - 1 x Ticket booth
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar, or a carnival lot.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Wheel panel stack 6 panels: 2.3 x 1.1 x 0.4 in (58 x 29 x 11 mm)
+- Red seats pair: 1.0 x 0.5 x 0.5 in (26 x 14 x 13 mm)
+- Yellow seats pair: 1.0 x 0.5 x 0.5 in (26 x 14 x 13 mm)
+- Blue seats pair: 1.0 x 0.5 x 0.5 in (26 x 14 x 13 mm)
+- Wheel drive: 1.2 x 1.0 x 0.8 in (31 x 25 x 21 mm)
+- Ticket booth: 1.1 x 0.7 x 0.6 in (27 x 18 x 15 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Roller Coaster Load
+
+**Price:** $39.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (3 pieces):**
+
+- 1 x Coaster train (63 x 16 x 13 mm)
+- 1 x Track sections pair (60 x 29 x 12 mm)
+- 1 x Lift drive (33 x 22 x 16 mm)
+
+### eBay
+
+- **Title** (77/80): `HO Scale Roller Coaster Train Track Sections Amusement Park Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Modern (1960s-present). Color: Red, Cyan, Gray, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (112/140): `HO Scale Roller Coaster Train, Track and Lift Drive Load | Amusement Park Flatcar Load | Printed in Color | 1:87`
+- **Tags (13):** `roller coaster, amusement park, carnival train, coaster train, theme park, carnival ride, coaster track, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Red, Cyan, Gray, Brown
+
+### Description (paste on both)
+
+```
+ROLLER COASTER LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A roller coaster on its way to the park, on a 50 ft flatcar. A three-car train rides on its own skid, the lead car with a scrolled nose and lamp, two rows of padded seats to a car with their lap bars, the wheel trucks and couplings underneath. Behind it lie two curved sections of tubular steel track, spine, rails and ties, with their bolted end flanges, and the lift hill's drive: the motor and gearbox, the chain over its sprocket and a coil of lift chain. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Coaster train
+  - 1 x Track sections pair
+  - 1 x Lift drive
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Coaster train: 2.5 x 0.6 x 0.5 in (63 x 16 x 13 mm)
+- Track sections pair: 2.4 x 1.1 x 0.5 in (60 x 29 x 12 mm)
+- Lift drive: 1.3 x 0.9 x 0.6 in (33 x 22 x 16 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Lighthouse Lens and Lantern Load
+
+**Price:** $44.99. **Suits:** a 40 ft flatcar, or a harbor scene.
+
+**In each sale (4 pieces):**
+
+- 1 x Fresnel lens (36 x 23 x 23 mm)
+- 1 x Lens pedestal (23 x 23 x 18 mm)
+- 1 x Lantern room (36 x 26 x 26 mm)
+- 1 x Lamp pallet (22 x 22 x 18 mm)
+
+### eBay
+
+- **Title** (79/80): `HO Scale Lighthouse Fresnel Lens Lantern Room Fog Bell Harbor Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Turquoise, Gold, Black, Red, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (111/140): `HO Scale Lighthouse Fresnel Lens and Lantern Room Load | Harbor Scene or Flatcar Load | Printed in Color | 1:87`
+- **Tags (13):** `lighthouse model, fresnel lens, lighthouse lens, harbor scene, nautical model, lantern room, fog bell, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Turquoise, Gold, Black, Red, Brown
+
+### Description (paste on both)
+
+```
+LIGHTHOUSE LENS AND LANTERN LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+The top of a lighthouse on a 40 ft flatcar, or ready to stand on a harbor front. The great Fresnel lens, eight panels each with its bullseye and rings of prisms; its fluted iron pedestal with the chariot wheels it turns on and the clockwork behind a glass door; the ten-sided lantern itself, black iron and storm panes inside a railed gallery under a red ribbed roof; and a pallet of the keeper's brass: the lamp, the weight clockwork, two oil cans and the fog bell. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Fresnel lens
+  - 1 x Lens pedestal
+  - 1 x Lantern room
+  - 1 x Lamp pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a harbor scene.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Fresnel lens: 1.4 x 0.9 x 0.9 in (36 x 23 x 23 mm)
+- Lens pedestal: 0.9 x 0.9 x 0.7 in (23 x 23 x 18 mm)
+- Lantern room: 1.4 x 1.0 x 1.0 in (36 x 26 x 26 mm)
+- Lamp pallet: 0.9 x 0.9 x 0.7 in (22 x 22 x 18 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Channel Buoy Load
+
+**Price:** $39.99. **Suits:** a 40 ft flatcar, or a harbor scene.
+
+**In each sale (4 pieces):**
+
+- 1 x Bell buoy (34 x 25 x 25 mm)
+- 1 x Green can buoys pair (32 x 28 x 15 mm)
+- 1 x Red nun buoys pair (33 x 28 x 15 mm)
+- 1 x Sinker and chain pallet (28 x 24 x 11 mm)
+
+### eBay
+
+- **Title** (79/80): `HO Scale Channel Buoys Bell Buoy Nun Can Sinkers Chain Harbor Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Transition / Modern (1920s-present). Color: Red, Green, Gray, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (111/140): `HO Scale Channel Buoys Load | Lighted Bell Buoy, Red Nuns, Green Cans and Moorings | Harbor Flatcar Load | 1:87`
+- **Tags (13):** `bell buoy, channel buoy, harbor scene, nautical model, navigation buoy, waterfront, dock scene, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Red, Green, Gray, Brown
+
+### Description (paste on both)
+
+```
+CHANNEL BUOY LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A harbor depot's buoys on a 40 ft flatcar. A lighted bell buoy with its braced tower, bell and four tappers, ladder and caged lantern; two green can buoys, numbers 7 and 9; two red nuns with their conical tops, numbers 6 and 8; and their moorings on a pallet, three concrete sinkers, two layers of heavy chain and a row of shackles. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Bell buoy
+  - 1 x Green can buoys pair
+  - 1 x Red nun buoys pair
+  - 1 x Sinker and chain pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a harbor scene.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Bell buoy: 1.3 x 1.0 x 1.0 in (34 x 25 x 25 mm)
+- Green can buoys pair: 1.3 x 1.1 x 0.6 in (32 x 28 x 15 mm)
+- Red nun buoys pair: 1.3 x 1.1 x 0.6 in (33 x 28 x 15 mm)
+- Sinker and chain pallet: 1.1 x 0.9 x 0.4 in (28 x 24 x 11 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Salvage Diving Gear Load
+
+**Price:** $44.99. **Suits:** a 40 ft flatcar, or a harbor scene.
+
+**In each sale (4 pieces):**
+
+- 1 x Diving sphere (24 x 23 x 23 mm)
+- 1 x Recompression chamber (47 x 21 x 19 mm)
+- 1 x Helmet pallet 6 helmets (24 x 24 x 11 mm)
+- 1 x Diver stage (24 x 23 x 22 mm)
+
+### eBay
+
+- **Title** (78/80): `HO Scale Deep Sea Diving Bell Copper Helmets Chamber Salvage Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Transition / Modern (1930s-present). Color: Yellow, Silver, Copper, Gray, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (114/140): `HO Scale Deep Sea Diving Load | Copper Helmets, Diving Bell and Recompression Chamber | Harbor Flatcar Load | 1:87`
+- **Tags (13):** `diving helmet, deep sea diver, diving bell, harbor scene, nautical model, salvage diver, shipwreck, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Yellow, Silver, Copper, Gray, Brown
+
+### Description (paste on both)
+
+```
+SALVAGE DIVING GEAR LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A salvage diver's outfit on a 40 ft flatcar. A yellow deep-sea diving sphere in its cradle, with three bolted windows, a searchlight and the ten-nut hatch; a silver recompression chamber with its dogged door, side windows, medical lock and gauge board; a pallet of copper, six hard-hat helmets on their breastplates and the two-wheeled hand air pump; and a skid with the diver's stage, three coils of air hose and the lead weights. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Diving sphere
+  - 1 x Recompression chamber
+  - 1 x Helmet pallet 6 helmets
+  - 1 x Diver stage
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a harbor scene.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Diving sphere: 1.0 x 0.9 x 0.9 in (24 x 23 x 23 mm)
+- Recompression chamber: 1.9 x 0.8 x 0.7 in (47 x 21 x 19 mm)
+- Helmet pallet 6 helmets: 0.9 x 0.9 x 0.4 in (24 x 24 x 11 mm)
+- Diver stage: 0.9 x 0.9 x 0.9 in (24 x 23 x 22 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Sawmill Band Mill Load
+
+**Price:** $39.99. **Suits:** a 40 ft flatcar, or a sawmill interior.
+
+**In each sale (3 pieces):**
+
+- 1 x Band mill (36 x 27 x 25 mm)
+- 1 x Circular saw stacks 8 saws (37 x 20 x 9 mm)
+- 1 x Coiled band saws 3 saws (25 x 25 x 8 mm)
+
+### eBay
+
+- **Title** (77/80): `HO Scale Sawmill Band Mill Circular Saw Blades Band Saws Logging Flatcar Load`
+- **Item specifics for this load:** Era: Steam / Transition (1890s-1960s). Color: Green, Silver, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (105/140): `HO Scale Sawmill Band Mill with Circular Saws and Coiled Band Saws | Logging Scene or Flatcar Load | 1:87`
+- **Tags (13):** `sawmill machinery, band mill, sawmill model, logging railroad, saw blades, lumber mill, logging scene, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Green, Silver, Brown
+
+### Description (paste on both)
+
+```
+SAWMILL BAND MILL LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+The head saw for a big mill, on a 40 ft flatcar. The band mill stands on its skid with the saw running over two spoked wheels, the cast column between them, the strain lever and its weights, the saw guides, the drive pulley and the sawyer's levers. With it go two stacks of big circular saws, eight in all with every tooth cut, and three band saws coiled for the trip beside the filer's block. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Band mill
+  - 1 x Circular saw stacks 8 saws
+  - 1 x Coiled band saws 3 saws
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a sawmill interior.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Band mill: 1.4 x 1.1 x 1.0 in (36 x 27 x 25 mm)
+- Circular saw stacks 8 saws: 1.5 x 0.8 x 0.3 in (37 x 20 x 9 mm)
+- Coiled band saws 3 saws: 1.0 x 1.0 x 0.3 in (25 x 25 x 8 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Log Carriage and Edger Load
+
+**Price:** $39.99. **Suits:** a 50 ft flatcar, or a sawmill interior.
+
+**In each sale (3 pieces):**
+
+- 1 x Log carriage (62 x 24 x 21 mm)
+- 1 x Gang edger (37 x 24 x 22 mm)
+- 1 x Steam feed (58 x 17 x 11 mm)
+
+### eBay
+
+- **Title** (77/80): `HO Scale Sawmill Log Carriage Gang Edger Steam Feed Logging Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Steam / Transition (1890s-1960s). Color: Red, Green, Gray, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (117/140): `HO Scale Sawmill Log Carriage, Gang Edger and Steam Feed | Sawmill Interior or Flatcar Load | Printed in Color | 1:87`
+- **Tags (13):** `sawmill machinery, log carriage, sawmill model, sawmill interior, logging railroad, lumber mill, gang edger, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Red, Green, Gray, Brown
+
+### Description (paste on both)
+
+```
+LOG CARRIAGE AND EDGER LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+The rest of the sawmill, on a 50 ft flatcar. The log carriage on its wheels and track, with three head blocks, their knees and dogs, the setworks and the setter's levers; the gang edger with its ribbed feed rolls, press rolls, saw hood and roller tables; and the long steam feed cylinder that shoots the carriage past the saw, with its valve and piston rod. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Log carriage
+  - 1 x Gang edger
+  - 1 x Steam feed
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar, or a sawmill interior.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Log carriage: 2.4 x 1.0 x 0.8 in (62 x 24 x 21 mm)
+- Gang edger: 1.5 x 0.9 x 0.9 in (37 x 24 x 22 mm)
+- Steam feed: 2.3 x 0.7 x 0.4 in (58 x 17 x 11 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Steam Donkey Load
+
+**Price:** $39.99. **Suits:** a 40 ft flatcar, or a logging scene.
+
+**In each sale (3 pieces):**
+
+- 1 x Steam donkey (70 x 36 x 26 mm)
+- 1 x Rigging pallet (27 x 25 x 16 mm)
+- 1 x Cordwood (22 x 17 x 15 mm)
+
+### eBay
+
+- **Title** (80/80): `HO Scale Steam Donkey Engine Log Sled Rigging Cordwood Logging Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Steam / Transition (1880s-1950s). Color: Wood, Gray, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (113/140): `HO Scale Steam Donkey Logging Engine on Log Sled with Rigging and Cordwood | Logging Scene or Flatcar Load | 1:87`
+- **Tags (13):** `steam donkey, logging railroad, logging scene, donkey engine, logging model, lumber camp, steam winch, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Wood, Gray, Brown
+
+### Description (paste on both)
+
+```
+STEAM DONKEY LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A logging show on a 40 ft flatcar, or set down in the woods. The steam donkey sits on its sled of two big adzed logs with their noses turned up: the riveted upright boiler with its fire door, gauges and spark arrester, the two-drum winch with its gears and friction levers, a steam cylinder on each side and the water tank. A pallet carries the rigging, a spool of main line, three high-lead blocks and a coil of chokers, and there is cordwood for the fire. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Steam donkey
+  - 1 x Rigging pallet
+  - 1 x Cordwood
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a logging scene.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Steam donkey: 2.8 x 1.4 x 1.0 in (70 x 36 x 26 mm)
+- Rigging pallet: 1.1 x 1.0 x 0.6 in (27 x 25 x 16 mm)
+- Cordwood: 0.9 x 0.7 x 0.6 in (22 x 17 x 15 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Observatory Telescope Load
+
+**Price:** $44.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (3 pieces):**
+
+- 1 x Telescope tube (94 x 18 x 17 mm)
+- 1 x Telescope mount (34 x 28 x 24 mm)
+- 1 x Mirror blank (28 x 28 x 8 mm)
+
+### eBay
+
+- **Title** (77/80): `HO Scale Observatory Telescope Mount Mirror Blank Astronomy Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Light Gray, Blue, Turquoise, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (101/140): `HO Scale Observatory Telescope Load with Mount and Glass Mirror Blank | Astronomy Flatcar Load | 1:87`
+- **Tags (13):** `telescope model, observatory, astronomy gift, refractor telescope, science model, mirror blank, space lover, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Light Gray, Blue, Turquoise, Brown
+
+### Description (paste on both)
+
+```
+OBSERVATORY TELESCOPE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A great telescope on its way up the mountain, on a 50 ft flatcar. The riveted, tapering tube of the refractor lies in its cradles, with the capped lens cell at one end, the focusing wheels and eyepiece at the other and two finder telescopes along the top. Its iron pier follows with the polar axis set over at 45 degrees, the driving wheel, clock and counterweights; and on a padded crib a glass mirror blank for the next one, its ribbed back up. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Telescope tube
+  - 1 x Telescope mount
+  - 1 x Mirror blank
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Telescope tube: 3.7 x 0.7 x 0.7 in (94 x 18 x 17 mm)
+- Telescope mount: 1.3 x 1.1 x 0.9 in (34 x 28 x 24 mm)
+- Mirror blank: 1.1 x 1.1 x 0.3 in (28 x 28 x 8 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Radar Station Load
+
+**Price:** $44.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (4 pieces):**
+
+- 1 x Radar dish (28 x 28 x 17 mm)
+- 1 x Radar mount (27 x 26 x 25 mm)
+- 1 x Search antenna (51 x 26 x 22 mm)
+- 1 x Scope consoles (29 x 20 x 18 mm)
+
+### eBay
+
+- **Title** (73/80): `HO Scale Radar Dish Search Antenna Mount Scope Consoles Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Transition / Modern (1940s-present). Color: Ivory, Gray, Orange, Green, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (113/140): `HO Scale Radar Dish, Search Antenna and Scope Consoles Load | Cold War Era Flatcar Load | Printed in Color | 1:87`
+- **Tags (13):** `radar dish, radar antenna, cold war model, radar station, science model, air traffic, airport model, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Ivory, Gray, Orange, Green, Brown
+
+### Description (paste on both)
+
+```
+RADAR STATION LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+An early radar station on a 50 ft flatcar. The tracking dish lies face up with its feed horn on the post and the ribs of its back frame below; its mount follows, with the azimuth ring gear, yoke arms and elevation arc; the big orange search antenna stands on its cradle, a curved sail of close slats with the truss behind; and the operators' room comes last, three scope consoles and two racks of receivers. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Radar dish
+  - 1 x Radar mount
+  - 1 x Search antenna
+  - 1 x Scope consoles
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Radar dish: 1.1 x 1.1 x 0.7 in (28 x 28 x 17 mm)
+- Radar mount: 1.1 x 1.0 x 1.0 in (27 x 26 x 25 mm)
+- Search antenna: 2.0 x 1.0 x 0.9 in (51 x 26 x 22 mm)
+- Scope consoles: 1.1 x 0.8 x 0.7 in (29 x 20 x 18 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Cyclotron Load
+
+**Price:** $44.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (3 pieces):**
+
+- 1 x Cyclotron magnet (58 x 36 x 26 mm)
+- 1 x Beam magnets set of 3 (48 x 20 x 16 mm)
+- 1 x Control desk (31 x 22 x 21 mm)
+
+### eBay
+
+- **Title** (75/80): `HO Scale Cyclotron Magnet Particle Accelerator Atomic Age Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Transition / Modern (1930s-present). Color: Blue, Red, Gray, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (103/140): `HO Scale Cyclotron Particle Accelerator Magnet Load with Control Room | Physics Lab Flatcar Load | 1:87`
+- **Tags (13):** `cyclotron, physics gift, particle accelerator, science model, atomic age, physics lab, atom smasher, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Blue, Red, Gray, Brown
+
+### Description (paste on both)
+
+```
+CYCLOTRON LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+An atom smasher for the university, on a 50 ft flatcar. The cyclotron's big blue magnet stands on its skid, a laminated yoke round two poles with their banded coils, the vacuum tank between them, the dee stems at the front, the target port behind, a ladder up one end. Three red quadrupole magnets follow on their girder, lined up on the beam pipe; and then the control room, a sloping desk of meters and switches, its stool and four tall racks of dials and scopes. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Cyclotron magnet
+  - 1 x Beam magnets set of 3
+  - 1 x Control desk
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Cyclotron magnet: 2.3 x 1.4 x 1.0 in (58 x 36 x 26 mm)
+- Beam magnets set of 3: 1.9 x 0.8 x 0.6 in (48 x 20 x 16 mm)
+- Control desk: 1.2 x 0.9 x 0.8 in (31 x 22 x 21 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
