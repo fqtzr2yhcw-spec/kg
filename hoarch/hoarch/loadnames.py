@@ -129,6 +129,18 @@ ZIPNAMES = {
     "marinediesel": "Marine_Diesel_Load",
     "rudder": "Rudder_and_Shafting_Load",
     "deckwinch": "Deck_Winch_and_Ventilator_Load",
+    "stills": "Copper_Pot_Still_Load",
+    "brewhouse": "Brewhouse_Kettle_Load",
+    "columnstill": "Column_Still_Load",
+    "bottling": "Bottling_Line_Load",
+    "vault": "Bank_Vault_Load",
+    "bells": "Church_Bell_and_Tower_Clock_Load",
+    "press": "Newspaper_Press_Load",
+    "organ": "Theater_Pipe_Organ_Load",
+    "minehoist": "Steam_Mine_Hoist_Load",
+    "stampmill": "Stamp_Mill_Load",
+    "ballmill": "Ball_Mill_Load",
+    "conecrusher": "Cone_Crusher_and_Flotation_Load",
 }
 
 # Loads made for the 0.2 mm nozzle (0.10 mm layers): finer detail than a 0.4 nozzle can draw.
@@ -143,6 +155,7 @@ FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack"
         "trucks", "combos", "powerracks", "crankshaft", "radcores", "compressors", "saddle", "appliances", "sixwheel", "couplers",
         "airbrake", "v12",
         "machinetools", "wheellathe", "forging", "planer", "radials", "jets", "landinggear", "helirotor", "windlass", "marinediesel",
-        "rudder", "deckwinch")
+        "rudder", "deckwinch",
+        "stills", "brewhouse", "columnstill", "bottling", "vault", "bells", "press", "organ", "minehoist", "stampmill", "ballmill", "conecrusher")
 NOZZLE = {k: 0.2 for k in FINE}
 LAYER = {k: 0.1 for k in FINE}

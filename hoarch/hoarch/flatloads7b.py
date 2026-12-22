@@ -104,9 +104,8 @@ def mash_tun():
     for a in (-90, 90):                                                          # grain doors, with their clamps
         d = [boss_x(R - 0.3, 0, h + 3.3, 1.75, 1.2, 40), boss_x(R + 0.85, 0, h + 3.3, 1.35, 0.44, 36), box([R + 1.2, -1.7, h + 3.1], [R + 1.65, 1.7, h + 3.5])]
         parts.append(union(d).rotate([0, 0, a]))
-    for x, y in ((12.0, 11.2),):
-        parts.append(_valve(x, y, h))
-        parts.append(along_x(cs_union([circle((0, h + 0.55), 0.55, 24), CS.square((1.0, 0.56)).translate((-0.5, h - 0.01))]), 10.0, 16.2).rotate([0, 0, math.degrees(math.atan2(y, x))]))
+    parts.append(_valve(12.0, 11.2, h))                                          # drain
+    parts.append(along_x(cs_union([circle((0, h + 0.55), 0.55, 24), CS.square((1.0, 0.56)).translate((-0.5, h - 0.01))]), 10.0, 16.2).rotate([0, 0, math.degrees(math.atan2(11.2, 12.0))]))
     return union(parts) - union(cuts)
 
 
@@ -414,7 +413,7 @@ def bottle_soaker():
         for x in (-2.6, 1.4, 5.4):                                               # louvres
             cuts += [box([x, out(-0.25, 1)[0], z], [x + 2.6, out(-0.25, 1)[1], z + 0.25]) for z in np.arange(h + 9.4, h + 12.2, 0.6)]
     for x in np.arange(-6.0, 12.0, 4.4):                                         # seams over the top, their bolts
-        parts.append(box([x - 0.3, y0 - 0.0, h + 14.5], [x + 0.3, y1, h + 14.95]))
+        parts.append(box([x - 0.3, y0, h + 14.5], [x + 0.3, y1, h + 14.95]))
         parts += [bolt_z(x, y, h + 14.95, 0.18, 0.22) for y in np.arange(-7.6, 7.7, 1.9)]
     for x in (-3.8, 5.0):                                                        # vents
         parts.append(rev_z([(0.0, h + 14.4), (2.1, h + 14.4), (2.1, h + 15.0), (1.6, h + 15.4), (1.6, h + 18.2), (2.5, h + 19.1), (2.5, h + 19.5), (0.0, h + 20.6)], 48).translate([x, 0, 0]))
@@ -456,10 +455,10 @@ def scene_bottling():
     L = ft(50.0)
     s = F._car(L, "car_mineral")
     zd = F.deck()
-    _place(s, bottle_soaker(), "Cocoa Brown", (BL_H, "Light Gray"), 24.0, zd)
-    _place(s, rotary_filler(), "Cocoa Brown", (BL_H, "Silver"), 62.0, zd)
-    _place(s, crowner_pallet(), "Cocoa Brown", (BL_H, "Green"), 95.0, zd)
-    for x in (123.0, 145.0):
+    _place(s, bottle_soaker(), "Cocoa Brown", (BL_H, "Light Gray"), 29.0, zd)
+    _place(s, rotary_filler(), "Cocoa Brown", (BL_H, "Silver"), 68.0, zd)
+    _place(s, crowner_pallet(), "Cocoa Brown", (BL_H, "Green"), 102.0, zd)
+    for x in (131.0, 154.0):
         _place(s, bottle_cases(), "Caramel", (13.6, "Green"), x, zd)
     return s
 
