@@ -105,6 +105,18 @@ ZIPNAMES = {
     "vjpipe": "Vacuum_Jacketed_Pipe_Load",
     "loadskid": "Propellant_Loading_Skid_Load",
     "copv": "Pressure_Vessel_Crate_Load",
+    "trucks": "Diesel_Locomotive_Truck_Load",
+    "combos": "Traction_Motor_and_Wheel_Combo_Load",
+    "powerracks": "Power_Assembly_Rack_Load",
+    "crankshaft": "Locomotive_Crankshaft_Load",
+    "radcores": "Radiator_and_Cooling_Fan_Load",
+    "compressors": "Locomotive_Air_Compressor_Load",
+    "saddle": "Steam_Cylinder_Saddle_Load",
+    "appliances": "Steam_Locomotive_Appliance_Load",
+    "sixwheel": "Six_Wheel_Passenger_Truck_Load",
+    "couplers": "Coupler_and_Draft_Gear_Load",
+    "airbrake": "Air_Brake_Equipment_Load",
+    "v12": "V12_Locomotive_Engine_Load",
 }
 
 # Loads made for the 0.2 mm nozzle (0.10 mm layers): finer detail than a 0.4 nozzle can draw.
@@ -115,6 +127,8 @@ FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack"
         "gasturbine", "stturbine", "hydro", "breakers", "switches", "towersteel", "capacitors", "coolingfan", "cask", "windgearbox",
         "ladle", "millrolls", "rodcoils", "yankee", "flywheel", "crusher", "tbm", "crane", "millhousing", "conveyor",
         "srb", "heavyengine", "interstage", "legsfins", "aftskirt", "forward", "engines", "upperstage", "fairing", "tank",
-        "dewar", "tubebank", "tower", "treads", "deflector", "satcon", "motors", "vjpipe", "loadskid", "copv")
+        "dewar", "tubebank", "tower", "treads", "deflector", "satcon", "motors", "vjpipe", "loadskid", "copv",
+        "trucks", "combos", "powerracks", "crankshaft", "radcores", "compressors", "saddle", "appliances", "sixwheel", "couplers",
+        "airbrake", "v12")
 NOZZLE = {k: 0.2 for k in FINE}
 LAYER = {k: 0.1 for k in FINE}

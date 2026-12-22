@@ -11,20 +11,21 @@ condition a shop would ship them. It uses the same standard as batch 3 and the r
 - H2C projects;
 - generic hardware only: no railroad, builder or maker names or marks.
 
-The geometry is in `hoarch/flatloads5.py` and the pack entries are in `hoarch/loads5.py`. Pilots come first
-(the owner, December 2026: "Start the pilots").
+The geometry is in `hoarch/flatloads5.py` (the pilots: trucks, power racks, saddles), `hoarch/flatloads5b.py` (the
+diesel shop) and `hoarch/flatloads5c.py` (the steam and car shops); the pack entries are in `hoarch/loads5.py`. The owner
+approved the three pilots and said "Build the other 9" (December 2026).
 
-| # | Load | What it is | Car | Status |
-|---|------|------------|-----|--------|
-| 1 | Diesel Locomotive Truck Load | Two rebuilt three-axle diesel trucks on their shipping blocking. Each truck has: side frames with pedestal jaws, binders and shim blocks; journal boxes with bearing end caps; coil springs in the spring windows; brake cylinders; primary dampers; secondary spring nests; sand boxes; brake pipe. Inside are the transoms, three wheelsets with brake shoes, and three nose-suspended traction motors with gear cases, blower inlets and terminal boxes. Truck black, blocking brown. | 50 ft flat | pilot (`trucks` scene) |
-| 2 | Traction Motor and Wheel Combo Load | Traction motors mounted on their wheelsets, in cradles, as a shop ships them. | 40 ft flat | planned |
-| 3 | Power Assembly Rack Load | Three shipping racks, each holding six engine power assemblies. Each assembly is the cylinder head with rocker arms, the liner with its water jacket and air-port belt, the piston skirt with ring grooves, and the connecting rod with its big end. Racks orange, steel above. | 40 ft flat | pilot (`powerracks` scene) |
-| 4 | Locomotive Crankshaft Load | A long engine crankshaft in its shipping cradles, with counterweights, journals and the flange; a pallet of main bearing caps. | 50 ft flat | planned |
-| 5 | Radiator and Cooling Fan Load | Radiator core sections and the big cooling fans with their hubs and guards. | 40 ft flat | planned |
-| 6 | Locomotive Air Compressor Load | Two-stage air compressors on skids: cylinders with fins, intercooler, head valves, crankcase. | 40 ft flat | planned |
-| 7 | Steam Cylinder Saddle Load | A cast cylinder-and-saddle casting in red-oxide primer on cribbing. It has: both cylinders with front heads and bolt circles; valve chests; the smokebox seat with its bolt rows; frame slots; steam pipe flanges; lifting lugs. A pallet of crossheads, guide bars, head covers and valve bushings goes with it. | 40 ft flat | pilot (`saddle` scene) |
-| 8 | Steam Appliance Load | Cross-compound air pumps, a feedwater heater, a headlight, a bell and a whistle, crated and on pallets. | 40 ft flat | planned |
-| 9 | Six-Wheel Passenger Truck Load | Heavyweight six-wheel passenger trucks with equalizers, elliptic springs and clasp brakes. | 50 ft flat | planned |
-| 10 | Coupler and Draft Gear Load | Pallets of couplers, yokes, draft gears and knuckles. | 40 ft flat | planned |
-| 11 | Air Brake Equipment Load | Control valves, reservoirs, brake cylinders and angle cocks on pallets. | 40 ft flat | planned |
-| 12 | V12 Locomotive Engine Load | A smaller V12 prime mover on its shipping skid. It is unlike the 16-cylinder engine load: a different block, the turbo at the other end, a different accessory end. | 50 ft flat | planned |
+| # | Load | What is in one sale | Car | Status |
+|---|------|---------------------|-----|--------|
+| 1 | Diesel Locomotive Truck Load | Two three-axle trucks on their blocking, each one piece: side frames with pedestals, springs, dampers and sand boxes, three wheelsets, three traction motors. | 50 ft flat | v1.0 (`trucks`) |
+| 2 | Traction Motor and Wheel Combo Load | Four motors with gear cases on bright 40 in wheelsets with black bearings, in one yellow cradle. The motors print standing on end, so the frames and axle bores are truly round. The only load of the batch that assembles (axles into wheel sockets). | 40 ft flat | v1.0 (`combos`) |
+| 3 | Power Assembly Rack Load | Three orange racks of six power assemblies. | 40 ft flat | v1.0 (`powerracks`) |
+| 4 | Locomotive Crankshaft Load | Two eight-throw crankshafts bedded in timber, a rack of six camshafts, a pallet of bearing caps and gears. Every web and counterweight reaches the bed, so each shaft prints whole. | 50 ft flat | v1.0 (`crankshaft`) |
+| 5 | Radiator and Cooling Fan Load | Two racks of five radiator cores, three cooling fans with open guards. | 40 ft flat | v1.0 (`radcores`) |
+| 6 | Locomotive Air Compressor Load | Four motor-driven compressors on skids. The leaning cylinders are finned on their upper sides only: fins underneath would start in the air. | 40 ft flat | v1.0 (`compressors`) |
+| 7 | Steam Cylinder Saddle Load | Two cylinder and saddle castings on cribs, a pallet of crossheads, guides, head covers and bushings. | 40 ft flat | v1.0 (`saddle`) |
+| 8 | Steam Locomotive Appliance Load | Eight cross-compound air pumps, a feedwater heater, a brass pallet (bells, whistles, safety valves, gauges, globe valves), a pallet of headlights, turbo-generators and lubricators. | 40 ft flat | v1.0 (`appliances`) |
+| 9 | Six-Wheel Passenger Truck Load | Two heavyweight passenger trucks, each one piece: drop equalizers, coil and elliptic springs, hinged journal lids, clasp brakes, centre plate. | 40 ft flat | v1.0 (`sixwheel`) |
+| 10 | Coupler and Draft Gear Load | Thirty couplers nested in tiers on two pallets, ten yokes with draft gears, two totes of knuckles. | 40 ft flat | v1.0 (`couplers`) |
+| 11 | Air Brake Equipment Load | Twelve reservoirs, twenty-four brake cylinders, sixteen control valves, a pallet of hoses, angle cocks and slack adjusters. | 40 ft flat | v1.0 (`airbrake`) |
+| 12 | V12 Locomotive Engine Load | A four-stroke V12 with separate cylinders on its skid, the turbocharger printed as part of it, and two pallets of six spare cylinder units. | 40 ft flat | v1.0 (`v12`) |
