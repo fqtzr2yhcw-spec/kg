@@ -149,9 +149,9 @@ def scene_wheellathe():
     L = ft(40.0)
     s = F._car(L, "car_black")
     zd = F.deck()
-    _place(s, wheel_lathe(), "Cocoa Brown", (LW_H, "Mistletoe Green"), 36.0, zd)
-    _place(s, wheelset_skid(), "Cocoa Brown", (LW_H, "Silver"), 85.0, zd)
-    _place(s, chuck_pallet(), "Cocoa Brown", (LW_H, "Gray"), 116.5, zd)
+    _place(s, wheel_lathe(), "Cocoa Brown", (LW_H, "Mistletoe Green"), 38.0, zd)
+    _place(s, wheelset_skid(), "Cocoa Brown", (LW_H, "Silver"), 88.0, zd)
+    _place(s, chuck_pallet(), "Cocoa Brown", (LW_H, "Gray"), 119.0, zd)
     return s
 
 
@@ -391,8 +391,8 @@ def scene_planer():
     L = ft(40.0)
     s = F._car(L, "ttx_yellow")
     zd = F.deck()
-    _place(s, planer(), "Cocoa Brown", (PL_H, "Gray"), 44.0, zd)
-    _place(s, boring_mill(), "Cocoa Brown", (PL_H, "Marine Blue"), 104.0, zd, rz=0.0)
+    _place(s, planer(), "Cocoa Brown", (PL_H, "Gray"), 47.0, zd)
+    _place(s, boring_mill(), "Cocoa Brown", (PL_H, "Marine Blue"), 113.0, zd)
     return s
 
 

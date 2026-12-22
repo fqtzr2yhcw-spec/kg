@@ -136,9 +136,9 @@ def scene_jets():
     s = F._car(L, "car_black")
     zd = F.deck()
     e = jet_engine()
-    for x in (24.0, 66.0, 108.0):
+    for x in (28.0, 71.0, 114.0):
         _place(s, e, "Marine Blue", (JE_H, "Light Gray"), x, zd)
-    _place(s, cowl_pallet(), "Cocoa Brown", (2.0, "White"), 147.0, zd)
+    _place(s, cowl_pallet(), "Cocoa Brown", (2.0, "White"), 153.0, zd)
     return s
 
 
@@ -299,8 +299,8 @@ def scene_helirotor():
     L = ft(50.0)
     s = F._car(L, "car_mineral")
     zd = F.deck()
-    _place(s, rotor_blade_rack(), "Cocoa Brown", (HB_H, "Black"), 51.0, zd)
-    for x in (112.0, 134.0, 156.0):
+    _place(s, rotor_blade_rack(), "Cocoa Brown", (HB_H, "Black"), 54.0, zd)
+    for x in (115.5, 137.5, 159.5):
         _place(s, rotor_head(), "Pumpkin Orange", (HR_H, "Gray"), x, zd)
     return s
 

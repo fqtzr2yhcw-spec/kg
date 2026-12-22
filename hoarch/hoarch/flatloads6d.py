@@ -143,9 +143,9 @@ def scene_marinediesel():
     L = ft(40.0)
     s = F._car(L, "car_oxide")
     zd = F.deck()
-    _place(s, marine_diesel(), "Cocoa Brown", (MD_H, "Grass Green"), 43.0, zd)
-    _place(s, piston_pallet(), "Cocoa Brown", (MD_H, "Silver"), 98.0, zd)
-    _place(s, receiver_pallet(), "Cocoa Brown", (MD_H, "Gray"), 121.0, zd)
+    _place(s, marine_diesel(), "Cocoa Brown", (MD_H, "Grass Green"), 45.0, zd)
+    _place(s, piston_pallet(), "Cocoa Brown", (MD_H, "Silver"), 102.0, zd)
+    _place(s, receiver_pallet(), "Cocoa Brown", (MD_H, "Gray"), 126.0, zd)
     return s
 
 
