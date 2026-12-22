@@ -2,7 +2,7 @@
 hoarch.assembly can read it without building any geometry."""
 
 SUBJECTS = ["rockets", "mining", "indequip", "manufacturing", "aerospace", "space", "automotive", "steel", "electrical",
-            "dropin", "bridges", "maritime"]
+            "dropin", "bridges", "maritime", "railshop"]
 # Subjects made for the 0.4 mm nozzle at 0.20 mm layers (P2S projects), not the 0.2 mm nozzle; per-key exceptions in FINE_KEYS.
 STANDARD = ("dropin", "bridges")
 FINE_KEYS = ("shoes",)

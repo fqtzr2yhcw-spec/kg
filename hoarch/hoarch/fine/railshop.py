@@ -102,6 +102,8 @@ def traction_motor(xa, z, side=1, y0=-G2 + 0.9, y1=G2 - 2.7, rm=4.5, block=None)
     gy0, gy1 = y1 + 0.2, G2 - 0.25                                           # gear case
     gc = M.batch_hull([CY(gy0, gy1, xa, z, 4.0, 40), CY(gy0, gy1, xm, zm, 2.4, 32)])
     ms.append(gc)
+    if block is not None:
+        ms.append(ext_y([(xa - 2.0, z - 3.0), (xa + 2.0, z - 3.0), (xa + 1.2, block - EPS), (xa - 1.2, block - EPS)], gy0, gy1))
     ms.append(CY(gy0 - 0.3, gy0 + 0.1, xa, z, 4.2, 40) if False else M())
     ms.append(B(xa + side * 1.5 - 0.5, gy0, z + 3.2, xa + side * 1.5 + 0.5, gy1, z + 4.6))        # fill cap
     xn = xm + side * rm                                                      # nose lug
@@ -116,7 +118,7 @@ def traction_motor(xa, z, side=1, y0=-G2 + 0.9, y1=G2 - 2.7, rm=4.5, block=None)
     for i in range(3):                                                       # leads into a cleat
         yy = y0 + 1.6 + i * 0.9
         ms.append(bar((xm + side * 2.4, yy, top - 0.3), (xm + side * 3.9, yy, top + 0.6), 0.5))
-    ms.append(B(min(xm + side * 3.4, xm + side * 4.6), y0 + 1.0, top - 0.6, max(xm + side * 3.4, xm + side * 4.6), y0 + 3.6, top + 1.0))
+    ms.append(B(min(xm + side * 3.4, xm + side * 4.6), y0 + 1.0, zm, max(xm + side * 3.4, xm + side * 4.6), y0 + 3.6, top + 1.0))
     ms.append(lift_eye(xm - side * 1.6, y0 + 5.2, top, 0.0))
     return U(ms)
 
@@ -172,7 +174,7 @@ def loco_truck():
             for dx in (-3.6, 3.6):                                           # pedestal legs
                 sf.append(B(xa + dx - 0.8, YF0, CRIB - EPS, xa + dx + 0.8, YF1, ztop0 + EPS))
             sf.append(B(xa - 4.4, YF0 - 0.2, CRIB - EPS, xa + 4.4, YF1 + 0.2, CRIB + 0.9))           # tie bar
-            sf.append(B(xa - 2.6, G2 + WW - 0.1, zc - 2.4, xa + 2.6, YF1 + 0.5, zc + 2.3))            # journal box
+            sf.append(B(xa - 2.6, G2 + WW - 0.6, zc - 2.4, xa + 2.6, YF1 + 0.5, zc + 2.3))            # journal box
             sf.append(bolt_faces_y(xa, YF1 + 0.5, zc, 1.6, 6, 1, 0.26, 0.2))
             for dx in (-1.5, 1.5):                                           # spring nests
                 spr = C(xa + dx, (YF0 + YF1) / 2, zc + 2.3 - EPS, ztop0 + EPS, 0.95, 20)
@@ -183,7 +185,7 @@ def loco_truck():
                 sf.append(B(x - 0.25, YF1 - EPS, ztop0 + 0.3, x + 0.25, YF1 + 0.25, ztop1 - 0.3))
         for x in (-mt(1.03), mt(1.03)):                                      # brake cylinders
             sf.append(hcyl_y(YF1 - EPS, YF1 + 1.5, x, ztop0 + 1.6, 1.0, None, 24))
-            sf.append(CY(YF1 + 1.5 - EPS, YF1 + 1.9, x, ztop0 + 1.6, 1.25, 24))
+            sf.append(CY(YF1 + 1.5 - EPS, YF1 + 1.9, x, ztop0 + 1.6, 0.7, 24))
         for xa in TK_AX:                                                     # brake shoes on the treads
             for sx in (-1, 1):
                 sf.append(B(xa + sx * (WR - 0.2), G2 + 0.1, zc - 1.6, xa + sx * (WR + 0.6), G2 + WW, zc + 1.8))
@@ -222,7 +224,7 @@ def fuel_tank(L=56.0, W=30.0, H=14.0):
     ms = [plank_base(-L / 2 - 1.2, -W / 2 - 0.6, L / 2 + 1.2, W / 2 + 0.6, zb, 2.2, "x")]
     for x in np.linspace(-L / 2 + 5, L / 2 - 5, 4):
         ms.append(B(x - 1.6, -W / 2 - 0.6, zb - EPS, x + 1.6, W / 2 + 0.6, zt))
-    z0 = zt
+    z0 = zt - EPS
     sec = [(-W / 2 + 2.2, z0), (W / 2 - 2.2, z0), (W / 2, z0 + 2.2), (W / 2, z0 + H), (-W / 2, z0 + H), (-W / 2, z0 + 2.2)]
     side = [(-L / 2 + 6.0, z0), (L / 2 - 6.0, z0), (L / 2 - 2.0, z0 + 4.0), (L / 2, z0 + 4.0), (L / 2, z0 + H),
             (-L / 2, z0 + H), (-L / 2, z0 + 4.0), (-L / 2 + 2.0, z0 + 4.0)]
@@ -240,10 +242,10 @@ def fuel_tank(L=56.0, W=30.0, H=14.0):
             cuts.append(CY(-1, 1, x, 0, 0.3, 10).rotate([0, 0, 0]).translate([0, ys + sy * 0.55, 0]) if False else
                         C(x, ys + sy * 0.55, zt2 - 0.5, zt2 + 1, 0.28, 10))
         xf = -L / 2 + 13.0                                                   # fill neck and cap
-        ms.append(ext_x([(ys - sy * EPS, zt2 - 5.2), (ys + sy * 1.4, zt2 - 3.8), (ys + sy * 1.4, zt2 - 1.8),
+        ms.append(ext_x([(ys - sy * EPS, zt2 - 5.4), (ys + sy * 1.6, zt2 - 3.8), (ys + sy * 1.6, zt2 - 1.8),
                          (ys - sy * EPS, zt2 - 1.8)], xf - 1.4, xf + 1.4))
-        ms.append(hcyl_y(min(ys + sy * 1.4, ys + sy * 2.0), max(ys + sy * 1.4, ys + sy * 2.0), xf, zt2 - 2.9, 1.0, None, 24))
-        ms.append(CY(min(ys + sy * 2.0, ys + sy * 2.3), max(ys + sy * 2.0, ys + sy * 2.3), xf, zt2 - 2.9, 0.5, 12) if False else M())
+        ms.append(ext_x([(ys + sy * 1.6 - sy * EPS, zt2 - 3.8), (ys + sy * 2.2, zt2 - 3.2), (ys + sy * 2.2, zt2 - 1.6),
+                         (ys + sy * 1.6 - sy * EPS, zt2 - 1.6)], xf - 1.7, xf + 1.7))         # the cap
         for xg in (xf + 4.5, L / 2 - 14.0):                                  # sight gauges
             ms.append(CY(min(ys, ys + sy * 0.35), max(ys, ys + sy * 0.35), xg, zt2 - 4.2, 1.3, 32))
             cuts.append(CY(min(ys + sy * 0.2, ys + sy * 1), max(ys + sy * 0.2, ys + sy * 1), xg, zt2 - 4.2, 0.9, 24))
@@ -393,7 +395,7 @@ def cylinder_saddle():
     underneath, the steam pipe flanges, lubricator bosses, the foundry's pattern number."""
     zb = 1.2
     ms = [plank_base(-21.6, -9.6, 21.6, 9.6, zb, 2.2, "x")]
-    for x in (-14.5, -6.5, 6.5, 14.5):                                       # cribbing
+    for x in (-14.5, -6.5, 0.0, 6.5, 14.5):                                  # cribbing
         ms.append(timber_y(-9.6, 9.6, x, zb - EPS, CRIB, 3.2))
     zc, rc, xc = CRIB + 4.9, 4.6, 14.5
     Ly = 7.8
@@ -413,20 +415,20 @@ def cylinder_saddle():
             ms.append(CY(min(y, y + o * 0.6), max(y, y + o * 0.6), xv, zv, rv + 0.4, 40))
             ms.append(bolt_faces_y(xv, y + o * 0.6, zv, rv + 0.05, 8, o, 0.24, 0.2))
         ms.append(CY(Ly + 1.0 - EPS, Ly + 2.0, xv, zv, 0.7, 16))
-        ms.append(ext_y([(sx * 9.8, zc - 1.0), (sx * 17.0, zc + 1.0), (sx * 15.2, zv), (sx * 10.0, zv)], -Ly + 0.6, Ly - 0.6))   # passage web
+        ms.append(ext_y([(sx * 8.4, zc - 1.0), (sx * 17.0, zc + 1.0), (sx * 15.2, zv), (sx * 8.4, zv)], -Ly + 0.6, Ly - 0.6))   # passage web
         ms.append(C(sx * 14.0, 0.0, zv + rv * 0.8, zv + rv + 0.7, 1.7, 32))       # steam pipe flange
         ms.append(bolts_ring(sx * 14.0, 0.0, zv + rv + 0.7, 1.35, 6, 0.24, 0.2))
         for y in (-4.0, 4.0):                                                # lubricator bosses
             ms.append(C(x + sx * 1.4, y, zc + rc - 0.6, zc + rc + 0.6, 0.6, 16))
     # the saddle: a block between the cylinders, its top cut to the smokebox seat
-    Rs, zs = 11.6, 31.0
-    sad = B(-11.0, -Ly + 0.4, CRIB - EPS, 11.0, Ly - 0.4, zs - math.sqrt(Rs ** 2 - 11.0 ** 2) + 0.6)
+    Rs, zs = 11.6, 30.4
+    sad = B(-8.6, -Ly + 0.4, CRIB - EPS, 8.6, Ly - 0.4, zs - math.sqrt(Rs ** 2 - 8.6 ** 2) + 0.6)
     sad = D(sad, CY(-Ly - 1, Ly + 1, 0.0, zs, Rs, 96))
     ms.append(sad)
     for sx in (-1, 1):                                                       # seat bolt rows
         for y in np.linspace(-Ly + 1.4, Ly - 1.4, 6):
-            a = math.asin(9.8 / Rs)
-            ms.append(B(sx * 9.8 - 0.3, y - 0.3, zs - Rs * math.cos(a) - 0.2, sx * 9.8 + 0.3, y + 0.3, zs - Rs * math.cos(a) + 0.35))
+            a = math.asin(7.6 / Rs)
+            ms.append(B(sx * 7.6 - 0.3, y - 0.3, zs - Rs * math.cos(a) - 0.2, sx * 7.6 + 0.3, y + 0.3, zs - Rs * math.cos(a) + 0.35))
     ms.append(C(0.0, 0.0, zs - Rs - 0.3, zs - Rs + 1.0, 2.6, 40))              # exhaust stand flange
     ms.append(bolts_ring(0.0, 0.0, zs - Rs + 1.0, 2.0, 8, 0.24, 0.2))
     cuts = [C(0.0, 0.0, zs - Rs + 0.4, zs - Rs + 2.0, 1.4, 32)]
@@ -441,8 +443,8 @@ def cylinder_saddle():
 
 def scene_cylsaddle():
     s, zd, L = car(40.0)
-    for x in (L * 0.27, L * 0.73):
-        put(s, cylinder_saddle(), WOOD, (CRIB, "Iron Gray Metallic"), x, 0, zd, rz=90)
+    for x in np.linspace(23.0, L - 23.0, 3):
+        put(s, cylinder_saddle(), WOOD, (CRIB, "Iron Gray Metallic"), x, 0, zd)
     return s
 
 
@@ -527,7 +529,7 @@ def turbocharger(xc, yc, zb):
     ms.append(B(-3.4 - 1.0, -7.6 - EPS, 5.6 - 3.2 - 0.6, -3.4 + EPS, -3.2 + EPS, 5.6 + 0.6))  # compressor flange
     ms.append(B(3.0 - EPS, 1.2 - 0.4, 5.2 - 3.6 - 0.6, 3.0 + 1.0, 5.8 + 0.4, 5.2 + 0.6))    # turbine inlet flange
     m = U(ms).translate([xc, yc, za])
-    m = U(m, ext_y([(xc - 4.2, za - 3.6), (xc + 4.2, za - 3.6), (xc + 3.0, zb - EPS), (xc - 3.0, zb - EPS)], yc - 6.6, yc + 5.4))
+    m = U(m, ext_y([(xc - 4.2, za - 3.6), (xc + 4.2, za - 3.6), (xc + 3.0, zb - EPS), (xc - 3.0, zb - EPS)], yc - 9.2, yc + 6.6))
     return m
 
 
@@ -598,16 +600,16 @@ ENTRIES = [
           _x("HO Scale Wide Cab Diesel Locomotive Cab Shells Pair Shop Flatcar Load 1:87", "a 40 ft flatcar", MOD if False else DIESEL,
              "Red, Wood"), scene=scene_cabshells),
     entry("cylsaddle", "L", "Steam Cylinder Saddle Castings Load", 1,
-          "Two one-piece cast steel cylinder and saddle castings for big steam locomotives, on a 40 ft flatcar from "
+          "Three one-piece cast steel cylinder and saddle castings for big steam locomotives, on a 40 ft flatcar from "
           "the foundry to the erecting shop: both cylinders with front heads, covers and bolt rings, rear heads with "
           "guide yoke pads and piston rod glands, the piston valve chests over them with their heads and stem glands, "
           "the steam passage webs, the curved smokebox seat with its bolt rows and exhaust stand flange, bar frame "
           "slots underneath, steam pipe flanges, lubricator bosses and the raised pattern number. On timber cribbing "
           "on a planked skid. Wood below, raw cast steel above.",
-          [_p("Cylinder-saddle", cylinder_saddle, WOOD, 2, (CRIB, "Iron Gray Metallic"))],
-          "22.99", "HO Scale Steam Locomotive Cylinder Saddle Castings Pair | Flatcar Load | Printed | 1:87",
+          [_p("Cylinder-saddle", cylinder_saddle, WOOD, 3, (CRIB, "Iron Gray Metallic"))],
+          "24.99", "HO Scale Steam Locomotive Cylinder Saddle Castings 3 pc | Flatcar Load | Printed | 1:87",
           ["steam locomotive", "cylinder saddle", "steam cylinders", "foundry casting", "erecting shop"] + _T[:4],
-          _x("HO Scale Steam Locomotive Cylinder Saddle Castings Pair Flatcar Load 1:87", "a 40 ft flatcar", STEAM,
+          _x("HO Scale Steam Locomotive Cylinder Saddle Castings 3 pc Flatcar Load 1:87", "a 40 ft flatcar", STEAM,
              "Cast Steel Gray, Wood"), scene=scene_cylsaddle),
     entry("pilotplows", "L", "Pilot Snowplows Load", 1,
           "Eight new pilot snowplows for diesel locomotives on a 40 ft flatcar, ready for winter, nested in pairs on "
