@@ -1,6 +1,6 @@
 # HO Scenery Packs: Pricing and Listings
 
-_All 12 scenery packs. Updated 4 December 2026. Prices are the ones in each pack's LISTING.txt; costs use the flatcar loads' sheet's assumptions for a small parcel._
+_All 12 scenery packs. Updated 22 December 2026. Prices are the ones in each pack's LISTING.txt; costs use the flatcar loads' sheet's assumptions for a small parcel._
 
 ## The short version
 

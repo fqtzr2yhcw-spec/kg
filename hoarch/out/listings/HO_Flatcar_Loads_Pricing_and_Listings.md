@@ -1,6 +1,6 @@
 # HO Flatcar Loads: Pricing and Listings
 
-_All 111 flatcar loads. Updated 4 December 2026. Prices are the ones in each load's LISTING.txt; costs use the houses' sheets' assumptions, scaled to a small parcel. The loads made for the 0.2 mm nozzle print at 0.1 mm layers on the H2C; the rest at 0.2 mm._
+_All 123 flatcar loads. Updated 22 December 2026. Prices are the ones in each load's LISTING.txt; costs use the houses' sheets' assumptions, scaled to a small parcel. The loads made for the 0.2 mm nozzle print at 0.1 mm layers on the H2C; the rest at 0.2 mm._
 
 ## The short version
 
@@ -119,6 +119,18 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Vacuum-Jacketed Pipe Load | $24.99 | $18.99 | $20.17 | 2 | 1 h 39 m | 12 g |
 | Propellant Loading Skid Load | $27.99 | $21.58 | $22.88 | 3 | 1 h 43 m | 12 g |
 | Pressure Vessel Crate Load | $22.99 | $17.03 | $18.13 | 3 | 3 h 6 m | 22 g |
+| Diesel Locomotive Truck Load | $39.99 | $31.31 | $33.14 | 2 | 3 h 47 m | 23 g |
+| Power Assembly Rack Load | $32.99 | $25.93 | $27.46 | 3 | 1 h 28 m | 7 g |
+| Steam Cylinder Saddle Load | $34.99 | $27.64 | $29.25 | 7 | 1 h 27 m | 8 g |
+| Traction Motor and Wheel Combo Load | $39.99 | $31.61 | $33.45 | 17 | 1 h 38 m | 9 g |
+| Locomotive Crankshaft Load | $36.99 | $29.33 | $31.02 | 4 | 1 h 52 m | 10 g |
+| Radiator and Cooling Fan Load | $36.99 | $28.76 | $30.48 | 5 | 3 h 17 m | 21 g |
+| Locomotive Air Compressor Load | $36.99 | $29.28 | $30.97 | 4 | 2 h 8 m | 12 g |
+| V12 Locomotive Engine Load | $44.99 | $35.82 | $37.86 | 3 | 2 h 44 m | 14 g |
+| Steam Locomotive Appliance Load | $39.99 | $31.87 | $33.69 | 5 | 2 h 22 m | 12 g |
+| Six-Wheel Passenger Truck Load | $36.99 | $29.22 | $30.91 | 2 | 2 h 36 m | 14 g |
+| Coupler and Draft Gear Load | $29.99 | $23.37 | $24.75 | 6 | 1 h 44 m | 9 g |
+| Air Brake Equipment Load | $32.99 | $25.82 | $27.35 | 6 | 2 h 16 m | 12 g |
 
 - **Every load prints in its colours, with no painting.** Most need no assembly; the rest glue together on pegs and flat faces (each says so below). Say "printed in color" in every listing; most HO loads on eBay are kits or need paint.
 - **List first:** the coated line pipe (the steady Etsy seller), the wind tower section and the nacelle (no HO wind tower load is on the market; list the two together and offer both at a discount), and the transformer (big castings and transformers fetch the higher prices).
@@ -241,6 +253,18 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Vacuum-Jacketed Pipe Load | 12 g, $0.23 | 1 h 39 m | $1.52 | 1 x Spool pallet 82 x 24 x 7 mm; 1 x Bend pallet 46 x 30 x 19 mm | 1 sale |
 | Propellant Loading Skid Load | 12 g, $0.24 | 1 h 43 m | $1.52 | 1 x Loading skid 70 x 28 x 26 mm; 2 x Hose pallet 21 x 21 x 5 mm | 1 sale |
 | Pressure Vessel Crate Load | 22 g, $0.44 | 3 h 6 m | $1.75 | 2 x Cylinder case 44 x 31 x 12 mm; 1 x Sphere case 44 x 31 x 17 mm | 1 sale |
+| Diesel Locomotive Truck Load | 23 g, $0.45 | 3 h 47 m | $2.03 | 2 x Truck 71 x 29 x 16 mm | 1 sale |
+| Power Assembly Rack Load | 7 g, $0.15 | 1 h 28 m | $1.42 | 3 x Rack 30 x 18 x 7 mm | 1 sale |
+| Steam Cylinder Saddle Load | 8 g, $0.17 | 1 h 27 m | $1.45 | 2 x Saddle 36 x 17 x 14 mm; 4 x Crib 32 x 2 x 2 mm; 1 x Parts pallet 30 x 22 x 5 mm | 1 sale |
+| Traction Motor and Wheel Combo Load | 9 g, $0.19 | 1 h 38 m | $1.72 | 4 x Motor 15 x 14 x 9 mm; 8 x Wheel 12 x 12 x 5 mm; 4 x Axle 18 x 2 x 2 mm; 1 x Cradle 90 x 21 x 7 mm | 1 sale |
+| Locomotive Crankshaft Load | 10 g, $0.20 | 1 h 52 m | $1.48 | 2 x Crankshaft 58 x 13 x 10 mm; 1 x Camshaft rack 48 x 25 x 4 mm; 1 x Bearing pallet 27 x 24 x 5 mm | 1 sale |
+| Radiator and Cooling Fan Load | 21 g, $0.41 | 3 h 17 m | $1.98 | 2 x Radiator rack 33 x 27 x 16 mm; 3 x Cooling fan 19 x 19 x 7 mm | 1 sale |
+| Locomotive Air Compressor Load | 12 g, $0.24 | 2 h 8 m | $1.54 | 4 x Compressor 27 x 17 x 16 mm | 1 sale |
+| V12 Locomotive Engine Load | 14 g, $0.29 | 2 h 44 m | $1.84 | 1 x Engine 60 x 29 x 16 mm; 2 x Cylinder pallet 20 x 14 x 11 mm | 1 sale |
+| Steam Locomotive Appliance Load | 12 g, $0.23 | 2 h 22 m | $1.53 | 2 x Air pumps 25 x 19 x 15 mm; 1 x Feedwater heater 28 x 14 x 11 mm; 1 x Brass pallet 25 x 22 x 8 mm; 1 x Headlight pallet 25 x 22 x 7 mm | 1 sale |
+| Six-Wheel Passenger Truck Load | 14 g, $0.29 | 2 h 36 m | $1.59 | 2 x Truck 57 x 26 x 13 mm | 1 sale |
+| Coupler and Draft Gear Load | 9 g, $0.18 | 1 h 44 m | $1.46 | 2 x Coupler pallet 25 x 13 x 10 mm; 2 x Yoke pallet 25 x 14 x 5 mm; 2 x Knuckle tote 15 x 12 x 8 mm | 1 sale |
+| Air Brake Equipment Load | 12 g, $0.24 | 2 h 16 m | $1.53 | 2 x Reservoir bed 25 x 18 x 7 mm; 2 x Brake cylinder pallet 25 x 18 x 10 mm; 1 x Control valve pallet 25 x 18 x 6 mm; 1 x Hose pallet 25 x 18 x 4 mm | 1 sale |
 
 Filament at $20/kg, power about $0.02 a print hour, packing $1.25 a load ($2.50 for the wind tower's long box). eBay: 13.6% of item + shipping, plus $0.40 an order. Etsy: 6.5% transaction and 3% + $0.25 payment processing on item + shipping, plus the $0.20 listing fee. Shipping charged at cost (about $5.50 USPS Ground Advantage for a small box, $8 for the wind tower).
 
@@ -5336,6 +5360,561 @@ Printed in colour: every piece comes off the printer in its finished colours. No
 SIZE
 - Cylinder case (each of 2): 1.7 x 1.2 x 0.5 in (44 x 31 x 12 mm)
 - Sphere case: 1.7 x 1.2 x 0.7 in (44 x 31 x 17 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Diesel Locomotive Truck Load
+
+**Price:** $39.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (2 pieces):**
+
+- 2 x Truck (71 x 29 x 16 mm)
+
+### eBay
+
+- **Title** (78/80): `HO Scale Diesel Locomotive Trucks 2 pc Three Axle Traction Motors Flatcar Load`
+- **Item specifics for this load:** Era: Diesel (1950s-present). Color: Black, Brown. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (96/140): `HO Scale Diesel Locomotive Trucks 2 pc | Three-Axle Rebuilt Trucks Flatcar Load | Printed | 1:87`
+- **Tags (13):** `diesel locomotive, locomotive trucks, three axle truck, traction motors, diesel shop, locomotive parts, rebuilt trucks, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Black, Brown
+
+### Description (paste on both)
+
+```
+DIESEL LOCOMOTIVE TRUCK LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Two rebuilt three-axle diesel locomotive trucks out of the shop, on their blocking on a 50 ft flatcar. Each side frame has deep pedestal jaws with binders and shim blocks, the journal boxes with their bearing end caps, a pair of coil springs in each spring window, recessed panels, three brake cylinders, the primary dampers at the end axles, two secondary spring nests on top, the brake pipe in its clips under the top lip, and a sand box on each end. Between the frames are the motor transoms with their cover plates, the sloped end transoms, three wheelsets with their brake shoes, and three nose-suspended traction motors, two facing one way and one the other, each with its gear case, commutator covers, blower inlet and bellows, terminal box and nose lug. Each truck prints in one piece, the colour changing at the top of the blocking. Made for the 0.2 mm nozzle. Generic hardware: no railroad or builder's marks.
+
+What's in the pack:
+  - 2 x Truck
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Truck (each of 2): 2.8 x 1.2 x 0.6 in (71 x 29 x 16 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Power Assembly Rack Load
+
+**Price:** $32.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (3 pieces):**
+
+- 3 x Rack (30 x 18 x 7 mm)
+
+### eBay
+
+- **Title** (72/80): `HO Scale Diesel Engine Power Assemblies 18 pc on Racks Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Diesel (1950s-present). Color: Orange, Gray. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (94/140): `HO Scale Diesel Engine Power Assemblies 18 pc on 3 Racks | Locomotive Shop Flatcar Load | 1:87`
+- **Tags (13):** `power assemblies, diesel engine parts, locomotive engine, diesel shop, cylinder liners, engine rebuild, locomotive parts, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Orange, Gray
+
+### Description (paste on both)
+
+```
+POWER ASSEMBLY RACK LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Eighteen diesel engine power assemblies going to or from the rebuild shop, six to a steel shipping rack, three racks across a 40 ft flatcar. Each assembly lies on its side: the cylinder head with its rocker shaft, three rocker arms, hold-down crab and exhaust flange; the liner with its water jacket, sealing flange and the belt of air ports; the piston skirt with its ring grooves; the I-section connecting rod and the big end with its cap, split line and bolts. Each rack has channel edges, fork pockets, corner lifting lugs, and two saddles under every liner with a strap and nuts. Each rack prints in one piece, the colour changing at its deck. Made for the 0.2 mm nozzle. Generic hardware: no railroad or builder's marks.
+
+What's in the pack:
+  - 3 x Rack
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Rack (each of 3): 1.2 x 0.7 x 0.3 in (30 x 18 x 7 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Steam Cylinder Saddle Load
+
+**Price:** $34.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (7 pieces):**
+
+- 2 x Saddle (36 x 17 x 14 mm)
+- 4 x Crib (32 x 2 x 2 mm)
+- 1 x Parts pallet (30 x 22 x 5 mm)
+
+### eBay
+
+- **Title** (78/80): `HO Scale Steam Locomotive Cylinder Saddle Castings 2 pc and Parts Flatcar Load`
+- **Item specifics for this load:** Era: Steam (1900s-1950s). Color: Red Oxide, Brown, Silver. Number of Pieces: 7. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (95/140): `HO Scale Steam Locomotive Cylinder Saddle Castings 2 pc | Back Shop Foundry Flatcar Load | 1:87`
+- **Tags (13):** `steam locomotive, cylinder saddle, steam cylinders, back shop, steam era, locomotive parts, foundry casting, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Red Oxide, Brown, Silver
+
+### Description (paste on both)
+
+```
+STEAM CYLINDER SADDLE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Two new cast steel cylinder and saddle castings for big steam locomotives, in red-oxide primer, on cribbing on a 40 ft flatcar, each with its front heads towards the nearer end of the car. Each casting has: both cylinders, with their front head flanges, covers, sixteen-bolt circles and drain cocks; both valve chests, with heads, tail-rod bosses and bands; the steam pipe flanges and the cast lifting lugs; and the saddle itself, with the smokebox seat, its bolting lands and bolt rows, the exhaust pad, the frame slots and frame bolts, and the ribs on its front face. At the back the bores stand open, ringed with stud holes, as they come from the foundry. Between the castings rides a pallet of the machined parts that go with them: two crossheads, four guide bars, two cylinder head covers and two valve chest bushings. Each casting prints standing on its rear face. Made for the 0.2 mm nozzle. Generic hardware: no railroad or builder's marks.
+
+What's in the pack:
+  - 2 x Saddle
+  - 4 x Crib
+  - 1 x Parts pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Saddle (each of 2): 1.4 x 0.7 x 0.6 in (36 x 17 x 14 mm)
+- Crib (each of 4): 1.3 x 0.1 x 0.1 in (32 x 2 x 2 mm)
+- Parts pallet: 1.2 x 0.9 x 0.2 in (30 x 22 x 5 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Traction Motor and Wheel Combo Load
+
+**Price:** $39.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (17 pieces):**
+
+- 4 x Motor (15 x 14 x 9 mm)
+- 8 x Wheel (12 x 12 x 5 mm)
+- 4 x Axle (18 x 2 x 2 mm)
+- 1 x Cradle (90 x 21 x 7 mm)
+
+### eBay
+
+- **Title** (76/80): `HO Scale Traction Motor Wheel Combos 4 pc in Cradle Diesel Shop Flatcar Load`
+- **Item specifics for this load:** Era: Diesel (1950s-present). Color: Gray, Silver, Black, Yellow. Number of Pieces: 17. Assembly Required: Yes. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (99/140): `HO Scale Traction Motor and Wheel Combos 4 pc in Cradle | Diesel Shop Flatcar Load | Printed | 1:87`
+- **Tags (13):** `traction motor, wheel combos, locomotive wheels, diesel locomotive, diesel shop, locomotive parts, railroad shop, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Gray, Silver, Black, Yellow
+
+### Description (paste on both)
+
+```
+TRACTION MOTOR AND WHEEL COMBO LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Four rebuilt traction motor and wheel sets, combos as the diesel shop calls them, riding in a yellow steel cradle on a 40 ft flatcar. Each motor has its frame with bolted end bells, commutator covers, blower inlet, cable leads, axle caps with their oil boxes, the nose lug, and the gear case with its split flange; it hangs on a 40 in wheelset in bright steel with black roller bearings and end caps. The cradle has curved chocks at every wheel, a braced stand under every motor's nose, and lifting eyes. Made for the 0.2 mm nozzle. Generic hardware: no railroad or builder's marks.
+
+What's in the pack:
+  - 4 x Motor
+  - 8 x Wheel
+  - 4 x Axle
+  - 1 x Cradle
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
+
+SIZE
+- Motor (each of 4): 0.6 x 0.5 x 0.4 in (15 x 14 x 9 mm)
+- Wheel (each of 8): 0.5 x 0.5 x 0.2 in (12 x 12 x 5 mm)
+- Axle (each of 4): 0.7 x 0.1 x 0.1 in (18 x 2 x 2 mm)
+- Cradle: 3.5 x 0.8 x 0.3 in (90 x 21 x 7 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Locomotive Crankshaft Load
+
+**Price:** $36.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (4 pieces):**
+
+- 2 x Crankshaft (58 x 13 x 10 mm)
+- 1 x Camshaft rack (48 x 25 x 4 mm)
+- 1 x Bearing pallet (27 x 24 x 5 mm)
+
+### eBay
+
+- **Title** (78/80): `HO Scale Diesel Locomotive Crankshafts and Camshafts Machine Shop Flatcar Load`
+- **Item specifics for this load:** Era: Diesel (1950s-present). Color: Silver, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (96/140): `HO Scale Diesel Engine Crankshafts and Camshafts | Locomotive Shop Flatcar Load | Printed | 1:87`
+- **Tags (13):** `crankshaft, camshafts, diesel engine parts, locomotive engine, machine shop, locomotive parts, engine rebuild, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Silver, Brown
+
+### Description (paste on both)
+
+```
+LOCOMOTIVE CRANKSHAFT LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+The running gear of two sixteen-cylinder diesel engines, machined and ready to ship on a 50 ft flatcar. Two crankshafts lie in timber beds, each with eight throws a quarter turn apart between their counterweights, collared journals with oil holes, the drilled coupling flange, the timing gear and the damper. A grooved rack holds six camshafts with every lobe turned. A pallet carries twelve main bearing caps with their shells and bolts, two idler gears, a pinion and thrust collars. Made for the 0.2 mm nozzle. Generic hardware: no railroad or builder's marks.
+
+What's in the pack:
+  - 2 x Crankshaft
+  - 1 x Camshaft rack
+  - 1 x Bearing pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Crankshaft (each of 2): 2.3 x 0.5 x 0.4 in (58 x 13 x 10 mm)
+- Camshaft rack: 1.9 x 1.0 x 0.1 in (48 x 25 x 4 mm)
+- Bearing pallet: 1.1 x 0.9 x 0.2 in (27 x 24 x 5 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Radiator and Cooling Fan Load
+
+**Price:** $36.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (5 pieces):**
+
+- 2 x Radiator rack (33 x 27 x 16 mm)
+- 3 x Cooling fan (19 x 19 x 7 mm)
+
+### eBay
+
+- **Title** (76/80): `HO Scale Diesel Locomotive Radiators and Cooling Fans Shop Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Diesel (1950s-present). Color: Copper, Black, Gray, Brown. Number of Pieces: 5. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (90/140): `HO Scale Locomotive Radiators and Cooling Fans | Diesel Shop Flatcar Load | Printed | 1:87`
+- **Tags (13):** `radiator cores, cooling fans, diesel locomotive, diesel shop, locomotive parts, radiator load, railroad shop, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Copper, Black, Gray, Brown
+
+### Description (paste on both)
+
+```
+RADIATOR AND COOLING FAN LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+New cooling gear for a pair of big diesels on a 40 ft flatcar. Ten radiator cores stand in two black steel racks, five to a rack, every one finned on both faces between its side bars, with bolted header tanks and pipe flanges. Between the racks are three 48 in cooling fans on plank skids: bolted base flanges, eight pitched blades round the motor, and the guard over them with its sixteen spokes and six rings, open so the blades show. Made for the 0.2 mm nozzle. Generic hardware: no railroad or builder's marks.
+
+What's in the pack:
+  - 2 x Radiator rack
+  - 3 x Cooling fan
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Radiator rack (each of 2): 1.3 x 1.0 x 0.6 in (33 x 27 x 16 mm)
+- Cooling fan (each of 3): 0.7 x 0.7 x 0.3 in (19 x 19 x 7 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Locomotive Air Compressor Load
+
+**Price:** $36.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (4 pieces):**
+
+- 4 x Compressor (27 x 17 x 16 mm)
+
+### eBay
+
+- **Title** (76/80): `HO Scale Locomotive Air Compressors 4 pc on Skids Railroad Shop Flatcar Load`
+- **Item specifics for this load:** Era: Diesel (1950s-present). Color: Blue, Black. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (95/140): `HO Scale Locomotive Air Compressors 4 pc on Skids | Railroad Shop Flatcar Load | Printed | 1:87`
+- **Tags (13):** `air compressor, compressor skids, locomotive parts, diesel shop, railroad shop, industrial load, machinery load, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Blue, Black
+
+### Description (paste on both)
+
+```
+LOCOMOTIVE AIR COMPRESSOR LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Four motor-driven locomotive air compressors on their steel skids on a 40 ft flatcar. Each one has two finned low-pressure cylinders leaning out either side of the upright high-pressure one, bolted heads with their valve caps, the crankcase with its covers, gauge and oil filler, the intercooler across the front with its fan, guard and header, the air pipes and safety valve, the slotted coupling guard, and the ribbed electric motor. Each prints in one piece, the colour changing at the top of the skid. Made for the 0.2 mm nozzle. Generic hardware: no railroad or builder's marks.
+
+What's in the pack:
+  - 4 x Compressor
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Compressor (each of 4): 1.1 x 0.7 x 0.6 in (27 x 17 x 16 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## V12 Locomotive Engine Load
+
+**Price:** $44.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (3 pieces):**
+
+- 1 x Engine (60 x 29 x 16 mm)
+- 2 x Cylinder pallet (20 x 14 x 11 mm)
+
+### eBay
+
+- **Title** (77/80): `HO Scale V12 Diesel Locomotive Engine on Skid w/ Spare Cylinders Flatcar Load`
+- **Item specifics for this load:** Era: Diesel (1950s-present). Color: Green, Black, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (98/140): `HO Scale V12 Diesel Locomotive Engine on Skid with Spare Cylinders | Flatcar Load | Printed | 1:87`
+- **Tags (13):** `locomotive engine, v12 engine, diesel engine, prime mover, diesel shop, engine load, locomotive parts, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Green, Black, Brown
+
+### Description (paste on both)
+
+```
+V12 LOCOMOTIVE ENGINE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A twelve-cylinder four-stroke locomotive engine on its shipping skid, with a full set of exchange cylinders, on a 40 ft flatcar. The engine is one piece: twelve separate cylinder units standing out of the crankcase in a 45 degree V, each with its head, rocker cover, fuel pump and line; the exhaust manifold down the V with an elbow from every head and bellows joints between them; water headers; twelve crankcase doors, every other one with its relief valve; the free end with its pumps, oil filters and aftercooler; and the turbocharger over the flywheel housing. Two pallets carry the twelve spare cylinder units. Made for the 0.2 mm nozzle. Generic hardware: no railroad or builder's marks.
+
+What's in the pack:
+  - 1 x Engine
+  - 2 x Cylinder pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Engine: 2.4 x 1.1 x 0.6 in (60 x 29 x 16 mm)
+- Cylinder pallet (each of 2): 0.8 x 0.6 x 0.4 in (20 x 14 x 11 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Steam Locomotive Appliance Load
+
+**Price:** $39.99. **Suits:** a 40 ft flatcar, or a back shop scene.
+
+**In each sale (5 pieces):**
+
+- 2 x Air pumps (25 x 19 x 15 mm)
+- 1 x Feedwater heater (28 x 14 x 11 mm)
+- 1 x Brass pallet (25 x 22 x 8 mm)
+- 1 x Headlight pallet (25 x 22 x 7 mm)
+
+### eBay
+
+- **Title** (74/80): `HO Scale Steam Locomotive Bells Headlights Air Pumps Whistles Flatcar Load`
+- **Item specifics for this load:** Era: Steam (1900s-1950s). Color: Brass, Black, Gray, Silver, Brown. Number of Pieces: 5. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (97/140): `HO Scale Steam Locomotive Bells Headlights Air Pumps and Whistles | Back Shop Flatcar Load | 1:87`
+- **Tags (13):** `steam locomotive, locomotive bell, steam whistle, headlight, air pump, back shop, steam era, locomotive parts, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Brass, Black, Gray, Silver, Brown
+
+### Description (paste on both)
+
+```
+STEAM LOCOMOTIVE APPLIANCE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Everything that hung on the outside of a steam locomotive, back from the shop on a 40 ft flatcar: eight cross-compound air pumps on two pallets, finned below and lagged above; a closed feedwater heater on its timber bed; a pallet of brass with two bells in their yokes, three whistles, four safety valves, six steam gauges and four globe valves; and a pallet of three headlights with their dished reflectors, three turbo-generators and three mechanical lubricators. Made for the 0.2 mm nozzle. Generic hardware: no railroad or builder's marks.
+
+What's in the pack:
+  - 2 x Air pumps
+  - 1 x Feedwater heater
+  - 1 x Brass pallet
+  - 1 x Headlight pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a back shop scene.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Air pumps (each of 2): 1.0 x 0.7 x 0.6 in (25 x 19 x 15 mm)
+- Feedwater heater: 1.1 x 0.6 x 0.4 in (28 x 14 x 11 mm)
+- Brass pallet: 1.0 x 0.9 x 0.3 in (25 x 22 x 8 mm)
+- Headlight pallet: 1.0 x 0.9 x 0.3 in (25 x 22 x 7 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Six-Wheel Passenger Truck Load
+
+**Price:** $36.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (2 pieces):**
+
+- 2 x Truck (57 x 26 x 13 mm)
+
+### eBay
+
+- **Title** (78/80): `HO Scale Heavyweight Six Wheel Passenger Car Trucks 2 pc Car Shop Flatcar Load`
+- **Item specifics for this load:** Era: Steam / Transition (1910s-1960s). Color: Gray, Brown. Number of Pieces: 2. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (93/140): `HO Scale Heavyweight Six-Wheel Passenger Trucks 2 pc | Car Shop Flatcar Load | Printed | 1:87`
+- **Tags (13):** `passenger trucks, six wheel truck, heavyweight car, passenger car, car shop, steam era, railroad shop, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Gray, Brown
+
+### Description (paste on both)
+
+```
+SIX-WHEEL PASSENGER TRUCK LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Two heavyweight passenger car trucks out of the car shop, blocked up on a 40 ft flatcar. Each six-wheel truck has cast side frames with their pedestals, drop equalizers with four coil springs a side, six journal boxes with hinged lids, three 36 in wheelsets with clasp brakes, the transoms on their elliptic springs, the centre bridge with its centre plate, pin and side bearings, and the end pieces with the brake cylinders. Each prints in one piece, the colour changing at the top of the blocking. Made for the 0.2 mm nozzle. Generic hardware: no railroad or builder's marks.
+
+What's in the pack:
+  - 2 x Truck
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Truck (each of 2): 2.2 x 1.0 x 0.5 in (57 x 26 x 13 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Coupler and Draft Gear Load
+
+**Price:** $29.99. **Suits:** a 40 ft flatcar or a gondola.
+
+**In each sale (6 pieces):**
+
+- 2 x Coupler pallet (25 x 13 x 10 mm)
+- 2 x Yoke pallet (25 x 14 x 5 mm)
+- 2 x Knuckle tote (15 x 12 x 8 mm)
+
+### eBay
+
+- **Title** (76/80): `HO Scale Freight Car Couplers Draft Gear Knuckles Car Shop Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Steam to Modern (1920s-present). Color: Gray, Brown, Blue. Number of Pieces: 6. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (97/140): `HO Scale Freight Car Couplers Yokes and Knuckles | Car Shop Foundry Flatcar Load | Printed | 1:87`
+- **Tags (13):** `knuckle couplers, draft gear, freight car parts, car shop, foundry, steel castings, railroad shop, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Gray, Brown, Blue
+
+### Description (paste on both)
+
+```
+COUPLER AND DRAFT GEAR LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+New castings for the car shop on a 40 ft flatcar: thirty knuckle couplers on two pallets, nested head over shank in three tiers, each with its guard arm, knuckle and pin, key slot and butt; ten coupler yokes with their draft gears fitted, banded on two pallets; and two corrugated steel totes heaped with spare knuckles. Made for the 0.2 mm nozzle. Generic hardware: no railroad or builder's marks.
+
+What's in the pack:
+  - 2 x Coupler pallet
+  - 2 x Yoke pallet
+  - 2 x Knuckle tote
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar or a gondola.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Coupler pallet (each of 2): 1.0 x 0.5 x 0.4 in (25 x 13 x 10 mm)
+- Yoke pallet (each of 2): 1.0 x 0.6 x 0.2 in (25 x 14 x 5 mm)
+- Knuckle tote (each of 2): 0.6 x 0.5 x 0.3 in (15 x 12 x 8 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Air Brake Equipment Load
+
+**Price:** $32.99. **Suits:** a 40 ft flatcar.
+
+**In each sale (6 pieces):**
+
+- 2 x Reservoir bed (25 x 18 x 7 mm)
+- 2 x Brake cylinder pallet (25 x 18 x 10 mm)
+- 1 x Control valve pallet (25 x 18 x 6 mm)
+- 1 x Hose pallet (25 x 18 x 4 mm)
+
+### eBay
+
+- **Title** (78/80): `HO Scale Railroad Air Brake Equipment Reservoirs Cylinders Valves Flatcar Load`
+- **Item specifics for this load:** Era: Steam to Modern (1930s-present). Color: Black, Gray, Brown. Number of Pieces: 6. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (103/140): `HO Scale Air Brake Equipment | Reservoirs Cylinders Valves Hoses Car Shop Flatcar Load | Printed | 1:87`
+- **Tags (13):** `air brake parts, brake cylinders, air reservoirs, freight car parts, car shop, railroad shop, brake equipment, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Black, Gray, Brown
+
+### Description (paste on both)
+
+```
+AIR BRAKE EQUIPMENT LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+Freight car air brake gear on its way to the car shop on a 40 ft flatcar: twelve two-compartment air reservoirs in two timber beds, twenty-four brake cylinders with their push rods, sixteen control valves with both portions bolted up, and a pallet of ten air hoses with their coupling heads, eight angle cocks and three slack adjusters. Made for the 0.2 mm nozzle. Generic hardware: no railroad or builder's marks.
+
+What's in the pack:
+  - 2 x Reservoir bed
+  - 2 x Brake cylinder pallet
+  - 1 x Control valve pallet
+  - 1 x Hose pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Reservoir bed (each of 2): 1.0 x 0.7 x 0.3 in (25 x 18 x 7 mm)
+- Brake cylinder pallet (each of 2): 1.0 x 0.7 x 0.4 in (25 x 18 x 10 mm)
+- Control valve pallet: 1.0 x 0.7 x 0.2 in (25 x 18 x 6 mm)
+- Hose pallet: 1.0 x 0.7 x 0.2 in (25 x 18 x 4 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
