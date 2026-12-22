@@ -372,6 +372,9 @@ PACKS.update(_PACKS6)
 from .loads7 import PACKS7 as _PACKS7      # the trades series: brewery and distillery, Main Street, mining (hoarch.flatloads7, 7b, 7c, 7d)
 assert not set(_PACKS7) & set(PACKS)
 PACKS.update(_PACKS7)
+from .loads8 import PACKS8 as _PACKS8      # the showpiece series: carnival, harbor, sawmill, science (hoarch.flatloads8, 8b, 8c, 8d)
+assert not set(_PACKS8) & set(PACKS)
+PACKS.update(_PACKS8)
 
 
 def zipnames():

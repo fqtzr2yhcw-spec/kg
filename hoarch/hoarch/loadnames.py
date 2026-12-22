@@ -141,6 +141,18 @@ ZIPNAMES = {
     "stampmill": "Stamp_Mill_Load",
     "ballmill": "Ball_Mill_Load",
     "conecrusher": "Cone_Crusher_and_Flotation_Load",
+    "carousel": "Carousel_and_Band_Organ_Load",
+    "ferris": "Ferris_Wheel_Load",
+    "coaster": "Roller_Coaster_Load",
+    "lens": "Lighthouse_Lens_Load",
+    "buoys": "Channel_Buoy_Load",
+    "diving": "Diving_Gear_Load",
+    "bandmill": "Band_Mill_Load",
+    "logcarriage": "Log_Carriage_and_Edger_Load",
+    "donkey": "Steam_Donkey_Load",
+    "telescope": "Observatory_Telescope_Load",
+    "radar": "Radar_Station_Load",
+    "cyclotron": "Cyclotron_Load",
 }
 
 # Loads made for the 0.2 mm nozzle (0.10 mm layers): finer detail than a 0.4 nozzle can draw.
@@ -156,6 +168,7 @@ FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack"
         "airbrake", "v12",
         "machinetools", "wheellathe", "forging", "planer", "radials", "jets", "landinggear", "helirotor", "windlass", "marinediesel",
         "rudder", "deckwinch",
-        "stills", "brewhouse", "columnstill", "bottling", "vault", "bells", "press", "organ", "minehoist", "stampmill", "ballmill", "conecrusher")
+        "stills", "brewhouse", "columnstill", "bottling", "vault", "bells", "press", "organ", "minehoist", "stampmill", "ballmill", "conecrusher",
+        "carousel", "ferris", "coaster", "lens", "buoys", "diving", "bandmill", "logcarriage", "donkey", "telescope", "radar", "cyclotron")
 NOZZLE = {k: 0.2 for k in FINE}
 LAYER = {k: 0.1 for k in FINE}

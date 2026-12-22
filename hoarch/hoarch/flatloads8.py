@@ -37,10 +37,10 @@ def stroke(pts, w0, w1=None):
     return cs_union([CS.hull(cs_union([a, b])) for a, b in zip(c, c[1:])])
 
 
-def volute(cx, cy, r, turns=1.35, a0=0.0, sgn=1, w=0.42):
+def volute(cx, cy, r, turns=1.35, a0=0.0, sgn=1, w=0.46):
     """A scroll: a spiral stroke with its eye."""
     pts = [polar(r * (1 - 0.8 * t), a0 + sgn * 360 * turns * t, (cx, cy)) for t in np.linspace(0, 1, 26)]
-    return stroke(pts, w, w * 0.6) + circle(pts[-1], w * 0.75, 14)
+    return stroke(pts, w, w * 0.7) + circle(pts[-1], w * 0.75, 14)
 
 
 # ================================================================== 1. carousel and band organ
@@ -284,16 +284,16 @@ def wheel_panels():
     web += [arc(R1, 1.5), arc(R1 - 5.0, 1.2), arc(R0 + 1.0, 2.6), arc(24.0, 1.0), arc(37.5, 1.0)]
     for ra, rb in ((R0 + 1.5, 24.0), (24.0, 37.5), (37.5, R1 - 5.0)):
         ha, hb = 9.0 + (a1 - 9.0) * (ra - R0) / (R1 - R0), 9.0 + (a1 - 9.0) * (rb - R0) / (R1 - R0)
-        web += [bar(at(ra, -ha), at(rb, hb), 0.75), bar(at(ra, ha), at(rb, -hb), 0.75)]
+        web += [bar(at(ra, -ha), at(rb, hb), 0.8), bar(at(ra, ha), at(rb, -hb), 0.8)]
     na = 8
     for k in range(na):
         u, v = -a1 + 2 * a1 * k / na, -a1 + 2 * a1 * (k + 1) / na
-        web.append(bar(at(R1 - 5.0, u if k % 2 else v), at(R1, v if k % 2 else u), 0.7))
+        web.append(bar(at(R1 - 5.0, u if k % 2 else v), at(R1, v if k % 2 else u), 0.8))
     cs = cs_union(web)
     n, t = 6, 1.3
     for k in range(n):                                                           # the stack: a shadow line between panels
         z = h - 0.01 + k * t
-        parts.append(ext_z(cs.offset(-0.22, JoinType.Miter), z, z + 0.36))
+        parts.append(ext_z(cs.offset(-0.19, JoinType.Miter), z, z + 0.36))
         parts.append(ext_z(cs, z + 0.35, z + t + 0.01))
     zt = h + n * t
     parts += [M.cylinder(0.65, 0.4, 0.28, 12).translate([*at(R1, a), zt - 0.02]) for a in np.linspace(-a1 + 0.7, a1 - 0.7, 17)]

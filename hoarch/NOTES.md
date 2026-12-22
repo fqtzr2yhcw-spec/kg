@@ -690,6 +690,9 @@ reads. What they added to the rules:
 - Check with `lint.overhangs` on every piece: the big spots should all be bridges under 30 mm
   (bundle bottoms between dunnage, bellies between tracks, a culvert's roof), and anything else is
   a fix.
+- Nothing missing: `python3 tools/emptycheck.py <pack>` lists every section or solid that came out empty.
+  A profile drawn clockwise (`CS([points])`) has no area, so its part is simply not there, and the strength
+  and floating checks still pass. Draw profiles with `core.poly`, which takes them either way round.
 - No floating regions: `python3 tools/floatcheck.py <pack>` (`lint.floating`) finds any patch of a
   layer with nothing under it, which Bambu Studio warns of ("has floating regions"). The owner hit it
   on the propane tanks: the cradle web between its openings started in mid-air over the bed sheet,

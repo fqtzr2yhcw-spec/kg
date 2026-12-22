@@ -17,8 +17,8 @@ from .locoengine import bolt_x, bolt_y, bolt_z, cyl_x, ext_z, rrect, tear
 
 
 def rev_z(pts, seg=144):
-    """A solid of revolution about the z axis from a profile [(r, z), ...]."""
-    return M.revolve(CS([np.array(pts, float)]), seg)
+    """A solid of revolution about the z axis from a profile [(r, z), ...], drawn either way round."""
+    return M.revolve(poly(pts), seg)
 
 
 def lower(m):
@@ -384,7 +384,7 @@ def aft_skirt():
     parts = [_fixture_ring(rb + 2.0, rb - 6.0)]
     shell = rev_z([(rb, z0 - 0.01), (rt, z0 + H), (rt - 1.0, z0 + H), (rb - 1.0, z0 - 0.01)])
     parts.append(shell)
-    parts.append(rev_z([(rt - 0.95, z0 + H - 2.2), (rt - 2.4, z0 + H - 0.75), (rt - 2.4, z0 + H), (rt - 0.95, z0 + H)]))   # attach ring
+    parts.append(rev_z([(18.46, z0 + H - 3.01), (rt - 2.4, z0 + H - 0.75), (rt - 2.4, z0 + H), (rt - 0.95, z0 + H)]))   # attach ring, growing out of the sloping wall
     rr = lambda z: rb + (rt - rb) * (z - z0) / H
     for k in range(32):                                                                # stringers
         t = math.degrees(2 * math.pi * (k + 0.5) / 32)

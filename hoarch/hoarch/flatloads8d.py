@@ -161,18 +161,18 @@ def radar_dish():
     h = RD_H
     R = 13.4
     zr = h + 9.6
-    f = 7.2
+    f = 8.6
+    z1 = zr - 0.7 - (R - 6.2)                                                    # the bowl's back: 45 degrees, over 1 mm behind its face
     parts, cuts = [_plank_skid(25.4, 25.4, h, plank=2.85)], []
     inner = [(r, zr - R * R / (4 * f) + r * r / (4 * f)) for r in np.linspace(R - 0.7, 0.0, 18)]
-    parts.append(rev_z([(0.0, h - 0.01), (6.2, h - 0.01), (6.2, zr + 0.5 - (R - 6.2)), (R, zr + 0.5), (R + 0.35, zr + 0.85), (R + 0.35, zr + 1.5), (R - 0.7, zr + 1.5)] + inner, 180))
+    parts.append(rev_z([(0.0, h - 0.01), (6.2, h - 0.01), (6.2, z1), (R, zr - 0.7), (R + 0.35, zr - 0.35), (R + 0.35, zr + 1.5), (R - 0.7, zr + 1.5)] + inner, 180))
     parts += bolt_circle(0, 0, zr + 1.5, R - 0.2, 40, 0.22, 0.28)
     zi = lambda r: zr - R * R / (4 * f) + r * r / (4 * f)
     for k in range(12):                                                          # panel joints
         cuts.append(union([M.hull_points([(r, w, zi(r) + d) for w in (-0.08, 0.08) for r in (a, b) for d in (-0.16, 0.5)]) for a, b in zip(np.linspace(2.6, R - 0.8, 7), np.linspace(2.6, R - 0.8, 7)[1:])]).rotate([0, 0, 30 * k]))
     cuts.append(rev_z([(7.92, zi(8) - 0.16), (8.08, zi(8) - 0.16), (8.08, zi(8) + 0.5), (7.92, zi(8) + 0.5)], 120))
-    z1 = zr + 0.5 - (R - 6.2)
     for k in range(16):                                                          # ribs under it
-        parts.append(M.hull_points([(r, w, z) for w in (-0.35, 0.35) for r, z in ((5.8, h - 0.01), (8.2, h - 0.01), (8.2, h + 0.7), (12.9, zr - 0.6), (12.6, zr), (5.8, z1 + 0.3))]).rotate([0, 0, 22.5 * k]) ^ M.cylinder(99, 12.95, 12.95, 90))
+        parts.append(M.hull_points([(r, w, z) for w in (-0.35, 0.35) for r, z in ((5.8, h - 0.01), (8.2, h - 0.01), (8.2, h + 0.7), (12.9, zr - 1.5), (12.6, zr - 0.6), (5.8, z1 + 0.3))]).rotate([0, 0, 22.5 * k]) ^ M.cylinder(99, 12.95, 12.95, 90))
     zv = zi(0)
     parts.append(rev_z([(0.0, zv - 0.5), (2.2, zv - 0.5), (2.2, zv + 0.5), (1.0, zv + 1.2), (0.85, zv + 7.4), (2.1, zv + 8.7), (2.1, zv + 9.4), (1.4, zv + 10.1), (0.0, zv + 10.3)], 40))
     parts += [rev_z([(0.7, z - 0.25), (0.9, z - 0.25), (1.2, z), (1.2, z + 0.35), (0.7, z + 0.35)], 28) for z in (zv + 3.0, zv + 5.2)]
@@ -222,8 +222,8 @@ def search_antenna():
     prof = [(0.0, 0.0), (0.7, 3.0), (1.0, 7.0), (1.0, 13.0), (0.6, 17.4), (0.0, H)]                                    # it leans back and curls over
     z0 = h + 2.4
     bow = lambda z: float(np.interp(z, [q[1] for q in prof], [-q[0] for q in prof]))
-    zz = np.linspace(0, H, 12)
-    sec = lambda d0, d1: CS([np.array([(Rc - bow(z) + d0, z0 + z) for z in zz] + [(Rc - bow(z) + d1, z0 + z) for z in zz[::-1]])])
+    zz = np.unique(np.r_[np.linspace(0, H, 12), [q[1] for q in prof]])
+    sec = lambda d0, d1: poly([(Rc - bow(z) + d1, z0 + z) for z in zz] + [(Rc - bow(z) + d0, z0 + z) for z in zz[::-1]])
     top = lambda t: H - 5.4 * (abs(t) / sweep) ** 2.2                            # the outline: an orange peel
     wedge = lambda a, b: ext_z(CS([np.array([(0.0, 0.0)] + [polar(80, q) for q in np.linspace(a, b, 24)])]), 0, 99).translate([c[0], c[1], 0])
     skin = M.revolve(sec(0.0, 0.75), 360).translate([c[0], c[1], 0]) ^ wedge(90 - sweep, 90 + sweep)
@@ -231,12 +231,14 @@ def search_antenna():
     keep = []
     ts = np.linspace(-sweep, sweep, n + 1)
     for a, b in zip(ts, ts[1:]):
-        hz = (top(a) + top(b)) / 2
+        hz = 1.17 + 0.9 * round(((top(a) + top(b)) / 2 - 1.17) / 0.9)            # ends on a slat
         keep.append(ext_z(CS([np.array([(0.0, 0.0)] + [polar(80, 90 + q) for q in (a, b)])]), h - 1, z0 + hz).translate([c[0], c[1], 0]))
-    parts.append(skin ^ union(keep))
-    for z in np.arange(1.2, H - 0.4, 0.9):                                       # slats: grooves across the face and back
+    skin = skin ^ union(keep)
+    for z in np.arange(1.2, H - 0.4, 0.9):                                       # slats: grooves across the face, and between them across the back
         r = Rc - bow(z)
-        cuts.append((M.revolve(CS.square((0.3, 0.42)).translate((r - 0.05, z0 + z)), 360) + M.revolve(CS.square((0.3, 0.42)).translate((r + 0.5, z0 + z)), 360)).translate([c[0], c[1], 0]) ^ box([-99, -40, 0], [99, 99, 99]))
+        cuts.append((M.revolve(CS.square((0.75, 0.42)).translate((r - 0.5, z0 + z)), 360) + M.revolve(CS.square((0.7, 0.42)).translate((r + 0.5, z0 + z + 0.45)), 360)).translate([c[0], c[1], 0]) ^ box([-99, -40, 0], [99, 99, 99]))
+    parts.append(skin - union(cuts))
+    cuts = []
     for t in np.linspace(-sweep, sweep, 11):                                     # ribs behind, down to the cradle
         hz = top(t)
         rib = M.hull_points([(Rc + d, w, z) for w in (-0.38, 0.38) for d, z in ((0.3, h - 0.01), (3.6, h - 0.01), (3.6, h + 4.0), (0.9, z0 + hz - 0.4), (0.3, z0 + hz - 0.4))])
@@ -245,6 +247,8 @@ def search_antenna():
         d = 3.5 - (z - h - 4.0) * 2.7 / (z0 + H - h - 4.4) if z > h + 4 else 3.5
         ch = M.revolve(poly([(Rc + 0.4, z - max(d - 0.3, 0.6)), (Rc + d + 0.35, z), (Rc + d + 0.35, z + 0.7), (Rc + 0.4, z + 0.7)]), 360).translate([c[0], c[1], 0]) ^ wedge(90 - sweep + 1.0, 90 + sweep - 1.0)
         parts.append(ch)
+    face = poly([(0.0, z0), (Rc - bow(0.0), z0)] + [(Rc - bow(z), z0 + z) for z in zz[1:]] + [(0.0, z0 + H)])
+    parts = [parts[0]] + [p - M.revolve(face, 360).translate([c[0], c[1], 0]) for p in parts[1:]]        # nothing stands in front of the face
     parts.append(M.revolve(poly([(Rc - 1.6, h - 0.01), (Rc + 4.2, h - 0.01), (Rc + 4.2, h + 1.0), (Rc + 1.4, z0 + 1.6), (Rc - 0.4, z0 + 1.6), (Rc - 1.6, h + 1.0)]), 360).translate([c[0], c[1], 0]) ^ wedge(90 - sweep, 90 + sweep))                 # the cradle
     parts.append(M.hull_points([(x, y, z) for x in (-1.3, 1.3) for y, z in ((yb, h - 0.01), (yb, h + 3.0), (-9.4, h - 0.01), (-9.4, h + 2.0))]))                                      # boom, horn
     parts.append(M.hull_points([(x, -9.6, z) for x in (-0.9, 0.9) for z in (h + 1.9, h + 8.6)] + [(x, -7.6, z) for x in (-0.9, 0.9) for z in (h + 1.9, h + 9.4)]))
