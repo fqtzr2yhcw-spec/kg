@@ -156,7 +156,7 @@ PACKS7 = dict([
             car="a 50 ft flatcar", era="Any (1910s-present)", colors="Red, Silver, Gold, Wood, Brown", ship=6.5, pack=1.75),
        process=_CROSS,
        base_note="Everything prints upright on its skid; the pipes stand as they do in the organ.",
-       assembly=["Glue the console at one end of the car, then the two pipe chests with their tall pipes at the outer ends, the wood pipes and the drums."]),
+       assembly=["Glue the console at one end of the car, then the two pipe chests, their reeds facing opposite sides of the car, the wood pipes and the drums."]),
     _L("minehoist", "Steam Mine Hoist Load", 1,
        "A mine's hoisting plant on a 40 ft flatcar. The first-motion steam hoist on its skid: two engines with lagged "
        "cylinders, steam chests, crossheads and connecting rods either side of the big rope drum, a band brake on each "

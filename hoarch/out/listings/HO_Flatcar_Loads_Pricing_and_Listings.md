@@ -1,6 +1,6 @@
 # HO Flatcar Loads: Pricing and Listings
 
-_All 135 flatcar loads. Updated 22 December 2026. Prices are the ones in each load's LISTING.txt; costs use the houses' sheets' assumptions, scaled to a small parcel. The loads made for the 0.2 mm nozzle print at 0.1 mm layers on the H2C; the rest at 0.2 mm._
+_All 147 flatcar loads. Updated 22 December 2026. Prices are the ones in each load's LISTING.txt; costs use the houses' sheets' assumptions, scaled to a small parcel. The loads made for the 0.2 mm nozzle print at 0.1 mm layers on the H2C; the rest at 0.2 mm._
 
 ## The short version
 
@@ -143,6 +143,18 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Marine Diesel Load | $44.99 | $35.40 | $37.47 | 3 | 3 h 11 m | 18 g |
 | Rudder and Shafting Load | $34.99 | $27.24 | $28.87 | 3 | 1 h 52 m | 12 g |
 | Deck Winch and Ventilator Load | $39.99 | $31.54 | $33.37 | 5 | 2 h 20 m | 13 g |
+| Copper Pot Still Load | $44.99 | $35.80 | $37.85 | 4 | 2 h 27 m | 15 g |
+| Brewhouse Kettle Load | $44.99 | $35.76 | $37.80 | 4 | 2 h 58 m | 17 g |
+| Column Still Load | $44.99 | $35.60 | $37.64 | 5 | 3 h 50 m | 24 g |
+| Bottling Line Load | $44.99 | $35.28 | $37.34 | 5 | 4 h 11 m | 24 g |
+| Bank Vault Load | $44.99 | $35.70 | $37.74 | 6 | 3 h 14 m | 20 g |
+| Church Bell and Tower Clock Load | $44.99 | $35.38 | $37.44 | 9 | 3 h 12 m | 20 g |
+| Newspaper Press Load | $39.99 | $30.94 | $32.80 | 4 | 3 h 57 m | 25 g |
+| Theater Pipe Organ Load | $44.99 | $35.36 | $37.42 | 5 | 3 h 54 m | 20 g |
+| Steam Mine Hoist Load | $39.99 | $31.44 | $33.27 | 4 | 2 h 55 m | 17 g |
+| Stamp Mill Load | $39.99 | $31.44 | $33.28 | 7 | 2 h 53 m | 17 g |
+| Ball Mill Load | $39.99 | $30.96 | $32.82 | 3 | 3 h 52 m | 24 g |
+| Cone Crusher and Flotation Load | $39.99 | $31.04 | $32.90 | 3 | 3 h 17 m | 20 g |
 
 - **Every load prints in its colours, with no painting.** Most need no assembly; the rest glue together on pegs and flat faces (each says so below). Say "printed in color" in every listing; most HO loads on eBay are kits or need paint.
 - **List first:** the coated line pipe (the steady Etsy seller), the wind tower section and the nacelle (no HO wind tower load is on the market; list the two together and offer both at a discount), and the transformer (big castings and transformers fetch the higher prices).
@@ -289,6 +301,18 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Marine Diesel Load | 18 g, $0.37 | 3 h 11 m | $2.18 | 1 x Marine diesel 79 x 24 x 18 mm; 1 x Piston pallet 24 x 22 x 17 mm; 1 x Receiver pallet 24 x 20 x 13 mm | 1 sale |
 | Rudder and Shafting Load | 12 g, $0.24 | 1 h 52 m | $1.78 | 1 x Rudder 62 x 25 x 8 mm; 1 x Shaft bed 66 x 25 x 7 mm; 1 x Bearing pallet 28 x 25 x 11 mm | 1 sale |
 | Deck Winch and Ventilator Load | 13 g, $0.25 | 2 h 20 m | $1.80 | 2 x Cargo winch 27 x 23 x 14 mm; 1 x Ventilator pallet 25 x 21 x 21 mm; 1 x Bridge pallet 25 x 19 x 15 mm; 1 x Davit pallet 25 x 24 x 4 mm | 1 sale |
+| Copper Pot Still Load | 15 g, $0.30 | 2 h 27 m | $1.85 | 1 x Wash still 35 x 27 x 26 mm; 1 x Spirit still 33 x 27 x 25 mm; 1 x Condenser pallet 27 x 25 x 24 mm; 1 x Spirit safe pallet 22 x 17 x 11 mm | 1 sale |
+| Brewhouse Kettle Load | 17 g, $0.33 | 2 h 58 m | $1.89 | 1 x Brew kettle 30 x 27 x 25 mm; 1 x Mash tun 27 x 26 x 19 mm; 1 x Grant pallet 24 x 23 x 16 mm; 1 x Malt pallet 17 x 17 x 16 mm | 1 sale |
+| Column Still Load | 24 g, $0.47 | 3 h 50 m | $2.05 | 1 x Column sections 33 x 25 x 25 mm; 1 x Doubler 28 x 24 x 24 mm; 1 x Spirit tanks 24 x 23 x 22 mm; 2 x Barrel pallet 16 x 16 x 12 mm | 1 sale |
+| Bottling Line Load | 24 g, $0.47 | 4 h 11 m | $2.31 | 1 x Bottle washer 37 x 25 x 23 mm; 1 x Rotary filler 29 x 25 x 22 mm; 1 x Crowner and labeller 26 x 24 x 20 mm; 2 x Bottle cases 17 x 16 x 15 mm | 1 sale |
+| Bank Vault Load | 20 g, $0.39 | 3 h 14 m | $1.96 | 1 x Vault door inside 25 x 25 x 5 mm; 1 x Vault door outside 30 x 25 x 5 mm; 1 x Door rack 29 x 25 x 25 mm; 1 x Vault doorway 29 x 26 x 7 mm; 1 x Deposit box pallet 21 x 20 x 17 mm; 1 x Safe pallet 22 x 18 x 17 mm | 1 sale |
+| Church Bell and Tower Clock Load | 20 g, $0.39 | 3 h 12 m | $2.21 | 1 x Tenor bell 24 x 24 x 22 mm; 1 x Peal pallet 25 x 25 x 14 mm; 1 x Bell ironwork 27 x 25 x 18 mm; 1 x Clock movement 27 x 22 x 20 mm; 4 x Clock dial 17 x 17 x 3 mm; 1 x Dial rack 37 x 22 x 18 mm | 1 sale |
+| Newspaper Press Load | 25 g, $0.50 | 3 h 57 m | $2.32 | 1 x Press unit 56 x 26 x 25 mm; 2 x Typesetting machine 21 x 21 x 19 mm; 1 x Newsprint pallet 25 x 25 x 15 mm | 1 sale |
+| Theater Pipe Organ Load | 20 g, $0.40 | 3 h 54 m | $2.23 | 1 x Organ console 25 x 24 x 15 mm; 2 x Pipe chest 35 x 30 x 15 mm; 1 x Wood pipes 41 x 14 x 11 mm; 1 x Trap pallet 26 x 24 x 19 mm | 1 sale |
+| Steam Mine Hoist Load | 17 g, $0.34 | 2 h 55 m | $1.90 | 1 x Mine hoist 55 x 25 x 23 mm; 2 x Sheave 23 x 23 x 7 mm; 1 x Cage pallet 23 x 23 x 20 mm | 1 sale |
+| Stamp Mill Load | 17 g, $0.33 | 2 h 53 m | $1.89 | 2 x Battery frame 30 x 23 x 21 mm; 2 x Battery ironwork 27 x 16 x 6 mm; 2 x Bull wheel 23 x 23 x 8 mm; 1 x Mill iron pallet 23 x 20 x 13 mm | 1 sale |
+| Ball Mill Load | 24 g, $0.48 | 3 h 52 m | $2.31 | 1 x Ball mill 76 x 28 x 25 mm; 1 x Mill drive 36 x 19 x 18 mm; 1 x Liner pallet 24 x 23 x 13 mm | 1 sale |
+| Cone Crusher and Flotation Load | 20 g, $0.41 | 3 h 17 m | $2.22 | 1 x Cone crusher 33 x 26 x 25 mm; 1 x Flotation cells 56 x 25 x 24 mm; 1 x Shaking table 46 x 20 x 11 mm | 1 sale |
 
 Filament at $20/kg, power about $0.02 a print hour, packing $1.25 a load ($2.50 for the wind tower's long box). eBay: 13.6% of item + shipping, plus $0.40 an order. Etsy: 6.5% transaction and 3% + $0.25 payment processing on item + shipping, plus the $0.20 listing fee. Shipping charged at cost (about $5.50 USPS Ground Advantage for a small box, $8 for the wind tower).
 
@@ -6509,6 +6533,618 @@ SIZE
 - Ventilator pallet: 1.0 x 0.8 x 0.8 in (25 x 21 x 21 mm)
 - Bridge pallet: 1.0 x 0.7 x 0.6 in (25 x 19 x 15 mm)
 - Davit pallet: 1.0 x 0.9 x 0.2 in (25 x 24 x 4 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Copper Pot Still Load
+
+**Price:** $44.99. **Suits:** a 40 ft flatcar, or a distillery scene.
+
+**In each sale (4 pieces):**
+
+- 1 x Wash still (35 x 27 x 26 mm)
+- 1 x Spirit still (33 x 27 x 25 mm)
+- 1 x Condenser pallet (27 x 25 x 24 mm)
+- 1 x Spirit safe pallet (22 x 17 x 11 mm)
+
+### eBay
+
+- **Title** (79/80): `HO Scale Copper Pot Stills Worm Condensers Distillery Whiskey Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Copper, Gold, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (114/140): `HO Scale Copper Pot Stills Distillery Load | Whiskey Still House Detail or Flatcar Load | Printed in Copper | 1:87`
+- **Tags (13):** `copper still, pot still, distillery, whiskey distillery, still house, brewery scene, copper worm, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Copper, Gold, Brown
+
+### Description (paste on both)
+
+```
+COPPER POT STILL LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A distillery's copper on a 40 ft flatcar, or ready to stand in a still house. Two pot stills on their skids: the big onion-shouldered wash still with a boil ball in its neck, and the lantern-shaped spirit still, each with its riveted seams, bolted belt, manways, sight glasses, swan neck, pipes and valves. A pallet carries the copper worm, ten turns of pipe in its straps, two standing condensers and the two lyne arms; another the still house brass: the glazed spirit safe with its padlocks, a hand pump, two valves and three lanterns. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Wash still
+  - 1 x Spirit still
+  - 1 x Condenser pallet
+  - 1 x Spirit safe pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a distillery scene.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Wash still: 1.4 x 1.1 x 1.0 in (35 x 27 x 26 mm)
+- Spirit still: 1.3 x 1.1 x 1.0 in (33 x 27 x 25 mm)
+- Condenser pallet: 1.1 x 1.0 x 1.0 in (27 x 25 x 24 mm)
+- Spirit safe pallet: 0.9 x 0.7 x 0.4 in (22 x 17 x 11 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Brewhouse Kettle Load
+
+**Price:** $44.99. **Suits:** a 40 ft flatcar, or a brewery scene.
+
+**In each sale (4 pieces):**
+
+- 1 x Brew kettle (30 x 27 x 25 mm)
+- 1 x Mash tun (27 x 26 x 19 mm)
+- 1 x Grant pallet (24 x 23 x 16 mm)
+- 1 x Malt pallet (17 x 17 x 16 mm)
+
+### eBay
+
+- **Title** (79/80): `HO Scale Copper Brew Kettle Mash Tun Brewery Brewhouse Flatcar Load 1:87 Detail`
+- **Item specifics for this load:** Era: Any (steam to modern). Color: Copper, Green, Tan, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (97/140): `HO Scale Copper Brew Kettle and Mash Tun Brewhouse Load | Brewery Interior or Flatcar Load | 1:87`
+- **Tags (13):** `brew kettle, brewery model, brewhouse, mash tun, copper kettle, brewery interior, beer brewing, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Copper, Green, Tan, Brown
+
+### Description (paste on both)
+
+```
+BREWHOUSE KETTLE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A brewery's brewhouse on a 40 ft flatcar. The great copper brew kettle on its skid, with its lagged and hooped body, riveted dome, two hatches, vapour stack and ladder; the open-topped mash tun in bolted cast iron panels, its rakes and slotted false bottom showing inside under the bridge with its bevel gear and line shaft; a pallet of small copper with the lauter grant and its six taps, the hop back and the wort pump; and a pallet of malt sacks stacked five high. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Brew kettle
+  - 1 x Mash tun
+  - 1 x Grant pallet
+  - 1 x Malt pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a brewery scene.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Brew kettle: 1.2 x 1.1 x 1.0 in (30 x 27 x 25 mm)
+- Mash tun: 1.1 x 1.0 x 0.8 in (27 x 26 x 19 mm)
+- Grant pallet: 0.9 x 0.9 x 0.6 in (24 x 23 x 16 mm)
+- Malt pallet: 0.7 x 0.7 x 0.6 in (17 x 17 x 16 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Column Still Load
+
+**Price:** $44.99. **Suits:** a 40 ft flatcar, or a distillery scene.
+
+**In each sale (5 pieces):**
+
+- 1 x Column sections (33 x 25 x 25 mm)
+- 1 x Doubler (28 x 24 x 24 mm)
+- 1 x Spirit tanks (24 x 23 x 22 mm)
+- 2 x Barrel pallet (16 x 16 x 12 mm)
+
+### eBay
+
+- **Title** (75/80): `HO Scale Copper Column Still Oak Barrels Tanks Distillery Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Transition / Modern (1940s-present). Color: Copper, Silver, Oak, Brown. Number of Pieces: 5. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (106/140): `HO Scale Copper Column Still with Oak Barrels Distillery Load | Bourbon Still House or Flatcar Load | 1:87`
+- **Tags (13):** `column still, distillery, bourbon distillery, copper still, oak barrels, whiskey barrels, still house, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Copper, Silver, Oak, Brown
+
+### Description (paste on both)
+
+```
+COLUMN STILL LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A copper column still broken down for the trip on a 40 ft flatcar: four column sections standing on one skid, sixteen trays with bolted sight glasses all the way up, the top one domed; the doubler with its onion helmet, lagged jacket and agitator; a pallet with two steel spirit tanks, the transfer pump and the control panel; and two pallets of new oak barrels, four on each. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Column sections
+  - 1 x Doubler
+  - 1 x Spirit tanks
+  - 2 x Barrel pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a distillery scene.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Column sections: 1.3 x 1.0 x 1.0 in (33 x 25 x 25 mm)
+- Doubler: 1.1 x 0.9 x 0.9 in (28 x 24 x 24 mm)
+- Spirit tanks: 0.9 x 0.9 x 0.9 in (24 x 23 x 22 mm)
+- Barrel pallet (each of 2): 0.6 x 0.6 x 0.5 in (16 x 16 x 12 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Bottling Line Load
+
+**Price:** $44.99. **Suits:** a 50 ft flatcar, or a bottling plant interior.
+
+**In each sale (5 pieces):**
+
+- 1 x Bottle washer (37 x 25 x 23 mm)
+- 1 x Rotary filler (29 x 25 x 22 mm)
+- 1 x Crowner and labeller (26 x 24 x 20 mm)
+- 2 x Bottle cases (17 x 16 x 15 mm)
+
+### eBay
+
+- **Title** (78/80): `HO Scale Bottling Line Filler Washer Bottle Cases Brewery Soda Plant Load 1:87`
+- **Item specifics for this load:** Era: Transition / Modern (1930s-present). Color: Gray, Silver, Green, Wood. Number of Pieces: 5. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (109/140): `HO Scale Bottling Line Rotary Filler Crowner Bottle Washer Cases | Brewery or Soda Bottling Plant Load | 1:87`
+- **Tags (13):** `bottling plant, bottling line, brewery model, soda bottling, bottle filler, beer bottles, factory interior, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Gray, Silver, Green, Wood
+
+### Description (paste on both)
+
+```
+BOTTLING LINE LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A bottling hall on a 50 ft flatcar. The bottle washer with its round chain housings, inspection doors and rows of bottles going in; the rotary filler with twenty-eight bottles under their valves and more on the conveyor in front; the crowner under its hopper of crown corks with the labeller beside it; and two pallets of wooden cases, the green necks of 144 bottles showing in the top tier of each. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Bottle washer
+  - 1 x Rotary filler
+  - 1 x Crowner and labeller
+  - 2 x Bottle cases
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar, or a bottling plant interior.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Bottle washer: 1.5 x 1.0 x 0.9 in (37 x 25 x 23 mm)
+- Rotary filler: 1.1 x 1.0 x 0.9 in (29 x 25 x 22 mm)
+- Crowner and labeller: 1.0 x 0.9 x 0.8 in (26 x 24 x 20 mm)
+- Bottle cases (each of 2): 0.7 x 0.6 x 0.6 in (17 x 16 x 15 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Bank Vault Load
+
+**Price:** $44.99. **Suits:** a 40 ft flatcar, or a bank interior.
+
+**In each sale (6 pieces):**
+
+- 1 x Vault door inside (25 x 25 x 5 mm)
+- 1 x Vault door outside (30 x 25 x 5 mm)
+- 1 x Door rack (29 x 25 x 25 mm)
+- 1 x Vault doorway (29 x 26 x 7 mm)
+- 1 x Deposit box pallet (21 x 20 x 17 mm)
+- 1 x Safe pallet (22 x 18 x 17 mm)
+
+### eBay
+
+- **Title** (77/80): `HO Scale Bank Vault Doors Safes Deposit Boxes Town Bank Interior Flatcar Load`
+- **Item specifics for this load:** Era: Any (1900s-present). Color: Silver, Gold, Gray, Brown. Number of Pieces: 6. Assembly Required: Yes. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (107/140): `HO Scale Bank Vault Doors Safes and Deposit Boxes | Bank Interior or Flatcar Load | Printed in Color | 1:87`
+- **Tags (13):** `bank vault, vault door, bank interior, safe deposit box, antique safe, main street, town scene, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Silver, Gold, Gray, Brown
+
+### Description (paste on both)
+
+```
+BANK VAULT LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A bank's vault on a 40 ft flatcar. Two round vault doors lean on a timber A-frame: one shows its bolt work, with twenty-four bolts, carrier bars, drive ring and three time locks in brass; the other its street side, with the pressure wheel, two combination dials and the crane hinge. With them go the vault's round doorway lying on its crib, two banks of safe deposit boxes with their rows of little doors, and three iron safes, one of them round. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Vault door inside
+  - 1 x Vault door outside
+  - 1 x Door rack
+  - 1 x Vault doorway
+  - 1 x Deposit box pallet
+  - 1 x Safe pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a bank interior.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
+
+SIZE
+- Vault door inside: 1.0 x 1.0 x 0.2 in (25 x 25 x 5 mm)
+- Vault door outside: 1.2 x 1.0 x 0.2 in (30 x 25 x 5 mm)
+- Door rack: 1.1 x 1.0 x 1.0 in (29 x 25 x 25 mm)
+- Vault doorway: 1.1 x 1.0 x 0.3 in (29 x 26 x 7 mm)
+- Deposit box pallet: 0.8 x 0.8 x 0.7 in (21 x 20 x 17 mm)
+- Safe pallet: 0.9 x 0.7 x 0.7 in (22 x 18 x 17 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Church Bell and Tower Clock Load
+
+**Price:** $44.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (9 pieces):**
+
+- 1 x Tenor bell (24 x 24 x 22 mm)
+- 1 x Peal pallet (25 x 25 x 14 mm)
+- 1 x Bell ironwork (27 x 25 x 18 mm)
+- 1 x Clock movement (27 x 22 x 20 mm)
+- 4 x Clock dial (17 x 17 x 3 mm)
+- 1 x Dial rack (37 x 22 x 18 mm)
+
+### eBay
+
+- **Title** (78/80): `HO Scale Church Bells Tower Clock Movement and Dials Flatcar Load 1:87 Printed`
+- **Item specifics for this load:** Era: Any (1880s-present). Color: Bronze, Black, White, Green, Brown. Number of Pieces: 9. Assembly Required: Yes. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (107/140): `HO Scale Church Bells and Tower Clock with Dials | Church Steeple Clock Tower Flatcar Load | Printed | 1:87`
+- **Tags (13):** `church bell, tower clock, clock tower, bronze bells, church steeple, clock face, main street, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Bronze, Black, White, Green, Brown
+
+### Description (paste on both)
+
+```
+CHURCH BELL AND TOWER CLOCK LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A church tower's bells and clock on a 50 ft flatcar. The tenor bell, nearly six feet across the mouth, stands on its own skid with its canons, mouldings and a frieze of arches; four smaller bells of the peal stand on another. A skid of ironwork carries the rope wheel, the A stands, the yoke and the clapper. The tower clock movement stands on its iron bed with its trains of gears, rope drums, fly and pendulum, and four black and white dials with roman numerals ride in a timber rack, two on each side. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Tenor bell
+  - 1 x Peal pallet
+  - 1 x Bell ironwork
+  - 1 x Clock movement
+  - 4 x Clock dial
+  - 1 x Dial rack
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
+
+SIZE
+- Tenor bell: 0.9 x 0.9 x 0.8 in (24 x 24 x 22 mm)
+- Peal pallet: 1.0 x 1.0 x 0.6 in (25 x 25 x 14 mm)
+- Bell ironwork: 1.1 x 1.0 x 0.7 in (27 x 25 x 18 mm)
+- Clock movement: 1.1 x 0.9 x 0.8 in (27 x 22 x 20 mm)
+- Clock dial (each of 4): 0.7 x 0.7 x 0.1 in (17 x 17 x 3 mm)
+- Dial rack: 1.5 x 0.9 x 0.7 in (37 x 22 x 18 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Newspaper Press Load
+
+**Price:** $39.99. **Suits:** a 50 ft flatcar, or a print shop interior.
+
+**In each sale (4 pieces):**
+
+- 1 x Press unit (56 x 26 x 25 mm)
+- 2 x Typesetting machine (21 x 21 x 19 mm)
+- 1 x Newsprint pallet (25 x 25 x 15 mm)
+
+### eBay
+
+- **Title** (78/80): `HO Scale Newspaper Printing Press Typesetting Machines Print Shop Flatcar Load`
+- **Item specifics for this load:** Era: Transition (1920s-1970s). Color: Blue, Gray, White, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (103/140): `HO Scale Newspaper Printing Press and Typesetting Machines | Print Shop Interior or Flatcar Load | 1:87`
+- **Tags (13):** `printing press, newspaper press, print shop, typesetting machine, newspaper office, main street, factory interior, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Blue, Gray, White, Brown
+
+### Description (paste on both)
+
+```
+NEWSPAPER PRESS LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A newspaper's pressroom on a 50 ft flatcar. A web press unit with its two towers of cylinders between their side frames, the gears and bearings outside, ink rollers and fountains on top, a roll of newsprint in its stand at one end and the folder with papers coming off at the other, galleries and steps along both sides; two line-casting typesetting machines with their keyboards, slanting magazines, cams and stools; and four rolls of newsprint in their wrappers. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Press unit
+  - 2 x Typesetting machine
+  - 1 x Newsprint pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar, or a print shop interior.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Press unit: 2.2 x 1.0 x 1.0 in (56 x 26 x 25 mm)
+- Typesetting machine (each of 2): 0.8 x 0.8 x 0.7 in (21 x 21 x 19 mm)
+- Newsprint pallet: 1.0 x 1.0 x 0.6 in (25 x 25 x 15 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Theater Pipe Organ Load
+
+**Price:** $44.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (5 pieces):**
+
+- 1 x Organ console (25 x 24 x 15 mm)
+- 2 x Pipe chest (35 x 30 x 15 mm)
+- 1 x Wood pipes (41 x 14 x 11 mm)
+- 1 x Trap pallet (26 x 24 x 19 mm)
+
+### eBay
+
+- **Title** (78/80): `HO Scale Theater Pipe Organ Console Pipes Drums Movie Palace Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Any (1910s-present). Color: Red, Silver, Gold, Wood, Brown. Number of Pieces: 5. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (105/140): `HO Scale Theater Pipe Organ with Horseshoe Console | Movie Palace or Church Flatcar Load | Printed | 1:87`
+- **Tags (13):** `pipe organ, theater organ, organ pipes, movie palace, church organ, theater model, main street, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Red, Silver, Gold, Wood, Brown
+
+### Description (paste on both)
+
+```
+THEATER PIPE ORGAN LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A movie palace's pipe organ on a 50 ft flatcar. The horseshoe console on its skid, with three manuals of keys, the curved rows of stop tabs, the pedalboard and bench; two chamber chests, each with two ranks of metal pipes falling from the longest to the shortest and a rank of flared reeds in front; six big wooden bass pipes bundled on a skid; and a pallet with the bass drum, snare, cymbal, xylophone, tubular chimes and the blower. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Organ console
+  - 2 x Pipe chest
+  - 1 x Wood pipes
+  - 1 x Trap pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Organ console: 1.0 x 0.9 x 0.6 in (25 x 24 x 15 mm)
+- Pipe chest (each of 2): 1.4 x 1.2 x 0.6 in (35 x 30 x 15 mm)
+- Wood pipes: 1.6 x 0.5 x 0.4 in (41 x 14 x 11 mm)
+- Trap pallet: 1.0 x 0.9 x 0.7 in (26 x 24 x 19 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Steam Mine Hoist Load
+
+**Price:** $39.99. **Suits:** a 40 ft flatcar, or a hoist house.
+
+**In each sale (4 pieces):**
+
+- 1 x Mine hoist (55 x 25 x 23 mm)
+- 2 x Sheave (23 x 23 x 7 mm)
+- 1 x Cage pallet (23 x 23 x 20 mm)
+
+### eBay
+
+- **Title** (75/80): `HO Scale Steam Mine Hoist Sheaves Cage Ore Buckets Mining Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Steam / Transition (1880s-1960s). Color: Maroon, Gray, Brown. Number of Pieces: 4. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (101/140): `HO Scale Steam Mine Hoist with Headframe Sheaves and Cage | Hoist House or Mining Flatcar Load | 1:87`
+- **Tags (13):** `mine hoist, mining model, hoist house, headframe, gold mine, coal mine, steam engine, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Maroon, Gray, Brown
+
+### Description (paste on both)
+
+```
+STEAM MINE HOIST LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A mine's hoisting plant on a 40 ft flatcar. The first-motion steam hoist on its skid: two engines with lagged cylinders, steam chests, crossheads and connecting rods either side of the big rope drum, a band brake on each flange, and the engineer's platform between them with its levers, throttle and two depth dials. With it go two spoked headframe sheaves on their cribs and a pallet with a two-deck mine cage, two iron ore buckets, one full, and a coil of hoisting rope. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Mine hoist
+  - 2 x Sheave
+  - 1 x Cage pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a hoist house.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Mine hoist: 2.2 x 1.0 x 0.9 in (55 x 25 x 23 mm)
+- Sheave (each of 2): 0.9 x 0.9 x 0.3 in (23 x 23 x 7 mm)
+- Cage pallet: 0.9 x 0.9 x 0.8 in (23 x 23 x 20 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Stamp Mill Load
+
+**Price:** $39.99. **Suits:** a 40 ft flatcar, or a stamp mill.
+
+**In each sale (7 pieces):**
+
+- 2 x Battery frame (30 x 23 x 21 mm)
+- 2 x Battery ironwork (27 x 16 x 6 mm)
+- 2 x Bull wheel (23 x 23 x 8 mm)
+- 1 x Mill iron pallet (23 x 20 x 13 mm)
+
+### eBay
+
+- **Title** (78/80): `HO Scale Gold Mine Stamp Mill 2 Batteries Bull Wheels Mining Flatcar Load 1:87`
+- **Item specifics for this load:** Era: Steam / Transition (1870s-1950s). Color: Wood, Gray, Brown. Number of Pieces: 7. Assembly Required: Yes. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (102/140): `HO Scale Gold Mine Stamp Mill Batteries with Bull Wheels | Western Mining Scene or Flatcar Load | 1:87`
+- **Tags (13):** `stamp mill, gold mine, mining model, gold rush, western mining, narrow gauge, ore mill, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Wood, Gray, Brown
+
+### Description (paste on both)
+
+```
+STAMP MILL LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A gold mill on a 40 ft flatcar. Two five-stamp batteries, each a heavy timber frame with its planked back, knee braces and bolts, and in it the ironwork: the mortar box with its screen, five stamps in their guides with their tappets at different heights, and the cam shaft with five double cams. With them go two wooden bull wheels built up in segments and a pallet of the mill's iron: the ore feeder and hopper, new shoes and dies, spare cams and a crate of tappets. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 2 x Battery frame
+  - 2 x Battery ironwork
+  - 2 x Bull wheel
+  - 1 x Mill iron pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 40 ft flatcar, or a stamp mill.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting; a few pieces glue together, and the steps come with it.
+
+SIZE
+- Battery frame (each of 2): 1.2 x 0.9 x 0.8 in (30 x 23 x 21 mm)
+- Battery ironwork (each of 2): 1.0 x 0.6 x 0.2 in (27 x 16 x 6 mm)
+- Bull wheel (each of 2): 0.9 x 0.9 x 0.3 in (23 x 23 x 8 mm)
+- Mill iron pallet: 0.9 x 0.8 x 0.5 in (23 x 20 x 13 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Ball Mill Load
+
+**Price:** $39.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (3 pieces):**
+
+- 1 x Ball mill (76 x 28 x 25 mm)
+- 1 x Mill drive (36 x 19 x 18 mm)
+- 1 x Liner pallet (24 x 23 x 13 mm)
+
+### eBay
+
+- **Title** (76/80): `HO Scale Ball Mill Motor Drive Liners Grinding Balls Mining Ore Flatcar Load`
+- **Item specifics for this load:** Era: Transition / Modern (1930s-present). Color: Blue, Gray, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (103/140): `HO Scale Ball Mill with Motor Drive and Liners | Mining Ore Mill Flatcar Load | Printed in Color | 1:87`
+- **Tags (13):** `ball mill, mining model, ore mill, mine equipment, cement plant, heavy machinery, copper mine, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Blue, Gray, Brown
+
+### Description (paste on both)
+
+```
+BALL MILL LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+An ore mill's grinding section on a 50 ft flatcar. The ball mill on its skid, with its flanged shell and lines of liner bolts, coned heads, ring gear, trunnion bearings, scoop feeder and trommel screen; its drive on another skid, with the big ribbed motor, coupling and pinion between two bearings; and a pallet with two stacks of shell liners and three open drums of grinding balls. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Ball mill
+  - 1 x Mill drive
+  - 1 x Liner pallet
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Ball mill: 3.0 x 1.1 x 1.0 in (76 x 28 x 25 mm)
+- Mill drive: 1.4 x 0.7 x 0.7 in (36 x 19 x 18 mm)
+- Liner pallet: 0.9 x 0.9 x 0.5 in (24 x 23 x 13 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Cone Crusher and Flotation Load
+
+**Price:** $39.99. **Suits:** a 50 ft flatcar.
+
+**In each sale (3 pieces):**
+
+- 1 x Cone crusher (33 x 26 x 25 mm)
+- 1 x Flotation cells (56 x 25 x 24 mm)
+- 1 x Shaking table (46 x 20 x 11 mm)
+
+### eBay
+
+- **Title** (80/80): `HO Scale Cone Crusher Flotation Cells Shaking Table Mining Ore Mill Flatcar Load`
+- **Item specifics for this load:** Era: Transition / Modern (1930s-present). Color: Yellow, Green, Red, Brown. Number of Pieces: 3. Assembly Required: No. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (97/140): `HO Scale Cone Crusher Flotation Cells and Shaking Table | Mining Concentrator Flatcar Load | 1:87`
+- **Tags (13):** `cone crusher, flotation cells, mining model, ore mill, mine equipment, rock crusher, heavy machinery, flatcar load, ho scale load, ho flatcar load, model railroad load, 1:87 scale, gift for railfan`
+- **Colours:** Yellow, Green, Red, Brown
+
+### Description (paste on both)
+
+```
+CONE CRUSHER AND FLOTATION LOAD - HO SCALE (1:87) FLATCAR LOAD
+
+A concentrator's machinery on a 50 ft flatcar. A cone crusher with its ribbed frame, sixteen release springs, adjusting ring, feed hopper and grooved sheave; a bank of four flotation cells with froth standing in every one, their motors and belt guards on the beam above and the launder along the front; and a shaking table with its tapered riffles, wash water box and head motion. Made for the 0.2 mm nozzle. Generic hardware: no maker's marks.
+
+What's in the pack:
+  - 1 x Cone crusher
+  - 1 x Flotation cells
+  - 1 x Shaking table
+
+Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck. It suits a 50 ft flatcar.
+
+Printed in colour: every piece comes off the printer in its finished colours. No painting, no assembly: ready to place.
+
+SIZE
+- Cone crusher: 1.3 x 1.0 x 1.0 in (33 x 26 x 25 mm)
+- Flotation cells: 2.2 x 1.0 x 0.9 in (56 x 25 x 24 mm)
+- Shaking table: 1.8 x 0.8 x 0.4 in (46 x 20 x 11 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA at 0.1 mm layers. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.
