@@ -10,7 +10,7 @@ TITLES = {"rockets": "Rockets", "mining": "Mining", "indequip": "Industrial Equi
           "manufacturing": "Industrial Manufacturing", "aerospace": "Aerospace", "space": "Space",
           "automotive": "Automotive", "steel": "Steel Industry", "electrical": "Electrical Machinery",
           "dropin": "Hopper and Gondola Drop-In Loads", "bridges": "Bridge Parts and Waterfront",
-          "maritime": "Ship and Maritime"}
+          "maritime": "Ship and Maritime", "railshop": "Railroad Shop"}
 
 # key -> (subject, zip name)
 ITEMS = {
@@ -243,6 +243,14 @@ ITEMS = {
     "dockgear": ("maritime", "Dock_Hardware_Pack"),
     "lobstergear": ("maritime", "Lobster_and_Fishing_Gear_Pack"),
     "shipyard": ("maritime", "Shipyard_Keel_Blocks_and_Steel_Pack"),
+    # railroad shop and locomotive parts (hoarch.fine.railshop), 0.2 mm nozzle
+    "tmcombos": ("railshop", "Traction_Motor_Combos_Load"),
+    "loctrucks": ("railshop", "Locomotive_Truck_Pair_Load"),
+    "loctanks": ("railshop", "Locomotive_Fuel_Tank_Pair_Load"),
+    "cabshells": ("railshop", "Locomotive_Cab_Shell_Pair_Load"),
+    "cylsaddle": ("railshop", "Steam_Cylinder_Saddle_Castings_Load"),
+    "pilotplows": ("railshop", "Pilot_Snowplows_Load"),
+    "turbos": ("railshop", "Locomotive_Turbochargers_Load"),
 }
 
 ZIPNAMES = {k: v[1] for k, v in ITEMS.items()}
