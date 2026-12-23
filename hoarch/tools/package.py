@@ -16,6 +16,7 @@ import zipfile
 
 from _common import OUT
 from hoarch import assembly as AS
+from hoarch.packs import photo
 from hoarch.versions import version
 
 # slicer warnings that mean a plate won't print as it should; bridging and bed-adhesion notes
@@ -122,7 +123,8 @@ def package(key):
     rd = os.path.join(dest, "Renders")
     os.makedirs(rd)
     for png in sorted(glob.glob(os.path.join(OUT, key, "cycles", "*.png"))):
-        shutil.copy(png, os.path.join(rd, f"{cap}_{os.path.basename(png)}"))
+        with open(os.path.join(rd, f"{cap}_{os.path.basename(png)[:-4]}.jpg"), "wb") as fh:
+            fh.write(photo(png))
     zp = os.path.join(OUT, f"{cap}_Print_Files.zip")
     if os.path.exists(zp):
         os.remove(zp)

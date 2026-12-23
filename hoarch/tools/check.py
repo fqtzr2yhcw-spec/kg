@@ -17,6 +17,7 @@ import os
 import time
 
 from _common import OUT, last_line, logdir, progress, run
+from hoarch import palettes
 
 
 def check(key, render=True, samples=48, res="1400x960"):
@@ -26,6 +27,7 @@ def check(key, render=True, samples=48, res="1400x960"):
     if not ok:
         progress(f"{key} check FAILED {time.strftime('%H:%M')} (build or export, see out/{key}/u/final.log)")
         return False
+    palettes.write(key)                                          # (the newer modules have written their own)
     run(["tools/printcheck.py", key], os.path.join(u, "printcheck.log"), "print check")
     run(["tools/glue_audit.py", key], os.path.join(u, "glue_audit.txt"), "glue audit")
     run(["-m", "hoarch.audit", key], os.path.join(u, "audit.txt"), "rules audit")
