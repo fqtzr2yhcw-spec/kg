@@ -1002,7 +1002,7 @@ ARCADE_FLAT = np.array([[1.0, 0, 0, 0], [0, 1.0, 0, 0], [0, 0, 1.0, 0]])
 def porch_turned(poly_pts, runs, H_floor, post_h, steps_at=(), over=1.4, inset=1.6, rail_h=8.6,
                  boards=None, beam=2.2, pier=3.4, joined=False, ledger_off=0.0, arcade="sawn", post="turned",
                  rail="turned", skirt="lattice", pier_tex="brick", roof_edge="dentil", planks=None, drop=5.0,
-                 flat_arcades=False, top=False, peg=1.6, rail_plinth=False):
+                 flat_arcades=False, top=False, peg=1.6, rail_plinth=False, rail_ends=False):
     """Porch with turned posts, upright railings and edge-printed arcades.
     ``planks`` = dict for porch_planks(): the floor is planks printed with the deck (one part,
     upside down, one filament change at the planks' thickness) instead of a separate floor.
@@ -1027,7 +1027,9 @@ def porch_turned(poly_pts, runs, H_floor, post_h, steps_at=(), over=1.4, inset=1
     under them, and nothing but the whole top is glued. A square ``peg`` under every post
     drops into a socket in the floor. ``flat_arcades`` then become flat pieces applied to
     the face of the beam and posts (``applied``, [(world solid, A)]), glued by their flat
-    backs. ``rail_plinth``: joined railings stand on a continuous plinth, not feet (see
+    backs. ``rail_ends``: the rails run on to the posts' centres, for posts slimmer at the hand
+    rail than the 0.8 mm the rails stop short of it (they started in the air there, printed upside
+    down). ``rail_plinth``: joined railings stand on a continuous plinth, not feet (see
     railing_section)."""
     pts = ccw(poly_pts)
     if top:                                     # the one-piece top replaces the upright frames
@@ -1110,6 +1112,9 @@ def porch_turned(poly_pts, runs, H_floor, post_h, steps_at=(), over=1.4, inset=1
                                      style=rail, flat_cap=top, plinth=rail_plinth and not top)
             else:
                 rs = railing_section(L, rail_h, style=rail)
+            if rail_ends:                       # each end's section of the hand and bottom rails, drawn out to the post's centre
+                end = lambda u: (rs ^ box([u - 0.1, -9, -9], [u + 0.1, 9, 99])).translate([-u + 0.1, 0, 0]).scale([6.0, 1, 1])
+                rs = rs + end(0.3).translate([-clr, 0, 0]) + end(L - 0.3).translate([L + clr - 1.2, 0, 0])
             rails.append(rs.translate([a_ + clr, 0, 0]).transform(Z_UP_TO_FACADE).transform(A))
             run_rails.setdefault(k, []).append(rails[-1])
         if len(us) < 2:                         # a lone corner post: its longer neighbour's arcade covers it

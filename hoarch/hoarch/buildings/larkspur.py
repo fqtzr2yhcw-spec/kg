@@ -407,7 +407,7 @@ def build(kit=None):
     PP = FT.porch_turned(ppts, runs, H_floor, post_h, steps_at=[(0, DOOR_X - WX, 18.0)],
                          planks=dict(pitch=1.4, border=2.0), joined=True, ledger_off=1.5, post="paired",
                          rail="twist", arcade="beads", skirt="stone", pier_tex="drafted", roof_edge="lozenge",
-                         top=True, flat_arcades=True)
+                         top=True, flat_arcades=True, rail_ends=True)
     fkeep = slab(offset(base, 0.8 + 0.55 + 0.15), -1, ZF + 1.3)
     ins_keep = union([box(np.array(p.solid.bounding_box()[:3]) - 0.2, np.array(p.solid.bounding_box()[3:]) + 0.2)
                       for p in inserts if p is not None])
