@@ -1,5 +1,5 @@
 """The whole collection as a master: every building, scenery pack and flatcar load at its current version, with the
-three pricing and listings sheets and an INDEX.txt. It is far over the 500 MB that can be sent in one file, so it is
+three pricing and listings sheets and an INDEX.txt. It is far over the 400 MB that can be sent in one file, so it is
 written as numbered zips, each under LIMIT, that all unzip into one folder, HO_Master_<date>:
 
   Part 1     INDEX.txt, the sheets, the scenery packs and the flatcar loads
@@ -23,7 +23,7 @@ from hoarch.loadnames import FINE
 from hoarch.packs import PACKS
 from hoarch.versions import version
 
-LIMIT = 480 * 2 ** 20
+LIMIT = 390 * 2 ** 20
 SHEETS = [os.path.join(OUT, "listings", f"HO_{x}_Pricing_and_Listings.md") for x in ("Buildings", "Flatcar_Loads", "Scenery_Packs")]
 SERIES = ((1, 10, "Houses"), (11, 20, "Main_Street"), (21, 30, "Houses"), (31, 50, "Colonials"), (51, 60, "Craftsman"),
           (61, 70, "Railroad_and_Town"), (71, 80, "Engine_Terminal"), (81, 90, "Mansards"), (91, 100, "Grand_Houses"), (101, 114, "New_Layouts"))
@@ -73,7 +73,7 @@ def main():
         sys.exit("no current files for (export or release them first): " + ", ".join(missing))
     head = [top.replace("_", " "), "", f"{len(BUILDINGS)} buildings, {sum(PACKS[k].get('kind') != 'flatcar load' for k in PACKS)} scenery packs and "
             f"{sum(PACKS[k].get('kind') == 'flatcar load' for k in PACKS)} flatcar loads, each at its latest version. It replaces every earlier combined zip.", "",
-            f"The master comes as {len(parts)} zips, because one file can't be over 500 MB. Unzip them all in the same place: they fill one folder, {top}.", "",
+            f"The master comes as {len(parts)} zips, because one file can't be over 400 MB. Unzip them all in the same place: they fill one folder, {top}.", "",
             "Each building, pack and load has its print-file zip (plates, notes, listing or build guide, pictures, version history)",
             "and its Bambu Studio project.", "", "Prices, titles, tags and descriptions:"] + [f"  {os.path.basename(f)}" for f in SHEETS]
     text = "\n".join(head + houses + index) + "\n"
