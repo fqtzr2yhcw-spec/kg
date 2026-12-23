@@ -79,3 +79,13 @@ The packs and flatcar loads have their own pipeline: `python3 -m hoarch.packs <k
 
 `mastercheck.py --part 1/4` to `--part 4/4` run side by side in about four minutes. A pack it lists needs
 `python3 -m hoarch.packs <pack> export` (and a line in `hoarch/versions.py`) first.
+
+## The master of everything
+
+    python3 tools/building_listings.py     # the buildings' pricing and listings sheet
+    python3 tools/buildingcheck.py         # every building's zip and project is whole and current
+    python3 tools/bundle_master.py         # out/HO_Master_<date>_Part1of<n>_....zip
+
+One file over 500 MB can't be sent, so the master is numbered zips that unzip into one folder. The buildings' exports
+and zips are not in git: a new machine rebuilds them first (`tools/check.py`, then `tools/release.py`), several
+minutes each. Their render palettes are rebuilt from the modules (`hoarch/palettes.py`).
