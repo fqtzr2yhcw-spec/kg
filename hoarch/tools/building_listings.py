@@ -22,6 +22,8 @@ from hoarch.listings_data import DATA, HOUSE, SHOP
 FIL, WASTE, POWER = 20.0, 1.12, 0.30                       # $ a kg, waste, $ of power a building
 PACK, PAINT, SHIP, HOURS = (2.50, 5.00), (0.50, 2.00), (9.0, 15.0), (1, 4)   # kit, built
 FEE, ORDER = 0.136, 0.40                                   # eBay: of item + shipping, and an order
+HALF = {"Painted", "Two", "Three", "3", "Story", "Old", "New", "Main", "Double", "Amish", "Connecticut", "Hudson", "City", "Oriental", "Bay",
+        "Witch", "Red", "Tin", "Greek", "Christmas", "Stick", "False", "Purple", "Street", "Wraparound", "Gable", "Arched", "Curved", "Southern"}   # first halves
 SHOPS = {k for k, _ in BUILDINGS[10:20]}
 # colours worth naming to a buyer (the other keys in COLORS are parts and materials: roof, planks, blades)
 PAINT_NAMES = {"Brick": "brick red", "Slate": "slate", "Iron": "iron black", "White": "white", "Cream": "cream", "Granite": "granite grey",
@@ -49,12 +51,15 @@ def joined(words):
 
 
 def fit(base, words, limit):
-    """``base`` with as many of the search words after it as fit."""
+    """``base`` with as many of the search words after it as fit, not ending halfway through a phrase."""
+    got = []
     for w in words.split():
-        if len(base) + 1 + len(w) > limit:
+        if len(" ".join([base] + got + [w])) > limit:
             break
-        base += " " + w
-    return base
+        got.append(w)
+    while got and got[-1] in HALF:
+        got.pop()
+    return " ".join([base] + got)
 
 
 def facts(key):

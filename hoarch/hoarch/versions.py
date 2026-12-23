@@ -380,6 +380,79 @@ for _k, _note in _FIX_1014.items():
     _h.append((f"{_maj}.{int(_min) + 1}", "2026-10-14", _note))
 HISTORY["walls"].append(("1.3", "2026-12-22", "Listing text only: the Etsy tags inside this zip now all fit Etsy's 20-character limit, matching the listings sheet. The print files are unchanged."))
 
+# 2026-12-23: the export re-read each finished mesh before saving it, which bent some nearly flat faces (kit.unmid)
+# key -> (the pieces, the worst of them, its layers, the most of a layer that was off, %)
+_EXACT = {
+    "villa": ("CORNICE-E-lower, PORCH-deck", "PORCH-deck", 33, 1.7),
+    "harcourt": ("CHIMNEY", "CHIMNEY", 6, 2.9),
+    "fowler": ("PORCH-deck, PORCH-top", "PORCH-top", 8, 2.0),
+    "delancey": ("CORNICE-E-lower", "CORNICE-E-lower", 5, 1.0),
+    "ardmore": ("DOOR-11.0x26.0", "DOOR-11.0x26.0", 1, 0.5),
+    "merritt": ("CORNICE-J-lower", "CORNICE-J-lower", 6, 1.9),
+    "bank": ("BALUSTRADE-0, BALUSTRADE-3, BALUSTRADE-4", "BALUSTRADE-4", 1, 2.9),
+    "millinery": ("MANSARD", "MANSARD", 1, 0.3),
+    "primrose": ("PORCH-top", "PORCH-top", 1, 0.3),
+    "twins": ("L-CORNICE-F-lower", "L-CORNICE-F-lower", 5, 1.0),
+    "larkspur": ("CORNICE-E-lower", "CORNICE-E-lower", 3, 0.6),
+    "juniper": ("CORNICE-E-lower", "CORNICE-E-lower", 7, 14.6),
+    "camellia": ("PORCH-deck, WALLS-1", "PORCH-deck", 2, 4.9),
+    "whitmore": ("DOOR-13.0x30.0-True", "DOOR-13.0x30.0-True", 5, 0.5),
+    "oakhurst": ("CORNICE-E-lower, CORNICE-P-lower, DOOR-18.8x34.0-False", "CORNICE-P-lower", 7, 10.9),
+    "vantassel": ("WIN-8.0x8.0-E38-quad, WIN-8.0x8.0-E58-quad, WIN-8.0x8.0-W38-quad, WIN-8.0x8.0-W58-quad", "WIN-8.0x8.0-W38-quad", 1, 0.7),
+    "westbrook": ("CORNICE-E-lower, DOOR-15.8x32.0-False", "DOOR-15.8x32.0-False", 2, 1.0),
+    "ellsworth": ("TOWER-roof, WALLS-1", "TOWER-roof", 5, 1.1),
+    "bellerive": ("CORNICE-E-lower, STAIR", "STAIR", 1, 1.9),
+    "pinckney": ("PIAZZA-2-top, PIAZZA-deck, PIAZZA-top-1", "PIAZZA-2-top", 1, 19.2),
+    "randolph": ("WIN-7.0x12.0-True", "WIN-7.0x12.0-True", 1, 0.9),
+    "stauffer": ("CORNICE-E-lower", "CORNICE-E-lower", 4, 0.7),
+    "porter": ("WIN-7.0x10.0-True, WIN-9.0x16.0-False", "WIN-7.0x10.0-True", 1, 1.4),
+    "pingree": ("CORNICE-E-lower", "CORNICE-E-lower", 4, 0.7),
+    "hollister": ("CORNICE-E-lower, PORCH-deck", "CORNICE-E-lower", 3, 0.6),
+    "lindenwald": ("PORCH-deck", "PORCH-deck", 10, 2.2),
+    "stickley": ("CHIMNEY", "CHIMNEY", 1, 0.7),
+    "sandoval": ("PORCH-deck", "PORCH-deck", 2, 0.7),
+    "millbrook": ("PLATFORM-deck", "PLATFORM-deck", 4, 2.0),
+    "harmon": ("WIN-10.0x16.0-belf", "WIN-10.0x16.0-belf", 7, 1.6),
+    "lakeshore": ("DOCK-N, DOCK-S", "DOCK-N", 10, 17.5),
+    "greenfield": ("TOP-top", "TOP-top", 1, 1.6),
+    "blackwater": ("HEAD-ROOF", "HEAD-ROOF", 33, 1.3),
+    "enginehouse": ("MONITOR", "MONITOR", 2, 1.1),
+    "shanty": ("OIL-ROOF", "OIL-ROOF", 1, 3.5),
+    "kilnridge": ("WING-L, WING-R", "WING-R", 1, 0.3),
+    "montclair": ("WIN-10.0x22.0-False", "WIN-10.0x22.0-False", 1, 0.2),
+    "delacroix": ("PORCH-deck", "PORCH-deck", 4, 4.8),
+    "belcourt": ("PORCH-top, WIN-9.0x19.0-True", "PORCH-top", 2, 0.5),
+    "valcour": ("ADDIN", "ADDIN", 2, 0.5),
+    "marchand": ("ADDIN-T", "ADDIN-T", 12, 15.5),
+    "rochambeau": ("PORCH-top, VERANDA-top", "VERANDA-top", 3, 3.0),
+    "fontaine": ("PORCH-deck, TERRACE-rail-0, TERRACE-rail-1, TOWER-DOME", "TOWER-DOME", 2, 5.9),
+    "wyndham": ("CREST, TOWER-CAP", "CREST", 5, 1.0),
+    "evangeline": ("GALLERY-B-deck, GALLERY-B-top, GALLERY-F-deck, GALLERY-F-top", "GALLERY-B-top", 3, 0.7),
+    "bellosguardo": ("LOGGIA-top, WALLS-2, WIN-11.0x16.0-True, WIN-8.0x19.0-True", "LOGGIA-top", 4, 18.4),
+    "chantilly": ("TOWER-cone, TOWER-cone-v2", "TOWER-cone", 2, 0.7),
+    "vanderlyn": ("PORTICO-deck, PORTICO-top", "PORTICO-top", 4, 18.7),
+    "zenobia": ("DRUM-walls, GALLERY-B-1-top, GALLERY-B-deck, GALLERY-F-1-top, GALLERY-F-deck, WALLS-2", "GALLERY-F-1-top", 4, 10.2),
+    "foscari": ("LOGGIA-top", "LOGGIA-top", 12, 19.7),
+    "carrington": ("PORCH-top", "PORCH-top", 4, 39.6),
+    "ravenhurst": ("PORCH-top", "PORCH-top", 12, 18.4),
+    "bethel": ("A-ROOF, B-ROOF, C-ROOF", "B-ROOF", 2, 0.2),
+    "marigny": ("BACK-GALLERY-deck, BACK-GALLERY-top, GALLERY-deck", "BACK-GALLERY-top", 5, 26.6),
+    "severn": ("ROOF-wing-E, ROOF-wing-W", "ROOF-wing-W", 4, 2.1),
+    "laurel": ("LOADING-deck", "LOADING-deck", 1, 0.3)}
+for _k, (_all, _worst, _n, _pc) in _EXACT.items():
+    _h = HISTORY.setdefault(_k, [])
+    _maj, _min = (_h[-1][0] if _h else "1.0").split(".")
+    _h.append((f"{_maj}.{int(_min) + 1}", "2026-12-23",
+               "The export step had slightly bent nearly flat faces when it saved some pieces. Here: " + _all + ". "
+               f"The worst was {_worst}, off by {_pc:g} % in {_n} layer{'s' if _n > 1 else ''}. All are exact now. " +
+               (f"Reprint {_worst} if yours shows a dent; the rest is not worth reprinting." if _pc >= 10 else "No need to reprint good ones.")))
+for _k, _posts in (("larkspur", "paired columns"), ("fairhaven", "slim candlestick posts")):
+    _h = HISTORY.setdefault(_k, [])
+    _maj, _min = (_h[-1][0] if _h else "1.0").split(".")
+    _h.append((f"{_maj}.{int(_min) + 1}", "2026-12-23",
+               f"Porch: the handrails stopped 0.2 to 0.3 mm short of the {_posts}, so they started in the air (the slicer warned of "
+               "a floating part). They now run into the posts. Reprint PORCH-top if your rails sagged or came loose."))
+
 
 def version(key):
     h = HISTORY.get(key)
