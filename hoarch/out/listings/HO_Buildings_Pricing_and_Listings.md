@@ -2454,7 +2454,7 @@ Not a toy: small parts, for ages 14+. Ships in a padded box.
 ```
 THE ELLSWORTH - HO SCALE (1:87) VICTORIAN COLONIAL HOUSE TOWER
 
-A symmetrical Colonial front with a Victorian heart: Delft-blue siding, a hexagonal corner tower with a copper roof and a porch round three quarters of it.
+A symmetrical Colonial front with a Victorian heart: Delft-blue siding, a hexagonal corner tower with a copper roof and a porch that runs across the front and round the tower.
 
 An original design, drawn and 3D printed by us. You won't find this house anywhere else.
 

@@ -163,7 +163,7 @@ DATA = {
   ["Curved two-storey porch on round columns", "Balustraded balcony", "Arched-window dormers on a slate hip roof", "White clapboard with black shutters", "Side wing"]),
 "ellsworth": ("Colonial Revival with a corner tower", 99, 209, "Victorian Colonial House Tower", "Blue Mansion Wraparound Porch Train Layout",
   "Blue Colonial Revival with Copper-Roofed Corner Tower and Porch", "colonial revival,victorian house,blue house,victorian mansion,corner tower,wraparound porch,estate house",
-  "A symmetrical Colonial front with a Victorian heart: Delft-blue siding, a hexagonal corner tower with a copper roof and a porch round three quarters of it.",
+  "A symmetrical Colonial front with a Victorian heart: Delft-blue siding, a hexagonal corner tower with a copper roof and a porch that runs across the front and round the tower.",
   ["Hexagonal corner tower with a verdigris copper ogee roof and flame finial", "Porch across the front, round the tower and down the side", "Double-course lap below, wave-coursed shingles above", "Leaded doorway with an elliptical fanlight between Ionic pilasters", "Two broken-pediment dormers", "Ochre friezes of lyres, torches and waterleaf"]),
 "fairhaven": ("Colonial Revival with twin bays", 94, 189, "Victorian Colonial Revival House", "Bay Windows Porch Green Train Layout",
   "Green Colonial Revival with Twin Bays, Veranda and Palladian Window", "colonial revival,victorian house,green house,bay window house,porch house,1890s house,estate house",

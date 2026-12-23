@@ -71,6 +71,9 @@ def stage_sets(kit):
 def run(key, samples=24, res="1000x690"):
     mod = importlib.import_module("hoarch.buildings." + key)
     kit = mod.build()
+    if not any(base(p.group) in ("walls", "front", "storefront") for p in kit.parts):
+        print(key, "has no storeys (a bridge, a portal, a tank): no stage pictures")
+        return
     d = os.path.join(OUT, key)
     sd = os.path.join(d, "steps")
     os.makedirs(sd, exist_ok=True)
