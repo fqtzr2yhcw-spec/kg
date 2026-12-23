@@ -280,6 +280,7 @@ def build(kit=None):
     cap, ctex, _ = R.mansard(TOWER.pts, [(DT, ZTW), (DT - 1.0, ZTW + 0.8), (-10.8, zr1)], t=2.4,
                              tex=dict(pitch=1.4, wtab=1.3, d=0.35, shape="square"))
     top = slab(offset(TOWER.cs, -10.8), zr1 - 0.6, zr1 + 0.8)
+    top = top + cap.hull().trim_by_plane([0, 0, 1.0], zr1 - 4.0)       # the peak is solid under the pine cone's seat
     kit.add("TOWER-roof", "Tile", cap + ctex + top - lip_keep(TOWER.cs, 3.0, ZTW), group="tower")
     kit.add("TOWER-finial", "Stone", G.finial_pigna(8.0).translate([TC[0], TC[1], zr1 + 0.79]), group="tower")
     FT.crown(kit, "TOWER-finial", "TOWER-roof")

@@ -477,7 +477,7 @@ def build(kit=None):
     well = well + M.cylinder(0.8, 5.3, 5.0, 40).translate([0, 0, 4.99]) - M.cylinder(2.0, 3.6, 3.6, 40).translate([0, 0, 4.5])
     for sg in (-1, 1):
         well = well + box([sg * 4.3 - 0.7, -0.7, 5.6], [sg * 4.3 + 0.7, 0.7, 16.0])
-    well = well + box([-5.4, -0.7, 15.99], [5.4, 0.7, 17.2]) + M.cylinder(6.0, 0.7, 0.7, 16).rotate([0, 90, 0]).translate([-3.0, 0, 13.0])
+    well = well + box([-5.4, -0.7, 15.99], [5.4, 0.7, 17.2]) + M.cylinder(8.0, 0.7, 0.7, 16).rotate([0, 90, 0]).translate([-4.0, 0, 13.0])
     well = well + (M.cylinder(2.0, 1.1, 1.2, 16) - M.cylinder(2.0, 0.8, 0.9, 16).translate([0, 0, 0.4])).translate([3.6, 3.0, 5.79])
     kit.add("WELL", "Sandstone", well.translate([wc[0], wc[1], 0.6]), group="stoop")            # it stands on the paving
     print("court", round(time.time() - t0, 1))

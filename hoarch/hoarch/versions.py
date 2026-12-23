@@ -453,6 +453,27 @@ for _k, _posts in (("larkspur", "paired columns"), ("fairhaven", "slim candlesti
                f"Porch: the handrails stopped 0.2 to 0.3 mm short of the {_posts}, so they started in the air (the slicer warned of "
                "a floating part). They now run into the posts. Reprint PORCH-top if your rails sagged or came loose."))
 
+_AIR = {
+    "raquette": "TOP-BALCONY was laid on the plate upside down, so its colours came out the wrong way round (the change to bark at "
+                "1.4 mm is meant to fall between the deck and the rails) and its planks started in the air. It now prints standing on "
+                "its deck, and the branch rails sit on the planks. BALCONY-top: the side beams run over the two back posts, which "
+                "hung 0.1 mm short of them. ROOF: the purlins under the front overhang are squared and grow out of the roof. "
+                "Reprint TOP-BALCONY; BALCONY-top only if a back post came loose.",
+    "laurel": "BRIDGE: printed upside down, its planks started in the air between the rails. A curb now runs along each side under "
+              "the rail and carries the planks' ends. Reprint BRIDGE if its deck came out stringy.",
+    "zenobia": "The four GALLERY tops: the lattice rails met the slim posts edge to edge with nothing between, so they started in "
+               "the air. They now run into the posts. Reprint a gallery top only if its rails sagged or came loose.",
+    "bellosguardo": "TOWER-roof: the seat under the pine cone touched the tile pyramid only along an edge. The peak is solid now. "
+                    "Reprint TOWER-roof if its top fell in.",
+    "paloma": "WELL: the windlass drum stopped 0.6 mm short of its posts and started in the air. It now runs into them. "
+              "Reprint WELL if the drum is missing or stringy.",
+    "kenmore": "CUPOLA: the louvre slats stopped 0.3 mm short of the opening's sides and started in the air. They now run into the "
+               "sides. Reprint CUPOLA if its louvres came out stringy."}
+for _k, _t in _AIR.items():
+    _h = HISTORY.setdefault(_k, [])
+    _maj, _min = (_h[-1][0] if _h else "1.0").split(".")
+    _h.append((f"{_maj}.{int(_min) + 1}", "2026-12-23", _t))
+
 
 def version(key):
     h = HISTORY.get(key)

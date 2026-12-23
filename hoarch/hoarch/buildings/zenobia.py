@@ -239,9 +239,9 @@ def build(kit=None):
         half = box([-1e3, 0.0, -1e3], [1e3, 1e3, 1e3]) if front else box([-1e3, -1e3, -1e3], [1e3, 0.0, 1e3])
         P1 = FT.porch_turned(pts, runs, H1, ph1, steps_at=[(2, Lo / 2, 14.0)], planks=dict(pitch=1.5, border=1.4),
                              post="moorish", rail="mashrabiya", arcade="horseshoearcade", skirt="girih", pier_tex="stone",
-                             roof_edge="starfringe", top=True)
+                             roof_edge="starfringe", top=True, rail_ends=True)
         P2 = FT.porch_turned(pts, runs, H2, ph2, post="moorish", rail="mashrabiya", arcade="horseshoearcade",
-                             skirt="girih", pier_tex="stone", roof_edge="starfringe", top=True)
+                             skirt="girih", pier_tex="stone", roof_edge="starfringe", top=True, rail_ends=True)
         for P_, hf, ph in ((P1, H1, ph1), (P2, H2, ph2)):
             where = []
             for r in runs:

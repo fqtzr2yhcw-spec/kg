@@ -274,7 +274,7 @@ def _frame(xs, ybk, z_foot, z_top, beam_h, r, seed0, skip=(), y_wall=Y0 - 2.6, r
     zb = z_top - beam_h
     parts = [_beam((xs[0] - r, YPF), (xs[-1] + r, YPF), zb, z_top, 1.3)]
     for x in (xs[0], xs[-1]):
-        parts.append(_beam((x, YPF), (x, ybk - 1.6), zb, z_top, 1.3))
+        parts.append(_beam((x, YPF), (x, ybk + 1.3), zb, z_top, 1.3))    # over the back post, which prints on it
     posts = [(x, YPF) for x in xs] + [(xs[0], ybk), (xs[-1], ybk)]
     for k, (x, y) in enumerate(posts):
         parts.append(N.post_raquette(zb - z_foot + 0.3, r=r, seed=seed0 + k).translate([x, y, z_foot]))
@@ -312,12 +312,14 @@ def _deck(x0, x1, y0, y1, z, posts, th=1.4, rim=2.6, sock=1.0, along="y"):
 
 
 
-def _purlin(x, vc, r, y0, y1):
-    """A log purlin along y (from y1 to y0) under the overhang, its axis at height vc, its
-    under side cut to a 45 degree ridge (it prints with the roof, nothing hanging)."""
-    pts = [(r * math.cos(a), vc + r * math.sin(a)) for a in np.linspace(-math.pi / 4, 5 * math.pi / 4, 12)]
-    pts.append((0.0, vc - r * math.sqrt(2)))
-    return M.extrude(poly(pts), y0 - y1).transform(np.array([[-1.0, 0, 0, x], [0, 0, 1.0, y1], [0, 1.0, 0, 0]]))
+def _purlin(x, d, y0, y1):
+    """A squared purlin along y (from y1 to y0) under the front overhang, ``d`` deep under the
+    slope at x: flat below, from the slope's under side on its downhill side (both slopes, for the
+    ridge purlin at XC), so it bridges out from the roof and nothing starts in the air."""
+    vb = _z_us(x) - d
+    out = [x - d / SL, x + d / SL] if abs(x - XC) < 1e-6 else [x + math.copysign(d / SL, x - XC)]
+    pts = [(x, vb), (x, _z_us(x) + 0.5)] + [q for xo in out for q in ((xo, vb), (xo, vb + 0.5))]
+    return M.hull_points([(px, y, pz) for px, pz in pts for y in (y0, y1)])
 
 
 def _sheared(x0, x1, y0, y1, ztop, below, above):
@@ -453,8 +455,8 @@ def build(kit=None):
     walls_env = union([wl["facade"].place(M.extrude(wl["cs"].offset(0.15), RAKE_B + 4.2).translate([0, 0, -3.15])) for wl in rf["walls"]])
     roof = roof + (G.ridge_cap((XC, Y0 - RAKE_F), (XC, Y1 + RAKE_B), zr, SL, ZW, half=1.2, up=0.6) - walls_env)
     y_bg = Y0 - RAKE_F + 1.2                       # the bargeboard's back
-    purl = [_purlin(x, _z_us(x) - 0.8, 1.6, Y0 - 0.6, y_bg) for x in (XC - 32.0, XC + 32.0)]
-    purl.append(_purlin(XC, _z_us(XC) - 1.4, 1.8, Y0 - 0.6, y_bg))
+    purl = [_purlin(x, 1.0, Y0 - 0.6, y_bg) for x in (XC - 32.0, XC + 32.0)]
+    purl.append(_purlin(XC, 1.6, Y0 - 0.6, y_bg))
     for xa, xb in ((X0 + 0.3, X0 + 2.7), (X1 - 2.7, X1 - 0.3)):
         purl.append(M.hull_points([(x, y, z) for x in (xa, xb) for y in (y_bg, yproj - 0.4) for z in (ZW, _z_us(x) + 0.6)]))
     roof = roof + union(purl)
@@ -479,7 +481,7 @@ def build(kit=None):
     print("roof", round(time.time() - t0, 1))
 
     # --- the stacked balconies. The top one under the peak: its deck on the eave cornice and
-    # the frame below, branch railings on short posts, printed upside down
+    # the frame below, branch railings on short posts, printed standing on the deck
     txs = [float(x) for x in np.linspace(X0 + 9.5, X1 - 9.5, 4)]
     tdeck = box([X0 + 8.0, YD, ZW], [X1 - 8.0, YB, ZW + 1.4])
     tdeck = tdeck - union([box([x - 0.15, YD - 1, ZW + 1.1], [x + 0.15, YB + 1, ZW + 3]) for x in np.arange(X0 + 9.6, X1 - 8.4, 1.6)])
@@ -488,11 +490,11 @@ def build(kit=None):
         tparts.append(N.post_raquette(8.4, r=1.2, seed=60 + k).translate([x, YD + 1.2, ZW + 1.39]))
         tparts.append(M.cylinder(0.8, 1.5, 1.5, 18).translate([x, YD + 1.2, ZW + 9.7]))
     for xa, xb in zip(txs[:-1], txs[1:]):
-        tparts.append(_rail((xa + 0.9, YD + 1.2), (xb - 0.9, YD + 1.2), ZW + 2.2))
+        tparts.append(_rail((xa + 0.9, YD + 1.2), (xb - 0.9, YD + 1.2), ZW + 1.3, h=7.9))
     for x in (txs[0], txs[-1]):
-        tparts.append(_rail((x, YD + 2.1), (x, Y0 - 0.6), ZW + 2.2))
+        tparts.append(_rail((x, YD + 2.1), (x, Y0 - 0.6), ZW + 1.3, h=7.9))
     top = union(tparts) - house_keep - union([box([x - 1.75, Y0 - 3.3, ZW - 1], [x + 1.75, Y0 + 1, ZW + 12]) for x in BX])
-    kit.add("TOP-BALCONY", "Planks", top, P=print_flip(), group="porch", change=(1.4, "Bark"),
+    kit.add("TOP-BALCONY", "Planks", top, group="porch", change=(1.4, "Bark"),
             render=_zones(top, ZW + 1.4, "Planks", "Bark"))
     # the balcony frame: posts from the balcony's floor to the plates under the top balcony
     corner = union([box([x - 2.0, Y0 - 2.7, 0.0], [x + 2.0, Y0 + 1.0, 200.0]) for x in (X0 + 0.5, X1 - 0.5)])

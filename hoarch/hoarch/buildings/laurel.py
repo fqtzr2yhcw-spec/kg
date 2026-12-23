@@ -361,6 +361,8 @@ def build(kit=None):
             parts.append(box([x - 0.5, y - 0.5, zl(y) + 1.1], [x + 0.5, y + 0.5, zl(y) + 8.0]))
         parts.append(M.hull_points([(x + dx, y, zl(y) + dz) for dx in (-0.5, 0.5) for y in (BYA + 0.5, BYB - 0.5) for dz in (7.0, 8.0)]))
         parts.append(M.hull_points([(x + dx, y, zl(y) + dz) for dx in (-0.4, 0.4) for y in (BYA + 0.5, BYB - 0.5) for dz in (4.0, 4.8)]))
+        # a curb on the planks' ends under the rail: upside down, the planks span from curb to curb
+        parts.append(M.hull_points([(x + dx, y, zl(y) + dz) for dx in (-0.6, 0.6) for y in (BYA, BYB) for dz in (0.8, 1.9)]))
     ym = (CY0 + CY1) / 2
     for x in (BX0 + 1.6, BX1 - 1.6):
         parts.append(box([x - 0.8, ym - 0.8, ZBED - 0.4], [x + 0.8, ym + 0.8, zl(ym) - 1.0]))

@@ -659,7 +659,7 @@ def barge_kenmore(L, slope, d_eave, skin=1.8, width=3.8, d=2.2):
 def cupola_kenmore(w=14.0, h=18.0, post=1.8):
     """The barn's ventilator (stands on its foot, prints upright): a square body with a corner
     post at each angle, a pointed louvred opening in every face (slats sloping down and out at
-    45 degrees), a plinth at its foot and a cornice stepping out at 45 degrees at its head."""
+    45 degrees, their ends run into the sides), a plinth at its foot and a cornice stepping out at 45 degrees at its head."""
     hw = w / 2
     body = box([-hw, -hw, 0.0], [hw, hw, h])
     zc = h - 2.0
@@ -680,7 +680,7 @@ def cupola_kenmore(w=14.0, h=18.0, post=1.8):
         slats.append(M.hull_points([(u, 0.0, v) for u in (-ow, ow)] + [(u, 0.0, v + 0.8) for u in (-ow, ow)] +
                                    [(u, depth, v + depth) for u in (-ow, ow)] + [(u, depth, v + depth + 0.8) for u in (-ow, ow)]))
     vs_ = vt - _apex(ow)
-    sl = union(slats) ^ M.extrude(op.offset(-0.3, MIT, 4.0) ^ rect(-50, 0.0, 50, vs_), 4.0).transform([[1, 0, 0, 0], [0, 0, 1, -0.5], [0, 1, 0, 0]])
+    sl = union(slats) ^ M.extrude(op.offset(0.2, MIT, 4.0) ^ rect(-50, 0.0, 50, vs_), 4.0).transform([[1, 0, 0, 0], [0, 0, 1, -0.5], [0, 1, 0, 0]])
     for ang in (0, 90, 180, 270):
         # the recess, cut into the -y face, then the slats in it
         A = [[1, 0, 0, 0], [0, 0, 1, -hw - 0.01], [0, 1, 0, 0]]

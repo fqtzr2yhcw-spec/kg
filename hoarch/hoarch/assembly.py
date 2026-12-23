@@ -1872,8 +1872,9 @@ stone (the water table); CORNICE-E-lower once from white to stone.
      onto it; WALK-ROOF between the walls.
   9. Cabin: CABIN-WALLS on its footing; its door and windows; CORNICE-C-course, then -crown;
      CABIN-ROOF; CABIN-PORCH-deck and CABIN-PORCH-top; CABIN-STEPS.
-""", """Walls, roofs and chimneys print upright; the porch and balcony frames and decks upside down;
-the BARGE and the BRACKETs as laid on their plates. Windows and doors print face up with
+""", """Walls, roofs and chimneys print upright, and so does TOP-BALCONY, standing on its deck; the
+other porch and balcony frames and decks print upside down; the BARGE and the BRACKETs as laid
+on their plates. Windows and doors print face up with
 supports under their frames only. One change each: WALLS-2 and CABIN-WALLS logs to bark (the
 peaks), PORCH-top and TOP-BALCONY planks to bark, the decks planks to stone (their piers),
 CORNICE-J-lower planks to bark, CORNICE-E-upper green to bark, CABIN-PORCH-top shakes to bark.

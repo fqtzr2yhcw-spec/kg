@@ -100,15 +100,15 @@ One sale is one building, either as a kit or built and painted.
 | 90 | The Fontaine | Second Empire mansion | $109 | $229 | $76 | $174 | 23 h 11 m | 101 |
 | 91 | The Wyndham | Queen Anne with a mansard pavilion | $99 | $209 | $68 | $158 | 22 h 9 m | 126 |
 | 92 | The Evangeline | Steamboat Gothic plantation house | $99 | $199 | $71 | $152 | 17 h 15 m | 87 |
-| 93 | The Bellosguardo | Italianate villa with a campanile | $94 | $189 | $70 | $147 | 11 h 46 m | 72 |
+| 93 | The Bellosguardo | Italianate villa with a campanile | $94 | $189 | $70 | $147 | 11 h 47 m | 72 |
 | 94 | The Chantilly | Chateauesque country house | $99 | $199 | $73 | $155 | 14 h 49 m | 80 |
 | 95 | The Vanderlyn | Beaux-Arts palace | $99 | $209 | $74 | $164 | 13 h 32 m | 79 |
-| 96 | The Zenobia | Oriental Revival octagon villa | $94 | $199 | $70 | $156 | 11 h 4 m | 53 |
+| 96 | The Zenobia | Oriental Revival octagon villa | $94 | $199 | $70 | $156 | 11 h 1 m | 53 |
 | 97 | The Thornbury | Richardsonian Romanesque with a tower | $94 | $199 | $68 | $154 | 15 h 15 m | 76 |
 | 98 | The Foscari | Venetian Gothic palazzo | $94 | $199 | $70 | $156 | 11 h 38 m | 80 |
 | 99 | The Carrington | Southern Colonial Revival mansion | $99 | $209 | $73 | $164 | 12 h 53 m | 79 |
 | 100 | The Ravenhurst | Castellated Gothic villa | $99 | $209 | $74 | $164 | 12 h 13 m | 76 |
-| 101 | The Kenmore | Federal house in a Gothic skeleton, with link and barn | $89 | $189 | $62 | $144 | 17 h 20 m | 116 |
+| 101 | The Kenmore | Federal house in a Gothic skeleton, with link and barn | $89 | $189 | $62 | $144 | 17 h 19 m | 116 |
 | 102 | The Sakonnet | Shingle Style house under one great gable | $84 | $169 | $60 | $129 | 14 h 35 m | 55 |
 | 103 | The Marisol | Lighthouse keeper's house with its light tower | $84 | $179 | $58 | $136 | 15 h 11 m | 71 |
 | 104 | The Fevre | Hillside house of a river town, on its own sloping lot | $84 | $179 | $57 | $134 | 18 h 21 m | 103 |
@@ -224,15 +224,15 @@ One sale is one building, either as a kit or built and painted.
 | The Fontaine | 687 g, $13.74 | 23 h 11 m | 101 | 22 | $17.04 / $21.04 | 9.4 x 7.0 x 8.5 in |
 | The Wyndham | 633 g, $12.67 | 22 h 9 m | 126 | 22 | $15.97 / $19.97 | 9.6 x 7.3 x 8.8 in |
 | The Evangeline | 487 g, $9.74 | 17 h 15 m | 87 | 17 | $13.04 / $17.04 | 9.1 x 6.2 x 7.7 in |
-| The Bellosguardo | 331 g, $6.61 | 11 h 46 m | 72 | 10 | $9.91 / $13.91 | 6.3 x 5.4 x 7.5 in |
+| The Bellosguardo | 331 g, $6.62 | 11 h 47 m | 72 | 10 | $9.92 / $13.92 | 6.3 x 5.4 x 7.5 in |
 | The Chantilly | 383 g, $7.65 | 14 h 49 m | 80 | 11 | $10.95 / $14.95 | 7.2 x 5.0 x 7.1 in |
 | The Vanderlyn | 342 g, $6.85 | 13 h 32 m | 79 | 12 | $10.15 / $14.15 | 6.6 x 5.3 x 6.7 in |
-| The Zenobia | 309 g, $6.17 | 11 h 4 m | 53 | 13 | $9.47 / $13.47 | 5.6 x 6.3 x 7.8 in |
+| The Zenobia | 309 g, $6.17 | 11 h 1 m | 53 | 13 | $9.47 / $13.47 | 5.6 x 6.3 x 7.8 in |
 | The Thornbury | 413 g, $8.26 | 15 h 15 m | 76 | 16 | $11.56 / $15.56 | 7.1 x 6.3 x 7.8 in |
 | The Foscari | 332 g, $6.64 | 11 h 38 m | 80 | 12 | $9.94 / $13.94 | 6.4 x 4.8 x 6.0 in |
 | The Carrington | 361 g, $7.23 | 12 h 53 m | 79 | 12 | $10.53 / $14.53 | 6.8 x 5.8 x 6.5 in |
 | The Ravenhurst | 323 g, $6.45 | 12 h 13 m | 76 | 11 | $9.75 / $13.75 | 7.2 x 5.2 x 6.7 in |
-| The Kenmore | 487 g, $9.74 | 17 h 20 m | 116 | 10 | $13.04 / $17.04 | 9.3 x 4.8 x 6.4 in |
+| The Kenmore | 487 g, $9.74 | 17 h 19 m | 116 | 10 | $13.04 / $17.04 | 9.3 x 4.8 x 6.4 in |
 | The Sakonnet | 383 g, $7.65 | 14 h 35 m | 55 | 11 | $10.95 / $14.95 | 7.7 x 6.1 x 5.8 in |
 | The Marisol | 458 g, $9.15 | 15 h 11 m | 71 | 14 | $12.45 / $16.45 | 7.7 x 7.2 x 9.2 in |
 | The Fevre | 541 g, $10.82 | 18 h 21 m | 103 | 13 | $14.12 / $18.12 | 8.7 x 5.9 x 6.9 in |
@@ -241,7 +241,7 @@ One sale is one building, either as a kit or built and painted.
 | The Marigny | 371 g, $7.42 | 12 h 48 m | 49 | 8 | $10.72 / $14.72 | 5.2 x 9.5 x 5.4 in |
 | The Paloma | 337 g, $6.75 | 13 h 20 m | 100 | 11 | $10.05 / $14.05 | 7.0 x 6.2 x 4.2 in |
 | The Severn | 358 g, $7.15 | 14 h 56 m | 76 | 7 | $10.45 / $14.45 | 9.9 x 3.5 x 4.8 in |
-| The Raquette | 340 g, $6.79 | 13 h 49 m | 57 | 14 | $10.09 / $14.09 | 9.0 x 4.4 x 5.6 in |
+| The Raquette | 339 g, $6.78 | 13 h 49 m | 57 | 14 | $10.08 / $14.08 | 9.0 x 4.4 x 5.6 in |
 | The Sebago | 342 g, $6.84 | 13 h 7 m | 110 | 14 | $10.14 / $14.14 | 9.5 x 4.3 x 4.8 in |
 | The Prow | 453 g, $9.07 | 17 h 20 m | 111 | 22 | $12.37 / $16.37 | 6.4 x 8.3 x 8.8 in |
 | The Laurel | 461 g, $9.22 | 14 h 37 m | 59 | 13 | $12.52 / $16.52 | 9.4 x 7.9 x 4.3 in |
