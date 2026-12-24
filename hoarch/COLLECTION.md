@@ -132,6 +132,7 @@ building's render data); the shops stand side by side in two rows of five in
 | 112 | The Prow | New-layouts batch, a flatiron block after the Gooderham Building (Toronto, 1892): a wedge plan for the odd corner where two streets fork, two 190 mm fronts meeting at 34 degrees, the point an octagonal turret rising a stage past the main cornice under a copper spire with standing seams; cast-iron shopfronts (fluted columns, panelled bulkheads, prism-glass transoms, signboards) along both fronts, the entrance at the point in a Romanesque archivolt on dwarf columns, a stair door at each end; three storeys of red brick (running bond with header courses) with segmental hood-moulded, carved-lintel and gauged round-arched windows; billet, chequer and bevel string courses; a corbelled brick arcade cornice under a sheet-metal cyma; a steep banded-slate roof with stepped stone dormers to a flat top railed in iron cresting, two stacks; a blank party wall with a sign panel for paint; a granite plinth and its own scored sidewalk | print files and build guide done |
 | 113 | The Laurel | New-layouts batch, a water-powered gristmill with the miller's cabin after Mabry Mill (Blue Ridge Parkway, about 1910), on its own 240 x 200 mm site: a creek cut below its banks across the front (the bed strewn with stones, a water casting to print clear); the two-storey mill at the front corner over a dry-laid stone wall at the water, rough-sawn weatherboards of uneven widths, a tin roof with crimped seams, a pegged girt at the floor and a frieze board over sawn rafter tails at the eave; a 52 mm overshot wheel (two flat-printed halves, 32 buckets, eight arms) on its axle between a stone pier and a bearing on the wall, fed by a plank flume with yokes on five trestle bents; a loading shed with a platform on the west end, a millstone by it; a sloping plank footbridge with rails and a mid-creek bent; the miller's storey-and-a-half cabin on the bank with a turned-post porch and railings, a fieldstone chimney with a brick stack, split-oak shakes; gravel paths | print files and build guide done |
 | 114 | The Ashgrove | New-layouts batch, an estate gate lodge after the Lodge Gate of the Biltmore Estate (Asheville, 1895): a house that is also a gateway, a long, low lodge, 200 x 44 mm, with a great round arch through its middle for the drive and rooms either side of it and over it; English-bond brick with long-and-short chamfered stone quoins on a rock-faced plinth below; the upper storey jettied 3 mm out on the floor joists' carved ends under a bressumer with a carved vine, half-timbered with pebbledash between the timbers; a steep hipped roof of plain clay tiles with a cross gable over the arch on both faces and carved bargeboards; two Tudor stacks of twin octagonal shafts; the passage a ribbed barrel vault (its own part, printed upside down) with the gates folded back against its walls; mullioned windows with diamond leading above, Tudor-arched doors; gate piers with ball finials and brick walls either side, a gravel drive through | print files and build guide done |
+| 116 | The Tannenbrook Brewery | City and factory batch pilot, a tower brewery after the American tower breweries of the 1880s (HAER MD-25), two modules that glue together on a flat face, 248 x 200 mm and 308 mm to the vane: a brewhouse, 150 x 94 mm, of four brick storeys whose middle bay breaks forward under a great arched window two storeys tall, three wooden towers on its roof (matched boards, concave slated mansards with louvred dormers, iron cresting), the malt tower in the middle in two stages under a louvred lantern; a lower stock house, 80 x 176 mm, nearly windowless behind blind arches in gauged brick, a stepped gable with the name to the street, a louvred cooling house on its roof, a plank dock with an iron canopy along the track; a stepped-gabled boiler house and a round stack closing a setts-paved yard behind; pressed brick with a dog-tooth course every sixth row on a rock-cut stone foot; a different window for every storey (hop-leaf, kettle, malt and hop hoods), upper and lower unlike; gold fir-tree vanes and a weathervane of an arrow and a cask | print files and build guide done |
 ## Scenery and detail packs (`hoarch/packs.py`)
 
 Small pieces sold in packs beside the buildings, chosen from what sells on Etsy and eBay
@@ -197,6 +198,9 @@ market). The pipe load competes with the best-selling Etsy pipe load.
 | propeller | Ship Propeller Load | 4-blade 10.5 ft bronze propeller face down on a timber platform | Cocoa Brown + Iridium Gold Metallic |
 
 ## Log
+- City and factory batch (115 to 126, `BUILDINGS_BATCH_CITY.md`): real working buildings, each from its own
+  plan and massing. First pilot: the Tannenbrook Brewery (116). Its pieces are in `hoarch/citybatch.py`; numbers
+  follow the plan, not the order of finishing (`NUMBERS` in `hoarch/guide.py`).
 - New-layouts batch (101 on): each house starts from a real building's plan and massing, not
   from the collection's box with a corner tower (the owner found houses 91 to 100 reused one
   chassis: a rectangle, the mansard batch's roof generator or a flat deck, a corner tower and a
@@ -386,6 +390,15 @@ buildings. The colours are the filament colours on each house's plates.
 |  | tower top | chevron, forest | - | ladder, mustard | cyma recta, mustard |
 | Magnolia | storey joint | arcade, ivory | blocks, chocolate | - | ovolo, ivory |
 |  | eave | lozenges, chocolate | egg and dart, ivory | stepped, ivory | cyma recta, chocolate |
+| Tannenbrook | brewhouse joint 1 | fir trees, green | - | - | ogee and fillet, stone |
+|  | brewhouse joint 2 | hop bine, brick | - | - | cavetto, stone |
+|  | brewhouse joint 3 | - | stepped brick, brick; malt grains, stone | - | torus, stone |
+|  | brewhouse eave | barley ears, gold | hop cones, green | barrel stave, stone | cyma recta, green |
+|  | stock house joint | malt shovels, stone | - | - | cyma reversa, green |
+|  | stock house eave | icicles, brick | - | malt scoop, stone | ovolo, stone |
+|  | side tower tops | - | the brook's waves, stone | malt scoop, stone | cyma recta, green |
+|  | malt tower joint | - | braided straw, gold | - | bevel, stone |
+|  | malt tower top | hop drops, gold | - | barrel stave, stone | cyma recta, green |
 
 ## Unique parts per building
 
@@ -429,6 +442,7 @@ friezes, skirts), `hoarch/trimwork.py` (chimneys, finials, foundations, belts, b
 | Wisteria | wide-and-narrow lap siding, split shingles in the gables | river stones | none (a storey and a half) | clipped-corner shingles (dormers too) | tulip crown | none (spikes on the gables) |
 | Hawthorn | cove-and-bead siding, spade-cut slates in the gable | stacked ledge stones | zigzag | spade-cut slates (tower too) | octagonal shaft, corbelled crown | pineapple |
 | Magnolia | English cross bond brick below, step-cut shingles above and in the gables | V-jointed ashlar | brick corbel table with dentils | arch-cut shingles | pilastered | none (spikes on the gables) |
+| Tannenbrook | pressed brick, a dog-tooth course every sixth row; blind arches in gauged brick (stock house); matched boards (towers) | granite setts courses, a rock-cut stone foot over them | stepped brick | arrow-and-square slates on concave mansards; lapped iron sheets | round header-bond stack with a cask-mouth head | fir-tree vanes, a weathervane of an arrow and a cask |
 
 | Building | Porch: post / railing / frieze / skirt / piers; roof edge | Windows and door | Gable, shutters, brackets |
 |---|---|---|---|
@@ -463,6 +477,7 @@ friezes, skirts), `hoarch/trimwork.py` (chimneys, finials, foundations, belts, b
 | Wisteria | octagon / hearts / wisteria clusters / X-braced panels / river stone; arcaded roof edge | 1-over-1 with Y tracery under gablets; hexagonal-light doors, lozenge transom | crescent gables; no brackets |
 | Hawthorn | tapered / paddle / Tudor arches / chevron boards / ledge stone; sawtooth roof edge | 1-over-1 with a fan in the upper sash under incised sunflower heads; shoulder-headed doors, bow-tie transom | star gable; comma brackets |
 | Magnolia | an entry loggia: segmental arches on square piers with imposts and keystones; steps | 1-over-1 with a cross in the upper sash under lambrequin heads; wheel-light doors, arched-bar transom | arcade gables; no brackets |
+| Tannenbrook | - (a plank dock on braced posts, an iron canopy on stave-shaped brackets) | mash, kettle, malt and hop windows storey by storey, a great arched window with a hop-bine frame, ogee tower lights, blind-arch lights over barley sheaves; diagonal-boarded wagon doors, chevron ice doors | crow-stepped gables, one with the name; barrel-stave and malt-scoop brackets |
 
 
 | Building | Corners | Other trim of its own |
@@ -498,3 +513,4 @@ friezes, skirts), `hoarch/trimwork.py` (chimneys, finials, foundations, belts, b
 | Wisteria | blocked boards | two hipped dormers, a porch curving round the corner |
 | Hawthorn | incised boards | a square tower with a pyramid roof |
 | Magnolia | dentilled boards | a loggia sunk into the ground storey between twin gables |
+| Tannenbrook | banded brick piers; panelled corner posts (towers) | cooling house in deep louvres, lantern, iron cresting of hop leaves, pitched dormers, cask stacks, a paved yard, two name boards |

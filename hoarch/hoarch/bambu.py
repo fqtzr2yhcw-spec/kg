@@ -203,7 +203,7 @@ def _plan(key):
         parts = [n.split("__", 1)[-1] for n in p["parts"]]
         col, hexc = p["colour"], p["hex"].upper()
         c = p.get("change")
-        if col.startswith("Windows_"):            # glass, the frames over it, and a surround above (if any)
+        if col.startswith("Windows_") and col != "Windows_Leaves":     # (solid door leaves have no glass) glass, the frames over it, and a surround above (if any)
             bands = [(0.0, GLASS_HEX, "Glass"), (GLASS_TOP + GLASS_BOND, hexc, "Windows and doors")]
             if c:
                 bands.append((round(c["at_mm"], 2), c["to_hex"].upper(), c["to"]))
@@ -598,7 +598,9 @@ def write_project(key, path=None, verbose=True):
              ' <build p:UUID="2c7c17d8-22b5-4d84-8835-1976022ea369">\n' + "\n".join(items) + '\n </build>\n</model>\n')
     cfg = project_config(slots, len(plates), P)
     from .packs import PACKS                      # a load's own process settings (process={...} in its entry)
-    over = PACKS.get(key, {}).get("process", {})
+    over = dict(PACKS.get(key, {}).get("process", {}))
+    if key in AS.NO_BRIM:                         # nothing in the kit needs a brim: keep Bambu Studio from adding one
+        over["brim_type"] = "no_brim"
     if over:
         cfg.update(over)
         diff = cfg["different_settings_to_system"]

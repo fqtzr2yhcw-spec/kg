@@ -45,9 +45,12 @@ BUILDINGS = [
     ("whitmore", "The Whitmore"), ("pennock", "The Pennock"), ("oakhurst", "The Oakhurst"), ("vantassel", "The Van Tassel"), ("hathaway", "The Hathaway"), ("chatham", "The Chatham"), ("winthrop", "The Winthrop"), ("westbrook", "The Westbrook"), ("ellsworth", "The Ellsworth"), ("fairhaven", "The Fairhaven"),
     ("prescott", "The Prescott"), ("bellerive", "The Bellerive"), ("pinckney", "The Pinckney"), ("randolph", "The Randolph"), ("stauffer", "The Stauffer"), ("porter", "The Porter"), ("pingree", "The Pingree"), ("alvarado", "The Alvarado"), ("brenton", "The Brenton"), ("ridgely", "The Ridgely"), ("arroyo", "The Arroyo"), ("hollister", "The Hollister"), ("wrightwood", "The Wrightwood"), ("ashcombe", "The Ashcombe"), ("capistrano", "The Capistrano"), ("kittredge", "The Kittredge"), ("pullman", "The Pullman"), ("lindenwald", "The Lindenwald"), ("stickley", "The Stickley"), ("sandoval", "The Sandoval"), ("millbrook", "The Millbrook Depot"), ("brendan", "St. Brendan's Church"), ("harmon", "Harmon Town Hall"), ("engine3", "Engine Company No. 3"), ("lakeshore", "The Lakeshore Freight House"), ("pleasant", "Pleasant Valley School"), ("thorne", "The Thorne Livery"), ("mxtower", "MX Tower"), ("tank12", "Water Tank No. 12"), ("greenfield", "The Greenfield Bandstand"), ("blackwater", "The Blackwater Coaling Tower"), ("stonehaven", "The Stonehaven Tunnel Portals"), ("sandhouse", "The Blackwater Sand House"), ("enginehouse", "The Blackwater Engine House"), ("yardoffice", "The Blackwater Yard Office"), ("section4", "Section House No. 4"), ("shanty", "The Crossing Shanty and Oil House"), ("kilnridge", "The Kiln Ridge Tunnel Portals"), ("millcreek", "The Mill Creek Bridge"), ("beaverrun", "The Beaver Run Trestle"), ("montclair", "The Montclair"), ("lafayette", "The Lafayette"), ("delacroix", "The Delacroix"), ("belcourt", "The Belcourt"), ("valcour", "The Valcour"), ("chevalier", "The Chevalier"), ("marchand", "The Marchand"), ("rochambeau", "The Rochambeau"), ("beauvais", "The Beauvais"), ("fontaine", "The Fontaine"),
     ("wyndham", "The Wyndham"), ("evangeline", "The Evangeline"), ("bellosguardo", "The Bellosguardo"), ("chantilly", "The Chantilly"), ("vanderlyn", "The Vanderlyn"), ("zenobia", "The Zenobia"), ("thornbury", "The Thornbury"), ("foscari", "The Foscari"), ("carrington", "The Carrington"), ("ravenhurst", "The Ravenhurst"),
-    ("kenmore", "The Kenmore"), ("sakonnet", "The Sakonnet"), ("marisol", "The Marisol"), ("fevre", "The Fevre"), ("bethel", "The Bethel Grove Cottages"), ("piney", "The Piney"), ("marigny", "The Marigny"), ("paloma", "The Paloma"), ("severn", "The Severn"), ("raquette", "The Raquette"), ("sebago", "The Sebago"), ("prow", "The Prow"), ("laurel", "The Laurel"), ("ashgrove", "The Ashgrove"),
+    ("kenmore", "The Kenmore"), ("sakonnet", "The Sakonnet"), ("marisol", "The Marisol"), ("fevre", "The Fevre"), ("bethel", "The Bethel Grove Cottages"), ("piney", "The Piney"), ("marigny", "The Marigny"), ("paloma", "The Paloma"), ("severn", "The Severn"), ("raquette", "The Raquette"), ("sebago", "The Sebago"), ("prow", "The Prow"), ("laurel", "The Laurel"), ("ashgrove", "The Ashgrove"), ("tannenbrook", "The Tannenbrook Brewery"),
 ]
 NAMES = dict(BUILDINGS)
+# building numbers: the place in the list, but for the city and factory batch, whose numbers were given in the plan
+# (BUILDINGS_BATCH_CITY.md) and which are finished out of order
+NUMBERS = {**{k: n for n, (k, _) in enumerate(BUILDINGS, 1)}, "tannenbrook": 116}
 HO = 87.1
 
 INK = colors.HexColor("#2B2B2B")
@@ -261,7 +264,10 @@ def filament_table(G):
     for c in sorted(grams, key=lambda c_: -grams[c_]):
         what = ", ".join(sorted(use.get(c, set()))) or "; ".join(sorted(set(notes[c])))
         if c == "Windows_Doors":
-            what = "windows and doors (the one plate printed with supports)"
+            what = ("windows (printed with supports)" if "Windows_Leaves" in grams else
+                    "windows and doors (the one plate printed with supports)")
+        elif c == "Windows_Leaves":
+            what = "doors (printed with supports)"
         rows.append([Paragraph(esc(c.replace("_", " ")), ST["small"]), "", Paragraph(esc(what), ST["small"]),
                      Paragraph(f"{grams[c]:.0f} g", ST["small"])])
         swatches.append(colors.HexColor(hexes[c]))
@@ -283,9 +289,9 @@ def plates_table(G):
             ch = p["change"]
             notes.append(f"change to {ch['to'].replace('_', ' ')} from {ch['at_mm']:.1f} mm (add it on the "
                          f"{ch['at_mm'] + 0.2:.1f} mm layer at 0.20)")
-        if p["colour"] == "Windows_Doors":
+        if p["colour"] in ("Windows_Doors", "Windows_Leaves"):
             notes.append("supports ON (tree, build plate only)")
-        if p["max_height_mm"] > 25:
+        if p["max_height_mm"] > 25 and G["key"] not in AS.NO_BRIM:
             notes.append("brim on")
         rows.append([Paragraph(esc(os.path.basename(p["file"])[:-4]), ST["small"]),
                      Paragraph(esc(p["colour"].replace("_", " ")), ST["small"]), Paragraph(str(p["objects"]), ST["small"]),
@@ -388,7 +394,7 @@ def build_story(G):
     s.append(Paragraph("Filament", ST["h2"]))
     s.append(filament_table(G))
     s.append(Paragraph("Printer settings", ST["h2"]))
-    for p in paragraphs(AS.COMMON_TOP):
+    for p in paragraphs(AS.common_top(G["key"])):
         s.append(Paragraph(partname(p), ST["body"]))
     chg = [p for p in man["plates"] if p.get("change")]
     if chg or any(p["colour"] == "PorchDeck" for p in man["plates"]):
