@@ -206,7 +206,7 @@ def rl_straps(L, h):
     for u in us:
         a = p / 2
         out += [rect(u - a - 0.5, 0, u - a + 0.5, h), rect(u + a - 0.5, 0, u + a + 0.5, h), bar((u - a, 0.2), (u + a, h - 0.2), 0.8), bar((u - a, h - 0.2), (u + a, 0.2), 0.8)]
-    return [(cs_union(out), 0.8), (cs_union([poly([(u - 1.0, h / 2), (u, h / 2 - 1.0), (u + 1.0, h / 2), (u, h / 2 + 1.0)]) for u in us]), 1.2)]
+    return [(cs_union(out), 0.6), (cs_union([poly([(u - 1.0, h / 2), (u, h / 2 - 1.0), (u + 1.0, h / 2), (u, h / 2 + 1.0)]) for u in us]), 1.2)]
 
 
 def hook_cs(h, t=1.0, q=0.27):
@@ -494,6 +494,8 @@ def door_dock(w=18.6, h=20.6, name="1"):
     pl = circle((0, h * 0.46), 3.9, 32)
     lt = text(name, 4.4, 0.7, 1.2, 0.9).translate((0, h * 0.46 - 2.2))
     d = _iron(op, s, j, [(-r - 0.4, -0.25, 0.0), (r + 0.4, 0.25, 0.0)], st - off(pl, 0.5), rv, [(pl - lt, PLT + 1.8), (band(pl, -0.8, 0.0), PLT + 2.2)], lt, top=h + 3.6)
+    b = d["cut"].bounds()
+    d["cut"] = d["cut"] + rect(b[0], b[3] - 3.4, b[2], b[3])                  # (the hole in the wall has a straight head, which bridges cleanly)
     return d
 
 
@@ -866,14 +868,14 @@ def cargo(kind):
         P = [(-7.0, -2.3), (-2.3, -2.3), (2.4, -2.3), (-4.7, 2.0), (0.0, 2.0), (7.0, 1.6)]
         return many([cask().translate([x, y, 0]) for x, y in P] + [cask(2.2, 6.2).translate([x, y, 6.79]) for x, y in ((-4.6, -0.9), (0.2, -0.9))]).translate([0, 0, 0.6]) + skid(-9.8, -5.0, 9.8, 4.6)
     if kind == "cases":
-        return many([cases(9.0, 8.4, 8.0, 0).translate([-5.4, 0, 0]), cases(8.4, 7.0, 6.0, 1).translate([3.2, -0.6, 0]), cases(6.0, 5.6, 5.0, 1).translate([-5.0, 0.3, 7.99]), cases(5.0, 5.0, 3.6, 0).translate([9.0, 0.8, 0]), cases(6.4, 4.4, 3.4, 0).translate([2.6, -0.4, 5.99])]).translate([0, 0, 0.6]) + skid(-10.6, -4.6, 11.8, 4.6)
+        return many([cases(9.0, 8.4, 8.0, 0).translate([-5.4, 0, 0]), cases(8.4, 7.0, 6.0, 1).translate([3.2, -0.6, 0]), cases(6.0, 5.6, 3.6, 1).translate([-5.0, 0.3, 7.99]), cases(5.0, 5.0, 3.6, 0).translate([9.0, 0.8, 0]), cases(6.4, 4.4, 3.4, 0).translate([2.6, -0.4, 5.99])]).translate([0, 0, 0.6]) + skid(-10.6, -5.0, 11.8, 5.0)
     if kind == "sacks":
         out = []
         for lv, xs in enumerate(((-6.2, 0.0, 6.2), (-3.1, 3.1), (0.0,))):
             for x in xs:
                 for y in (-2.0, 2.0) if lv < 2 else (0.0,):
                     out.append(sack(low=0.30 if lv else 0.08).rotate([0, 0, 90 if lv == 2 else 0]).translate([x, y, 2.2 * lv]))
-        return many(out)
+        return many(out).translate([0, 0, 0.6]) + skid(-9.6, -4.4, 9.6, 4.4)
     return many([bale().translate([-4.0, -2.3, 0]), bale().translate([-4.0, 2.5, 0]), bale().translate([3.6, 0.1, 0]), bale(6.6, 4.6, 4.2).rotate([0, 0, 90]).translate([-3.6, 0.0, 4.59])])
 
 
@@ -998,7 +1000,8 @@ def tower_head(w=26.0, z=(0.0, 17.0, 24.0, 28.0, 33.0), T=2.2, dy=26.0):
             a, b = u0, u0 + 5.0
             mer.append(f.place(ext(rect(a, s3 - 0.01, b, s4 - 1.0), -2.6, 0.0) + many([ext(rect(a - q + (q if k == 0 else 0) * 0, s4 - 1.0 + h0, b + q, s4 - 1.0 + h1), -2.6 - q, q) for q, h0, h1 in ((0.2, -0.4, -0.2), (0.4, -0.21, 0.4), (0.1, 0.39, 1.0))])))
     m = many([m] + top + mer) - slab(off(P, 0.6), s2 + 1.6, 99)
-    # a seat for the deck
+    # a foot inside, on the roof, and a seat for the deck
+    m = m + slab(off(P, -T + 0.05) - off(P, -T - 2.6), 0.0, 0.8)
     m = m + many([slab(off(P, -T + 0.05) - off(P, -T - 0.2 * (k + 1)), s2 - 2.4 + 0.2 * k, s2 - 2.2 + 0.2 * k + 0.001 * (k < 7)) for k in range(8)])
     return m, m.trim_by_plane([0, 0, 1.0], s1)
 
@@ -1071,7 +1074,6 @@ def hoist_house(w=26.0, d=18.0, h=13.0):
         out.append(f.place(g))
     rf = many([slab(off(P, 1.6), 0, 1.0), slab(off(P, 1.2), 0.99, 1.4)] + [M.hull_points([(sx * (w / 2 + 0.8 - q), sy * (d / 2 + 0.8 - q), z) for sx in (-1, 1) for sy in (-1, 1) for q, z in ((0, 1.39), (7.6, 5.0))])])
     rf = rf + M.cylinder(1.6, 2.6, 1.9, 20).translate([0, 0, 4.7]) + M.cylinder(0.8, 1.9, 2.6, 20).translate([0, 0, 6.29]) + slab(circle((0, 0), 2.6, 20), 7.08, 7.9)
-    rf = rf - slab(off(P, 0.6) - off(P, -2.45), -1, 0.4)                     # (a shallow groove underneath for the walls' tops)
     return many([m] + out), rf
 
 

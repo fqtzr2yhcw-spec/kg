@@ -38,7 +38,7 @@ RENDER_MAT = {"Brick": "brick", "Stone": "stone", "Iron": "iron", "Yellow": "yel
               "Glass": "glass"}
 PALETTE = {"brick": ["#9D432C", 0.85, 0.0], "stone": ["#D3B7A7", 0.8, 0.0], "iron": ["#141414", 0.5, 0.0], "yellow": ["#FEC600", 0.5, 0.0], "walnut": ["#4F3F24", 0.8, 0.0], "gray": ["#8C8D8F", 0.9, 0.0]}
 VIEWS = {"hero": [-36, 20, 70, 0.72, [0, 0, -10], None, {"key": [-26, 36]}], "steps": [-38, 28, 70, 0.72, [0, 0, -10]], "front": [0, 8, 85, 0.72, [0, 0, -6]], "rear": [146, 20, 70, 0.72, [0, 0, -10]],
-         "arch": [-9, 6, 85, None, [125, 22, 60], 500, {"key": [-7, 13]}], "roof": [-28, 34, 85, None, [122, 90, 138], 640], "dock": [-62, 12, 85, None, [20, 90, 62], 480]}
+         "arch": [-13, 6, 85, None, [127, 22, 54], 440, {"key": [-8, 13]}], "roof": [-28, 34, 85, None, [122, 90, 138], 640], "dock": [-62, 12, 85, None, [20, 90, 62], 480]}
 
 # ================================================================== the plan and the heights
 T = 2.4
@@ -337,7 +337,7 @@ def walls(kit, keep):
         cb = many([box([X0 - 5, YC[i] - 26.2, 0], [X0 + 0.0, YC[i] + 26.2, ZO2 + 2.0]) for i in (0, 2)])                    # (the canopies' backs)
         m = m + _brick(blk, ZO2, ZT2, pk + _lands("W2") + flat + cb, _inner)
         m = m - _cuts("W2") - _grooves(ZO2 - 1, ZT2 + 1)
-        m = m - _doorways(h, ZO2 + 5.0, 26.0, 34.0, [PLAT[0] + 16 + 34.2 * k for k in range(5)])
+        m = m - _doorways(h, ZO2 + 5.0, 22.0, 31.0, [PLAT[0] + 16 + 34.2 * k for k in range(5)])
         m = m + _lip(cel, ZT2, ZO3 - ZT2 + 1.4)
         kit.add("WALLS-2-" + h, "Brick", m, group="walls")
     # ---- the third floor, one part over the track and all
@@ -459,7 +459,7 @@ def roofs(kit, keep):
     sk = [(XC + sx * 50.0, y) for sx in (-1, 1) for y in (YC[1], YC[2])]
     m = m - many([box([x - 22.4, y - 9.4, 0], [x + 22.4, y + 9.4, 300]) for x, y in sk]) - many([box([XC - 10, y - 6, 0], [XC + 10, y + 6, 300]) for y in (YC[0] + 1.0, YC[3] - 1.0)])
     for x, y in ((40.0, 58.0), (210.0, 58.0), (40.0, 182.0), (210.0, 182.0)):                 # hatches
-        m = m + slab(rect(x - 7, y - 5, x + 7, y + 5), z - 0.01, z + 2.0) + slab(rect(x - 7.8, y - 5.8, x + 7.8, y + 5.8), z + 1.99, z + 3.0) - many([box([x - 6, y + q - 0.2, z + 2.6], [x + 6, y + q + 0.2, z + 9]) for q in (-3, 0, 3)])
+        m = m + slab(rect(x - 7, y - 5, x + 7, y + 5), z - 0.01, z + 2.0) + slab(rect(x - 7.4, y - 5.4, x + 7.4, y + 5.4), z + 1.6, z + 2.01) + slab(rect(x - 7.8, y - 5.8, x + 7.8, y + 5.8), z + 1.99, z + 3.0) - many([box([x - 6, y + q - 0.2, z + 2.6], [x + 6, y + q + 0.2, z + 9]) for q in (-3, 0, 3)])
     kit.add("ROOF", "Gray", m, group="roof")
     for k, (x, y) in enumerate(sk):
         fr, panes = D.skylight()
@@ -514,7 +514,7 @@ def roofs(kit, keep):
     b, r = D.hoist_house()
     for k, y in enumerate((YC[0] + 1.0, YC[3] - 1.0)):
         kit.add(f"HOISTHOUSE-{k + 1}", "Brick", b.translate([XC, y, z]), key="HOISTHOUSE", group="roof")
-        kit.add(f"HOISTHOUSE-roof-{k + 1}", "Gray", r.translate([XC, y, z + 12.6]), key="HOISTHOUSE-roof", group="roof")
+        kit.add(f"HOISTHOUSE-roof-{k + 1}", "Gray", r.translate([XC, y, z + 13.0]), key="HOISTHOUSE-roof", group="roof")
     for k, (x, y) in enumerate(((99.0, 59.0), (151.0, 59.0), (99.0, 181.0), (151.0, 181.0))):
         kit.add(f"VENT-{k + 1}", "Iron", D.vent().translate([x, y, z]), key="VENT", group="roof")
     # ---- the signs
