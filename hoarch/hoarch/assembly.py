@@ -2174,7 +2174,7 @@ sand to their bone kerbs, barrel cactus green to its flower.
      TOWER-CORNICE-3, TOWER-ROOF and the VANE.
   8. HOIST through the hole over the top loading door, HOIST-BALE on the end of its strap. BLANKETs on the TENTER frames,
      everything else into the pocket of its own shape.
-""", """Peel off the thin feet first (cat, ducks, barrels, bell and axle): bend the sheet down along its scored line. Walls, arches, banks, steps,
+""", """Peel off the thin feet first (cat, ducks, barrels, bell, axle and the wheel pit's wall): bend the sheet down along its scored line. Walls, arches, banks, steps,
 belfry and tower roof print upright; string courses, cornices, ridges and the bell upside down; roofs, gables, signs, strips,
 dials, the gate and the vane on their backs; the footbridge and the white corner boards on one side; the weir on its back, so
 that its foam lies on top. Windows and doors (the Windows_ plates) print face up with supports ON, which stand under

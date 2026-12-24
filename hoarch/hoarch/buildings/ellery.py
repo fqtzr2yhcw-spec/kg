@@ -836,7 +836,7 @@ class Mills:
         m = m + M.hull(box([PIT[0], WY - 5.0, 16.0], [PIT[1], WY + 5.0, 16.8]) + box([PIT[0], WY - 3.6, 20.0], [PIT[1], WY + 3.6, 21.6]))
         af = 3.4
         m = m - box([130, WY - 2.12, WZ - af / 2 - 0.14], [150, WY + 2.12, 40])
-        self.add("PIT-WALL", "Granite", _main(m), group="river")
+        self.add("PIT-WALL", "Granite", _main(m), group="river", foot=True)
         a, b = X.wheel()
         self.add("WHEEL", "Wood", a.transform(np.array([[0, 0, 1.0, 143.2], [1.0, 0, 0, WY], [0, 1.0, 0, WZ]])), A=np.array([[0, 0, 1.0, 143.2], [1.0, 0, 0, WY], [0, 1.0, 0, WZ]]), group="river")
         B = np.array([[0, 0, -1.0, 154.8], [-1.0, 0, 0, WY], [0, 1.0, 0, WZ]])
