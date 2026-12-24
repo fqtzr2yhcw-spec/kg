@@ -19,7 +19,7 @@ from _common import OUT
 from bundle_packs import current
 from hoarch import assembly as AS
 from hoarch.guide import BUILDINGS
-from hoarch.loadnames import FINE
+from hoarch.loadnames import FINE, NOZZLE
 from hoarch.packs import PACKS
 from hoarch.versions import version
 
@@ -40,12 +40,13 @@ def main():
     missing, index = [], []
     packs = []                                                                   # [(path in the master, file)]
     for folder, keys, printer in (
-            ("Scenery_Packs", [k for k in PACKS if PACKS[k].get("kind") != "flatcar load"], "P2S, 0.4 mm nozzle"),
+            ("Scenery_Packs_0.4mm_Nozzle", [k for k in PACKS if PACKS[k].get("kind") != "flatcar load" and k not in NOZZLE], "P2S, 0.4 mm nozzle"),
+            ("Scenery_Packs_0.2mm_Fine_Detail", [k for k in PACKS if PACKS[k].get("kind") != "flatcar load" and k in NOZZLE], "H2C, 0.2 mm nozzle"),
             ("Flatcar_Loads_0.4mm_Nozzle", [k for k in PACKS if PACKS[k].get("kind") == "flatcar load" and k not in FINE], "P2S, 0.4 mm nozzle"),
             ("Flatcar_Loads_0.2mm_Fine_Detail", [k for k in PACKS if k in FINE], "H2C, 0.2 mm nozzle")):
         index += ["", f"{folder.replace('_', ' ')} ({len(keys)}), Part 1. Bambu projects: {printer}", ""]
         for k in sorted(keys, key=lambda k: PACKS[k]["title"]):
-            got = files(PACKS[k]["zipname"], version(k), "H2C" if k in FINE else "P2S")
+            got = files(PACKS[k]["zipname"], version(k), "H2C" if k in NOZZLE else "P2S")
             if not got:
                 missing.append(k)
                 continue

@@ -13,7 +13,7 @@ import time
 import zipfile
 
 from _common import OUT
-from hoarch.loadnames import FINE
+from hoarch.loadnames import FINE, NOZZLE
 from hoarch.packs import PACKS
 from hoarch.versions import version
 
@@ -34,7 +34,8 @@ def bundle():
     name = f"HO_Master_Scenery_and_Flatcar_Loads_{time.strftime('%Y-%m-%d')}.zip"
     top = name[:-4]
     path = os.path.join(OUT, name)
-    groups = (("Scenery_Packs", [k for k in PACKS if PACKS[k].get("kind", "scenery pack") == "scenery pack"], "P2S, 0.4 mm nozzle"),
+    groups = (("Scenery_Packs_0.4mm_Nozzle", [k for k in PACKS if PACKS[k].get("kind") != "flatcar load" and k not in NOZZLE], "P2S, 0.4 mm nozzle"),
+              ("Scenery_Packs_0.2mm_Fine_Detail", [k for k in PACKS if PACKS[k].get("kind") != "flatcar load" and k in NOZZLE], "H2C, 0.2 mm nozzle"),
               ("Flatcar_Loads_0.4mm_Nozzle", [k for k in PACKS if PACKS[k].get("kind") == "flatcar load" and k not in FINE], "P2S, 0.4 mm nozzle"),
               ("Flatcar_Loads_0.2mm_Fine_Detail", [k for k in PACKS if k in FINE], "H2C, 0.2 mm nozzle"))
     index = [top.replace("_", " "), "",
@@ -50,7 +51,7 @@ def bundle():
             for key in sorted(keys, key=lambda k: PACKS[k]["title"]):
                 pk = PACKS[key]
                 files = [current(f"{pk['zipname']}_Print_Files_v*.zip"),
-                         current(f"{pk['zipname']}_{'H2C' if key in FINE else 'P2S'}_v*.3mf")]
+                         current(f"{pk['zipname']}_{'H2C' if key in NOZZLE else 'P2S'}_v*.3mf")]
                 if not all(f and f"_v{version(key)}." in f for f in files):
                     missing.append(key)
                     continue

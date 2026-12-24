@@ -31,6 +31,7 @@ EBAY = {
     "lamps": "HO Scale Victorian Street Lamps 6 pc Acorn Boulevard Platform Cast Iron Look",
     "ironfence": "HO Scale Wrought Iron Fence with Gate Stone Curb Spear Bars Victorian 1:87",
 }
+EBAY.update({k: p["extra"]["ebay"] for k, p in PACKS.items() if p.get("kind") != "flatcar load" and p.get("extra")})
 SCENERY = list(EBAY)
 
 

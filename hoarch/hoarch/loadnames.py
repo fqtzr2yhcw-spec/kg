@@ -170,5 +170,23 @@ FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack"
         "rudder", "deckwinch",
         "stills", "brewhouse", "columnstill", "bottling", "vault", "bells", "press", "organ", "minehoist", "stampmill", "ballmill", "conecrusher",
         "carousel", "ferris", "coaster", "lens", "buoys", "diving", "bandmill", "logcarriage", "donkey", "telescope", "radar", "cyclotron")
-NOZZLE = {k: 0.2 for k in FINE}
-LAYER = {k: 0.1 for k in FINE}
+
+# The second batch of scenery packs (SCENERY_BATCH2.md), made for the same nozzle and layer.
+SCENE_ZIPNAMES = {
+    "garden": "Victorian_Garden_Pack",
+    "depot": "Old_Depot_Platform_Pack",
+    "rooftops": "City_Rooftops_Pack",
+    "station": "Filling_Station_Pack",
+    "mainstreet": "Main_Street_Sidewalk_Pack",
+    "farmyard": "Farmyard_Pack",
+    "wharf": "Fishing_Wharf_Pack",
+    "smithy": "Blacksmith_and_Wagon_Yard_Pack",
+    "camp": "Lakeside_Camp_Pack",
+    "pumpkins": "Pumpkin_Patch_Pack",
+    "backyard": "Backyard_Pack",
+    "jobsite": "Construction_Site_Pack",
+}
+ZIPNAMES.update(SCENE_ZIPNAMES)
+FINE_SCENES = tuple(SCENE_ZIPNAMES)
+NOZZLE = {k: 0.2 for k in FINE + FINE_SCENES}
+LAYER = {k: 0.1 for k in FINE + FINE_SCENES}

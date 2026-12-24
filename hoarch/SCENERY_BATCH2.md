@@ -26,5 +26,7 @@ buyers: list the pilots first.
 | 11 | backyard | Backyard | Clothes poles, garden rows, wood pile, dog house, privy, rain barrel, swing | planned |
 | 12 | jobsite | Construction Site | Portable toilets, skips, barricades, cones, mortar mixer, trench box, block stacks | planned |
 
-Geometry: `hoarch/scenes2.py` (garden), `scenes2b.py` (depot), `scenes2c.py` (rooftops); the entries are in
-`hoarch/packs2.py`.
+Geometry: `hoarch/scenes2.py` (garden, and the helpers every pack shares), `scenes2d.py` (camp, pumpkins, backyard),
+`scenes2b.py` (depot, station, mainstreet, smithy), `scenes2c.py` (rooftops, farmyard, wharf, jobsite); the entries are in
+`hoarch/packs2.py`, `packs2b.py` and `packs2c.py`. While drawing: `tools/piecetest.py` (one solid, floats, overhangs) and
+`tools/piecelook.py` (close-up renders).

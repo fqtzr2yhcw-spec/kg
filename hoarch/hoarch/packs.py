@@ -377,6 +377,10 @@ PACKS.update(_PACKS7)
 from .loads8 import PACKS8 as _PACKS8      # the showpiece series: carnival, harbor, sawmill, science (hoarch.flatloads8, 8b, 8c, 8d)
 assert not set(_PACKS8) & set(PACKS)
 PACKS.update(_PACKS8)
+from . import packs2 as _s2, packs2b as _s2b, packs2c as _s2c      # scenery packs, second batch (SCENERY_BATCH2.md): fine nozzle
+for _m in (_s2, _s2b, _s2c):
+    assert not set(_m.PACKS) & set(PACKS)
+    PACKS.update(_m.PACKS)
 
 
 def zipnames():
@@ -510,10 +514,12 @@ def render(key, samples=36, res="1600x1000"):
         r, mt = FINISH.get(name, (0.75, 0.0))
         mats[name.replace(" ", "_").lower()] = [hexc, r, mt]
     mats.update(F.CAR_COLOURS)
+    mats.update(PACKS[key].get("standins", {}))
     views = {"hero": [-30, 24, 60, 0.95, [0, 0, 0]], "rear": [150, 26, 60, 0.95, [0, 0, 0]]}
+    views.update(PACKS[key].get("views", {}))
     json.dump({"materials": mats, "views": views}, open(os.path.join(out, "palette.json"), "w"), indent=1)
     r = subprocess.run([sys.executable, "-m", "hoarch.render", "--npz", npz, "--palette", os.path.join(out, "palette.json"),
-                        "--views", "hero,rear", "--samples", str(samples), "--res", res, "--out", os.path.join(out, "renders")],
+                        "--views", ",".join(views), "--samples", str(samples), "--res", res, "--out", os.path.join(out, "renders")],
                        cwd=ROOT, capture_output=True, text=True)
     if r.returncode:
         print(r.stdout[-2000:], r.stderr[-2000:])
@@ -569,6 +575,8 @@ def listing_text(key, man):
         lines.append(f"  - {pc['qty']} x {pc['name'].replace('-', ' ')}")
     if pk.get("kind") == "flatcar load":
         lines += ["", "Load only: the flatcar shown is not included. The load stands on its own blocking, so it sits on any deck."]
+    if pk.get("shown"):
+        lines += ["", pk["shown"]]
     lines += ["", "Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place.",
               "HO scale (1:87). Designed and printed by us. Weather them with chalks or washes if you like.", "",
               "TAGS (13): " + ", ".join(L["tags"])]
@@ -611,7 +619,7 @@ def export(key):
         for sub in ("plates", "parts", "previews"):
             for f in sorted(os.listdir(os.path.join(kitdir, sub))):
                 z.write(os.path.join(kitdir, sub, f), f"{top}/{sub}/{f}")
-        for v in ("hero", "rear"):
+        for v in ("hero", "rear", *(n for n in PACKS[key].get("views", {}) if n not in ("hero", "rear"))):
             p = os.path.join(out, "renders", f"{v}.png")
             if os.path.exists(p):
                 z.writestr(zipfile.ZipInfo(f"{top}/renders/{v}.jpg", time.localtime()[:6]), photo(p))
