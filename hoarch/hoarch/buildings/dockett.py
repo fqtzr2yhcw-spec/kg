@@ -203,7 +203,7 @@ def _two(kit, name, c1, c2, lo, hi, t, A, group, key=None, P=None):
 
 def _sign(kit, name, bg, A, c1="Iron", c2="Yellow", t=2.0, r=0.8, key=None):
     b, g = bg
-    _two(kit, name, c1, c2, ext(b, 0.0, t), ext(g ^ b, t - 0.01, t + r), t, A, "signs", key)
+    _two(kit, name, c1, c2, ext(b, 0.0, t), ext(g ^ b, t - 0.2, t + r), t, A, "signs", key)
 
 
 def _split(m, z, up=True):
@@ -462,7 +462,7 @@ def roofs(kit, keep):
         kit.add(f"TOWER-{k + 1}", "Brick", hd.translate(A), key="TOWER", group="towers", change=(17.0, "Stone"), render=[("Brick", _split(hd, 17.0, False).translate(A)), ("Stone", st.translate(A))])
         c = (x0 + 13.0, y0 + 13.0)
         q = rect(-10.15, -10.15, 10.15, 10.15)
-        seat = {0: circle((0, 0), 6.8, 8), 1: circle((0, 0), 7.8, 8).rotate(22.5)}.get(k, circle((0, 0), 6.7, 40))
+        seat = {0: circle((0, 0), 6.8, 8), 1: circle((0, 0), 8.8, 8).rotate(22.5)}.get(k, circle((0, 0), 6.7, 40))
         dk = slab(q, 0, 1.6) - slab(seat, 1.0, 9)
         dk = dk - many([box([x - 0.2, -20, 1.2], [x + 0.2, 20, 9]) for x in np.arange(-8.4, 9, 2.8)]) + slab(seat, 0, 1.0)
         zt = ZR + zd
@@ -472,7 +472,8 @@ def roofs(kit, keep):
             lo, hi, zb = D.time_ball()
             zb = 12.2
             m = (lo + hi)
-            kit.add("TIMEBALL", "Iron", m.translate([*c, zt]), group="towers", change=(zb, "Yellow"), render=[("Iron", _split(m, zb, False).translate([*c, zt])), ("Yellow", _split(m, zb).translate([*c, zt]))])
+            p = kit.add("TIMEBALL", "Iron", m.translate([*c, zt]), group="towers", change=(zb, "Yellow"), render=[("Iron", _split(m, zb, False).translate([*c, zt])), ("Yellow", _split(m, zb).translate([*c, zt]))])
+            p.foot = peel_foot
         elif k == 1:
             b, g, zg, cap, zc = D.lamp()
             m = b + g

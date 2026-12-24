@@ -230,12 +230,12 @@ def smooth(P, n=9, closed=False):
     return np.array(out if closed else out + [P[-1]])
 
 
-def cargo_hook(h, eye=True):
+def cargo_hook(h, eye=True, ring=(2.4, 1.1)):
     """A crane's hook as it hangs: the eye, a straight shank, a heavy bowl and a point turned up. Its foot at v = 0."""
     k = h / 16.8
     Q = smooth([(0, 12.8, 2.0), (0, 10.4, 2.1), (0.6, 9.0, 2.3), (2.7, 7.4, 2.7), (3.5, 5.0, 3.1), (2.4, 2.6, 3.4), (0, 1.75, 3.5), (-2.5, 2.6, 3.0), (-3.75, 4.8, 2.2), (-3.9, 6.9, 1.2), (-4.2, 7.9, 0.8)], 6)
     m = cs_union([CrossSection.hull_points(np.vstack([circle((a[0], a[1]), a[2] / 2, 16).to_polygons()[0], circle((b[0], b[1]), b[2] / 2, 16).to_polygons()[0]])) for a, b in zip(Q, Q[1:])])
-    m = m + (circle((0, 14.4), 2.4, 28) - circle((0, 14.4), 1.1, 20) if eye else CrossSection())
+    m = m + (circle((0, 14.4), ring[0], 28) - circle((0, 14.4), ring[1], 20) if eye else CrossSection())
     return m.scale((k, k))
 
 
@@ -247,7 +247,7 @@ def cock_cs():
     out = [poly(b)] + [poly(q) for q in t]
     out += [circle((10.2, 13.6), 1.75, 20), poly([(11.4, 14.7), (14.2, 13.4), (11.5, 12.5)]), circle((11.6, 11.7), 0.95, 14)]
     out += [circle((8.9 + 1.25 * i, 15.2 + (0.5 if i == 1 else 0.0)), 0.95, 14) for i in range(3)]
-    out += [bar((7.4, 5.2), (6.9, 0.0), 1.2), bar((9.0, 5.2), (9.4, 0.0), 1.2)]
+    out += [bar((6.4, 6.0), (4.9, 0.0), 1.9), bar((9.3, 6.0), (10.6, 0.0), 1.9)]
     return cs_union(out)
 
 
@@ -973,18 +973,19 @@ def time_ball(H=26.0):
     ball = many([slab(circle((0, 0), min(1.7 + 1.0 * (z - zb), math.sqrt(max(0.3, r * r - (z - zb - r + 0.8) ** 2))), 44), z, z + 0.201) for z in zs])
     ball = ball - many([slab(circle((0, 0), r + 1, 44) - circle((0, 0), r - 0.35, 44), zb + r - 1.0, zb + r - 0.6)])
     zt = zb + 2 * r - 1.1
-    up = M.cylinder(8.4, 1.25, 1.0, 18).translate([0, 0, zt]) + M.cylinder(1.6, 1.3, 1.9, 18).translate([0, 0, zt + 4.8]) + M.cylinder(1.6, 1.9, 1.0, 18).translate([0, 0, zt + 6.39]) + M.cylinder(1.4, 1.0, 1.7, 18).translate([0, 0, zt + 8.39 - 1.4]) + M.cylinder(1.8, 1.7, 0.6, 18).translate([0, 0, zt + 8.38])
+    prof = smooth([(0.0, 2.9), (0.8, 2.0), (2.0, 1.5), (3.8, 1.3), (4.8, 1.45), (6.2, 2.2), (7.4, 1.6), (8.2, 1.7), (9.2, 1.9), (10.2, 1.2), (10.8, 0.6)], 4)
+    up = many([M.cylinder(b[0] - a[0] + 0.001, a[1], b[1], 20).translate([0, 0, zt - 0.4 + a[0]]) for a, b in zip(prof, prof[1:])])
     return m, ball + up, zb
 
 
-def lamp(r=5.2):
+def lamp(r=6.2, hg=14.8):
     """The signal lamp: (its black base and yellow glass, the height the glass starts, its black cap)."""
     oc = lambda q: circle((0, 0), q, 8).rotate(22.5)
     b = slab(oc(r + 2.4), 0, 1.4) + many([slab(oc(r + 1.6 - 0.2 * k), 1.39 + 0.4 * k, 1.8 + 0.4 * k) for k in range(5)]) + slab(oc(r + 0.6), 3.2, 4.0)
-    g = slab(oc(r - 0.8), 4.0 - 0.01, 12.4) + many([box([r - 1.6, -0.7, 4.0], [r - 0.35, 0.7, 12.4]).rotate([0, 0, 22.5 + 45 * k]) for k in range(8)]) + slab(oc(r - 0.35), 7.8, 8.6)
+    g = slab(oc(r - 0.8), 4.0 - 0.01, hg) + many([box([r - 1.6, -0.7, 4.0], [r - 0.35, 0.7, hg]).rotate([0, 0, 22.5 + 45 * k]) for k in range(8)]) + slab(oc(r - 0.35), 9.0, 9.8)
     cap = slab(oc(r + 1.0), 0, 1.0) + many([slab(oc(r + 0.6 - 0.40 * k * (1 + 0.02 * k)), 0.99 + 0.4 * k, 1.4 + 0.4 * k) for k in range(9)])
     cap = cap + M.cylinder(2.4, 1.9, 1.9, 16).translate([0, 0, 4.4]) + many([slab(circle((0, 0), q, 20), 6.6 + 0.4 * k, 7.01 + 0.4 * k) for k, q in enumerate((2.6, 2.8, 2.6, 2.0, 1.2))])
-    return b, g, 4.0, cap, 12.4
+    return b, g, 4.0, cap, hg
 
 
 def _arrow(L, v=0.0):
@@ -992,14 +993,19 @@ def _arrow(L, v=0.0):
     return rect(-a + 3.0, v - 0.8, a - 3.0, v + 0.8) + poly([(a, v), (a - 4.2, v + 2.3), (a - 3.4, v), (a - 4.2, v - 2.3)]) + poly([(-a, v + 2.2), (-a + 4.6, v + 2.2), (-a + 6.0, v), (-a + 4.6, v - 2.2), (-a, v - 2.2), (-a + 1.6, v)])
 
 
+def _fillet(cs, r=0.6):
+    """Every inside corner rounded out to ``r``."""
+    return cs.offset(r, RND, 2.0, 32).offset(-r, RND, 2.0, 32) + cs
+
+
 def vane(kind):
     """A wind vane, flat, a wide tab below: a crane hook or a cock on a cask over an arrow. (solid, its relief cuts done)."""
-    sp = poly([(-3.0, 0), (3.0, 0), (3.0, 2.6), (1.4, 4.4), (1.3, 6.4), (-1.3, 6.4), (-1.4, 4.4), (-3.0, 2.6)]) + _arrow(24.0, 6.4)
+    sp = poly([(-3.0, 0), (3.0, 0), (3.0, 2.6), (1.9, 4.2), (1.7, 6.4), (-1.7, 6.4), (-1.9, 4.2), (-3.0, 2.6)]) + _arrow(24.0, 6.4)
     if kind == "hook":
-        return ext(sp + cargo_hook(16.0).translate((0, 6.2)), 0.0, 2.4)
+        return ext(_fillet(sp + cargo_hook(16.0, ring=(2.95, 1.2)).translate((0, 6.2))), 0.0, 2.4)
     ck = se((0, 9.4), 5.4, 3.0, 3.0, 32)
     hoops = cs_union([rect(sg * u - 0.35, 5, sg * u + 0.35, 14) for sg in (-1, 1) for u in (1.8, 3.6)]) ^ off(ck, -0.6)
-    return ext(sp + ck + cock_cs().translate((-7.2, 12.0)), 0.0, 2.4) - ext(hoops, 1.8, 9.0)
+    return ext(_fillet(sp + ck + cock_cs().translate((-7.8, 11.8))), 0.0, 2.4) - ext(hoops, 1.8, 9.0)
 
 
 def vane_base():
