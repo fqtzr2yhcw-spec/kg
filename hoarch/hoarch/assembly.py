@@ -25,7 +25,7 @@ back of the leaves, inside the house.
 
 # Buildings designed so that nothing relies on a brim (the owner's brims don't stick): their notes say so
 # in place of COMMON_TOP's brim sentence, and their Bambu projects have the brim off.
-NO_BRIM = {"tannenbrook", "thistledown"}
+NO_BRIM = {"tannenbrook", "thistledown", "aurelia"}
 _BRIM = """Brim ON (Bambu 'Auto' is fine) for the tall or thin parts: wall shells, roof, the porch tops
 (they print upside down on the roof's flat top, the posts and railings standing up), chimneys,
 finials, and the flat gable ornaments and lace. Windows and doors"""
@@ -37,6 +37,8 @@ _SUPPORTS = """every plate except the Windows_Doors plate.
   SUPPORTS ON for the Windows_Doors plate only:"""
 _TWO_SUPPORTS = """every plate except the Windows_Doors and Windows_Leaves plates.
   SUPPORTS ON for those two plates only:"""
+# Buildings with no Windows_Doors plate, but framed inserts in several colours, a Windows_ plate of each.
+FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise")}
 assert _BRIM in COMMON_TOP and _SUPPORTS in COMMON_TOP
 
 
@@ -47,6 +49,12 @@ def common_top(key):
         t = t.replace(_BRIM, _NO_BRIM)
     if key in LEAVES:
         t = t.replace(_SUPPORTS, _TWO_SUPPORTS)
+    if key in FRAMES:
+        f = FRAMES[key]
+        names = ", ".join(f[:-1]) + " and " + f[-1]
+        t = t.replace(_SUPPORTS, f"every plate except the {names} plates.\n  SUPPORTS ON for those plates only:")
+        t = t.replace("on the Windows_Doors plate the first", "on the Windows_ plates the first").replace("Start that plate in", "Start each in")
+        t = t.replace("back of the leaves, inside the house.", "back of the leaves, inside the building.")
     return t
 
 
@@ -2025,6 +2033,28 @@ STOCK-walls-1 stone to brick at 8 mm (the rock-cut foot); both roof decks iron t
 parapet); TOP-, LANTERN-roof stone to iron; the ventilators green to iron; the signs green to
 stone (rim and letters); the cornice parts listed on their plates.
 """),
+    "aurelia": ("THE AURELIA THEATRE - STREAMLINE MOVIE HOUSE WITH EIGHT SHOPS", """  1. BASE-west and BASE-east slide together on their dovetails (dry-fit WALLS-1 over both before the glue sets). TERRAZZO, the sunburst paving, into its pocket at the corner.
+  2. WALLS-1 (the whole ground floor, one part) onto the lips of the base.
+  3. The shops. Glue each ENTRY- (the recessed door and its splayed sides) to the back of the shop front of the same name, round its doorway; when dry push the SHOP- into its opening from the street. From the tower along the front: BAKERY, SHOES, CAMERAS, SODA. Down the side street from the corner: BOOKS, FLOWERS, HATS, RADIO.
+  4. CANOPY-front and CANOPY-side over the shops, CANOPY-exit over the two exits in the long blank wall, CANOPY-stage over the stage door: each has a tongue that pushes into the groove in the wall. The eight NAME- boards stand on the canopies, flat against the wall.
+  5. Doors: the three DOORS-lobby at the back of the open entry, DOORS-exit-1 and -2 in the blank wall, DOORS-exit-3 and DOOR-stage behind. The six POSTER cases in their shallow landings (two inside the entry, two each side of it on the street walls); the brick PANEL- parts with a g in their names and SIGN-cooled in their pockets; each panel fits only its own.
+  6. The box office, before the marquee closes over it: BOOTH-foot on the round seat in the terrazzo, BOOTH-glass in its socket, BOOTH-frame down over the glass, the diamond wicket to the street.
+  7. ROOF-shops-front and ROOF-shops-side down inside the parapets onto their ledges, before the bands go on. Skylights, ventilators and ROOF-cooler in the seats on them.
+  8. The marquee, over the entry: MARQUEE-soffit onto the entry's walls, its yellow neon side down; MARQUEE-frame on it; MARQUEE-top on that. The five BOARD- parts on the frame's flats: AURELIA in the middle, DOUBLE FEATURE on the left, MATINEE DAILY on the right, the chevron ends pointing to the corner.
+  9. BAND-1-lower (turquoise) over the tall lips of WALLS-1 and MARQUEE-top; it is the shops' coping too. BAND-1-upper (red) on it, round the auditorium and the drum. WALLS-2 (everything above, one part) over the same lips.
+  10. Windows: eight WINDOW-lounge in the drum, two WINDOW-block in the auditorium's front, the four GRILLEs over the side street (1 nearest the corner), DOOR-balcony behind. The upper brick panels (PANEL-u) and SIGN-wall in their pockets; MEDALLION-masks in its round landing.
+  11. The drum: BAND-2-lower, -middle, -crown round its lip; ROOF-drum down inside. PYLON flat against the drum over AURELIA, standing on the marquee.
+  12. The auditorium: BAND-3-lower, -middle, -crown over the lip; ROOF-auditorium onto the lip (it fits a groove under it); the two PARAPETs on the crown against the roof's ends, the one with the rising sun to the front; four ventilators in the roof's seats. FIN-wall-2 (the tall one) up the middle of the front, FIN-wall-1 and -3 either side, in the gaps left in the bands.
+  13. The sign tower: TOWER-shaft up the slot in the ground floor, standing on the base, letters to the street. Push the six PORTHOLEs into the sides of TOWER-1 and lower it round the shaft; then TOWER-band-1, TOWER-2, TOWER-band-2, TOWER-3, TOWER-band-3. The fins glue flat to the flanks, each pair standing on the band below: FIN-low on TOWER-2, FIN-middle on TOWER-3, FIN-top on the shaft, the falls of steps to the street. CROWN-foot on the shaft, GLOBE-lower's peg into it, GLOBE-ring (pin up), GLOBE-upper.
+  14. Behind: DOOR-scenery flat on the bare wall; STAIR against the wall under the balcony door, its landing in the gap in the bands; STAIR-rail on its outer side.
+""", """Walls, bands, roofs, tower stages, canopies and the base print upright, the shaft on its back, the
+boards, signs, posters, panels, fins, parapets and the scenery door flat, face up; MARQUEE-soffit,
+BOOTH-frame and GLOBE-lower upside down; STAIR on its wall side. The shop fronts, entries, windows,
+doors and grilles print face up, on the three Windows_ plates, with supports under their frames only.
+One change of filament each: WALLS-1 turquoise to beige at 8 mm (the tiled foot); TOWER-shaft red to
+yellow for the letters; the soffit beige to yellow; the terrazzo, boards, signs, posters, parapets,
+medallion and pylon to their second colour; the two brick signs to beige for the painted letters.
+"""),
     "thistledown": ("THE THISTLEDOWN - STORYBOOK COTTAGE", """  1. WATER on the layout; GROUND-garden behind it and GROUND-lane in front, up against its edges; SHORE-house and SHORE-lane
      (the boulders) on the water along the two banks.
   2. PLINTH into its seat in the garden; WALLS-1 over the plinth's lip (it fits one way: the climbing corner stones enter
@@ -2112,6 +2142,7 @@ JOINERY = dict(
     thistledown="the roofs cut where their slopes flatten: hollow tops onto flat-soffited eaves that drop over pegs on the wall tops; every window, shutter, timber and cornice in its own crooked seat, so it fits one way; the chimney in five short tenoned lengths; built-in feet to peel off instead of a brim; every garden piece in a pocket in the ground",
     ashgrove="the passage a vaulted liner of its own, printed upside down, the ground storey lowered over it; the stone arch faces flush on its ends; the jettied upper storey on the joist cornice; the bargeboards glued by their whole backs; ridge and hip rolls printed with the tiles",
     tannenbrook="two modules that glue together on a flat face; four storey shells and three belts in the brewhouse, the great arched window tying two of them; each tower on a curb on the roof deck, its slated mansard on the walls' lip, the dormers in flat seats, the vanes in slots; the stepped gable's tongue in a slot in the deck; the stack in five lengths, tenon into socket; the dock, its canopy with the brackets, and the cask stacks one piece each",
+    aurelia="the ground floor one part and everything over it one part, the coloured bands between them threaded on tall lips; the marquee three curved layers that sit on the entry's walls and carry the drum; the shop fronts pushed in like windows with their entries glued behind; the sign tower's shaft one length from the pavement to the crown, in a slot through every stage, the fins glued flat to its flanks; the canopies on tongues in grooves; brick panels and signs in pockets",
 )
 
 ZIPNAME = {"villa": "Ashby_Villa", "beaumont": "Beaumont_Queen_Anne", "harcourt": "Harcourt_Second_Empire",
@@ -2120,7 +2151,7 @@ ZIPNAME = {"villa": "Ashby_Villa", "beaumont": "Beaumont_Queen_Anne", "harcourt"
            "thorne": "Thorne_Livery", "mxtower": "MX_Tower", "tank12": "Water_Tank_No12", "greenfield": "Greenfield_Bandstand",
            "blackwater": "Blackwater_Coaling_Tower", "stonehaven": "Stonehaven_Tunnel_Portals",
            "sandhouse": "Blackwater_Sand_House", "enginehouse": "Blackwater_Engine_House", "yardoffice": "Blackwater_Yard_Office", "section4": "Section_House_No4", "shanty": "Crossing_Shanty_Oil_House", "kilnridge": "Kiln_Ridge_Tunnel_Portals", "millcreek": "Mill_Creek_Bridge", "beaverrun": "Beaver_Run_Trestle",
-           "bethel": "Bethel_Grove_Cottages", "tannenbrook": "Tannenbrook_Brewery"}
+           "bethel": "Bethel_Grove_Cottages", "tannenbrook": "Tannenbrook_Brewery", "aurelia": "Aurelia_Theatre"}
 
 # the scenery and detail packs (hoarch.packs)
 ZIPNAME.update({"pallets": "Loaded_Pallets_Pack", "drums": "Oil_Drums_and_Barrels_Pack", "walls": "Retaining_Walls_Pack",
