@@ -25,7 +25,8 @@ OUT = os.path.normpath(os.path.join(HERE, "..", "out"))
 
 LATER = {"roof", "cupola", "top", "dormers", "extras", "street", "addins", "pavilion"}
 OPEN = {"porch": "porch", "portico": "portico", "balcony": "balcony", "gallery": "gallery", "stoop": "steps",
-        "boardwalk": "boardwalk", "dock": "dock and its canopy", "walkway": "walkway and chutes"}
+        "boardwalk": "boardwalk", "dock": "dock and its canopy", "walkway": "walkway and chutes",
+        "marquee": "marquee", "signtower": "sign tower", "canopies": "canopies"}
 TOPS = re.compile(r"roof|finial|crest|spire|chimney|weathervane", re.I)
 
 

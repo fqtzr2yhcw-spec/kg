@@ -613,7 +613,7 @@ def shop_entry(name, depth=6.0):
     g, br = g.translate((0, 0.85)), br.translate((0, 0.85))
     slab_ = rect(-b - t, 0.05, b + t, vb + t)
     zg = w1 - 1.6
-    leaf = [ext(slab_ - g, zg, w1 + 0.01), ext(g, zg, zg + GL), ext((br ^ off(g, 0.1)), zg + GL - 0.01, w1 - 0.2), ext(rect(-0.0, 0, 0, 0), 0, 1)]
+    leaf = [ext(slab_ - g, zg, w1 + 0.01), ext(g, zg, zg + GL), ext((br ^ off(g, 0.1)), zg + GL - 0.01, w1 - 0.2)]
     leaf.append(ext(band(g, 0.0, 0.6) ^ rect(-b, 0.85, b, vb), w1 - 0.01, w1 + 0.4))
     m = m + union(leaf)
     glass = ext(g, zg, zg + GL)
@@ -1108,7 +1108,7 @@ def crown_foot(w, d, h=13.0):
         o = [0.0] * (n - 8) + [-0.2, -0.3, -0.2, 0.0, 0.0, -0.1, -0.3, -0.6]
         out.append(layered(cs, z, o))
         z += c
-    return union(out) - M.cylinder(3.0, 1.3, 1.3, 24).translate([0, 0, h - 2.8])
+    return union(out) - M.cylinder(3.0, 1.95, 1.95, 32).translate([0, 0, h - 2.8])
 
 
 def globe(r=5.6):
@@ -1116,7 +1116,7 @@ def globe(r=5.6):
     between them has a pin for the upper half. Heights from the globe's middle."""
     s = M.sphere(r, 72)
     band_ = M.revolve(rect(0, -0.5, r + 0.3, 0.5), 72)
-    lo = (s ^ box([-20, -20, -20], [20, 20, 0])) + M.cylinder(2.6, 1.15, 1.15, 24).translate([0, 0, -r - 2.0]) + M.cylinder(1.6, 2.6, 3.4, 40).translate([0, 0, -r + 0.02])
+    lo = (s ^ box([-20, -20, -20], [20, 20, 0])) + M.cylinder(3.0, 1.8, 1.8, 32).translate([0, 0, -r - 2.4]) + M.cylinder(2.0, 3.2, 4.4, 48).translate([0, 0, -r + 0.02])
     mer = union([M.cylinder(0.8, r + 0.3, r + 0.3, 72).translate([0, 0, -0.4]).rotate([90, 0, 60.0 * k]) for k in range(3)])
     lo = lo + (mer ^ box([-20, -20, -20], [20, 20, 0]) ^ box([-20, -20, -r + 0.6], [20, 20, 0]))
     hi = (s + mer) ^ box([-20, -20, 0], [20, 20, 20])

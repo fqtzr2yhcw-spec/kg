@@ -49,7 +49,7 @@ VIEWS = {"hero": [-40, 10, 70, 0.62, [0, 0, 0]], "front": [0, 6, 85, 0.62, [0, 0
 
 
 def _q(z):
-    return round(z / 0.2) * 0.2
+    return round(round(z / 0.2) * 0.2, 3)
 
 
 # the bands: each a stack of rings of its own colour
@@ -418,9 +418,6 @@ def _entries(kit, cut=False):
     return union(out) if cut else None
 
 
-POSTERS = [("NOW", 0, S.az_frame, None)]
-
-
 def _poster_frames():
     """Where the five poster cases hang: two in the entry, one either side of the drum, one by the tower."""
     out = []
@@ -439,7 +436,7 @@ def _poster_frames():
 
 def _posters(kit, cut=False):
     out = []
-    cols = [("Beige", "Red"), ("Turquoise", "Yellow"), ("Red", "Yellow"), ("Beige", "Turquoise"), ("Yellow", "Red"), ("Turquoise", "Beige")]
+    cols = [("Beige", "Red"), ("Turquoise", "Yellow"), ("Red", "Yellow"), ("Beige", "Red"), ("Yellow", "Red"), ("Turquoise", "Beige")]
     for k, A in enumerate(_poster_frames()):
         bd, rl = S.poster(k)
         if cut:
@@ -478,10 +475,10 @@ def _masks(kit, cut=False):
     A = FACE["s"](216.0, 73.0)
     bd, rl = S.masks()
     if cut:
-        return ext(bd.offset(0.15), -0.6, 3.0).transform(A) - union([ext(bd.offset(0.2) ^ rect(-99, 13.2 - 0.0, 99, 99), -9, -8).transform(A)])
+        return ext(bd.offset(0.15), -0.6, 3.0).transform(A)
     B = A.copy()
     B[:, 3] = A[:, 3] - A[:, 2] * 0.6
-    _sign(kit, "MEDALLION-masks", "Turquoise", "Yellow", bd, rl, B, t=1.6, r=0.8)
+    _sign(kit, "MEDALLION-masks", "Turquoise", "Yellow", bd, rl, B, t=1.2, r=0.8)
 
 
 # ================================================================== the marquee, the box office, the paving
@@ -543,7 +540,7 @@ def marquee(kit, keep):
     body, neon = S.pylon()
     B = A.copy()
     B[:, 3] = A[:, 3] + np.array([0, 0, Z1]) + A[:, 2] * 0.02
-    _sign(kit, "PYLON", "Red", "Yellow", body, neon, B, t=2.4, r=0.8, group="marquee")
+    _sign(kit, "PYLON", "Red", "Yellow", body, neon, B, t=1.2, r=1.2, group="marquee")
 
 
 def entry(kit, keep):
@@ -553,7 +550,7 @@ def entry(kit, keep):
     rel = S.terrazzo(region, bc)
     seat = circle(bc, 6.95, 64)
     b = slab(off(region, -0.15), ZF - 1.2, ZF) + slab((rel ^ off(region, -0.15)) - seat, ZF - 0.01, ZF + 0.4)
-    kit.add("TERRAZZO", "Red", b, group="base", change=(1.2, "Beige"),
+    kit.add("TERRAZZO", "Red", b, group="foundation", change=(1.2, "Beige"),
             render=[("Red", slab(off(region, -0.15), ZF - 1.2, ZF)), ("Beige", slab((rel ^ off(region, -0.15)) - seat, ZF, ZF + 0.4))])
     base = S.booth_base().translate([*bc, ZF])
     kit.add("BOOTH-foot", "Turquoise", base, group="marquee")
@@ -587,15 +584,15 @@ def tower(kit, keep):
     z = ZA
     zs = [94.2, 96.6, 127.0, 129.0, 159.0, 161.0]
     m = stage("a", 24.0, TY0, TY1, z, zs[0]) - _cuts_tower()
-    kit.add("TOWER-1", "Beige", m - slab(circ(R + 1.5), 0, 99), group="tower")
-    kit.add("TOWER-band-1", "Turquoise", cap(24.0, TY0, TY1, zs[0]), group="tower")
-    kit.add("TOWER-2", "Beige", stage("b", 20.4, 9.0, 33.0, zs[1], zs[2]), group="tower")
+    kit.add("TOWER-1", "Beige", m - slab(circ(R + 1.5), 0, 99), group="signtower")
+    kit.add("TOWER-band-1", "Turquoise", cap(24.0, TY0, TY1, zs[0]), group="signtower")
+    kit.add("TOWER-2", "Beige", stage("b", 20.4, 9.0, 33.0, zs[1], zs[2]), group="signtower")
     f2, f3 = 1.8, 1.8
     side2 = union([box([TX + s * 10.2 if s > 0 else TX - 30, 0, 0], [TX + 30 if s > 0 else TX - 10.2, 60, 400]) for s in (-1, 1)])
     side3 = union([box([TX + s * 8.0 if s > 0 else TX - 30, 0, 0], [TX + 30 if s > 0 else TX - 8.0, 60, 400]) for s in (-1, 1)])
-    kit.add("TOWER-band-2", "Red", cap(20.4, 9.0, 33.0, zs[2], 2.0) - side2, group="tower")
-    kit.add("TOWER-3", "Beige", stage("c", 16.0, 10.0, 31.0, zs[3], zs[4]), group="tower")
-    kit.add("TOWER-band-3", "Turquoise", cap(16.0, 10.0, 31.0, zs[4], 2.0) - side3, group="tower")
+    kit.add("TOWER-band-2", "Red", cap(20.4, 9.0, 33.0, zs[2], 2.0) - side2, group="signtower")
+    kit.add("TOWER-3", "Beige", stage("c", 16.0, 10.0, 31.0, zs[3], zs[4]), group="signtower")
+    kit.add("TOWER-band-3", "Turquoise", cap(16.0, 10.0, 31.0, zs[4], 2.0) - side3, group="signtower")
     # the shaft, on its back: the letters are the last layers
     zt, yf, yb = 212.0, 5.0, 26.0
     A = frame([TX, yf, ZF], [1, 0, 0], [0, 0, 1], [0, -1, 0])
@@ -604,7 +601,7 @@ def tower(kit, keep):
     rel = S.tower_face(H) ^ rect(-5.2, 0, 5.2, H - 1.0)
     P = inv34(A)
     m = body + ext(rel, -0.01, 0.8)
-    kit.add("TOWER-shaft", "Red", m.transform(A), P=P, group="tower", change=(yb - yf, "Yellow"),
+    kit.add("TOWER-shaft", "Red", m.transform(A), P=P, group="signtower", change=(yb - yf, "Yellow"),
             render=[("Red", body.transform(A)), ("Yellow", ext(rel, 0.0, 0.8).transform(A))])
     # the fins, flat against the flanks of each stage, standing on the stage below
     for tag, x, y0, y1, za, Hb, n in (("low", 10.2, 7.6, 33.0, zs[1], 41.0, 3), ("middle", 8.0, 8.0, 31.0, zs[3], 43.0, 3), ("top", 6.0, 2.4, 26.4, zs[5], 65.0, 4)):
@@ -615,16 +612,16 @@ def tower(kit, keep):
             if s > 0:                                                          # mirror so that the axes stay right-handed
                 F = frame([TX + s * (x + 0.02), y1, za], [0, 1, 0], [0, 0, 1], [1, 0, 0])
                 b = b.mirror([1, 0, 0])
-            kit.add(f"FIN-{tag}-{'w' if s < 0 else 'e'}", "Silver", b.transform(F), P=inv34(F), group="tower")
+            kit.add(f"FIN-{tag}-{'w' if s < 0 else 'e'}", "Silver", b.transform(F), P=inv34(F), group="signtower")
     # the crown
     yc = 15.4
-    kit.add("CROWN-foot", "Turquoise", S.crown_foot(11.7, 20.0).translate([TX, yc, zt]), group="tower")
+    kit.add("CROWN-foot", "Turquoise", S.crown_foot(11.7, 20.0).translate([TX, yc, zt]), group="signtower")
     lo, rg, hi = S.globe()
     zc = zt + 13.0 + 5.6 + 0.6
     at = lambda q: q.translate([TX, yc, zc])
-    kit.add("GLOBE-lower", "Yellow", at(lo), P=print_flip(), group="tower")
-    kit.add("GLOBE-ring", "Silver", at(rg), group="tower")
-    kit.add("GLOBE-upper", "Yellow", at(hi), group="tower")
+    kit.add("GLOBE-lower", "Yellow", at(lo), P=print_flip(), group="signtower")
+    kit.add("GLOBE-ring", "Silver", at(rg), group="signtower")
+    kit.add("GLOBE-upper", "Yellow", at(hi), group="signtower")
 
 
 def _cuts_tower():
@@ -684,10 +681,15 @@ def roofs(kit, keep):
         if k == 0:
             rel = rel - cs_union([rect(x - 2.65, -1, x + 2.65, 99) for x in (-25, 0, 25)])
         _sign(kit, "PARAPET-" + tag, "Beige", "Turquoise", cs, rel, B, t=3.0, r=0.8, group="roof")
+        pt = kit.parts[-1]                                                      # its back shows over the roof: sunk lines follow the steps
+        low = rect(-200, -9, 200, 3.0)
+        gr = ext(cs_union([S.band(cs, -2.4 - 2.2 * j, -1.6 - 2.2 * j) for j in range(3)]) - low, -1.0, 0.4).transform(B)
+        pt.solid = pt.solid - gr
+        pt.render = [(c, m - gr) for c, m in pt.render]
     for k, x in enumerate((XM - 25, XM, XM + 25)):
         A = FACE["s"](x, ZU)
         Hf = (ZW + 30.0 if k == 1 else ZW + 27.0) - ZU
-        kit.add(f"FIN-wall-{k + 1}", "Silver", S.wall_fin(Hf).transform(A), P=inv34(A), key="FIN-wall-middle" if k == 1 else "FIN-wall-side", group="tower")
+        kit.add(f"FIN-wall-{k + 1}", "Silver", S.wall_fin(Hf).transform(A), P=inv34(A), key="FIN-wall-middle" if k == 1 else "FIN-wall-side", group="signtower")
 
 
 # ================================================================== signs over the shops
@@ -755,8 +757,8 @@ def base(kit, keep):
     dv = cs_union([poly([(XJ - 0.2, y - 3.4), (XJ + 5.0, y - 5.0), (XJ + 5.0, y + 5.0), (XJ - 0.2, y + 3.4)]) for y in (25.6, 80.0, 226.0)])
     w = (m ^ cut(-1)) + slab(dv, 0.0, ZF)
     e = (m ^ cut(1)) - slab(off(dv, 0.12), -1, 20)
-    kit.add("BASE-west", "Gray", w, group="base")
-    kit.add("BASE-east", "Gray", e, group="base")
+    kit.add("BASE-west", "Gray", w, group="foundation")
+    kit.add("BASE-east", "Gray", e, group="foundation")
 
 
 SECTIONS = (walls, marquee, entry, tower, roofs, signs, base)

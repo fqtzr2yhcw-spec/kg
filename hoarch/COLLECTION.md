@@ -133,6 +133,7 @@ building's render data); the shops stand side by side in two rows of five in
 | 113 | The Laurel | New-layouts batch, a water-powered gristmill with the miller's cabin after Mabry Mill (Blue Ridge Parkway, about 1910), on its own 240 x 200 mm site: a creek cut below its banks across the front (the bed strewn with stones, a water casting to print clear); the two-storey mill at the front corner over a dry-laid stone wall at the water, rough-sawn weatherboards of uneven widths, a tin roof with crimped seams, a pegged girt at the floor and a frieze board over sawn rafter tails at the eave; a 52 mm overshot wheel (two flat-printed halves, 32 buckets, eight arms) on its axle between a stone pier and a bearing on the wall, fed by a plank flume with yokes on five trestle bents; a loading shed with a platform on the west end, a millstone by it; a sloping plank footbridge with rails and a mid-creek bent; the miller's storey-and-a-half cabin on the bank with a turned-post porch and railings, a fieldstone chimney with a brick stack, split-oak shakes; gravel paths | print files and build guide done |
 | 114 | The Ashgrove | New-layouts batch, an estate gate lodge after the Lodge Gate of the Biltmore Estate (Asheville, 1895): a house that is also a gateway, a long, low lodge, 200 x 44 mm, with a great round arch through its middle for the drive and rooms either side of it and over it; English-bond brick with long-and-short chamfered stone quoins on a rock-faced plinth below; the upper storey jettied 3 mm out on the floor joists' carved ends under a bressumer with a carved vine, half-timbered with pebbledash between the timbers; a steep hipped roof of plain clay tiles with a cross gable over the arch on both faces and carved bargeboards; two Tudor stacks of twin octagonal shafts; the passage a ribbed barrel vault (its own part, printed upside down) with the gates folded back against its walls; mullioned windows with diamond leading above, Tudor-arched doors; gate piers with ball finials and brick walls either side, a gravel drive through | print files and build guide done |
 | 116 | The Tannenbrook Brewery | City and factory batch pilot, a tower brewery after the American tower breweries of the 1880s (HAER MD-25), two modules that glue together on a flat face, 248 x 200 mm and 308 mm to the vane: a brewhouse, 150 x 94 mm, of four brick storeys whose middle bay breaks forward under a great arched window two storeys tall, three wooden towers on its roof (matched boards, concave slated mansards with louvred dormers, iron cresting), the malt tower in the middle in two stages under a louvred lantern; a lower stock house, 80 x 176 mm, nearly windowless behind blind arches in gauged brick, a stepped gable with the name to the street, a louvred cooling house on its roof, a plank dock with an iron canopy along the track; a stepped-gabled boiler house and a round stack closing a setts-paved yard behind; pressed brick with a dog-tooth course every sixth row on a rock-cut stone foot; a different window for every storey (hop-leaf, kettle, malt and hop hoods), upper and lower unlike; gold fir-tree vanes and a weathervane of an arrow and a cask | print files and build guide done |
+| 120 | The Aurelia Theatre | City and factory batch, the city pilot: a neighbourhood movie house of 1939 on a street corner, after the Streamline Moderne theatres of California (the Tower Theatre, Fresno, NRHP 92001276), 248 x 247 mm and 250 mm to the globe's spike: the lobby a drum on the corner, 100 mm across, over an open entry with three pairs of porthole doors behind a round box office on a terrazzo sunburst; a marquee sweeping right round it (letter boards, running chevrons, neon ribs and lamps under it), a pylon of flutes over it; eight one-storey shops along the two streets, every front its own design, each with a recessed splayed entry; the auditorium, 174 x 166 mm, in the angle under a bowstring roof between stepped, tubed end walls; a sign tower standing where drum and shops meet, AURELIA down its shaft, three stages of falling silver fins, a ringed globe; the blank walls in brick panels with a wave of proud headers, a painted wall sign, exits under rounded canopies, sunburst grilles, a scenery door on rollers, a stage door under a star, an exit stair from the balcony | print files and build guide done |
 ## Scenery and detail packs (`hoarch/packs.py`)
 
 Small pieces sold in packs beside the buildings, chosen from what sells on Etsy and eBay
@@ -200,7 +201,9 @@ market). The pipe load competes with the best-selling Etsy pipe load.
 ## Log
 - City and factory batch (115 to 126, `BUILDINGS_BATCH_CITY.md`): real working buildings, each from its own
   plan and massing. First pilot: the Tannenbrook Brewery (116). Its pieces are in `hoarch/citybatch.py`; numbers
-  follow the plan, not the order of finishing (`NUMBERS` in `hoarch/guide.py`).
+  follow the plan, not the order of finishing (`NUMBERS` in `hoarch/guide.py`). The city pilot is the Aurelia Theatre (120), Streamline Moderne, its pieces
+  and its own lettering in `hoarch/streamline.py`; it has no `Windows_Doors` plate but three `Windows_` plates in
+  silver, red and turquoise (`FRAMES` in `hoarch/assembly.py`).
 - New-layouts batch (101 on): each house starts from a real building's plan and massing, not
   from the collection's box with a corner tower (the owner found houses 91 to 100 reused one
   chassis: a rectangle, the mansard batch's roof generator or a flat deck, a corner tower and a
@@ -399,6 +402,9 @@ buildings. The colours are the filament colours on each house's plates.
 |  | side tower tops | - | the brook's waves, stone | malt scoop, stone | cyma recta, green |
 |  | malt tower joint | - | braided straw, gold | - | bevel, stone |
 |  | malt tower top | hop drops, gold | - | barrel stave, stone | cyma recta, green |
+| Aurelia | ground floor joint and the shops' coping | - | twin neon tubes, turquoise; a single tube, red | - | - |
+|  | drum eave | - | broken dashes, turquoise; a tube, yellow | - | swelling cap, turquoise |
+|  | auditorium eave | - | a tube, turquoise; round reeds, red | - | swelling cap, turquoise |
 
 ## Unique parts per building
 
@@ -443,6 +449,7 @@ friezes, skirts), `hoarch/trimwork.py` (chimneys, finials, foundations, belts, b
 | Hawthorn | cove-and-bead siding, spade-cut slates in the gable | stacked ledge stones | zigzag | spade-cut slates (tower too) | octagonal shaft, corbelled crown | pineapple |
 | Magnolia | English cross bond brick below, step-cut shingles above and in the gables | V-jointed ashlar | brick corbel table with dentils | arch-cut shingles | pilastered | none (spikes on the gables) |
 | Tannenbrook | pressed brick, a dog-tooth course every sixth row; blind arches in gauged brick (stock house); matched boards (towers) | granite setts courses, a rock-cut stone foot over them | stepped brick | arrow-and-square slates on concave mansards; lapped iron sheets | round header-bond stack with a cask-mouth head | fir-tree vanes, a weathervane of an arrow and a cask |
+| Aurelia | smooth stucco with sunk speed lines, piers of three tubes; brick panels in a soldier border with a wave of proud headers (blank sides) | a foot of small square turquoise tile on a flagged pavement with a terrazzo sunburst | tubes like neon | felt laid in laps over a bowstring roof; trays with battens; a ribbed dome on the drum | - (mushroom ventilators, a cooling plant, hipped skylights) | a ringed globe with a spike |
 
 | Building | Porch: post / railing / frieze / skirt / piers; roof edge | Windows and door | Gable, shutters, brackets |
 |---|---|---|---|
@@ -478,6 +485,7 @@ friezes, skirts), `hoarch/trimwork.py` (chimneys, finials, foundations, belts, b
 | Hawthorn | tapered / paddle / Tudor arches / chevron boards / ledge stone; sawtooth roof edge | 1-over-1 with a fan in the upper sash under incised sunflower heads; shoulder-headed doors, bow-tie transom | star gable; comma brackets |
 | Magnolia | an entry loggia: segmental arches on square piers with imposts and keystones; steps | 1-over-1 with a cross in the upper sash under lambrequin heads; wheel-light doors, arched-bar transom | arcade gables; no brackets |
 | Tannenbrook | - (a plank dock on braced posts, an iron canopy on stave-shaped brackets) | mash, kettle, malt and hop windows storey by storey, a great arched window with a hop-bine frame, ogee tower lights, blind-arch lights over barley sheaves; diagonal-boarded wagon doors, chevron ice doors | crow-stepped gables, one with the name; barrel-stave and malt-scoop brackets |
+| Aurelia | - (a sweeping marquee; long rounded eyebrow canopies on tongues) | rounded lounge lights with a fluted frame, tall round-headed panels of glass block, studded portholes, sunburst air grilles; porthole lobby doors with a circular push bar, banded exit doors with a split round light, a ribbed stage door under a star; eight shop fronts (fan, louvre, lens, stadium, stepped, half-round, twin round and cathedral windows) | stepped parapets with a rising sun and a fall of flutes; no brackets |
 
 
 | Building | Corners | Other trim of its own |
@@ -514,3 +522,4 @@ friezes, skirts), `hoarch/trimwork.py` (chimneys, finials, foundations, belts, b
 | Hawthorn | incised boards | a square tower with a pyramid roof |
 | Magnolia | dentilled boards | a loggia sunk into the ground storey between twin gables |
 | Tannenbrook | banded brick piers; panelled corner posts (towers) | cooling house in deep louvres, lantern, iron cresting of hop leaves, pitched dormers, cask stacks, a paved yard, two name boards |
+| Aurelia | square stucco corners, three-tube piers on the plain sides | sign tower with stepped silver fins, a fluted pylon, three wall fins, a mask medallion, poster cases, its own bent-tube alphabet (`streamline.text_cs`), a round box office |
