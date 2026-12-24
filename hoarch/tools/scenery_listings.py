@@ -50,9 +50,10 @@ def data(key):
     net_e = price - FEE * (price + SHIP) - ORDER - mat
     net_y = price - ETSY[0] * (price + SHIP) - ETSY[1] - mat
     sizes = []
+    trimmed = {pc["name"]: pc["trimmed"] for pc in pk["pieces"] if pc.get("trimmed")}      # without the peel-off foot
     for p in man["parts"]:
-        d = sorted(p["size_mm"], reverse=True)
-        sizes.append((re.sub(r"-\d+$", "", p["instances"][0].split("__")[-1]), p["qty"], d))
+        name = re.sub(r"-\d+$", "", p["instances"][0].split("__")[-1])
+        sizes.append((name, p["qty"], trimmed.get(name) or sorted(p["size_mm"], reverse=True)))
     colours = []
     for pc in pk["pieces"]:
         for c in (pc["colour"], (pc["change"] or (0, None))[1]):

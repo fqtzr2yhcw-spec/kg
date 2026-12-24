@@ -608,7 +608,7 @@ PACKS2 = dict([
                    "takes the place of the slicer's edge setting (off for this piece); snap or trim the foot off along "
                    "the scored line before gluing. Its plate holds eight, spaced so the housings stay well apart: copies "
                    "closer than about 10 mm failed at layer 51 (0.08 mm layers), where the housings swell to full width. "
-                   "To add more, use Arrange with a spacing of 6 mm, not Clone"), batch=8, space=3.0, foot=True),
+                   "To add more, use Arrange with a spacing of 6 mm, not Clone"), batch=8, space=3.0, foot=True, trimmed=[12.1, 10.9, 9.2]),
            _p("Main-generator", E.generator, "Black", 1, None, "spigots into the flywheel housing, rails on the skid")],
           "34.99", "HO Scale Locomotive Engine and Main Generator Load | V16 Diesel on Shipping Skid | Flatcar Load | "
           "Printed in Color | 1:87",

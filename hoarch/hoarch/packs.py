@@ -226,15 +226,18 @@ PACKS = {
                            "3d printed", "model train gift", "transition era"])),
     "telpoles": dict(
         title="Telephone Poles", zipname="Telephone_Poles_Pack", per_run=2,
+        assembly=["Drop a crossarm over the spigot on top of each pole.",
+                  "Glue a transformer's hollowed back against the pole, below the crossarm, on two of the poles."],
         blurb="Six 30 ft creosoted poles with pole steps, printed upright so they stay round, and crossarms that drop over "
               "the pole-top spigot: four-pin and six-pin, the glass insulators printed in aqua. Two pole-top transformers "
               "with saddles shaped to the pole.",
-        pieces=[dict(_piece("Pole", P.telephone_pole_print, "Black Walnut", 6, note="stands on a wide paper-thin foot that is part of the piece: snap or trim it off along the scored line"), foot=True),
+        pieces=[dict(_piece("Pole", P.telephone_pole_print, "Black Walnut", 6, note="stands on a wide paper-thin foot that is part of the piece: snap or trim it off along the scored line"), foot=True,
+                     trimmed=[106.4, 6.2, 6.2]),
                 _piece("Crossarm-4pin", P.crossarm, "Cocoa Brown", 4, (P.ARM_TOP, "Turquoise")),
                 _piece("Crossarm-6pin", lambda: P.crossarm(6), "Cocoa Brown", 2, (P.ARM_TOP, "Turquoise")),
                 _piece("Transformer", P.transformer, "Gray", 2)],
         listing=dict(price="13.99", title="HO Scale Telephone Poles 6 pc with Crossarms, Glass Insulators, Transformers | 1:87",
-                     tags=["ho scale telephone poles", "utility poles", "railroad details", "1:87 scale", "power lines",
+                     tags=["ho telephone poles", "utility poles", "railroad details", "1:87 scale", "power lines",
                            "telegraph poles", "train layout", "ho scale details", "railroad scenery", "crossarm",
                            "3d printed", "model train gift", "trackside"])),
     "lamps": dict(
