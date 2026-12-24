@@ -44,7 +44,7 @@ RENDER_MAT = {"Buff": "buff", "Green": "green", "Rust": "rust", "Gray": "concret
               "Windows_Green": "green", "Windows_Rust": "rust", "Glass": "glass"}
 PALETTE = {"buff": ["#E8DBB7", 0.45, 0.0], "green": ["#057748", 0.4, 0.0], "rust": ["#9D432C", 0.6, 0.0], "concrete": ["#D1D3D5", 0.85, 0.0], "walnut": ["#4F3F24", 0.8, 0.0],
            "yellow": ["#FEC600", 0.5, 0.0], "black": ["#1A1A1A", 0.35, 0.0]}
-VIEWS = {"hero": [-38, 20, 70, 0.63, [6, 0, -24]], "steps": [-38, 28, 70, 0.72, [0, 0, -16]], "front": [0, 10, 85, 0.52, [0, 0, -10]], "rear": [150, 24, 70, 0.62, [0, 0, -26]],
+VIEWS = {"hero": [-38, 20, 70, 0.64, [5, 0, -32]], "steps": [-38, 28, 70, 0.72, [0, 0, -16]], "front": [0, 10, 85, 0.62, [0, 0, -14]], "rear": [150, 24, 70, 0.67, [-2, 0, -33]],
          "corner": [-40, 8, 85, None, [174, 26, 66], 470], "roof": [-58, 24, 85, None, [72, 160, 56], 620], "yard": [-22, 22, 85, None, [66, 60, 26], 400]}
 
 
@@ -102,7 +102,7 @@ RAIN = [("s", XK[1]), ("s", XK[2])] + [("n", XK[k]) for k in (1, 2, 3, 4)]
 OEAST = (27.0, 56.5, 86.0)
 D45 = (-math.sqrt(0.5), -math.sqrt(0.5))
 CM = (OX0 + CH / 2, OY0 + CH / 2)
-NUTX, NUTZ = 16.6, 11.5
+NUTX, NUTZ = 16.6, 11.6
 ZS1 = 19.4                                           # the shop windows' sill
 
 
@@ -362,7 +362,7 @@ def bands(kit, keep):
     kit.add("COURSE-red", "Rust", ring(GP, CELLS, ZT, RC, F.rl_studs, base=0.4) - pipes - heads, group="bands")
     behind = box([0, YB, 0], [300, 300, 200]) + ONSHED
     kit.add("BAND-drill", "Green", ring(OT, COF + CTW, ZT + RC, 2.4, F.rl_drill, base=0.2) - behind, group="bands")
-    kit.add("BAND-weathering", "Buff", ring(OT, COF + CTW, ZT + RC + 2.4, 1.6, cap=[1.4, 1.8, 1.8, 1.6, 1.4, 1.2, 0.9, 0.6]) - behind, group="bands")
+    kit.add("BAND-weathering", "Buff", ring(OT, COF + CTW, ZT + RC + 2.4, 1.6, cap=[1.2, 1.4, 1.6, 1.8, 1.6, 1.4, 1.0, 0.6]) - behind, group="bands")
     # ---- the tower's second joint
     tow = slab(off(OFFICE.cs, 0.1), 0, 200) + behind + box([TX1 + 0.001, 0, 0], [300, 300, 200])
     kit.add("BAND-rack", "Green", ring(TOWER.cs, CTW, ZB1, 2.4, F.rl_rack, base=0.2) - tow, group="bands")
@@ -389,7 +389,7 @@ def bands(kit, keep):
     for n, tag in (((0, -1), "end"), ((0, 1), "end"), ((-1, 0), "side"), ((1, 0), "side")):
         nm = {(0, -1): "front", (0, 1): "rear", (-1, 0): "west", (1, 0): "east"}[n]
         _strip(kit, "FRIEZE-tower-" + nm, F.frieze_tower, TOWER, n, ZTF, 5.4, "FRIEZE-tower-" + tag, over=1.2 if tag == "end" else 0.0)
-    out = [slab(off(TOWER.cs, 4.0) - off(CTW, 0.2), ZTW, ZTW + 1.2), slab(off(TOWER.cs, 3.4) - off(CTW, 0.2), ZTW + 1.19, ZTW + 2.0)]
+    out = [slab(off(TOWER.cs, 4.0) - off(CTW, 0.2), ZTW, ZTW + 1.2), slab(off(TOWER.cs, 3.8) - off(CTW, 0.2), ZTW + 1.19, ZTW + 1.4), slab(off(TOWER.cs, 3.6) - off(CTW, 0.2), ZTW + 1.39, ZTW + 1.6), slab(off(TOWER.cs, 3.4) - off(CTW, 0.2), ZTW + 1.59, ZTW + 2.0)]
     out += [slab(off(TOWER.cs, 0.75 + 0.2 * k) - off(TOWER.cs, 0.15), ZTW - 1.0 + 0.2 * k, ZTW - 0.8 + 0.2 * k + 0.001) for k in range(5)]
     cam = F.bracket(3.8, 3.4)
     for f in TOWER.facades():
@@ -453,7 +453,7 @@ def teeth(kit, keep):
         bnd = rect(-300, ZT + RC, 300, ZV)
         rake = cs - (cs + bnd).offset(-1.7, JoinType.Miter, 4.0) - bnd - rect(-300, ZV, 300, ZV + 0.8)
         b = cs.bounds()
-        body = ext(cs, -T, 0.0) + (F.tilebrick(cs - bnd - rake.offset(0.25, JoinType.Miter, 4.0) - land - bed, ZV + 0.4, 0.4, u0=s * XK[1]))
+        body = ext(cs, -T, 0.0) + (F.tilebrick(cs - bnd - rake.offset(0.25, JoinType.Miter, 4.0) - land - bed, ZV + 0.4, 0.4, h=1.4, u0=s * XK[1], jh=0.4))
         body = body + ext((bnd ^ cs) - bed, -0.05, 0.4) + ext(rake - land - bed, -0.05, 0.4)
         L = b[2] - b[0]
         rl = F.belts(L - 0.8, 5.4, 11.4).translate((b[0] + 0.4, ZT + RC + 0.3)) - bed
@@ -587,6 +587,8 @@ def dock(x0, y0, x1, y1, side, steps=None):
             fd.append(box([steps[1], y0 - 2.6 * (k + 1), ZF], [steps[2], y0 + 0.1 - 2.6 * k, ZF + h]))
         else:
             fd.append(box([x1 - 0.1 + 2.6 * k, steps[1], ZF], [x1 + 2.6 * (k + 1), steps[2], ZF + h]))
+    # the concrete swells out at its head to carry the planks' edge
+    fd.append(M.hull_points([(x, yy, zz) for x in (x0, x1) for yy, zz in ((y - side * 0.1, zd - 1.6), (y, zd - 1.6), (y + side * 1.4, zd - 0.2), (y + side * 1.4, zd), (y - side * 0.1, zd))]))
     a, b = sorted((y + side * 1.4, y0 if side > 0 else y1))
     dk = box([x0, a, zd], [x1, b, z1])
     g = [box([x - 0.2, y0 - 9, z1 - 0.4], [x + 0.2, y1 + 9, z1 + 1]) for x in np.arange(x0 + 3.0, x1 - 1, 3.0)]
@@ -595,7 +597,7 @@ def dock(x0, y0, x1, y1, side, steps=None):
     return m + many(fd), dk - many(g)
 
 
-def fender(L, bumps, h=11.0):
+def fender(L, bumps, h=9.4):
     """The rub timbers on a dock's face, one flat piece: two long rails, posts between, a pair of thick bumpers at
     every door (``bumps``: their places along it)."""
     n = int(round(L / 14.0))

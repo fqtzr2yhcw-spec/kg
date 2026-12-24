@@ -114,17 +114,17 @@ def text(t, h, k=0.7, s=0.8, gap=0.9):
 
 
 # ================================================================== the walls
-def tilebrick(region, datum=0.0, d=0.3, w=3.4, h=1.2, u0=0.0):
+def tilebrick(region, datum=0.0, d=0.3, w=3.4, h=1.2, u0=0.0, jh=0.2):
     """Glazed brick in stack bond, joints running through; after every five courses a course of the same brick
-    stood on end, two to a stretcher."""
+    stood on end, two to a stretcher. ``jh``: the bed joints, wider on a wall that prints flat."""
     b = region.bounds()
     cyc = 5 * h + 2 * h
     us = np.arange(math.floor((b[0] - u0) / w) * w + u0, b[2] + w, w)
     lay, end = [], []
     v = datum + math.floor((b[1] - datum) / cyc) * cyc
     while v < b[3]:
-        lay += [rect(b[0] - 1, v + k * h, b[2] + 1, v + (k + 1) * h - 0.2) for k in range(5)]
-        end.append(rect(b[0] - 1, v + 5 * h, b[2] + 1, v + cyc - 0.2))
+        lay += [rect(b[0] - 1, v + k * h, b[2] + 1, v + (k + 1) * h - jh) for k in range(5)]
+        end.append(rect(b[0] - 1, v + 5 * h, b[2] + 1, v + cyc - jh))
         v += cyc
     full = cs_union([rect(u + 0.2, b[1] - 1, u + w - 0.2, b[3] + 1) for u in us])
     half = cs_union([rect(u + 0.2, b[1] - 1, u + w / 2 - 0.2, b[3] + 1) + rect(u + w / 2 + 0.2, b[1] - 1, u + w - 0.2, b[3] + 1) for u in us])
@@ -302,7 +302,7 @@ def _grid(op, us=(), vs=(), w=0.7):
     return cs_union([rect(u - w / 2, b[1], u + w / 2, b[3]) for u in us] + [rect(b[0], v - w / 2, b[2], v + w / 2) for v in vs])
 
 
-def window_shop(w=11.0, h=22.0):
+def window_shop(w=10.6, h=22.0):
     """The shop floor: steel sash with a pivoted panel, under a bow that is a double-ended spanner bent over the
     head, each jaw closed on a hexagon nut; the sill a rack with its teeth down."""
     r = w / 2
@@ -691,7 +691,8 @@ def lathe():
     out.append(cyl(-3.7, 8.4, 1.5))
     out.append(M.hull_points([(x, y, z) for x, z in ((8.0, 7.3), (14.0, 7.3), (13.0, 13.0), (8.0, 13.0)) for y in (-2.2, 2.2)]))
     out.append(M.hull_points([(x, y, z) for x, z in ((1.0, 7.3), (6.0, 7.3), (5.4, 10.4), (1.6, 10.4)) for y in (-3.6, 2.4)]))
-    out.append(M.extrude(circle((0, 0), 1.7, 20) + rect(-1.2, -1.8, 1.2, 0), 1.6).transform(np.array([[1.0, 0, 0, 3.5], [0, 0, -1.0, -3.5], [0, 1.0, 0, 6.6]])))
+    out.append(M.hull_points([(x, y, z) for x in (1.4, 5.6) for y, z in ((-2.0, 3.2), (-3.6, 4.8), (-3.6, 8.0), (-2.0, 8.0))]))      # the apron, sloped under
+    out.append(M.extrude(circle((0, 0), 1.6, 20), 0.9).transform(np.array([[1.0, 0, 0, 3.5], [0, 0, -1.0, -3.5], [0, 1.0, 0, 6.9]])))
     return many(out)
 
 
@@ -763,8 +764,9 @@ def coal_pocket(w=24.0, d=15.0, h=30.0):
     t = 2.0
     m = box([-w / 2, 0, 0], [w / 2, d, h])
     X = np.array([[0, 0, 1.0, -w / 2 - 1], [1.0, 0, 0, 0], [0, 1.0, 0, 0]])
-    # what is open under the hopper: a passage, its soffit falling to the chute at 45 degrees
-    under = M.extrude(poly([(-1, -1), (d - t, -1), (d - t, h - 14.0 - 6.4), (d - t - 0.01, h - 14.0 - 6.4), (3.0, h - 14.0 - 6.4 - (d - t - 3.0)), (-1, h - 14.0 - 6.4 - (d - t - 3.0))]), w + 2).transform(X) ^ box([-w / 2 + 2.6, -5, -5], [w / 2 - 2.6, d + 5, h])
+    # what is open under the hopper: a passage, its soffit at 45 degrees
+    q = h - 20.4                                       # (six deep: the back stands solid under the bin)
+    under = M.extrude(poly([(-1, -1), (6.0, -1), (6.0, q - 6.0), (0.0, q), (-1, q)]), w + 2).transform(X) ^ box([-w / 2 + 3.2, -5, -5], [w / 2 - 3.2, d + 5, h])
     inside = M.hull_points([(x, y, z) for x in (-w / 2 + t, w / 2 - t) for y, z in ((t, h - 11.0), (d - t, h - 11.0), (t, h + 1), (d - t, h + 1))])
     m = m - under - inside
     # boards on the hopper, posts on the end walls
