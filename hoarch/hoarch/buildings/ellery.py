@@ -38,8 +38,8 @@ RENDER_MAT = {"Granite": "millgranite", "Clapboard": "millyellow", "Trim": "mill
 _R = {"Granite": 0.9, "Clapboard": 0.8, "Trim": 0.75, "Green": 0.6, "Roof": 0.7, "Copper": 0.45, "Water": 0.3, "Yard": 0.95, "Wood": 0.85}
 PALETTE = {RENDER_MAT[k]: [COLORS[k], r, 0.35 if k == "Copper" else 0.0] for k, r in _R.items()}
 VIEWS = {"hero": [-27, 17, 70, 0.72, [0, 0, -10]], "front": [0, 8, 85, 0.70, [0, 0, 0]], "rear": [152, 20, 70, 0.72, [0, 0, -8]], "left": [-80, 10, 85, 0.7, [0, 0, 0]],
-         "steps": [-27, 26, 70, 0.80, [0, 0, -14]], "water": [-20, 20, 85, None, [122, 62, 18], 330], "tower": [-26, 6, 85, None, [195, 24, 150], 400],
-         "office": [-24, 8, 85, None, [196, 14, 44], 300], "yard": [-30, 14, 85, None, [46, 30, 50], 380]}
+         "steps": [-27, 26, 70, 0.80, [0, 0, -14]], "water": [-13, 25, 85, None, [122, 56, 20], 310], "tower": [-27, 9, 85, None, [186, 30, 152], 430],
+         "office": [-24, 9, 85, None, [190, 16, 50], 330], "yard": [-30, 14, 85, None, [46, 30, 50], 380]}
 
 # ------------------------------------------------------------------ the plan and the heights
 SX, SY = 240.0, 184.0                              # the whole site
@@ -790,7 +790,7 @@ class Mills:
         fixed = weir + pit + race + legs
         op = lot - fixed.offset(0.5, MIT, 4.0)
         xs = np.linspace(85.0, 134.4, 10)
-        fo, ho = X.stream(op ^ rect(0, 0, 136.4, 99), xs, YW - 14.5, -1.0, 11, wake=[(120.0, 18.0, 3.4)], hw=(1.25, 0.42), boil=[(82.6, 136.2, YW - 9.8, 9.0)])
+        fo, ho = X.stream(op ^ rect(0, 0, 136.4, 99), xs, YW - 14.5, -1.0, 11, wake=[(120.0, 18.0, 3.4)], hw=(1.25, 0.42), hold=0.25, boil=[(82.6, 136.2, YW - 9.8, 9.0)])
         f2, h2 = X.stream(op ^ rect(136.0, 0, 200, 99), (143.0, 148.4, 154.0), WY - 13.5, -1.0, 12, wake=[(138.5, 38.6, 1.6)], hw=(1.2, 0.42), hold=0.5, boil=[(140.6, 157.6, WY - 0.4, 14.0)])
         fo, ho = fo + f2, ho + h2
         ho = ho - fo.offset(0.7, MIT, 4.0)

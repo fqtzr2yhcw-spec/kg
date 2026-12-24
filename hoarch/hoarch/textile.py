@@ -675,9 +675,10 @@ def stream(region, xs, y0, y1, seed=0, wake=(), hw=(1.2, 0.42), hold=0.45, boil=
         T = np.linspace(0, 1, max(8, int(L / 3.5)))
         return band(np.array([(at(x, ya - L * t), ya - L * t) for t in T]), [hw[1] + (w - hw[1]) * math.sin(math.pi * t ** 0.6) for t in T], 3)
     F, H = [], []
+    xs = [x + rng.uniform(-1.1, 1.1) for x in xs]
     for k, x in enumerate(xs):
-        w = hw[0] * rng.uniform(0.8, 1.15)
-        L = run * rng.uniform(hold, 0.8)
+        w = hw[0] * rng.uniform(0.7, 1.35)
+        L = run * rng.uniform(hold, 0.85)
         ya = y0 + 1.5
         F.append(lens(x, ya, L, w))
         y = ya - L - rng.uniform(4.0, 7.0)                      # and a lesser one farther down
@@ -753,14 +754,14 @@ def wheel(R=15.0, W=11.6, n=18, af=3.4):
     return A, B
 
 
-def gate(w=17.6, h=17.0, open_by=3.4):
+def gate(w=17.6, h=12.0, open_by=1.4, ph=5.2):
     """The race gate, flat on its back: two posts and a cross head, the paddle half raised, its rack, the pinion and a hand wheel."""
     x = w / 2
     fr = mirror(rect(x - 2.6, -2.6, x, h)) + rect(-x, h - 3.0, x, h)
-    pad = rect(-x + 2.2, open_by, x - 2.2, open_by + 6.4)
-    jt = cs_union([rect(-x, open_by + 6.4 * k / 3 - 0.18, x, open_by + 6.4 * k / 3 + 0.18) for k in (1, 2)])
-    rack = rect(-1.5, open_by + 0.8, 1.5, h + 5.6)
-    teeth = cs_union([rect(0.6, v, 1.6, v + 0.9) for v in np.arange(open_by + 7.6, h + 5.0, 1.8)])
+    pad = rect(-x + 2.2, open_by, x - 2.2, open_by + ph)
+    jt = cs_union([rect(-x, open_by + ph * k / 3 - 0.18, x, open_by + ph * k / 3 + 0.18) for k in (1, 2)])
+    rack = rect(-1.5, open_by + 0.8, 1.5, h + 4.5)
+    teeth = cs_union([rect(0.6, v, 1.6, v + 0.9) for v in np.arange(open_by + ph + 0.8, h + 4.0, 1.8)])
     c = (4.4, h - 1.2)
     rim = circle(c, 4.3, 40) - circle(c, 3.0, 40)
     sp = cs_union([_rot(rect(-0.6, 0, 0.6, 3.4), a).translate(c) for a in range(0, 360, 60)]) + circle(c, 1.4, 20)
