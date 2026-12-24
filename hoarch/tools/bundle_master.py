@@ -18,7 +18,7 @@ import zipfile
 from _common import OUT
 from bundle_packs import current
 from hoarch import assembly as AS
-from hoarch.guide import BUILDINGS
+from hoarch.guide import BUILDINGS, NUMBERS
 from hoarch.loadnames import FINE, NOZZLE
 from hoarch.packs import PACKS
 from hoarch.versions import version
@@ -26,7 +26,7 @@ from hoarch.versions import version
 LIMIT = 390 * 2 ** 20
 SHEETS = [os.path.join(OUT, "listings", f"HO_{x}_Pricing_and_Listings.md") for x in ("Buildings", "Flatcar_Loads", "Scenery_Packs")]
 SERIES = ((1, 10, "Houses"), (11, 20, "Main_Street"), (21, 30, "Houses"), (31, 50, "Colonials"), (51, 60, "Craftsman"),
-          (61, 70, "Railroad_and_Town"), (71, 80, "Engine_Terminal"), (81, 90, "Mansards"), (91, 100, "Grand_Houses"), (101, 114, "New_Layouts"))
+          (61, 70, "Railroad_and_Town"), (71, 80, "Engine_Terminal"), (81, 90, "Mansards"), (91, 100, "Grand_Houses"), (101, 114, "New_Layouts"), (115, 126, "City_and_Factory"))
 
 
 def files(stem, ver, machine):
@@ -56,7 +56,8 @@ def main():
     houses = ["", f"Buildings ({len(BUILDINGS)}). Bambu projects: P2S, 0.4 mm nozzle", ""]
     parts.append([])
     size.append(0)
-    for n, (k, name) in enumerate(BUILDINGS, 1):
+    for k, name in BUILDINGS:
+        n = NUMBERS[k]
         a, b, series = next(s for s in SERIES if s[0] <= n <= s[1])
         stem = AS.ZIPNAME.get(k, k.capitalize())
         got = files(stem, version(k), "P2S")

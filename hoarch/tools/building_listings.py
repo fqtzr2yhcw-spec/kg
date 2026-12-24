@@ -16,7 +16,7 @@ import sys
 import numpy as np
 
 from _common import OUT, ROOT
-from hoarch.guide import BUILDINGS
+from hoarch.guide import BUILDINGS, NUMBERS
 from hoarch.listings_data import DATA, HOUSE, SHOP
 
 FIL, WASTE, POWER = 20.0, 1.12, 0.30                       # $ a kg, waste, $ of power a building
@@ -161,7 +161,8 @@ def batch_sections():
 
 def main():
     old, missing, rows, costs, secs, notes = batch_sections(), [], [], [], [], []
-    for n, (key, name) in enumerate(BUILDINGS, 1):
+    for key, name in BUILDINGS:
+        n = NUMBERS[key]
         f = facts(key)
         if f is None:
             missing.append(key)

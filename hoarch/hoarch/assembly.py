@@ -1978,6 +1978,26 @@ frames only: the stone-coloured ones on the Windows_Doors plate, the timber-fram
 on the Windows_Timber plate (supports ON for that plate too). CORNICE-J-lower changes once
 from timber to stone (the vine).
 """),
+    "tannenbrook": ("THE TANNENBROOK BREWERY - TOWER BREWERY AND STOCK HOUSE", """  1. Build it as two modules that glue together on a flat face: the brewhouse (with the boiler house and yard) and the stock house (STOCK- parts). BASE-brewhouse and BASE-stockhouse (the granite footings, the paved yard and the ramps one with them).
+  2. Brewhouse: WALLS-1 (the ground storey and the boiler house, one part) onto the footing's lip. Then storey by storey: BELT-1 onto the walls' lip, the CORNICE-J1 parts round it (-frieze, then -crown; the short pieces go on the back wall over the yard), WALLS-2; BELT-2, CORNICE-J2 (its two halves stop at the great window), WALLS-3; BELT-3, CORNICE-J3 (-lower, then -crown), WALLS-4.
+  3. Windows and doors: push each plug into its opening from outside. GREAT, the arched window two storeys tall, goes in after WALLS-3 is on: it ties the second and third storeys. MASH is the ground storey, KETTLE the second, MALT the third, HOP the top storey (HOP3 the triple over the great window).
+  4. CORNICE-E-lower, then CORNICE-E-upper round the eave; ROOF-deck onto the lip at the wall tops, its parapet to the back; COPING-brewhouse along the parapet.
+  5. Side towers, L and R: WALLS-tower onto the curb on the deck, CORNICE-tower-course, then -upper, round its top; its windows; ROOF-L or ROOF-R (the slated mansard) onto the walls' lip; two LUCARNE-S dormers in their flat seats, front and outer side; TOP-L or TOP-R (the stone curb and iron cresting) on the roof's rim; VANE-fir 5 mm down into its slot.
+  6. Malt tower: WALLS-malt-1, BELT-malt, CORNICE-malt-J (-course, then -crown), WALLS-malt-2, CORNICE-malt-E (-frieze, then -upper); its windows; ROOF-M; three LUCARNE-M dormers (front and sides); TOP-M; the LANTERN in the seat on its deck; LANTERN-roof; VANE-malt 5 mm down into its slot.
+  7. Boiler house: ROOF-boilerhouse between the brewhouse and the stepped gable; the VENTILATOR on the flat of its ridge.
+  8. Stock house: STOCK-walls-1 onto BASE-stockhouse; STOCK-belt, STOCK-cornice-J (-frieze, then -crown), STOCK-walls-2, STOCK-cornice-E (-frieze, then -upper); its windows and doors (LOOP in the blind arches). STOCK-roof-deck onto the lip; STOCK-gable down into the slot along the front, STOCK-gable-coping round its steps, STOCK-coping along the parapet; STOCK-gable-sign and STOCK-track-sign glued by their whole backs. COOLHOUSE-walls onto the curb on the deck, COOLHOUSE-roof, COOLHOUSE-ventilator.
+  9. Stand the two modules on something flat, dry-fit, and glue the stock house's bare west wall to the brewhouse's side, the fronts' cornices meeting at the corner.
+  10. Yard and track side: STACK-pedestal on the yard, STACK-1 to STACK-4 one on another (each tenon into the next), STACK-head; STACK-flue from the boiler house to the pedestal; DOCK along the stock house's track side, DOCK-steps at its front end, CANOPY glued by its wall board under the cornice; the two CASKS stacks on the dock and in the yard.
+""", """Walls, roofs, towers and the stack print upright; -upper and -crown cornice parts, the DOCK and
+STACK-head upside down; the CANOPY standing on its wall board; the STOCK-gable, the signs, the vanes
+and CORNICE-J1-frieze-1 lying flat; the LUCARNEs on their backs; the CASKS standing on their heads.
+Give the STACK lengths a brim. Windows and doors print face up with supports under their frames
+only: the windows on the Windows_Doors plates, the doors (green leaves, then stone frames) on the
+Windows_Leaves plate (supports ON for that plate too). One change of filament each: WALLS-1 and
+STOCK-walls-1 stone to brick at 8 mm (the rock-cut foot); both roof decks iron to brick (the
+parapet); TOP-, LANTERN-roof stone to iron; the ventilators green to iron; the signs green to
+stone (rim and letters); the cornice parts listed on their plates.
+"""),
     "section4": ("SECTION HOUSE No. 4 - TOOL HOUSE AND SPEEDER SHED", """  1. TOOL-FOUNDATION on the layout, the door side toward the track; TOOL-WALLS onto it; the door and windows; TOOL-CORNICE-frieze, then TOOL-CORNICE-crown; TOOL-ROOF; STOVEPIPE down into the hole in the back slope.
   2. SPEEDER-FOUNDATION with its gable end to the speeder's spur; SPEEDER-WALLS onto it; the doors and window; SPEEDER-CORNICE-course, then SPEEDER-CORNICE-crown; SPEEDER-ROOF.
 """, """Walls and roofs print upright. Windows and doors print face up with supports under their frames only.
@@ -2040,6 +2060,7 @@ JOINERY = dict(
     prow="four storey shells and three belts stacked on a wedge plan, the turret one with them; the stone dormers seated in pockets in the slate; the cresting glued by its whole feet along the flat top; the spire on the turret's lip",
     laurel="the site one part with a seat cut for everything standing on it, the water cast to drop into the creek; the wheel in two halves on an axle carried by a pier and a bearing; the flume on its bents; the footbridge one piece",
     ashgrove="the passage a vaulted liner of its own, printed upside down, the ground storey lowered over it; the stone arch faces flush on its ends; the jettied upper storey on the joist cornice; the bargeboards glued by their whole backs; ridge and hip rolls printed with the tiles",
+    tannenbrook="two modules that glue together on a flat face; four storey shells and three belts in the brewhouse, the great arched window tying two of them; each tower on a curb on the roof deck, its slated mansard on the walls' lip, the dormers in flat seats, the vanes in slots; the stepped gable's tongue in a slot in the deck; the stack in four lengths, tenon into socket; the dock, its canopy with the brackets, and the cask stacks one piece each",
 )
 
 ZIPNAME = {"villa": "Ashby_Villa", "beaumont": "Beaumont_Queen_Anne", "harcourt": "Harcourt_Second_Empire",
@@ -2048,7 +2069,7 @@ ZIPNAME = {"villa": "Ashby_Villa", "beaumont": "Beaumont_Queen_Anne", "harcourt"
            "thorne": "Thorne_Livery", "mxtower": "MX_Tower", "tank12": "Water_Tank_No12", "greenfield": "Greenfield_Bandstand",
            "blackwater": "Blackwater_Coaling_Tower", "stonehaven": "Stonehaven_Tunnel_Portals",
            "sandhouse": "Blackwater_Sand_House", "enginehouse": "Blackwater_Engine_House", "yardoffice": "Blackwater_Yard_Office", "section4": "Section_House_No4", "shanty": "Crossing_Shanty_Oil_House", "kilnridge": "Kiln_Ridge_Tunnel_Portals", "millcreek": "Mill_Creek_Bridge", "beaverrun": "Beaver_Run_Trestle",
-           "bethel": "Bethel_Grove_Cottages"}
+           "bethel": "Bethel_Grove_Cottages", "tannenbrook": "Tannenbrook_Brewery"}
 
 # the scenery and detail packs (hoarch.packs)
 ZIPNAME.update({"pallets": "Loaded_Pallets_Pack", "drums": "Oil_Drums_and_Barrels_Pack", "walls": "Retaining_Walls_Pack",

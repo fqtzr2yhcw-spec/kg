@@ -1,6 +1,5 @@
-"""The Tannenbrook Brewery: an original HO-scale (1:87.1) tower brewery; building 116, the first of
-the city and factory batch (hoarch.citybatch), after the American Brewery, Gay Street,
-Baltimore (1887, HAER MD-25).
+"""The Tannenbrook Brewery: an original HO-scale (1:87.1) tower brewery, after the American tower
+breweries of the 1880s (HAER MD-25); building 116, the first of the city and factory batch.
 
 An industry that climbs. The brewhouse is a tall brick block with three wooden towers on its
 roof, the malt tower in the middle breaking forward and rising highest under a louvred
@@ -395,11 +394,11 @@ def _mansard(kit, tag, blk, z, prof, luc, scale, faces):
         cutr = ext(g, -0.6, 30.0).transform(A)
         s, t = s - cutr + ext(slats, -0.8, 0.2).transform(A), t - cutr
         lum.append((i, body.transform(A), A))
-    kit.add(f"ROOF-{tag}", "Iron", s + t - lip_keep(cs, Tw, z), group="towers")
+    kit.add(f"ROOF-{tag}", "Iron", s + t - lip_keep(cs, Tw, z), group="top")
     for i, m, A in lum:
         R = A.copy()
         R[:, :3] = R[:, :3] / scale
-        kit.add(f"LUCARNE-{tag}{i}", "Stone", m, P=inv34(R), key=f"LUCARNE-{'M' if tag == 'M' else 'S'}", group="towers")
+        kit.add(f"LUCARNE-{tag}{i}", "Stone", m, P=inv34(R), key=f"LUCARNE-{'M' if tag == 'M' else 'S'}", group="top")
     return ztop, dt
 
 
@@ -479,9 +478,9 @@ def towers(kit, keep):
         w = wall_shell([b], OPS["tw" + tag], t=Tw, corners="none", siding=_tower_skin([(0.0, ZT - LEDGE - 0.6 - ZD, None)]), water_table=False,
                        undress=[slab(offset(b.cs, 10.0), ZT - LEDGE - 0.6, ZTW + 0.01)])
         w = w + _lip_top(b.cs, ZTW) + CO.ledge(b.pts, ZT, LEDGE, t=Tw) - lip_keep(b.cs, Tw, ZD, h=1.5, reach=1.7)
-        kit.add(f"WALLS-tower-{tag}", "Green", w, group="towers")
+        kit.add(f"WALLS-tower-{tag}", "Green", w, group="top")
         rr, _ = CO.level(b.pts, ZT, TOWEREAVE, t=Tw)
-        CO.add_level(kit, rr, f"CORNICE-tower-{tag}", "towers")
+        CO.add_level(kit, rr, f"CORNICE-tower-{tag}", "top")
         ztop, dt = _mansard(kit, tag, b, ZTW, side_prof, (5.0, 16.0), 1.0, faces)
         _top(kit, tag, b, ztop, dt)
     b = MALT
@@ -489,17 +488,17 @@ def towers(kit, keep):
                         clear=[lip_keep(b.cs, Tw, ZD, h=1.5, reach=1.7)],
                         siding=_tower_skin([(0.0, ZM1 - ZD, None), (ZMU - ZD, ZM - LEDGE - 0.6 - ZD, None)]),
                         undress=[slab(offset(b.cs, 10.0), ZM - LEDGE - 0.6, ZMW + 0.01)])
-    kit.add("WALLS-malt-1", "Green", st["shells"][0], group="towers")
-    kit.add("WALLS-malt-2", "Green", st["shells"][1] + _lip_top(b.cs, ZMW) + CO.ledge(b.pts, ZM, LEDGE, t=Tw), group="towers")
-    kit.add("BELT-malt", "Green", st["rings"][0], group="towers")
+    kit.add("WALLS-malt-1", "Green", st["shells"][0], group="top")
+    kit.add("WALLS-malt-2", "Green", st["shells"][1] + _lip_top(b.cs, ZMW) + CO.ledge(b.pts, ZM, LEDGE, t=Tw), group="top")
+    kit.add("BELT-malt", "Green", st["rings"][0], group="top")
     rr, _ = CO.level(b.pts, ZM1 + LEDGE + 0.4, MALTJOINT)
-    CO.add_level(kit, rr, "CORNICE-malt-J", "towers")
+    CO.add_level(kit, rr, "CORNICE-malt-J", "top")
     rr, _ = CO.level(b.pts, ZM, MALTEAVE, t=Tw)
-    CO.add_level(kit, rr, "CORNICE-malt-E", "towers")
+    CO.add_level(kit, rr, "CORNICE-malt-E", "top")
     ztop, dt = _mansard(kit, "M", b, ZMW, malt_prof, (6.0, 20.4), 1.3, (0, 1, 3))
     _top(kit, "M", b, ztop, dt)
     for k in ("twL", "twR", "malt"):
-        _place_inserts(kit, OPS[k], keep, "inserts")
+        _place_inserts(kit, OPS[k], keep, "top")
 
 
 def _top(kit, tag, b, z, dt):
@@ -520,7 +519,7 @@ def _top(kit, tag, b, z, dt):
         LW, LD = 15.0, 17.0
         m = m - box([xc - LW / 2 - 1.05, yc - LD / 2 - 1.05, zc - 0.8], [xc + LW / 2 + 1.05, yc + LD / 2 + 1.05, zc + 9])
         zl = zc - 0.8
-        kit.add("LANTERN", "Green", T.lantern_tb(LW, LD, 13.4).translate([xc, yc, zl]), group="towers")
+        kit.add("LANTERN", "Green", T.lantern_tb(LW, LD, 13.4).translate([xc, yc, zl]), group="top")
         zr = zl + 13.4
         cap = union([slab(rect(xc - LW / 2 - e, yc - LD / 2 - e, xc + LW / 2 + e, yc + LD / 2 + e), zr + a, zr + b_ + 0.001)
                      for e, a, b_ in [(0.5 + 0.2 * k, 0.2 * k, 0.2 * (k + 1)) for k in range(10)] + [(2.6, 2.0, 2.4)]])
@@ -532,7 +531,7 @@ def _top(kit, tag, b, z, dt):
                      for sx in (-1, 1) for sy in (-1, 1) for s0, s1 in zip(sec[1:-1], sec[2:])])
         boss = (M.cylinder(2.0, 3.4, 2.4, 24).translate([0, 0, 1.6]) + M.cylinder(1.601, 1.8, 3.4, 24)).translate([xc, yc, zi + 9.3])
         lr = cap + roof + rib + boss - T.slot_tb(2.0, 2.0, 5.7).translate([xc, yc, zi + 12.9 - 5.7])
-        kit.add("LANTERN-roof", "Stone", lr, group="towers", change=(2.4, "Iron"),
+        kit.add("LANTERN-roof", "Stone", lr, group="top", change=(2.4, "Iron"),
                 render=[("Stone", lr.trim_by_plane([0, 0, -1.0], -zi)), ("Iron", lr.trim_by_plane([0, 0, 1.0], zi))])
         v = T.vane_tbmalt()
         zv = zi + 12.9
@@ -541,9 +540,9 @@ def _top(kit, tag, b, z, dt):
         v = T.vane_tbfir()
         zv = zc + 4.39
     A = np.array([[1.0, 0, 0, xc], [0, 0, -1.0, yc], [0, 1.0, 0, zv]])
-    kit.add(f"TOP-{tag}", "Stone", m, group="towers", change=(2.4, "Iron"),
+    kit.add(f"TOP-{tag}", "Stone", m, group="top", change=(2.4, "Iron"),
             render=[("Stone", m.trim_by_plane([0, 0, -1.0], -zc)), ("Iron", m.trim_by_plane([0, 0, 1.0], zc))])
-    kit.add(f"VANE-{tag}", "Gold", v.transform(A), P=inv34(A), key="VANE-malt" if tag == "M" else "VANE-fir", group="towers")
+    kit.add(f"VANE-{tag}", "Gold", v.transform(A), P=inv34(A), key="VANE-malt" if tag == "M" else "VANE-fir", group="top")
 
 
 def stockhouse(kit, keep):
@@ -556,15 +555,15 @@ def stockhouse(kit, keep):
                         prof=CO.joint_profile(RJ, LEDGE), belt_blocks=None, water_table=False,
                         undress=[slab(offset(cs, 10.0), SE - LEDGE - 0.6, SW + 0.01), glue, corner, corner1])
     w1 = st["shells"][0]
-    kit.add("STOCK-walls-1", "Stone", w1, group="stock", change=(ZS, "Brick"),
+    kit.add("STOCK-walls-1", "Stone", w1, group="walls", change=(ZS, "Brick"),
             render=[("Stone", w1.trim_by_plane([0, 0, -1.0], -(ZF + ZS))), ("Brick", w1.trim_by_plane([0, 0, 1.0], ZF + ZS))])
-    kit.add("STOCK-walls-2", "Brick", st["shells"][1] + _lip_top(cs, SW) + CO.ledge(STOCK.pts, SE, LEDGE, t=Tw) - glue - corner, group="stock")
+    kit.add("STOCK-walls-2", "Brick", st["shells"][1] + _lip_top(cs, SW) + CO.ledge(STOCK.pts, SE, LEDGE, t=Tw) - glue - corner, group="walls")
     kit.parts[-1].solid -= box([SX0 - 1, SY0 - 1, SW], [SX1 + 1, SY0 + 6.0, SW + 9])      # no lip under the gable's slot
-    kit.add("STOCK-belt", "Brick", st["rings"][0] - glue - corner, group="stock")
+    kit.add("STOCK-belt", "Brick", st["rings"][0] - glue - corner, group="walls")
     rr, _ = CO.level(STOCK.pts, Z1 + LEDGE + 0.4, STOCKJOINT, cut=foot + glue + corner)
-    CO.add_level(kit, rr, "STOCK-cornice-J", "stock")
+    CO.add_level(kit, rr, "STOCK-cornice-J", "cornice")
     rr, _ = CO.level(STOCK.pts, SE, STOCKEAVE, t=Tw, cut=foot + glue + corner)
-    CO.add_level(kit, rr, "STOCK-cornice-E", "stock")
+    CO.add_level(kit, rr, "STOCK-cornice-E", "cornice")
     _place_inserts(kit, OPS["stock"], keep, "inserts")
     # the roof tray, its parapet, the stepped gable to the street
     ph = 8.0
@@ -575,11 +574,11 @@ def stockhouse(kit, keep):
     slot = box([gx0 - 0.15, SY0 - 0.12, SD - 1.4], [SX1 + 0.12, SY0 + Tw + 0.12, SD + 1.0])
     tray = _tray(cs, SW, 5.6, cut=lip_keep(cs, Tw, SW, h=1.3) - box([0, 0, 0], [400, SY0 + 5.8, 400]), seats=[cool], parapet=par)
     tray = tray - box([SX0 - 30, 0.0, 0.0], [SX0 + 0.1, YC, 400.0]) - corner - slot
-    kit.add("STOCK-roof-deck", "Iron", tray, group="stock", change=(DECK, "Brick"),
+    kit.add("STOCK-roof-deck", "Iron", tray, group="roof", change=(DECK, "Brick"),
             render=[("Iron", tray.trim_by_plane([0, 0, -1.0], -SD)), ("Brick", tray.trim_by_plane([0, 0, 1.0], SD))])
     k = rect(SX0 - 1.0, YC + 0.4, SX1 + 1.0, SY1 + 1.0) + rect(SX1 - Tw - 0.8, SY0 + Tw + 0.95, SX1 + 1.0, SY1 + 1.0)
     k = k - rect(SX0 + Tw + 0.8, YC - 50, SX1 - Tw - 0.8, SY1 - Tw - 0.8) - rect(0, 0, SX1 - Tw - 0.8, YC + 0.4)
-    kit.add("STOCK-coping", "Stone", _coping(k, SD + ph), group="stock")
+    kit.add("STOCK-coping", "Stone", _coping(k, SD + ph), group="roof")
     L = SX1 - gx0
     xm = (SX0 + SX1) / 2 - gx0
     steps = [(0.0, L, ph), (xm - 28.0, xm + 28.0, 17.0), (xm - 16.0, xm + 16.0, 25.0)]
@@ -588,10 +587,10 @@ def stockhouse(kit, keep):
     g = ext(gab, -Tw, 0.0) + ext(rect(0.0, -1.3, L, 0.01), -Tw, 0.0)
     line = gab - gab.offset(-1.2, J3_, 4.0) - rect(-9, -9, 999, 0.6)
     g = g + T._st(line, 0.0, 0.6) + T.brick_tb(gab - line)
-    kit.add("STOCK-gable", "Brick", g.transform(fA), P=inv34(fA), group="stock")
+    kit.add("STOCK-gable", "Brick", g.transform(fA), P=inv34(fA), group="roof")
     cop = (gab.offset(1.7, J3_, 4.0) - gab.offset(0.05, J3_, 4.0)) ^ rect(-9.0, ph - 0.01, L + 1.0, 99.0)
     cop = cop - rect(-9, 0, -0.0, 99)
-    kit.add("STOCK-gable-coping", "Stone", ext(cop, -Tw - 0.8, 1.1).transform(fA), P=inv34(fA), group="stock")
+    kit.add("STOCK-gable-coping", "Stone", ext(cop, -Tw - 0.8, 1.1).transform(fA), P=inv34(fA), group="roof")
     # the name: on the gable, and along the parapet over the track
     bd = cs_union([rect(xm - 25.0, 3.0, xm + 25.0, 14.6), circle((xm - 25.0, 8.8), 3.6, 24), circle((xm + 25.0, 8.8), 3.6, 24), circle((xm, 15.6), 7.4, 40)]) ^ gab.offset(-1.5, J3_, 4.0)
     rim = bd - bd.offset(-0.7, J3_, 4.0)
@@ -610,12 +609,12 @@ def stockhouse(kit, keep):
     # the cooling house
     hc = 20.0
     c = T.coolhouse_tb(cx0, cx1, cy0, cy1, hc).translate([0, 0, SD]) - lip_keep(cool, Tw, SD, h=1.5, reach=1.7) + _lip_top(cool, SD + hc)
-    kit.add("COOLHOUSE-walls", "Green", c, group="stock")
+    kit.add("COOLHOUSE-walls", "Green", c, group="roof")
     r, zr, zs = T.gable_roof_tb(cx0, cx1, cy0, cy1, SD + hc, 0.5, over=3.4, rake=2.6, flat=(cy0 + 24.0, cy1 - 24.0, 5.0))
-    kit.add("COOLHOUSE-roof", "Iron", r - lip_keep(cool, Tw, SD + hc), group="stock")
+    kit.add("COOLHOUSE-roof", "Iron", r - lip_keep(cool, Tw, SD + hc), group="roof")
     b, rf, h = T.ventilator_tb(9.0, cy1 - cy0 - 50.0, h=5.6)
     vent = (b + rf).translate([(cx0 + cx1) / 2, (cy0 + cy1) / 2, zs])
-    kit.add("COOLHOUSE-ventilator", "Green", vent, group="stock", change=(h, "Iron"),
+    kit.add("COOLHOUSE-ventilator", "Green", vent, group="roof", change=(h, "Iron"),
             render=[("Green", vent.trim_by_plane([0, 0, -1.0], -(zs + h))), ("Iron", vent.trim_by_plane([0, 0, 1.0], zs + h))])
 
 
@@ -624,7 +623,7 @@ def _sign(kit, name, board, relief, A, w0):
     whole back is the glue face (``w0`` = the wall's texture under it)."""
     m = ext(board, w0, w0 + 1.6) + ext(relief ^ board, w0 + 1.59, w0 + 2.4)
     g = m ^ ext(board.offset(1.0), w0 - 1, w0 + 1.6)
-    kit.add(name, "Green", m.transform(A), P=inv34(A), group="stock", change=(1.6, "Stone"),
+    kit.add(name, "Green", m.transform(A), P=inv34(A), group="roof", change=(1.6, "Stone"),
             render=[("Green", g.transform(A)), ("Stone", (m - ext(board.offset(1.0), w0 - 1, w0 + 1.6)).transform(A))])
 
 
