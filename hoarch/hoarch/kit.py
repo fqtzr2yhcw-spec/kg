@@ -90,13 +90,15 @@ class Part:
         self.space = space            # clear space kept round it on its plate (mm, besides GAP)
         self.render = render          # [(colour, solid)] colour zones of a one-piece part, for renders
         self.change = change          # (height in print pose, colour): one filament change, or None
+        self.foot = None              # a function that adds a peel-off foot to the print pose (storybook.peel_foot)
 
     def printed(self, layer=0.2):
         s = self.solid.transform(self.P)
         b = s.bounding_box()
         s = s.translate([-(b[0] + b[3]) / 2, -(b[1] + b[4]) / 2, -b[2]])
         # (a two-colour part keeps its pose: its change height is measured from its bottom)
-        return unmid(s if self.change else ground(s), layer=layer)
+        s = unmid(s if self.change else ground(s), layer=layer)
+        return self.foot(s) if self.foot else s
 
 
 class Kit:
