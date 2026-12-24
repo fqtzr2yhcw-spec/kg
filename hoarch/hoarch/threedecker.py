@@ -528,7 +528,8 @@ def rail_cs(k, L):
     if k == 1:
         cut = rep(lambda q: shamrock((0, 6.75), 2.25, 0.0) + CS.hull_points([(-0.55, 4.9), (0.55, 4.9), (0.95, 2.6), (-0.95, 2.6)]) + both(rect(q / 2 - 0.45, 2.6, q / 2 + 0.01, 8.4)), L, 20, 6.2)
     elif k == 2:
-        cut = rep(lambda q: both(comma((1.15, 7.5), -112, 5.2, 2.1, 52)) + circle((0, 3.3), 0.62, 14) + both(CS.hull_points([(q / 2, 8.5), (q / 2 - 0.62, 7.9), (q / 2 - 0.62, 5.6), (q / 2, 5.0)])) + both(circle((q / 2, 3.3), 0.7, 14)), L, 20, 5.8)
+        # gourds and drops: every opening comes to its foot in one curve, so nothing starts in the air when it prints upside down
+        cut = rep(lambda q: circle((0, 4.15), 1.55, 24) + circle((0, 6.75), 1.05, 20) + rect(-0.6, 4.2, 0.6, 6.8) + poly([(-0.45, 7.4), (0.45, 7.4), (1.0, 8.5), (0.2, 8.6)]) + both(CS.batch_hull([circle((q / 2, 6.6), 0.72, 16), circle((q / 2, 3.4), 0.42, 12)])), L, 20, 5.8)
     else:
         def web(q):
             o = oval(q / 2 + 0.42, 3.75, (0, 5.5), 40)
@@ -548,11 +549,12 @@ def frieze_cs(k, L, h=5.4):
         x = np.linspace(0, L, 41)
         sag = -1.6 - 3.0 * np.abs(2 * x / L - 1) ** 2.2
         c = poly(np.vstack([[(0, 0)], np.c_[x, sag], [(L, 0)]])) + circle((L / 2, -2.5), 1.35, 20) + CS.hull_points([(L / 2 - 0.5, -3.0), (L / 2 + 0.5, -3.0), (L / 2 + 0.9, -5.0), (L / 2 - 0.9, -5.0)])
-        br = (comma((1.2, -3.6), -20, 6.2, 2.6, 52) + comma((1.0, -3.4), -84, 6.4, 2.4, -34) + rect(0, -8.6, 1.1, 0) + rect(0, -1.8, 7.0, 0)).offset(0.45, RND, 2.0, 12).offset(-0.45, RND, 2.0, 12)
+        br = poly([(0, 0), (7.2, 0), (7.0, -1.8), (4.8, -2.8), (3.2, -5.0), (1.9, -7.8), (0, -8.6)]) + circle((5.7, -1.9), 1.25, 20) + circle((3.8, -3.9), 1.35, 20) + circle((2.1, -6.8), 1.25, 20) - oval(0.85, 1.35, (2.0, -3.0), 20, 28)
     else:
         c = rect(0, -2.2, L, 0) + rep(lambda q_: poly([(-q_ / 2, 3), (q_ / 2, 3), (0, 0.2)]), L, 3, 3.9).translate((0, -5.1)) - rep(lambda q_: poly([(-1.0, 1.0), (0, 2.0), (1.0, 1.0), (0, 0)]), L, 6, 3.9).translate((0, -2.9))
         br = poly([(0, 0), (7.0, 0), (7.0, -2.0), (5.4, -3.2), (4.4, -3.0), (4.6, -4.4), (3.2, -5.8), (2.2, -5.6), (2.4, -7.0), (0, -9.4)]) - poly([(1.2, -3.2), (2.6, -1.7), (4.0, -3.2 + 0.4), (2.6, -4.4)])
-    return open_(c + br + mir(br).translate((L, 0)), 0.36)
+    c = (c + br + mir(br).translate((L, 0))).offset(0.3, RND, 2.0, 12).offset(-0.8, RND, 2.0, 12).offset(0.5, RND, 2.0, 16)      # no tip under 1 mm
+    return c + rect(0, -2.0, L, 0)
 
 
 # ------------------------------------------------------------------ on the roof
@@ -593,7 +595,7 @@ def cap_profile(R, H):
 
 def finial(z, s=1.0):
     """What stands on the cap: [(r, z)], stout enough to hold."""
-    return [(r * s, z + h * s) for r, h in ((2.6, 0.0), (3.6, 0.9), (3.6, 1.7), (2.8, 2.8), (2.2, 4.2), (2.9, 5.6), (3.3, 7.0), (2.9, 8.4), (1.7, 9.8), (1.5, 11.0), (1.9, 11.8), (1.4, 12.8), (0.9, 16.0))]
+    return [(r * s, z + h * s) for r, h in ((3.3, 0.0), (3.7, 0.8), (3.7, 1.7), (2.8, 2.8), (2.2, 4.2), (2.9, 5.6), (3.3, 7.0), (2.9, 8.4), (1.7, 9.8), (1.5, 11.0), (1.9, 11.8), (1.4, 12.8), (0.9, 16.0))]
 
 
 def chimney(kind, h):
@@ -638,7 +640,7 @@ def bird(s=1.0, turn=0.0):
 
 def loft(L=26.0, D=14.0, H=13.0):
     """The pigeon loft: matched boards, two rows of arched holes over landing boards; (body, roof with two birds on it)."""
-    m = box((0, 0, 0), (L, D, H)) + M.hull_points([(0, 0, H - 0.1), (0, D, H - 0.1), (0, D / 2, H + 5.0), (L, 0, H - 0.1), (L, D, H - 0.1), (L, D / 2, H + 5.0)])
+    m = box((0, 0, 0), (L, D, H))
     A = np.array([[1.0, 0, 0, 0], [0, 0, -1.0, 0], [0, 1.0, 0, 0]])
     holes = cs_union([rect(x - 1.25, y, x + 1.25, y + 1.6) + circle((x, y + 1.6), 1.25, 20) for y in (3.4, 8.2) for x in np.arange(3.4, L - 1, 3.85)])
     m = m - ext(holes, -2.2, 9).transform(A)
@@ -648,12 +650,10 @@ def loft(L=26.0, D=14.0, H=13.0):
     m = m - slab(g - rect(-9, 0.35, 99, D - 0.35), 0, H + 9) - slab(cs_union([rect(-9, y - 0.25, 99, y + 0.25) for y in np.arange(2.0, D, 2.0)]) - rect(0.35, -9, L - 0.35, 99), 0, H + 9)
     m = m + ext(holes.offset(0.55, RND, 2.0, 16) - holes, -0.1, 0.5).transform(A)
     x0, x1, e = -1.4, L + 1.4, 1.5
-    s = 5.0 / (D / 2)
-    top = lambda y0, z0: M.hull_points([(x, y, z) for x in (x0, x1) for y, z in ((-e, H - s * e), (-e, H - s * e + 1.5), (D / 2, H + 5.0), (D / 2, H + 6.6), (D + e, H - s * e), (D + e, H - s * e + 1.5))])
-    r = top(0, 0) - M.hull_points([(x, y, z) for x in (x0 - 9, x1 + 9) for y, z in ((-9, H - s * 9 + 0.0), (D / 2, H + 5.05), (D + 9, H - s * 9), (-9, -20), (D + 9, -20))])
-    ribs = union([M.hull_points([(x + q, y, z) for q in (-0.35, 0.35) for y, z in ((-e, H - s * e + 1.0), (-e, H - s * e + 1.95), (D / 2, H + 6.0), (D / 2, H + 7.0), (D + e, H - s * e + 1.0), (D + e, H - s * e + 1.95))]) - M.hull_points([(x + q, y, z) for q in (-9, 9) for y, z in ((-9, H - s * 9 + 1.2), (D / 2, H + 6.3), (D + 9, H - s * 9 + 1.2), (-9, -20), (D + 9, -20))]) for x in np.arange(x0 + 0.35, x1, 3.6)])
-    birds = bird(1.05, 90).translate([L * 0.3, D / 2, H + 6.2]) + bird(1.05, -60).translate([L * 0.42, D / 2, H + 6.2]) + bird(1.05, 20).translate([L * 0.78, D / 2, H + 6.2])
-    return m, r + ribs + birds
+    wedge = lambda a, b, up: M.hull_points([(x, y, z) for x in (a, b) for y, z in ((-e, H), (-e, H + 1.0 + up), (D / 2, H + 6.0 + up), (D + e, H), (D + e, H + 1.0 + up))])
+    r = wedge(x0, x1, 0.0) + union([wedge(x - 0.35, x + 0.35, 0.85) for x in np.arange(x0 + 0.35, x1, 3.6)])
+    birds = bird(1.05, 90).translate([L * 0.3, D / 2, H + 5.9]) + bird(1.05, -60).translate([L * 0.42, D / 2, H + 5.9]) + bird(1.05, 20).translate([L * 0.78, D / 2, H + 5.9])
+    return m, r + birds
 
 
 # ------------------------------------------------------------------ what people keep on a porch and in a yard
@@ -703,22 +703,25 @@ def cat(s=1.0):
 
 
 def wash(kind, L, drop=13.0):
-    """A line of washing between two posts, flat: (ground: the line and the linen, what the second colour picks out). v = 0 is the line."""
-    ln = rect(-L / 2 - 1.6, -0.6, L / 2 + 1.6, 0.6) + both(rect(L / 2 - 1.6, -1.4, L / 2 + 1.6, 1.4))
-    shirt = lambda x, s=1.0: poly([(x + a * s, b * s) for a, b in ((-2.0, 0.3), (2.0, 0.3), (4.1, -3.4), (2.7, -4.2), (1.9, -2.7), (2.1, -8.6), (-2.1, -8.6), (-1.9, -2.7), (-2.7, -4.2), (-4.1, -3.4))])
-    suit = lambda x: poly([(x + a, b) for a, b in ((-1.9, 0.3), (1.9, 0.3), (3.5, -4.6), (2.3, -5.2), (1.8, -3.4), (1.9, -6.4), (2.5, -12.6), (0.7, -12.6), (0.0, -7.8), (-0.7, -12.6), (-2.5, -12.6), (-1.9, -6.4), (-1.8, -3.4), (-2.3, -5.2), (-3.5, -4.6))])
+    """A line of washing as long as the posts are apart, flat: (ground: the line and the linen, what the second colour picks out).
+    v = 0 is the line; it is let into the posts at both ends, and everything hangs from it by its whole width."""
+    c = 7.7                                                      # clear of the posts
+    ln = rect(-L / 2, -0.8, L / 2, 0.8)
+    shirt = lambda x: poly([(x + a, b) for a, b in ((-2.2, 0.5), (2.2, 0.5), (2.1, -5.2), (3.3, -6.2), (3.9, -10.8), (2.3, -11.2), (2.0, -8.7), (1.0, -9.2), (0.0, -8.5), (-1.0, -9.2), (-2.0, -8.7), (-2.3, -11.2), (-3.9, -10.8), (-3.3, -6.2), (-2.1, -5.2))])
+    suit = lambda x: poly([(x + a, b) for a, b in ((-3.8, 0.5), (3.8, 0.5), (3.8, -1.7), (2.0, -2.4), (1.9, -6.4), (2.6, -12.4), (0.7, -12.4), (0.0, -8.0), (-0.7, -12.4), (-2.6, -12.4), (-1.9, -6.4), (-2.0, -2.4), (-3.8, -1.7))])
     sheet = lambda a, b, d: poly(np.vstack([[(a, 0.4), (b, 0.4)], np.c_[np.linspace(b, a, 17), -d + 0.45 * np.sin(np.linspace(0, 4 * math.pi, 17))]]))
     if kind == 1:
-        base = sheet(-L / 2 + 0.6, -0.6, drop - 1.5) + suit(L / 4 + 0.7)
-        hi = suit(L / 4 + 0.7).offset(-0.05, MIT) - cs_union([circle((L / 4 + 0.7, y), 0.42, 10) for y in (-1.2, -3.0, -4.8)])
+        base = sheet(-c, -0.6, drop - 1.5) + suit(3.9)
+        hi = suit(3.9).offset(-0.05, MIT) - cs_union([circle((3.9, y), 0.42, 10) for y in (-1.8, -3.6, -5.4)])
     elif kind == 2:
-        base = shirt(-L / 4) + shirt(L / 4 + 0.2) + rect(-L / 2, -1.6, L / 2, 0)
-        st = lambda x: (shirt(x).offset(-0.02, MIT) ^ cs_union([rect(x + e - 0.42, -20, x + e + 0.42, 1) for e in (-1.5, 0.0, 1.5)]))
-        hi = st(-L / 4) + (shirt(L / 4 + 0.2).offset(-0.05, MIT) - rect(L / 4 + 0.2 - 0.3, -20, L / 4 + 0.2 + 0.3, -1.2))
+        base = shirt(-3.8) + shirt(3.8)
+        st = shirt(-3.8).offset(-0.02, MIT) ^ cs_union([rect(-3.8 + e - 0.42, -20, -3.8 + e + 0.42, 1) for e in (-3.0, -1.5, 0.0, 1.5, 3.0)])
+        hi = st + (shirt(3.8).offset(-0.05, MIT) - rect(3.5, -20, 4.1, -1.2))
     else:
-        sk = lambda x, l: poly([(x - 1.0, 0.3), (x + 1.0, 0.3), (x + 1.0, -l), (x + 2.4, -l - 1.2), (x + 1.8, -l - 2.3), (x - 1.0, -l - 1.2)])
-        base = sheet(0.4, L / 2 - 0.6, drop - 3.0) + cs_union([sk(-L / 2 + 2.0 + 3.6 * i, 3.6 + 0.6 * (i % 2)) for i in range(3)]) + rect(-L / 2, -1.6, L / 2, 0)
-        hi = cs_union([sk(-L / 2 + 2.0 + 3.6 * i, 3.6 + 0.6 * (i % 2)).offset(-0.05, MIT) ^ rect(-99, -99, 99, -2.4) for i in range(3)]) + (rect(0.4, -7.4, L / 2, -6.2) + rect(0.4, -9.0, L / 2, -8.2)) ^ rect(-99, -20, L / 2 - 0.6, 9)
+        sk = lambda x, l: poly([(x - 1.1, 0.4), (x + 1.1, 0.4), (x + 1.1, -l), (x + 2.4, -l - 1.2), (x + 1.8, -l - 2.4), (x - 1.1, -l - 1.3)])
+        xs = [(-c + 1.2 + 3.1 * i, 4.4 + 0.9 * (i % 2)) for i in range(3)]
+        base = sheet(1.9, c, drop - 2.6) + cs_union([sk(x, l) for x, l in xs])
+        hi = cs_union([sk(x, l).offset(-0.05, MIT) ^ rect(-99, -99, 99, -2.6) for x, l in xs]) + (rect(1.9, -7.8, c, -6.4) + rect(1.9, -9.6, c, -8.7))
     return ln + base, hi
 
 
@@ -753,8 +756,8 @@ def bush(pts, seed=1, r=2.6):
         for i in range(22):
             z = 0.9 + (h - 1.4) * (i / 21) ** 0.9
             a = 2.4 * i + x
-            q = r * (0.98 if z < h * 0.62 else 0.98 * math.sqrt(max(0.0, 1 - ((z - h * 0.62) / (h * 0.42)) ** 2)))
-            out.append(M.sphere(0.95 + 0.35 * rng.random(), 9).translate([x + q * math.cos(a), y + q * math.sin(a), z]))
+            q = r * (0.78 if z < h * 0.62 else 0.78 * math.sqrt(max(0.0, 1 - ((z - h * 0.62) / (h * 0.42)) ** 2)))
+            out.append(M.sphere(1.15 + 0.4 * rng.random(), 9).translate([x + q * math.cos(a), y + q * math.sin(a), z]))
     return union(out) ^ box((-99, -99, 0), (999, 999, 99))
 
 
@@ -801,15 +804,15 @@ def woodpile(L=16.0, H=8.4, r=1.45):
 
 
 def washtub():
-    """A bench (to 3.0) with a tub of suds, a washboard in it, and a basket of wet things."""
-    m = box((-8.0, -2.9, 0), (8.0, 2.9, 3.0)) - box((-5.6, -9, -1), (5.6, 9, 1.8))
+    """A bench with a basket of wet things on it, and the tub of suds with its washboard that stands in a ring on the bench."""
+    m = box((-8.0, -3.8, 0), (8.0, 3.8, 3.0)) - box((-5.6, -9, 0.6), (5.6, -2.8, 2.0)) - box((-5.6, 2.8, 0.6), (5.6, 9, 2.0)) - M.cylinder(3, 3.2, 3.2, 28).translate([-3.6, 0, 2.4])
     ring = lambda x, r0, r1, h: M.cylinder(h, r0, r1, 28).translate([x, 0, 2.95])
-    t = ring(-3.6, 2.6, 3.2, 3.6) + M.cylinder(0.7, 3.5, 3.5, 28).translate([-3.6, 0, 5.85]) - M.cylinder(3, 2.5, 2.5, 24).translate([-3.6, 0, 5.4])
+    t = M.cylinder(4.15, 3.05, 3.4, 28).translate([-3.6, 0, 2.4]) + M.cylinder(0.7, 3.7, 3.7, 28).translate([-3.6, 0, 5.85]) - M.cylinder(3, 2.5, 2.5, 24).translate([-3.6, 0, 5.4])
     suds = union([M.sphere(0.95, 10).translate([-3.6 + 1.4 * math.cos(a), 1.4 * math.sin(a), 5.5]) for a in np.arange(0, 6.2, 0.9)])
     board = M.hull_points([(x, y, z) for x, z in ((-4.6, 4.4), (-3.2, 4.4), (-2.9, 9.4), (-4.1, 9.4)) for y in (-1.7, 1.7)])
     b = ring(4.0, 2.3, 2.9, 2.4) + M.cylinder(0.6, 3.2, 3.2, 24).translate([4.0, 0, 5.1])
     cl = M.sphere(2.4, 16).scale([1, 1, 0.55]).translate([4.0, 0, 5.5]) + M.sphere(1.2, 12).translate([4.9, 0.8, 6.2]) + M.sphere(1.1, 12).translate([3.1, -0.7, 6.3])
-    return m + t + suds + board + b + cl
+    return m + b + cl, t + suds + board
 
 
 def hopscotch(c=3.0, w=0.45):
@@ -821,3 +824,30 @@ def hopscotch(c=3.0, w=0.45):
         q += c
     out.append((oval(c, c, (q, 0), 32) ^ rect(q, -9, q + 9, 9)))
     return cs_union([(o.offset(w / 2) - o.offset(-w / 2)) for o in out])
+
+
+def vine(x0, y0, x1, y1, seed=12, zs=(1.0, 2.0, 3.0)):
+    """The leaves on an arbor, foot at 0: a mat with a ragged edge and a few holes, then leaves heaped on it in two more heights,
+    each with its ribs cut; every upper leaf lies on the ones below."""
+    rng = np.random.default_rng(seed)
+    pick = lambda n, m, a, b: [maple((0, 0), a + b * rng.random(), False).rotate(360 * rng.random()).translate((rng.uniform(x0 + m, x1 - m), rng.uniform(y0 + m, y1 - m))) for _ in range(n)]
+    rim = [maple((0, 0), 4.2 + 1.2 * rng.random(), False).rotate(360 * rng.random()).translate(p) for p in [(x, y + rng.uniform(-1, 1)) for x in (x0, x1) for y in np.arange(y0 + 1, y1, 3.4)] + [(x + rng.uniform(-1, 1), y) for y in (y0, y1) for x in np.arange(x0 + 2, x1, 3.6)]]
+    mat = cs_union(rim + [rect(x0, y0, x1, y1)]).offset(0.4, RND, 2.0, 12).offset(-1.0, RND, 2.0, 12).offset(0.6, RND, 2.0, 12)
+    holes = cs_union([oval(1.5 + rng.random(), 1.1, (rng.uniform(x0 + 3, x1 - 3), y), 14, 180 * rng.random()) for y in np.arange(y0 + 4, y1 - 2, 6.3)])
+    mat = mat - holes
+    m = slab(mat, 0, zs[0])
+    low = mat
+    for z, n, a in ((zs[1], 46, 4.6), (zs[2], 24, 4.2)):
+        one = pick(n, 1.5, a, 1.4)
+        lay = open_(cs_union(one), 0.3) ^ low.offset(0.5)
+        m = m + slab(lay, z - (zs[1] - zs[0]) - 0.02, z)
+        gaps = cs_union([l.offset(0.22) - l.offset(-0.22) for l in one[::2]])
+        m = m - slab(gaps, z - 0.4, z + 5)
+        low = lay
+    return m
+
+
+def birdbath():
+    """A stone basin on a turned stem, two sparrows on its rim."""
+    m = revolve([(0, 0), (4.0, 0), (4.0, 1.5), (3.0, 2.3), (2.4, 3.2), (2.1, 4.6), (2.4, 5.8), (3.2, 6.8), (4.2, 8.0), (4.2, 9.0), (3.4, 9.0), (3.0, 8.5), (0, 8.3)], 40)
+    return m + union([bird(0.62, a + 180).translate([3.4 * math.cos(math.radians(a)), 3.4 * math.sin(math.radians(a)), 8.9]) for a in (40, 170)])

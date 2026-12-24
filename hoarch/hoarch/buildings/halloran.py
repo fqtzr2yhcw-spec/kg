@@ -34,9 +34,9 @@ RENDER_MAT = {"First": "hafirst", "Second": "hasecond", "Third": "hathird", "Tri
               "Windows_Cream": "hatrim", "Windows_Door": "hadoor", "Glass": "glass"}
 _R = {"First": 0.7, "Second": 0.7, "Third": 0.7, "Trim": 0.6, "Roof": 0.65, "Wood": 0.8, "Stone": 0.95, "Green": 0.9, "Windows_Door": 0.5}
 PALETTE = {RENDER_MAT[k]: [COLORS[k], r, 0.0] for k, r in _R.items()}
-VIEWS = {"hero": [-38, 15, 70, 0.74, [0, 0, -4]], "front": [0, 7, 85, 0.8, [0, 0, -2]], "rear": [148, 22, 70, 0.78, [0, 0, -6]], "left": [-90, 8, 85, 0.9, [0, 0, -4]], "right": [62, 14, 70, 0.95, [0, 0, -6]],
-         "porch": [16, 9, 85, None, [126, 28, 62], 330], "bow": [-48, 8, 85, None, [44, 30, 74], 330], "crown": [-34, 14, 85, None, [60, 40, 166], 330], "back": [172, 14, 85, None, [94, 190, 64], 380],
-         "roof": [-30, 44, 70, 0.7, [0, 0, 30]], "yard": [128, 26, 85, None, [160, 190, 20], 400]}
+VIEWS = {"hero": [-36, 14, 70, 0.72, [0, 0, -23]], "front": [0, 7, 85, 0.8, [0, 0, -2]], "rear": [150, 20, 70, 0.72, [0, 0, -23]], "left": [-90, 8, 85, 0.9, [0, 0, -4]], "right": [62, 14, 70, 0.95, [0, 0, -6]],
+         "porch": [16, 9, 85, None, [126, 28, 62], 330], "bow": [-48, 8, 85, None, [44, 30, 74], 330], "crown": [-34, 14, 85, None, [60, 40, 166], 330], "back": [168, 12, 85, None, [92, 194, 62], 400],
+         "roof": [-30, 44, 70, 0.7, [0, 0, 30]], "yard": [140, 27, 85, None, [150, 196, 22], 400], "gable": [6, 8, 85, None, [140, 24, 140], 230]}
 
 # ------------------------------------------------------------------ the plan and the heights
 W, D = 226.0, 236.0                                # the lot
@@ -50,7 +50,7 @@ HW = 34.0                                          # a storey's walls; the corni
 ZR = 137.0                                         # the roof's underside
 ZE = ZR
 S1, RJ = F[0] + HW, 6.0
-T = 2.4
+T = 1.8                                            # the walls: four lines of a 0.4 mm nozzle, the siding outside them
 BAY, HALL = rect(X0 - 11, 96, X0 + 1, 134), rect(X1 - 1, 108, X1 + 12, 146)
 BODY = rect(X0, Y0, X1, Y1) + BAY + HALL
 BOW = circle(C, RB, 144)
@@ -246,7 +246,7 @@ class House:
 
     def ring(self, z0, z1, steps):
         """Courses round the house [(from, to, how far out)], cut off flat where the porches stand."""
-        i = Q.offset(-T - 1.0, MIT, 4.0)
+        i = P.offset(-T, MIT, 4.0)
         off = (PORCH + BACKP).offset(0.7, MIT, 4.0) + (rect(BX0 - 3.6, Y1, BX1 + 3.6, BY) if z0 > F[2] else CS()) - Q
         m = union([slab((Q.offset(o, MIT, 4.0) - i) - off, z0 + a, z0 + b) for a, b, o in steps])
         return m + slab(_sq(2.6) ^ Q.offset(-0.6, MIT, 4.0), z0, z1) - slab(_sq(1.38), z0 - 1, z1 + 1), off
@@ -317,8 +317,9 @@ class House:
     def roof(self):
         rf = Q + PORCH
         zc = ZR + 2.4
+        fl = rf.offset(-2.4, MIT, 4.0) - _sq(2.8) - (circle(C, RS, 144) - circle(C, RB - T, 144))      # open inside the wall tops
         S, N = 1.2, 17
-        m = slab(rf.offset(OV - 1.2, MIT, 4.0) - rf.offset(-6.0, MIT, 4.0), ZR, ZR + 0.6) + slab(rf.offset(OV - 0.6, MIT, 4.0) - rf.offset(-6.0, MIT, 4.0), ZR + 0.59, ZR + 1.2) + slab(rf.offset(OV, MIT, 4.0) - rf.offset(-6.0, MIT, 4.0), ZR + 1.19, zc)
+        m = slab(rf.offset(OV - 1.2, MIT, 4.0) - fl, ZR, ZR + 0.6) + slab(rf.offset(OV - 0.6, MIT, 4.0) - fl, ZR + 0.59, ZR + 1.2) + slab(rf.offset(OV, MIT, 4.0) - fl, ZR + 1.19, zc)
         for o in (2.4, 4.2, 6.0):                                # boards in the soffit
             m = m - slab(rf.offset(o + 0.25, MIT, 4.0) - rf.offset(o - 0.25, MIT, 4.0), ZR - 1, ZR + 0.4)
         co = []
@@ -332,29 +333,30 @@ class House:
             half = dw if h < 10.7 else dw + 1.4 - (h - 10.7) / 0.85
             q = rect(6.4, dy - half, 6.4 + max(0.0, h - 2.0) + 3.4, dy + half) if half > 0.6 else CS()
             o = cs_union([c, g, q])
-            o = o - slates(o, phase=0.5 * (k % 2))
-            co.append(slab(o, z - 0.01, z + S))
+            o = o - slates(o, 3.5, phase=0.5 * (k % 2))
+            for i in range(3):                                   # hollow, open for the turret, no fin left thinner than 0.9
+                y0 = z + 0.4 * i
+                q = o - (rf.offset(OV - 2.8 - S * k - 0.4 * i, MIT, 4.0) - rect(gx - gw, 20, gx + gw, 25.5) - rect(5, dy - dw - 2, 11.0, dy + dw + 2)) - circle(C, RS + (1.6 if y0 > zc + 6.5 else 0.2), 144)
+                co.append(slab(q.offset(-0.45, MIT, 4.0).offset(0.45, MIT, 4.0) ^ q, y0 - 0.01, y0 + 0.4))
         body = union(co)
-        inner = union([slab(rf.offset(OV - 3.4 - 0.4 * j, MIT, 4.0), zc + 0.4 * j - 0.01, zc + 0.4 * (j + 1)) for j in range(int(N * S / 0.4) + 1)])
-        body = body - (inner - slab(rect(gx - gw, 20, gx + gw, 25.5) + rect(5, dy - dw - 2, 11.0, dy + dw + 2), 0, 400))
         m = m + body
-        m = m - slab(circle(C, RS + 0.2, 144), zc, zc + 60) - slab(circle(C, RS + 1.6, 144), zc + 6.6, zc + 60) - slab(_sq(1.38), ZR - 1, ZR + 1.8)
+        m = m - slab(circle(C, RS + 0.2, 144), zc, zc + 60) - slab(_sq(1.38), ZR - 1, ZR + 1.8)
         z1 = zc + N * S
         self.rise("ROOF", _main(m), zc, "Trim", "Roof", group="roof")
         # the deck, its rolled kerb
         dk = rf.offset(OV - S * (N - 1) + 0.9, MIT, 4.0) - circle(C, RS + 1.6, 144)
         self.zd = z1 + 1.6
-        d = slab(dk, z1, self.zd) + slab(dk - dk.offset(-2.6, MIT, 4.0), self.zd - 0.01, z1 + 3.0) + slab(dk.offset(0.6, RND, 2.0, 32) - dk.offset(-2.0, MIT, 4.0) - circle(C, RS + 1.6, 144), z1 + 0.6, z1 + 2.4)
-        d = d - slab(cs_union([rect(x - 0.25, 0, x + 0.25, 300) for x in np.arange(44, 190, 12.0)]) ^ dk.offset(-2.8, MIT, 4.0), self.zd - 0.4, 400)
+        d = slab(dk, z1, self.zd) + slab(dk - dk.offset(-3.9, MIT, 4.0), self.zd - 0.01, z1 + 3.0) + slab(dk.offset(0.6, RND, 2.0, 32) - dk.offset(-2.0, MIT, 4.0) - circle(C, RS + 1.6, 144), z1 + 0.6, z1 + 2.4)
+        d = d - slab(cs_union([rect(x - 0.25, 0, x + 0.25, 300) for x in np.arange(44, 190, 12.0)]) ^ dk.offset(-4.1, MIT, 4.0), self.zd - 0.4, 400)
         self.deck, self.dk = d, dk
         # the name on the front gable, and the dormer's front
         A = np.array([[1.0, 0, 0, gx], [0, 0, -1.0, 21.95], [0, 1.0, 0, zc]])
         tr = lambda o: poly([(-gw - o / gs * 1.2, 0.05), (gw + o / gs * 1.2, 0.05), (0, gw * gs + o * 1.24)])
         a, b = tr(0.9), tr(0.9).offset(-2.5, MIT, 4.0)
-        txt = X.text_cs("HALLORAN", 4.5, "serif", 0.12, 0.3).translate((0, 2.75)) + X.text_cs("1894", 3.9, "serif", 0.12, 0.35).translate((0, 9.6))
-        sp = X.both(X.comma((9.2, 9.4), 18, 8.4, 2.3, -52) + circle((8.3, 10.2), 1.0, 16)) + X.maple((0, 16.6), 3.4, False)
-        m = ext(a, 0, 1.4) + ext((a - b) + ((txt + sp) ^ b), 1.39, 2.4) + ext(a - tr(-0.4), 2.39, 3.0)
-        self.flat("GABLE", A, m, 1.4, "Second", "Trim", group="roof")
+        txt = X.text_cs("HALLORAN", 3.7, "serif", 0.12, 0.3).translate((0, 3.7)) + X.text_cs("1894", 3.4, "serif", 0.12, 0.35).translate((0, 9.7))
+        sp = X.both(X.comma((9.1, 10.0), 12, 5.4, 1.9, -46)) + X.maple((0, 16.0), 3.0, False)
+        m = ext(a, 0, 1.2) + ext((a - b) + ((txt + sp) ^ b), 1.19, 2.2) + ext(a - tr(-0.4), 2.19, 2.8)
+        self.flat("GABLE", A, m, 1.2, "Second", "Trim", group="roof")
         B = np.array([[0, 0, -1.0, 6.35], [-1.0, 0, 0, dy], [0, 1.0, 0, zc]])
         op = rect(-3.9, 6.4, 3.9, 10.6) + X.oval(3.9, 2.9, (0, 10.6), 40)
         vb = 4.75                                                # clear of the slope it stands on
@@ -390,19 +392,20 @@ class House:
         t = X.wrap(m, C, R, A0) + slab(circle(C, R - 0.2, 144) - circle(C, R - 2.3, 144), 0, H)
         t = t - X.wrap(ext(op - bars, -9, 9), C, R, A0)
         t = t.translate([0, 0, zc + 0.05])
-        self.add("TURRET", "Trim", _main(t), group="turret")
+        self.add("TURRET", "Trim", _main(t), group="roof")
         g = X.wrap(ext(rect(-56, 0, 38, zs + h + 1.2), -3.6, -2.55), C, R, A0).translate([0, 0, zc + 0.05])
-        self.add("TURRET-GLASS", "Roof", g, group="turret", render=[("Glass", g)])
+        self.add("TURRET-GLASS", "Roof", g, group="roof", render=[("Glass", g)])
         z = zc + 0.05 + H
         Rc, Hc = 34.0, 32.0
-        cap = X.lobed_cap([(Rc, 1.6 + 0.0)] + [(r, 1.6 + v) for r, v in X.cap_profile(Rc, Hc)[1:]], 12, 0.13)
-        cap = cap + slab(circle((0, 0), Rc - 0.6, 96), 0.0, 0.81) + slab(circle((0, 0), Rc + 0.2, 96), 0.8, 1.62) - slab(circle((0, 0), Rc - 3.2, 96) - circle((0, 0), Rc - 3.7, 96), -1, 0.4)
-        cap = cap - revolve([(0, -1), (24.0, -1), (24.0, 0.02), (10.0, 14.0), (0, 14.0)], 72)
-        top = 1.6 + Hc - 0.4
+        E = 2.4                                                  # its cream eave: three steps out
+        cap = X.lobed_cap([(Rc, E)] + [(r, E + v) for r, v in X.cap_profile(Rc, Hc)[1:]], 12, 0.13)
+        cap = cap + slab(circle((0, 0), Rc - 1.4, 96), 0.0, 0.81) + slab(circle((0, 0), Rc - 0.6, 96), 0.8, 1.61) + slab(circle((0, 0), Rc + 0.2, 96), 1.6, E + 0.02) - slab(circle((0, 0), Rc - 3.4, 96) - circle((0, 0), Rc - 3.9, 96), -1, 0.4)
+        cap = cap - revolve([(0, -1), (24.0, -1), (24.0, 0.02), (2.5, 21.5), (0, 21.5)], 72)
+        top = E + Hc - 0.4
         cap = cap + slab(circle((0, 0), 1.2, 24), top - 1.0, top + 1.8)
-        self.rise("CAP", _main(cap).translate([C[0], C[1], z]), z + 1.6, "Trim", "Roof", group="turret")
+        self.rise("CAP", _main(cap).translate([C[0], C[1], z]), z + E, "Trim", "Roof", group="roof")
         f = revolve([(0, 0)] + X.finial(0.0) + [(0, 16.0)], 32) - slab(circle((0, 0), 1.45, 24), -1, 2.2)
-        self.add("FINIAL", "Third", f.translate([C[0], C[1], z + top]), group="turret")
+        self.add("FINIAL", "Third", f.translate([C[0], C[1], z + top]), group="roof")
 
     def rooftop(self):
         z = self.zd
@@ -410,33 +413,33 @@ class House:
         put = []
         for i, (k, x, y, h) in enumerate(((1, 66.0, 128.0, 27.0), (2, 136.0, 124.0, 23.0))):
             m = X.chimney(k, h).translate([x, y, z - 0.6])
-            self.add(f"CHIMNEY-{i + 1}", "Second", m, group="rooftop")
+            self.add(f"CHIMNEY-{i + 1}", "Second", m, group="roof")
             put.append(m.slice(z - 0.3))
         b, r = X.loft()
         T_ = lambda m: m.translate([112.0, 76.0, z - 0.6])
-        self.add("LOFT", "Third", T_(b), group="rooftop")
-        self.add("LOFT-ROOF", "Roof", T_(r), group="rooftop", A=np.array([[1.0, 0, 0, 0], [0, 1.0, 0, 0], [0, 0, 1.0, 0]]))
+        self.add("LOFT", "Third", T_(b), group="roof")
+        self.add("LOFT-ROOF", "Roof", T_(r), group="roof", A=np.array([[1.0, 0, 0, 0], [0, 1.0, 0, 0], [0, 0, 1.0, 0]]))
         put.append(rect(112.0, 76.0, 138.0, 90.0))
         # a skylight over the stair, ribbed glass on a kerb
-        sk = box((0, 0, 0), (18, 13, 3.4)) + box((-0.6, -0.6, 2.0), (18.6, 13.6, 3.4)) + M.hull_points([(0.4, 0.4, 3.39), (17.6, 0.4, 3.39), (0.4, 12.6, 3.39), (17.6, 12.6, 3.39), (4.0, 6.5, 8.0), (14.0, 6.5, 8.0)])
-        ribs = union([M.batch_hull([M.sphere(0.5, 8).translate(p) for p in ((x, 0.6, 3.6), (4 + (x - 0.8) * 10 / 16.4, 6.5, 8.1))]) + M.batch_hull([M.sphere(0.5, 8).translate(p) for p in ((x, 12.4, 3.6), (4 + (x - 0.8) * 10 / 16.4, 6.5, 8.1))]) for x in np.linspace(0.8, 17.2, 6)])
-        sk = (sk + ribs + M.batch_hull([M.sphere(0.65, 8).translate(p) for p in ((4, 6.5, 8.1), (14, 6.5, 8.1))])).translate([88.0, 126.0, z - 0.6])
-        self.rise("SKYLIGHT", sk, z - 0.6 + 3.4, "Trim", "Roof", group="rooftop")
+        sk = box((0, 0, 0), (18, 13, 2.4)) + box((-0.6, -0.6, 1.2), (18.6, 13.6, 2.4)) + M.hull_points([(0.4, 0.4, 2.39), (17.6, 0.4, 2.39), (0.4, 12.6, 2.39), (17.6, 12.6, 2.39), (4.0, 6.5, 7.0), (14.0, 6.5, 7.0)])
+        ribs = union([M.batch_hull([M.sphere(0.5, 8).translate(p) for p in ((x, 0.6, 2.6), (4 + (x - 0.8) * 10 / 16.4, 6.5, 7.1))]) + M.batch_hull([M.sphere(0.5, 8).translate(p) for p in ((x, 12.4, 2.6), (4 + (x - 0.8) * 10 / 16.4, 6.5, 7.1))]) for x in np.linspace(0.8, 17.2, 6)])
+        sk = (sk + ribs + M.batch_hull([M.sphere(0.65, 8).translate(p) for p in ((4, 6.5, 7.1), (14, 6.5, 7.1))])).translate([88.0, 126.0, z - 0.6])
+        self.add("SKYLIGHT", "Trim", sk, group="roof")
         put.append(rect(88, 126, 106, 139))
         # tomatoes in tubs along the kerb
-        t = union([M.cylinder(4.2, 2.5, 3.0, 20).translate([x, 0, 0]) for x in (0, 7.0, 14.0)]) + box((-1, -1.6, 0), (15, 1.6, 1.2)) + X.bush([(0, 0, 10.0), (7.0, 0, 11.5), (14.0, 0, 9.4)], 5, 2.6).translate([0, 0, 3.6])
+        t = union([M.cylinder(2.6, 2.8, 3.1, 20).translate([x, 0, 0]) for x in (0, 7.0, 14.0)]) + box((-1, -1.6, 0), (15, 1.6, 1.2)) + X.bush([(0, 0, 10.0), (7.0, 0, 11.5), (14.0, 0, 9.4)], 5, 2.6).translate([0, 0, 2.2])
         t = t.translate([112.0, 52.0, z - 0.6])
-        self.rise("TOMATOES", _main(t), z - 0.6 + 4.2, "Wood", "Green", group="rooftop")
+        self.rise("TOMATOES", _main(t), z - 0.6 + 2.6, "Wood", "Green", group="roof")
         put.append(t.slice(z - 0.3))
         for c in put:
             d = d - slab(c.offset(0.15, MIT, 4.0), z - 0.6, z + 9)
         # a sawn balustrade round the deck, standing in a groove in the kerb
         zk = z + 1.4                                             # the kerb's top
-        ln = lambda o, i: (self.dk.offset(-1.3 + o, MIT, 4.0) - self.dk.offset(-1.3 - i, MIT, 4.0)) - circle(C, 36.4, 144)
+        ln = lambda o, i: (self.dk.offset(-1.95 + o, MIT, 4.0) - self.dk.offset(-1.95 - i, MIT, 4.0)) - circle(C, 36.4, 144)
         d = d - slab(ln(1.05, 1.05), zk - 0.6, zk + 1)
-        rl = slab(ln(0.9, 0.9), zk - 0.6, zk + 0.8) + slab(ln(0.7, 0.7), zk + 0.7, zk + 6.6) + slab(ln(0.9, 0.9), zk + 6.0, zk + 6.4) + slab(ln(1.1, 1.1), zk + 6.4, zk + 7.4)
+        rl = slab(ln(0.9, 0.9), zk - 0.6, zk + 0.8) + slab(ln(0.9, 0.9), zk + 0.7, zk + 6.6) + slab(ln(1.05, 1.05), zk + 6.0, zk + 6.4) + slab(ln(1.25, 1.25), zk + 6.4, zk + 7.6)
         cuts, posts = [], []
-        for q in self.dk.offset(-1.3, MIT, 4.0).to_polygons():
+        for q in self.dk.offset(-1.95, MIT, 4.0).to_polygons():
             q = CS([q]).simplify(0.05).to_polygons()[0]
             for a, b in zip(q, np.roll(q, -1, 0)):
                 L = float(np.linalg.norm(b - a))
@@ -449,7 +452,7 @@ class House:
                 for j in range(nn):
                     l = L / nn - 4.6
                     if l > 4.5:
-                        f = X.rep(lambda q_: X.oval(1.0, 2.05, (0, 3.0)) + X.both(circle((q_ / 2, 4.6), 0.72, 14)), l, 9, 4.6)
+                        f = X.rep(lambda q_: X.oval(1.0, 2.05, (0, 3.0)) + X.both(circle((q_ / 2, 4.3), 0.55, 14)), l, 9, 5.4)
                         o = a + u * (L * j / nn + 2.3)
                         cuts.append(ext(f, -3, 3).transform(np.array([[u[0], 0, u[1], o[0]], [u[1], 0, -u[0], o[1]], [0, 1.0, 0, zk + 0.6]])))
         rl = rl - union(cuts)
@@ -459,8 +462,8 @@ class House:
                 keep.append(c)
         for c in keep:
             rl = rl + box((c[0] - 1.6, c[1] - 1.6, zk), (c[0] + 1.6, c[1] + 1.6, zk + 7.8)) + M.sphere(1.55, 16).translate([c[0], c[1], zk + 8.9])
-        self.add("ROOF-RAIL", "Trim", _main(rl), group="rooftop")
-        self.add("ROOF-DECK", "Roof", _main(d), group="rooftop")
+        self.add("ROOF-RAIL", "Trim", _main(rl), group="roof")
+        self.add("ROOF-DECK", "Roof", _main(d), group="roof")
 
     # -------------------------------------------------------------- porches
     def tier(self, k, reg, zt, posts, lines, wall, tab=None, gap=(), wood=True, front=True):
@@ -491,6 +494,8 @@ class House:
         for x, y in posts:
             m = m + X.post(k, H - th - hb + 0.05, block=None if front else 25.6).translate([x, y, z0])
             m = m + slab(rect(x - 2.6, y - 2.6, x + 2.6, y + 2.6), zt - th - hb - 0.8, zt - th + 0.05)
+        if not front:                                            # the washing lines lie in notches across the posts
+            m = m - box((BX0 - 9, BY - 0.7, z0 + 25.6 - 0.95), (BX1 + 9, BY + 9, z0 + 25.6 + 0.95))
         return m - slab(Q.offset(0.05, MIT, 4.0), 0, 400) - slab(Q.offset(0.7, MIT, 4.0), 0, z0 + HW + 0.1)
 
     def sockets(self, m, posts, z):
@@ -510,7 +515,7 @@ class House:
             gr = ([rect(x - 0.22, 0, x + 0.22, Y0) for x in np.arange(60, PX - 1, 2.9)] + [rect(X1, y - 0.22, PX + 1, y + 0.22) for y in np.arange(Y0 + 1.6, PE - 1, 2.9)]) if front else [rect(x - 0.22, Y1, x + 0.22, BY) for x in np.arange(BX0 + 2.2, BX1 - 1, 2.9)]
             m = m - slab(cs_union(gr) ^ reg.offset(-0.5, MIT, 4.0), z - 0.4, z + 1)
             rim = reg.offset(-0.8, MIT, 4.0) - reg.offset(-2.6, MIT, 4.0)
-            sk = slab(rim - Q.offset(1.6, MIT, 4.0), ZL, z - 2.3)
+            sk = slab(rim - Q.offset(2.9, MIT, 4.0), ZL, z - 2.3)
             b = reg.bounds()
             cut = []
             for x in np.arange(b[0] + 4.2, b[2] - 2, 4.8):     # a board, a slot; a bell sawn between every two
@@ -521,13 +526,13 @@ class House:
             pts = posts if front else self.bposts()
             sk = sk + slab((cs_union([rect(x - 1.9, y - 1.9, x + 1.9, y + 1.9) for x, y in pts]) ^ reg.offset(-0.5, MIT, 4.0)) - Q.offset(1.6, MIT, 4.0), ZL, z - 2.3)
             m = self.sockets(m + sk, pts, z)
-            self.rise(nm, _main(m), z - 1.4, "Wood", "Trim", flip=True, group="porch" if front else "backporch")
+            self.rise(nm, _main(m), z - 1.4, "Wood", "Trim", flip=True, group="porches")
         for k in (1, 2, 3):
             zt = F[k] if k < 3 else ZR
             m = self.tier(k, PORCH, zt, posts, lines, Q, gap=(1,) if k == 1 else (), wood=k < 3)
             if k < 3:
                 m = self.sockets(m, posts, zt)
-                self.rise(f"PORCH-{k}", _main(m), zt - 1.4, "Wood", "Trim", flip=True, group="porch")
+                self.rise(f"PORCH-{k}", _main(m), zt - 1.4, "Wood", "Trim", flip=True, group="porches")
             else:                                                # brackets out to the eave over the posts
                 br = poly([(1.4, ZR - 9.0), (2.6, ZR - 8.4), (3.0, ZR - 6.0), (4.8, ZR - 4.0), (7.6, ZR - 2.4), (7.6, ZR), (1.4, ZR)])
                 for x, y in posts[1:-1]:
@@ -539,7 +544,7 @@ class House:
                                     B[:, 2] *= -1
                                     B[:, 3] -= B[:, 2] * 1.6
                                 m = m + ext(br, 0, 1.6).transform(B)
-                self.add("PORCH-3", "Trim", _main(m), P=print_flip(), group="porch")
+                self.add("PORCH-3", "Trim", _main(m), P=print_flip(), group="porches")
         self.say("porches")
 
     def bposts(self):
@@ -557,9 +562,9 @@ class House:
             m = self.tier(k, BACKP, zt, posts, lines, Q, tab=tab, gap=gaps[k], wood=k < 3, front=False)
             if k < 3:
                 m = self.sockets(m, posts, zt)
-                self.rise(f"BACK-{k}", _main(m), zt - 1.4, "Wood", "Trim", flip=True, group="backporch")
+                self.rise(f"BACK-{k}", _main(m), zt - 1.4, "Wood", "Trim", flip=True, group="porches")
             else:
-                self.add("BACK-3", "Trim", _main(m), P=print_flip(), group="backporch")
+                self.add("BACK-3", "Trim", _main(m), P=print_flip(), group="porches")
         # its tin roof, tucked under the eave
         z = ZR - 2.6
         a, b, c = Y1 + 0.2, BY + 3.4, 2.5
@@ -569,14 +574,14 @@ class House:
         # (seams stand on the slope that shows, beyond the eave)
         rb = poly([(Y1 + 8.8, 0), (b, 0), (b, 1.5), (Y1 + 9.6, 2.45), (Y1 + 8.8, 2.45)])
         m = m + union([ext(rb, x - 0.35, x + 0.35) for x in np.arange(0.35, BX1 - BX0 + 6.0, 5.55)])
-        self.add("BACK-ROOF", "Roof", m.transform(A) - slab(Q.offset(0.1, MIT, 4.0), 0, 400), group="backporch")
+        self.add("BACK-ROOF", "Roof", m.transform(A) - slab(Q.offset(0.1, MIT, 4.0), 0, 400), group="porches")
         # the stair: flat flights, the railing's face down on the bed
         for k in (1, 2):
             self.flight(k)
         # steps to the yard under the upper landing
         x0, x1 = BX0 + 3.2, BX0 + 17.4
         st = union([box((x0, BY + 0.65, ZL), (x1, BY + 0.65 + 3.2 * (j + 1), ZF - 2.65 * (j + 1) + 0.0)) for j in range(3)])
-        self.add("BACK-STEPS", "Stone", st, group="backporch")
+        self.add("BACK-STEPS", "Stone", st, group="porches")
         self.say("back")
 
     def flight(self, k):
@@ -595,13 +600,16 @@ class House:
         for a, b, v in ((-lo, 0.0, 0.0), (run, run + hi, rise)):
             if b - a > 5:
                 out += [rect(a, v + 9.4, b, v + 10.6), rect(a, v + 0.05, b, v + 1.3)] + [lift(bal(0.2, 9.8), u, v) for u in np.linspace(a + 2.8, b - 2.8, 4)]
-        if k == 2:                                               # boards from the landing up to the string
-            out += [rect(-lo, 0.05, 20.0, 1.3), rect(18.8, 0.05, 20.0, up(18.8))] + [rect(u - 1.0, 0.05, u + 1.0, up(u)) for u in np.arange(3.0, 18.4, 2.75)]
-        ends = [(0.0, -1.0), (run, rise - 1.0)] + ([(-lo + 1.2, 0.05)] if k == 1 else [(run + hi - 1.2, rise + 0.05)])
+        nu = 64.0 - xa if k == 2 else None                       # the landing's newel, from under its floor to the string over it
+        if k == 2:                                               # the corner under the string boarded in, a leaf sawn in the boards
+            out += [poly([(-lo, 0.05), (nu, 0.05), (nu, up(nu)), (2.0, 0.6), (-lo, 0.6)]), rect(nu - 1.3, -3.4, nu + 1.3, up(nu)), circle((nu, -4.2), 1.5, 20)]
+        ends = [(0.0, -1.0)] + ([(-lo + 1.2, 0.05)] if k == 1 else [(run, rise - 1.0), (run + hi - 1.2, rise + 0.05)])
         out += [rect(u - 1.2, b, u + 1.2, b + 11.8 if b > 0 or k == 2 else b + 12.8) + circle((u, b + (12.4 if b > 0 or k == 2 else 13.4)), 1.45, 20) for u, b in ends]
-        if k == 1:                                               # its head keeps under the second flight
-            out = [q ^ rect(-99, -9, run + 0.1, 99) for q in out]
-        m = ext(X.open_(cs_union(out), 0.3), 0, 1.4)
+        if k == 1:                                               # its rail and string butt against that newel
+            out = [q ^ rect(-99, -9, run - 1.65, 99) for q in out]
+        m = ext(X.open_(cs_union(out), 0.3), 0, 1.6)
+        if k == 2:
+            m = m - ext(X.shamrock((15.4, 5.6), 2.7, 0.0), -1, 9) - ext(cs_union([rect(u - 0.25, 1.4, u + 0.25, up(u) - 3.6) for u in np.arange(5.6, nu - 1.6, 2.6)]) - circle((15.4, 5.6), 3.9, 24), -1, 0.5)
         tr = []
         for i in range(n):
             u0, u1, v = run * i / n, run * (i + 1) / n, rise * (i + 1) / n
@@ -612,7 +620,7 @@ class House:
         for u, v, on in ((-lo, 0.0, True), (run + hi - 1.2, rise, k == 2)):      # the landing's end: a sawn board out from the outer railing
             if on:
                 m = m + ext(rect(u, v + 0.05, u + 1.2, v + 10.6), 1.35, w) - union([box((u - 1, v + 2.6, q - 0.6), (u + 3, v + 8.0, q + 0.6)) for q in (3.4, 5.6)])
-        yb = BY + 9.6 + 0.55 + 1.4                               # the outer face, down on the bed, looks at the yard
+        yb = BY + 9.6 + 0.55 + 1.6                               # the outer face, down on the bed, looks at the yard
         s = 1.0 if xb > xa else -1.0
         A = np.array([[-1.0, 0, 0, xa], [0, 0, -1.0, yb], [0, 1.0, 0, z0]])      # (u, v, w) -> the world, a right hand
         A[:, 2] = np.cross(A[:, 0], A[:, 1])
@@ -625,7 +633,7 @@ class House:
         for q, zz in zip(TABS, F):
             m = m - slab(q.offset(0.52, MIT, 4.0), zz - 3, zz + 0.02)
         m = m - slab(rect(0, 0, W, BY + 0.6), 0, 300)
-        self.add(f"STAIR-{k}", "Trim", _main(m), A=A, group="backporch")
+        self.add(f"STAIR-{k}", "Trim", _main(m), A=A, group="porches")
 
     # -------------------------------------------------------------- lived in
     def things(self):
@@ -642,7 +650,7 @@ class House:
             self.add(f"ROCKER-{i}", ("Second", "Third", "First")[k - 1], t, A=B, group="street", key=f"ROCKER-{k}")
         for i, (k, x) in enumerate(((1, 148.75), (2, 84.3), (2, 170.0), (3, 127.25))):
             m = X.flowerbox(14.4, i).translate([x, 32.0 - 1.15, F[k - 1] + 3.0])
-            self.rise(f"FLOWERS-{i + 1}", _main(m), F[k - 1] + 6.8, "Green", ("Second", "Third", "Second", "Second")[i], group="street")
+            self.rise(f"FLOWERS-{i + 1}", _main(m), F[k - 1] + 6.8, "Green", "Second", group="street")
         m = X.rug().translate([148.0, 32.0, F[2] + 10.4])
         self.add("RUG", "Second", m, A=np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]]), group="street")
         for i, (x, y, z) in enumerate(((88.0, 40.5, F[0]), (52.0, 180.0, F[2]))):
@@ -650,17 +658,17 @@ class House:
         fx = np.linspace(BX0 + 2, BX1 - 2, 6)
         for n, k, j, kd in ((1, 2, 3, 1), (2, 2, 4, 2), (3, 3, 1, 3), (4, 3, 3, 1), (5, 1, 4, 2), (6, 3, 0, 2)):
             x = (fx[j] + fx[j + 1]) / 2
-            base, hi = X.wash(kd, fx[1] - fx[0] - 3.5)
-            A = np.array([[-1.0, 0, 0, x], [0, 0, 1.0, BY + 0.02], [0, 1.0, 0, F[k - 1] + 25.6]])
+            base, hi = X.wash(kd, fx[1] - fx[0] - 0.3)
+            A = np.array([[-1.0, 0, 0, x], [0, 0, 1.0, BY - 0.68], [0, 1.0, 0, F[k - 1] + 25.6]])
             m = ext(X.open_(base, 0.3), 0, 1.2) + ext(hi ^ base, 1.19, 2.0)
-            self.flat(f"WASHING-{n}", A, m, 1.2, "Trim", ("Second", "Third", "First", "Second", "Third", "Second")[n - 1], group="street")
+            self.flat(f"WASHING-{n}", A, m, 1.2, "Trim", ("Second", "Third", "Third", "Second", "Third", "Second")[n - 1], group="street")
         self.add("ICE-BOX", "Wood", X.icebox().rotate([0, 0, 180]).translate([72.0, Y1 + 0.75, F[0]]), group="street")
 
     # -------------------------------------------------------------- the lot
     def lot(self):
         z = ZL
         g = rect(0, 0, W, D)
-        hole = P.offset(-7.0, MIT, 4.0)
+        hole = P.offset(-7.0, MIT, 4.0) + PORCH.offset(-5.0, MIT, 4.0) + BACKP.offset(-5.0, MIT, 4.0)
         walk = rect(97.0, 14.0, 114.5, 30.0) + rect(196.5, 14.0, 206.0, 211.0) + rect(40.0, 204.6, 206.0, 211.0)
         house = P.offset(1.1, MIT, 4.0)
         lawn = (rect(2.0, 15.0, W - 2.0, D - 2.0) - walk.offset(0.9, MIT, 4.0) - house.offset(1.5, MIT, 4.0) - (PORCH + BACKP + TABS[0]).offset(1.2, MIT, 4.0)
@@ -671,7 +679,7 @@ class House:
         rng = np.random.default_rng(4)
         tuft = cs_union([X.oval(0.9 + 0.9 * rng.random(), 0.6 + 0.4 * rng.random(), (x, y), 10, 180 * rng.random()) for x, y in zip(rng.uniform(3, W - 3, 420), rng.uniform(16, D - 3, 420))])
         lw = slab(lawn, z - 0.01, z + 0.8) + slab(tuft ^ lawn.offset(-1.2), z + 0.79, z + 1.2)
-        m = m - slab(P.offset(1.15, MIT, 4.0) - P.offset(-T - 1.15, MIT, 4.0) + (_sq(2.8) ^ P), z - 0.6, z + 5)
+        m = m - slab(P.offset(1.15, MIT, 4.0) - P.offset(-T - 0.55, MIT, 4.0) + (_sq(2.8) ^ P), z - 0.6, z + 5)
         # the sidewalk's slabs, the kerb's stones
         j = [rect(-1, 4.0 - 0.25, W + 1, 4.0 + 0.25)] + [rect(x - 0.25, 4.0, x + 0.25, 13.8) for x in np.arange(11.0, W, 25.0)] + [rect(x - 0.25, -1, x + 0.25, 4.0) for x in np.arange(17.0, W, 24.0)] + [rect(-1, 13.6, W + 1, 14.1)]
         m = m - slab(cs_union(j) - walk, z - 0.4, z + 1) - slab(X.hopscotch().translate((139.0, 8.8)), z - 0.4, z + 1)
@@ -682,7 +690,7 @@ class House:
             self.add(f"WALK-{i + 1}", "Second", slab(q, z - 0.4, z + 0.9) - slab(X.paving(q), z + 0.4, z + 2), group="foundation")
         # the foundation: split granite in long courses
         fz = z - 0.6
-        ring = P.offset(1.0, MIT, 4.0) - P.offset(-T - 1.0, MIT, 4.0)
+        ring = P.offset(1.0, MIT, 4.0) - P.offset(-T - 0.4, MIT, 4.0)
         m = slab(ring, fz, ZF)
         full = P.offset(1.0, MIT, 4.0)
         for i, (a, b) in enumerate(((z, z + 3.6), (z + 3.6, z + 6.6), (z + 6.6, ZF - 1.4))):
@@ -723,44 +731,40 @@ class House:
         lv = X.both(rect(0.25, 1.0, 6.4, 13.4)) - cs_union([rect(x - 0.25, 0, x + 0.25, 20) for x in (-4.4, -2.4, 2.4, 4.4)])
         st = X.both(rect(1.0, 3.0, 6.0, 3.9) + rect(1.0, 10.6, 6.0, 11.5) + circle((1.3, 7.2), 0.8, 14))
         m = h + ext(lv, -0.1, 0.8).transform(A) + ext(st, 0.7, 1.4).transform(A)
-        self.add("CELLAR-HATCH", "Second", m, group="yard")
+        self.add("CELLAR-HATCH", "Second", m, group="garden")
         bed(rect(x1 - 14, 142, x1 + 1, 158))
         # ash cans and a coal bin on the right
-        cans = [(178.5, 154.0), (178.5, 161.5)]
-        for i, (x, y) in enumerate(cans):
-            self.add(f"ASH-CAN-{i + 1}", "Roof", X.ashcan().translate([x, y, z]), group="yard")
-            bed(circle((x, y), 3.2, 24))
+        m = slab(rect(174.6, 150.4, 182.4, 165.0), z, z + 1.4) - slab(rect(178.35, 0, 178.65, 200), z + 1.0, z + 9)
+        self.add("ASH-CANS", "Roof", m + union([X.ashcan().translate([178.5, y, z + 1.3]) for y in (154.2, 161.2)]), group="garden")
+        bed(rect(174.6, 150.4, 182.4, 165.0))
         cb = box((174.0, 166.4, z), (188.0, 176.4, z + 5.0)) + union([box((173.6, 166.0, z + v), (188.4, 176.8, z + v + 0.8)) for v in (0.0, 4.2)])
         cb = cb - box((175.0, 167.4, z + 1.2), (187.0, 175.4, z + 9))
         rng = np.random.default_rng(8)
         coal = union([M.sphere(1.5 + 0.8 * rng.random(), 6).translate([rng.uniform(176.4, 185.6), rng.uniform(168.8, 174.0), z + 1.6 + 2.6 * rng.random()]) for _ in range(34)]) ^ box((175, 167.4, z), (187, 175.4, z + 9))
-        self.add("COAL-BIN", "Roof", _main(cb + coal), group="yard")
+        self.add("COAL-BIN", "Roof", _main(cb + coal), group="garden")
         bed(rect(173.6, 166.0, 188.4, 176.8))
         # the grape arbor over the walk
         ax, ay, L, H = (194.0, 208.5), 112.0, 52.0, 27.0
         px, py = (ax[0] + 0.0, ax[1] - 0.0), np.linspace(ay, ay + L, 4)
         t = z + H
-        fr = [rect(x - 1.1, ay - 3, x + 1.1, ay + L + 3) for x in px] + [rect(ax[0] - 3.4, y - 0.8, ax[1] + 3.4, y + 0.8) for y in np.linspace(ay - 1.4, ay + L + 1.4, 12)]
-        rng = np.random.default_rng(12)
-        lf = []
-        for i in range(120):
-            x, y = rng.uniform(ax[0] - 2.8, ax[1] + 2.8), rng.uniform(ay - 2, ay + L + 2)
-            lf.append(X.maple((0, 0), 3.4 + 1.4 * rng.random(), False).rotate(360 * rng.random()).translate((x, y)))
-        leaves = cs_union(lf)
-        m = slab(cs_union(fr), t - 2.4, t) + slab(X.open_(leaves, 0.3), t - 1.0, t + 0.6 - 0.6)
-        bun = [M.hull_points(np.vstack([np.c_[1.25 * np.cos(q_), 1.25 * np.sin(q_), np.zeros(8)], np.c_[0.4 * np.cos(q_), 0.4 * np.sin(q_), np.full(8, -4.2)]])) for q_ in [np.linspace(0, 2 * math.pi, 9)[:-1]]]
-        grape = [bun[0].translate([x, y, t - 2.3]) for y in np.linspace(ay + 3, ay + L - 3, 9) for x in (ax[0] + 4.4, ax[1] - 4.4)]
-        ties = [slab(rect(ax[0], y - 0.8, ax[1], y + 0.8), t - 2.4, t) for y in np.linspace(ay + 3, ay + L - 3, 9)]
-        ps = []
+        ys = np.linspace(ay - 1.4, ay + L + 1.4, 12)
+        m = slab(cs_union([rect(x - 1.3, ay - 3, x + 1.3, ay + L + 3) for x in px] + [rect(ax[0] - 3.6, y - 0.8, ax[1] + 3.6, y + 0.8) for y in ys]), t - 2.4, t)
+        q_ = np.linspace(0, 2 * math.pi, 12, endpoint=False)
+        ring = lambda r_, z_: np.c_[r_ * np.cos(q_), r_ * np.sin(q_), np.full(12, z_)]
+        bunch = M.hull_points(np.vstack([ring(1.5, 0.0), ring(1.7, -1.6), ring(0.6, -5.0)]))
+        bunch = bunch + union([M.sphere(0.62, 8).translate([rr * math.cos(a_), rr * math.sin(a_), z_]) for z_, rr in ((-0.9, 1.5), (-1.9, 1.5), (-2.9, 1.2), (-3.9, 0.85)) for a_ in np.arange(5) * 1.2566 + z_])
+        ps = [bunch.translate([x, y, t - 2.3]) for i, y in enumerate(ys[1:-1]) for x in ((ax[0] - 2.0, (ax[0] + ax[1]) / 2 - 2.6) if i % 2 else (ax[1] + 2.0, (ax[0] + ax[1]) / 2 + 2.6))]
         for x in px:
-            for y in py:
-                ps.append(box((x - 1.3, y - 1.3, z - 0.0), (x + 1.3, y + 1.3, t)))
-                for e in (-1, 1):
+            for i, y in enumerate(py):
+                ps.append(box((x - 1.4, y - 1.4, z), (x + 1.4, y + 1.4, t)))
+                for e in ((1,) if i == 0 else (-1,) if i == len(py) - 1 else (-1, 1)):
                     b = poly([(1.2 * e, t - 7.6), (6.6 * e, t - 2.3), (4.4 * e, t - 2.3), (1.2 * e, t - 5.4)])
                     ps.append(ext(b, -0.8, 0.8).transform(np.array([[0, 0, 1.0, x], [1.0, 0, 0, y], [0, 1.0, 0, 0]])))
                 ps.append(box((x - 1.9, y - 1.9, z), (x + 1.9, y + 1.9, z + 1.4)))
-        m = union([m] + grape + ties + ps)
-        self.rise("ARBOR", _main(m), t - 2.4, "Green", "Trim", flip=True, group="yard")
+                w_ = [(x + 1.55 * math.cos(a_), y + 1.55 * math.sin(a_), z + 1.4 + 2.2 * a_) for a_ in np.linspace(0, 3.4 * math.pi, 26)]      # its stem, wound up the post
+                ps.append(union([M.batch_hull([M.sphere(0.6, 8).translate(p_) for p_ in w_[n_:n_ + 2]]) for n_ in range(25)]) ^ box((x - 5, y - 5, z), (x + 5, y + 5, t - 1)))
+        self.add("ARBOR", "Wood", _main(union([m] + ps)), P=print_flip(), group="garden")
+        self.add("GRAPEVINE", "Green", _main(X.vine(ax[0] - 3.2, ay - 2.4, ax[1] + 3.2, ay + L + 2.4)).translate([0, 0, t]), group="garden")
         for x in px:
             for y in py:
                 bed(rect(x - 1.9, y - 1.9, x + 1.9, y + 1.9))
@@ -769,28 +773,32 @@ class House:
         bx0, bx1, by0, by1 = 52.0, 128.0, 217.4, 233.4
         soil = rect(bx0, by0, bx1, by1)
         rows = cs_union([rect(bx0 + 1, y - 1.1, bx1 - 1, y + 1.1) for y in (220.6, 225.4, 230.2)])
-        m = slab(soil, z, z + 1.4) + slab(rows, z + 1.39, z + 2.0)
+        m = slab(soil, z, z + 1.8) + slab(rows, z + 1.79, z + 2.6) + slab(soil - soil.offset(-0.9, MIT, 4.0), z + 1.79, z + 2.6)
         gv = []
         for i, x in enumerate(np.arange(bx0 + 4, bx0 + 36, 5.0)):
-            gv += [X.cabbage(1.9).translate([x, 220.6, z + 1.6]), X.cabbage(1.5).translate([x + 1.6, 230.2, z + 1.6])]
-            gv.append(X.bush([(x + 0.6, 225.4, 5.2)], i, 1.7).translate([0, 0, z + 1.6]))
+            gv += [X.cabbage(1.9).translate([x, 220.6, z + 2.2]), X.cabbage(1.5).translate([x + 1.6, 230.2, z + 2.2])]
+            gv.append(X.bush([(x + 0.6, 225.4, 5.2)], i, 1.7).translate([0, 0, z + 2.2]))
         for i, x in enumerate((bx0 + 45.0, bx0 + 57.0, bx0 + 69.0)):
-            gv.append(X.tepee(17.0, 4.8, i).translate([x, 225.4, z + 1.6]))
+            gv.append(X.tepee(17.0, 4.8, i).translate([x, 225.4, z + 2.2]))
         m = m + union(gv)
-        self.rise("GARDEN", _main(m), z + 2.0, "Wood", "Green", group="yard")
+        self.rise("GARDEN", _main(m), z + 2.6, "Wood", "Green", group="garden")
         bed(soil)
-        self.hens(150.0, 213.0)
+        self.hens(150.0, 212.0)
+        self.add("BIRDBATH", "Stone", X.birdbath().translate([196.0, 224.0, z]), group="garden")
+        bed(circle((196.0, 224.0), 4.0, 40))
         # firewood under the back stair, wash day on a bench beside it
         b, c = X.woodpile()
         A = np.array([[-1.0, 0, 0, 84.0], [0, 0, 1.0, 196.2], [0, 1.0, 0, z]])
-        self.add("WOODPILE", "Wood", (ext(b, 0, 6.4) - ext(c, 6.0, 9)).transform(A), A=A, group="yard")
+        self.add("WOODPILE", "Wood", (ext(b, 0, 6.4) - ext(c, 6.0, 9)).transform(A), A=A, group="garden")
         bed(rect(68.0, 196.2, 84.0, 202.6))
-        self.rise("WASH-DAY", _main(X.washtub()).translate([136.0, 199.4, z]), z + 3.0, "Wood", "Trim", group="yard")
-        bed(rect(128.0, 196.5, 144.0, 202.3))
+        b, t = X.washtub()
+        self.add("WASH-BENCH", "Wood", _main(b).translate([136.0, 199.4, z]), group="garden")
+        self.add("WASH-TUB", "Stone", _main(t).translate([136.0, 199.4, z]), group="garden")
+        bed(rect(128.0, 195.6, 144.0, 203.2))
         # snowball bushes round the foot of the bow and along the walk side
-        for i, (pts, sd) in enumerate((([(17.0, 24.6, 10.0), (23.4, 19.6, 8.4)], 2), ([(65.0, 18.6, 7.4), (71.4, 22.4, 9.4)], 3), ([(124.0, 24.4, 8.0), (131.0, 24.8, 10.0), (138.0, 24.2, 7.6)], 4), ([(188.4, 30.0, 10.0), (188.8, 37.4, 8.0)], 5))):
+        for i, (pts, sd) in enumerate((([(17.0, 24.6, 10.0), (23.4, 19.6, 8.4)], 2), ([(65.0, 18.6, 7.4), (71.4, 22.4, 9.4)], 3), ([(10.4, 82.0, 11.0), (12.0, 88.6, 8.6), (6.6, 86.6, 7.8)], 6), ([(124.0, 24.4, 8.0), (131.0, 24.8, 10.0), (138.0, 24.2, 7.6)], 4), ([(188.4, 30.0, 10.0), (188.8, 37.4, 8.0)], 5))):
             m = X.bush(pts, sd, 3.0).translate([0, 0, z + 0.8]) + slab(X.CS.batch_hull([circle((x, y), 3.0, 20) for x, y, _ in pts]), z, z + 1.8)
-            self.add(f"BUSH-{i + 1}", "Green", _main(m), group="yard")
+            self.add(f"BUSH-{i + 1}", "Green", _main(m), group="garden")
             bed(X.CS.batch_hull([circle((x, y), 3.0, 20) for x, y, _ in pts]), 0.3)
 
     def shop(self, x, y):
@@ -807,7 +815,7 @@ class House:
         front = rect(4.0, 0, 30.6, 19.6)
         m = m - ext(front.offset(0.15, MIT, 4.0), 0.0, 3).transform(F_)
         m = m.translate([x, y, z])
-        self.add("WORKSHOP", "First", _main(m), group="yard")
+        self.add("WORKSHOP", "First", _main(m), group="garden")
         self.beds.append(((r.offset(0.75, MIT, 4.0) + rect(0, -2.4, w, 0)).translate((x, y)), 0))
         # its front in one flat piece: double doors with strap hinges, a window, a shelf of tools between
         op = rect(18.6, 7.6, 28.2, 16.2)
@@ -816,7 +824,7 @@ class House:
         hi = (rect(4.0, 0, 5.0, 17.6) + rect(14.6, 0, 15.6, 17.6) + rect(4.0, 17.0, 30.6, 18.4) + rect(9.5, 0, 10.1, 17) + rect(5.0, 3.0, 9.0, 3.9) + rect(10.6, 3.0, 14.6, 3.9) + rect(5.0, 13.0, 9.0, 13.9) + rect(10.6, 13.0, 14.6, 13.9)
               + (op.offset(1.2, MIT, 4.0) - op) + rect(17.0, 5.4, 29.8, 6.6) + rect(23.0, 7.6, 23.8, 16.2) + rect(18.6, 11.5, 28.2, 12.3) + line_saw((23.4, 3.0)))
         m = ext(base, 0, 1.2) - ext(op.offset(-0.0), 0.8, 9) - ext(gr, 0.7, 9) + ext(hi, 0.79, 2.0)
-        self.flat("WORKSHOP-FRONT", np.c_[F_[:, :3], np.array([x, y, z])], m, 1.2, "Wood", "Trim", group="yard")
+        self.flat("WORKSHOP-FRONT", np.c_[F_[:, :3], np.array([x, y, z])], m, 1.2, "First", "Trim", group="garden")
         s = (h1 - h0) / d
         top = lambda e, a, b: M.hull_points([(q, yy, zz + v) for q in (-a, w + a) for yy, zz in ((-b, h1 + s * b), (d + b, h0 - s * b)) for v in (0.0, e)])
         rf = top(1.3, 1.6, 2.0) + union([M.hull_points([(q + e, yy, zz + v) for e in (-0.4, 0.4) for yy, zz in ((-2.0, h1 + s * 2), (d + 2.0, h0 - s * 2)) for v in (0.6, 2.1)]) for q in np.arange(-1.2, w + 1.5, 3.62)])
@@ -824,13 +832,13 @@ class House:
         rf = rf + (pipe.translate([27.6, 10.0, h0 + 1.0]) - M.hull_points([(q, yy, zz + v) for q in (-9, w + 9) for yy, zz in ((-9, h1 + s * 9), (d + 9, h0 - s * 9)) for v in (-30.0, 0.4)]))
         n = np.array([0, s, 1.0]) / math.hypot(s, 1.0)
         B = np.array([[1.0, 0, 0, 0], [0, n[2], n[1], 0], [0, -n[1], n[2], 0]])
-        self.add("WORKSHOP-ROOF", "Roof", _main(rf).translate([x, y, z + 0.0]), A=B, group="yard")
+        self.add("WORKSHOP-ROOF", "Roof", _main(rf).translate([x, y, z + 0.0]), A=B, group="garden")
 
     def hens(self, x, y):
         """A hen-house on a low base, its ladder down, hens about."""
         z = ZL
         w, d = 22.0, 13.0
-        b = box((0, 0, 0), (w, d, 2.0)) + box((1.0, 0.6, 1.9), (w - 1, d - 0.6, 11.0)) + M.hull_points([(1.0, 0.6, 10.9), (w - 1, 0.6, 10.9), (1.0, d - 0.6, 10.9), (w - 1, d - 0.6, 10.9), (1.0, d / 2, 16.0), (w - 1, d / 2, 16.0)])
+        b = slab(rect(0, -9.0, w, 1.0).offset(-1.0).offset(1.0, RND, 2.0, 16), 0, 1.4) + box((0, 0, 0), (w, d, 2.0)) + box((1.0, 0.6, 1.9), (w - 1, d - 0.6, 11.0))
         A = np.array([[1.0, 0, 0, 0], [0, 0, -1.0, 0.6], [0, 1.0, 0, 0]])
         holes = rect(3.4, 3.4, 6.2, 6.4) + circle((4.8, 6.4), 1.4, 20) + rect(9.4, 5.4, 17.8, 9.2)
         b = b - ext(holes, -1.6, 9).transform(A) + ext(cs_union([rect(q, 5.2, q + 0.8, 9.4) for q in (11.0, 13.2, 15.4)]), -1.7, 0.3).transform(A) + ext(rect(8.6, 4.4, 18.6, 5.4) + rect(8.6, 9.2, 18.6, 10.0) + (holes.offset(0.8, MIT, 4.0) - holes - rect(8, 0, 20, 20)), -0.1, 0.8).transform(A)
@@ -838,21 +846,16 @@ class House:
         lad = M.hull_points([(q, yy, zz) for q in (3.4, 6.2) for yy, zz in ((0.7, 0.0), (0.7, 3.4), (-6.6, 0.0))])
         lad = lad + union([box((3.4, yy, 0), (6.2, yy + 0.8, 3.4 * (yy + 0.4 + 6.6) / 7.3 + 0.5)) for yy in (-5.2, -3.4, -1.6)])
         put = lambda m: m.translate([-w / 2, -d / 2, 0]).rotate([0, 0, 180]).translate([x + w / 2, y + d / 2, z])      # it looks at the lane behind
-        self.add("HEN-HOUSE", "Third", put(_main(b + lad)), group="yard")
-        self.beds.append(((rect(0, 0, w, d) + rect(w - 6.2, d - 1, w - 3.4, d + 6.6)).offset(0.2, MIT, 4.0).translate((x, y)), 0))
-        e = 1.6
-        s = (16.0 - 10.9) / (d / 2 - 0.6)
-        zt = lambda yy: 16.0 - s * abs(yy - d / 2)
-        out = [(-e, zt(-e)), (d / 2, 16.0), (d + e, zt(d + e)), (d + e, zt(d + e) + 1.4), (d / 2, 17.6), (-e, zt(-e) + 1.4)]
-        r = M.hull_points([(q, yy, zz) for q in (-0.6, w + 0.6) for yy, zz in out]) - M.hull_points([(q, yy, zz) for q in (-9, w + 9) for yy, zz in ((-9, zt(-9) + 0.1), (d / 2, 16.1), (d + 9, zt(d + 9) + 0.1), (-9, -20), (d + 9, -20))])
-        A2 = np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]])
-        self.add("HEN-ROOF", "Roof", put(r), A=A2, group="yard")
         hens = []
-        for a, b_, t in ((0.0, 0.0, 20), (6.2, 3.0, 150), (9.8, -1.6, -70)):
-            hens.append((X.bird(1.25, 0) + M.sphere(0.9, 10).scale([0.7, 0.45, 0.8]).translate([1.75, 0, 3.5])).rotate([0, 0, t]).translate([a, b_, 1.0]))
-        m = union(hens) + slab(X.oval(8.6, 5.2, (5.0, 0.6), 40), 0, 1.4)
-        self.rise("HENS", _main(m).translate([x + 36.0, y + 11.0, z]), z + 1.4, "Green", "Trim", group="yard")
-        self.beds.append((X.oval(8.8, 5.4, (5.0, 0.6), 40).translate((x + 36.0, y + 11.0)), 0))
+        for a, b_, t_ in ((10.6, -5.6, 205), (17.4, -3.4, 60), (17.0, -7.0, 170)):
+            h_ = X.bird(1.15, 0) + M.hull_points([(1.0, -0.35, 2.6), (1.0, 0.35, 2.6), (2.3, -0.35, 2.8), (2.3, 0.35, 2.8), (1.3, -0.35, 4.0), (1.3, 0.35, 4.0)])
+            hens.append(h_.rotate([0, 0, t_]).translate([a, b_, 1.3]))
+        self.add("HEN-HOUSE", "Third", put(_main(union([b, lad] + hens))), group="garden")
+        self.beds.append((rect(0, 0, w, d + 9.0).offset(0.2, MIT, 4.0).translate((x, y)), 0))
+        e = 1.6
+        wedge = lambda a, b_, up: M.hull_points([(q, yy, zz) for q in (a, b_) for yy, zz in ((-e, 11.0), (-e, 11.8 + up), (d / 2, 16.6 + up), (d + e, 11.0), (d + e, 11.8 + up))])
+        r = wedge(-0.6, w + 0.6, 0.0) + union([wedge(q - 0.4, q + 0.4, 0.7) for q in np.linspace(-0.2, w + 0.2, 8)])
+        self.add("HEN-ROOF", "Roof", put(r), group="garden")
 
 
 def line_saw(c):
