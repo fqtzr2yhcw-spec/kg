@@ -455,6 +455,9 @@ def build_story(G):
         t.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER")]))
         s.append(t)
         s.append(Spacer(1, 6))
+    intro = " ".join(re.split(r"(?m)^\s*(?:\d+\.|-)\s", G["steps"], maxsplit=1)[0].split())      # what to know before step 1
+    if intro:
+        s.append(Paragraph("<b>Before you start.</b> " + partname(intro), ST["body"]))
     s.append(Paragraph("Stacked construction: each shell, band and ring drops onto a locating lip or ledge on the one "
                        "below. Work in this order:", ST["body"]))
     for num, text in parse_steps(G["steps"]):

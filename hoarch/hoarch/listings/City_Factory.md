@@ -16,7 +16,7 @@ _So far: the Tannenbrook Brewery (116), the Harkness Foundry (117), the Aurelia 
 | Building | Filament (with ~12% waste) | Print time | Parts | Plates | Materials, kit / built | Size (W x D x H) |
 |---|---|---|---|---|---|---|
 | The Tannenbrook Brewery | 1100 g, $22.00 | 40 h 19 m | 173 | 26 | $25.30 / $29.30 | 9.9 x 8.1 x 12.7 in |
-| The Harkness Foundry | 769 g, $15.37 | 25 h 8 m | 155 | 19 | $18.67 / $22.67 | 9.3 x 9.6 x 6.2 in |
+| The Harkness Foundry | 768 g, $15.37 | 25 h 8 m | 155 | 19 | $18.67 / $22.67 | 9.3 x 9.6 x 6.2 in |
 | The Aurelia Theatre | 865 g, $17.30 | 24 h 10 m | 142 | 29 | $20.60 / $24.60 | 9.9 x 9.8 x 9.6 in |
 | The Thistledown | 565 g, $11.29 | 21 h 45 m | 119 | 22 | $14.59 / $18.59 | 9.2 x 8.1 x 5.9 in |
 
@@ -112,7 +112,7 @@ An original design, drawn and 3D printed by us. The name is made up, so it fits 
 
 YOUR TRACK RUNS IN
 - The way through the doors is 54 mm (2.1 in) wide and 75 mm (2.95 in) high above the layout's surface, with no floor or sill in the way.
-- It stays open 190 mm (7.5 in) inside: a 40- or 50-foot car stands wholly in the building.
+- It stays open 190 mm (7.5 in) inside: a 40-foot car stands wholly in the building, a 50-foot car just fits.
 - Track, trains and roadbed are not included. Please check your tallest car on your own track and roadbed first.
 
 FEATURES

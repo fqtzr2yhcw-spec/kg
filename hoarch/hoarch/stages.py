@@ -27,6 +27,7 @@ LATER = {"roof", "cupola", "top", "dormers", "extras", "street", "addins", "pavi
 OPEN = {"porch": "porch", "portico": "portico", "balcony": "balcony", "gallery": "gallery", "stoop": "steps",
         "boardwalk": "boardwalk", "dock": "dock and its canopy", "walkway": "walkway and chutes",
         "signtower": "sign tower"}
+EARLY = {"harkness": ("ROOF-aisle",)}      # low roofs that go on before the upper walls: shown with the storeys
 TOPS = re.compile(r"roof|finial|crest|spire|chimney|weathervane", re.I)
 
 
@@ -38,29 +39,36 @@ def bbox(p):
     return p.solid.bounding_box()
 
 
-def stage_sets(kit):
+def stage_sets(kit, key=None):
     parts = kit.parts
     walls = [p for p in parts if base(p.group) == "walls"] or [p for p in parts if base(p.group) in ("front", "storefront")]
     z_lo = min(bbox(p)[2] for p in walls)
     first = [p for p in walls if bbox(p)[2] <= z_lo + 3.0]
     z_top = max(bbox(p)[5] for p in first)
     s1 = {p.name for p in parts if base(p.group) == "foundation"} | {p.name for p in first}
+    upper = [p for p in walls if p not in first]
+
+    def on_upper(p):
+        """A window of an upper storey that starts lower than a taller first storey's top (a foundry's office
+        beside its nave) sits on that upper wall: it waits for it."""
+        gap = lambda ws: min((w.solid.min_gap(p.solid, 3.0) for w in ws), default=3.0)
+        return gap(upper) < gap(first) - 0.05
     for p in parts:
         if base(p.group) in ("inserts", "shutters", "front", "storefront", "bay"):
             b = bbox(p)
-            if (b[2] + b[5]) / 2 < z_top:
+            if (b[2] + b[5]) / 2 < z_top and not on_upper(p):
                 s1.add(p.name)
     s2 = set(s1)
     for p in parts:
         g = base(p.group)
-        if g not in LATER and g not in OPEN and not TOPS.search(p.name):
+        if (g not in LATER and g not in OPEN and not TOPS.search(p.name)) or p.name.startswith(EARLY.get(key, ("\0",))):
             s2.add(p.name)
     s3 = s2 | {p.name for p in parts if base(p.group) in OPEN}
     kinds = []
     for g, word in OPEN.items():
         if any(base(p.group) == g for p in parts) and word not in kinds:
             kinds.append(word)
-    caps = ["The foundation and the first storey", "Every storey, with its windows, doors and cornices"]
+    caps = ["The foundation and the first storey", "Every storey, with its windows, doors and cornices" + (" (and the low roofs)" if key in EARLY else "")]
     sets = [s1, s2]
     if s3 != s2:
         sets.append(s3)
@@ -88,7 +96,7 @@ def run(key, samples=24, res="1000x690"):
             lo = [min(lo[i], b[i]) for i in range(3)]
             hi = [max(hi[i], b[i + 3]) for i in range(3)]
     box = ",".join(f"{v:.2f}" for v in lo + hi)
-    sets, caps = stage_sets(kit)
+    sets, caps = stage_sets(kit, key)
     pal = os.path.join(d, "palette.json")
     view = "steps" if "steps" in getattr(mod, "VIEWS", {}) else "hero"      # a view of its own for these wide pictures
     for k, names in enumerate(sets, 1):

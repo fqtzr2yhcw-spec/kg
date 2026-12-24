@@ -4,13 +4,15 @@ Phoenixville in 1882 (Historic American Engineering Record PA-493-A); building 1
 
 A foundry your own track runs into. The great doors stand open under a cast-iron arch with
 HARKNESS FOUNDRY round it in gold and a fan of iron petals and flames in its head, and there is no
-floor or sill in the way: lay your track, and a car goes right inside.
+floor or sill in the way. The way through is 54 mm wide and 75 mm high above the layout's surface and
+stays open 190 mm inside: a 40-foot car stands wholly in the building, a 50-foot car just fits.
 
 Behind the arch is a building shaped like a church for iron: a high nave lit from both sides, a
 ventilator all along its ridge, and low aisles under roofs of riveted boiler plate. The cupola
 house stands up through one aisle with two iron stacks and their spark caps, and a skip hoist
 climbs from the yard to its charging door. On the street corner the office turns its own gable, with
-an iron verge of rings and a great gear.
+an iron verge of rings and stars; the back has a great wheel window with an iron ladle hung either
+side of it, like a pair of scales.
 
 The walls are hammer-dressed sandstone with weathered buttresses. Every level has its own iron or
 stone band: gold pouring ladles over a strap of stars, the ends of pig-iron bars, crossed hammers and
