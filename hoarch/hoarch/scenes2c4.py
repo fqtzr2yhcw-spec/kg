@@ -57,7 +57,7 @@ def toilet():
     return lo + union(top)
 
 
-def _rubble(X, Y, z, seed, h=4.2):
+def _rubble(X, Y, z, seed, h=4.2, top=20.0):
     """A heap of demolition debris inside (+-X, +-Y) from z up: broken concrete, blocks, lath and studs on end, bent bar,
     torn sheet, bags."""
     rng = np.random.default_rng(seed)
@@ -76,12 +76,12 @@ def _rubble(X, Y, z, seed, h=4.2):
         m.append(b.rotate([rng.uniform(-14, 14), rng.uniform(-14, 14), rng.uniform(0, 180)]).translate([x, y, z + hf(x, y) + 0.35]))
     for _ in range(int(n / 5)):                                                  # studs and pipe standing out of it
         x, y = rng.uniform(-X + 3.4, X - 3.4), rng.uniform(-Y + 3.4, Y - 3.4)
-        l, t, a = rng.uniform(3.2, 6.4), rng.uniform(16, 36), rng.uniform(0, 360)
+        l, t, a = rng.uniform(3.2, 5.6), rng.uniform(16, 36), rng.uniform(0, 360)
         w = rng.uniform(0.35, 0.8)
         q = box([-w, -0.36, -2.4], [w, 0.36, l]).rotate([0, t, a]).translate([x, y, z + hf(x, y)])
         if q.bounding_box()[0] > -X - 0.6 and q.bounding_box()[3] < X + 0.6 and q.bounding_box()[1] > -Y - 0.6 and q.bounding_box()[4] < Y + 0.6:
             m.append(q)
-    return max((union(m) ^ box([-X - 0.6, -Y - 0.6, z - 0.01], [X + 0.6, Y + 0.6, z + 20])).decompose(), key=lambda q: q.volume())
+    return max((union(m) ^ box([-X - 0.6, -Y - 0.6, z - 0.01], [X + 0.6, Y + 0.6, z + top])).decompose(), key=lambda q: q.volume())
 
 
 @solid
@@ -118,7 +118,7 @@ def rolloff():
 @solid
 def skip_bin():
     """A chain-lift skip, its ends raked, full to the rim: lifting lugs, side ribs, a lap at the drop door, on skids."""
-    L, B, W, H = 21.0, 9.4, 10.6, JS_BIN
+    L, B, W, H = 21.0, 10.8, 10.6, JS_BIN
     z0 = 1.6
     m = [box([x - 1.4, -W + 0.4, 0], [x + 1.4, W - 0.4, z0 + 0.1]) for x in (-B + 1.4, 0.0, B - 1.4)] + [box([-B + 0.2, y - 0.8, 0], [B - 0.2, y + 0.8, z0 + 0.1]) for y in (-W + 1.2, W - 1.2)]
     sec = poly([(-B, z0), (B, z0), (L - 1.0, z0 + (L - 1.0 - B)), (L, 13.6), (L, H), (-L, H), (-L, 13.6), (-L + 1.0, z0 + (L - 1.0 - B))])
@@ -130,10 +130,10 @@ def skip_bin():
         m += [M.cylinder(0.8, 0.8, 0.6, 16).rotate([-90 * s, 0, 0]).translate([x, s * (W + 1.35), 11.4]) for x in (-12.6, 12.6)]
     for s in (-1, 1):
         n = lambda t, p: (s * (B + t * (L - 1.0 - B) + p / S2), z0 + t * (L - 1.0 - B) - p / S2)      # the raked ends' ribs
-        m += [M.hull_points([(n(t, p)[0], y + dy, n(t, p)[1]) for dy in (-0.7, 0.7) for t, p in ((0.06, -0.2), (0.12, 0.7), (0.94, 0.7), (1.0, -0.2))]) for y in (-6.4, 0.0, 6.4)]
+        m += [M.hull_points([(n(t, p)[0], y + dy, n(t, p)[1]) for dy in (-0.7, 0.7) for t, p in ((0.05, -0.2), (0.26, 0.7), (0.94, 0.7), (1.0, -0.2))]) for y in (-6.4, 0.0, 6.4)]
         m.append(M.hull_points([(s * (L + p), y, z) for y in (-W - 0.6, W + 0.6) for p, z in ((-0.1, H - 2.4), (0.9, H - 1.4), (0.9, H - 0.3), (0.6, H), (-0.6, H))]))
     m += [box([-3.4, s * W - 0.6 if s > 0 else -W - 0.5, 6.0], [3.4, s * W + 0.5 if s > 0 else -W + 0.6, 9.6]) for s in (-1, 1)]
-    return union(m) + _rubble(L - 1.3, W - 1.3, H, 9, 3.6)
+    return union(m) + _rubble(L - 1.3, W - 1.3, H, 9, 3.2, 7.4)
 
 
 # ================================================================== traffic
@@ -255,7 +255,7 @@ def sign_detour():
     """DETOUR and its arrow."""
     face = rrect(-10.4, 8.0, 10.4, 19.0, 1.0)
     ar = poly([(-6.4, 10.6), (2.6, 10.6), (2.6, 9.6), (6.8, 11.5), (2.6, 13.4), (2.6, 12.4), (-6.4, 12.4)])
-    return _board_sign(face, 9.0, (("DETOUR", 2.7, 14.6),), (ar,))
+    return _board_sign(face, 9.0, (("DETOUR", 2.4, 14.8),), (ar,))
 
 
 @solid
@@ -423,7 +423,7 @@ def scaffold():
 def trench_box():
     """A steel trench box: double-walled sides with their knife edges and stiffeners, arched spreaders at both ends, pad
     eyes to lift it by."""
-    X, Y, H, t = 19.0, 12.0, 27.0, 2.6
+    X, Y, H, t = 19.0, 12.0, 25.2, 2.6
     m, cut = [], []
     for s in (-1, 1):
         m.append(M.hull_points([(x, s * y, z) for x in (-X, X) for y, z in ((Y - 0.3, 0), (Y - t + 0.3, 0), (Y, 1.8), (Y - t, 1.8), (Y, H), (Y - t, H))]))
@@ -475,9 +475,9 @@ def block_pallet():
         if top[(i, j)] == k:
             q = q - core
         out.append(q.translate([x, y, h - 0.01 + 2.33 * k]))
-    fill = [box([x - 2.2, y - 1.05, h - 0.01], [x + 2.2, y + 1.05, h + 2.33 * top[(i, j)] + 0.4]) for i, x in enumerate((-4.66, 0.0, 4.66)) for j, y in enumerate(np.arange(-2, 3) * 2.33)]
+    fill = [box([x - 2.0, y - 0.86, h - 0.01], [x + 2.0, y + 0.86, h + 2.33 * top[(i, j)] + 0.4]) for i, x in enumerate((-4.66, 0.0, 4.66)) for j, y in enumerate(np.arange(-2, 3) * 2.33)]
     fill += [box([2.5, 1.3, h + 7.0], [6.8, 3.36, h + 2.33 * 4 - 0.2])]
-    fill += [box([-6.7, -5.5, h - 0.01], [6.7, 5.5, h + 2.33 * 3 - 0.35])]
+    fill += [box([-6.65, -5.45, h - 0.01], [6.65, 5.45, h + 2.33 * 3 - 0.35])]
     out.append((blk - core).rotate([0, 0, 24]).translate([4.7, 2.6, h - 0.24 + 2.33 * 4]))
     return lo + union(out + fill)
 
@@ -585,8 +585,8 @@ def saw_bench():
     H = 8.6
     m = [box([-13.0, y - 1.1, 0], [13.0, y + 1.1, 0.7]) for y in (-3.4, 0.0, 3.4)]
     for x in (-12.0, -4.0, 4.0, 12.0):
-        m.append(box([x - 0.7, -4.5, 0], [x + 0.7, 4.5, 0.5]))
-        m += [along_x(poly([(s * 5.4, 0.5), (s * 3.8, 0.5), (s * 0.2, H - 2.2), (s * 0.2, H - 0.9), (s * 1.4, H - 0.9)]), x - 0.7, x + 0.7) for s in (-1, 1)]
+        m.append(box([x - 1.0, -5.0, 0], [x + 1.0, 5.0, 0.5]))
+        m += [along_x(poly([(s * 5.6, 0.4), (s * 3.2, 0.4), (s * 0.2, H - 2.6), (s * 0.2, H - 0.9), (s * 1.6, H - 0.9)]), x - 1.25, x + 1.25) for s in (-1, 1)]
         m += [box([x - 0.55, -3.9, 2.0], [x + 0.55, 3.9, 3.0]), M.hull_points([(x + dx, y, z) for dx, z in ((-0.7, H - 2.6), (0.7, H - 2.6), (-1.1, H - 1.9), (1.1, H - 1.9), (-1.1, H - 0.8), (1.1, H - 0.8)) for y in (-1.2, 1.2)])]
         m.append(M.hull_points([(x + dx, y, z) for dx in (-0.7, 0.7) for y, z in ((-2.0, H - 4.2), (2.0, H - 4.2), (-5.3, H - 0.8), (5.3, H - 0.8))]))
     m.append(box([-13.0, -5.4, H - 0.9], [13.0, 5.4, H]) - box([-1.0, -0.12, H - 0.6], [14, 0.12, H + 1]))
@@ -619,12 +619,12 @@ def scene_jobsite():
     for x in (-15.5, 13.5):
         put(sc, "Sunflower Yellow", None, x, 51, 0, 0.95, stand=True)
     t = toilet()
-    put(t, "Marine Blue", (JS_WC, "White"), 45, 48, 3)
-    put(t, "Marine Blue", (JS_WC, "White"), 61, 48, -4)
-    tx, ty = 72.0, 24.0
+    put(t, "Marine Blue", (JS_WC, "White"), 42, 50, 3)
+    put(t, "Marine Blue", (JS_WC, "White"), 58, 50, -4)
+    tx, ty = 60.0, -14.0
     put(light_trailer(), "Black", BY, tx, ty)
     put(light_mast(), "Titan Gray", None, tx + 8.83, ty + 1.2, 0, G + JS_RUN + 8.6, stand=True)
-    put(trench_box(), "Sunflower Yellow", None, 64, -9, 5)
+    put(trench_box(), "Sunflower Yellow", None, 73, 22, 5)
     put(block_pallet(), "Caramel", PG, -24, 10, 8)
     put(brick_pallet(), "Caramel", (JS_PAL, "Red"), -5, 12, -4)
     put(bag_pallet(), "Caramel", PG, 14, 10, 6)
@@ -634,7 +634,7 @@ def scene_jobsite():
     put(w, "Black", BY, 33, -17, 168)
     put(lumber(), "Caramel", None, -73, -20, 0)
     put(saw_bench(), "Caramel", None, -36, -15, 6)
-    put(gang_box(), "Titan Gray", None, 38, 24, -6)
+    put(gang_box(), "Titan Gray", None, 38, 22, -6)
     # the street
     bf, b = barricade_feet(), barricade()
     for x, r in ((-32.0, 0), (6.0, 0)):
