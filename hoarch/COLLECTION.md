@@ -158,6 +158,24 @@ package zip with README and listing copy, and a coloured P2S project. Build one 
 | lamps | Victorian Street Lamps | acorn, boulevard and platform lamps, 2 each | Iron Gray Metallic + Ivory White |
 | ironfence | Wrought Iron Fence | 4 fence runs, 5 posts, a double gate on 2 gate posts | Gray + Black |
 
+### Fine-detail scenes (`hoarch/packs2.py`, `packs2b.py`, `packs2c.py`; plan in `SCENERY_BATCH2.md`)
+
+The second batch: whole places on a layout rather than a bag of one thing, for the 0.2 mm nozzle at 0.10 mm layers, each
+with an H2C project. Counts are per sale. One run of the plates makes one sale. Nothing repeats an earlier pack.
+
+| Key | Pack | In each sale | Pieces |
+|-----|------|--------------|--------|
+| garden | Victorian Garden | three-tier fountain, 2 statues, 2 lions, 4 urns, 4 topiaries, 4 fern settees, rose arbor, sundial, bird bath, 8 box hedges | 28 |
+| depot | Old Depot Platform | 2 baggage wagons, trunks and mail sacks, luggage, milk cans, mail crane on its platform, freight scale, 2 benches, 2 hand trucks, poultry crates, fire buckets | 22 |
+| rooftops | City Rooftops | water tank on a steel tower, 3 chimneys, cooling tower, pigeon loft, stair house, 2 skylights, fans, vents and hatches, roofers' pallet | 24 |
+| station | Roadside Filling Station | 2 visible pumps, 2 clock-face pumps, 2 islands, 2 lamps, air tower, drinks cooler, oil rack, tire rack, drums, oil dispenser, price sign, 2 curb signs | 23 |
+| mainstreet | Main Street Sidewalk | four-dial post clock, newsstand, popcorn cart, horse trough, barber pole, penny scale, 3 hydrants, fire alarm, 2 letter boxes, 4 parking meters, bench, basket, 2 box trees | 27 |
+| farmyard | Farmyard | windmill, hen house and run, hens, hogs, sow and piglets, 3 corn shocks, bales, hives and skeps, hand pump, feed bunk, hay barrow, milk cooler, harrow | 26 |
+| smithy | Blacksmith and Wagon Yard | forge, bellows, 2 anvils, coal bin, slack tub, tool board, workbench, tire bender, grindstone, wagon box and gear, wheels, tiring platform, hitching trough, sign | 22 |
+| camp | Lakeside Camp | 2 wall tents, 2 wedge tents, 3 canoes, 2 dock lengths, fire ring, 3 log seats, 2 picnic tables, trail sign, bear and cub, chopping block | 18 |
+| pumpkins | Pumpkin Patch | 4 field strips, scarecrow, hay wagon, farm stand, bins and baskets, 3 jack-o'-lanterns, mums, 4 corn shocks, bales, split-rail fence, sign | 40 |
+| backyard | Backyard | 2 clothes lines, wash bench, privy, dog house, 3 garden beds, 2 wood piles, rain barrel, sandbox, barbecue, 2 patios, martin house | 17 |
+
 ### Flatcar loads (`hoarch/flatloads.py`)
 
 Freight for HO flatcars, packaged like the packs (`python3 -m hoarch.packs <key>`). Each load

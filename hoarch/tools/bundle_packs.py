@@ -33,7 +33,7 @@ def current(pattern):
 
 def bundle(scenes=False):
     name = f"{'HO_Fine_Detail_Scenery_Scenes' if scenes else 'HO_Master_Scenery_and_Flatcar_Loads'}_{time.strftime('%Y-%m-%d')}.zip"
-    sheets = SHEETS[1:] if scenes else SHEETS
+    sheets = [os.path.join(OUT, "listings", "HO_Fine_Detail_Scenery_Scenes_Pricing_and_Listings.md")] if scenes else SHEETS
     top = name[:-4]
     path = os.path.join(OUT, name)
     groups = (("Scenery_Packs_0.4mm_Nozzle", [k for k in PACKS if PACKS[k].get("kind") != "flatcar load" and k not in NOZZLE], "P2S, 0.4 mm nozzle"),

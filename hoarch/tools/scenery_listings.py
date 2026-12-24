@@ -9,9 +9,11 @@ usage: python3 tools/scenery_listings.py
 import json
 import os
 import re
+import sys
 import time
 
 from _common import OUT
+from hoarch.loadnames import FINE_SCENES
 from hoarch.packs import PACKS
 from loads_listings import ETSY, FEE, FIL, ORDER, POWER, WASTE, _minutes, hm, per_sale, sale_lines
 
@@ -68,12 +70,13 @@ def check(key, d):
     assert len(tags) == 13 and len(set(tags)) == 13 and all(len(t) <= 20 for t in tags), (key, "tags")
 
 
-def sheet():
-    D = {k: data(k) for k in SCENERY}
+def sheet(scenes=False):
+    """Every scenery pack, or with ``scenes`` only the fine-detail scenes (SCENERY_BATCH2.md), on their own sheet."""
+    D = {k: data(k) for k in SCENERY if not scenes or k in FINE_SCENES}
     for k, d in D.items():
         check(k, d)
-    L = ["# HO Scenery Packs: Pricing and Listings", "",
-         f"_All {len(D)} scenery packs. Updated {time.strftime('%d %B %Y').lstrip('0')}. Prices are the ones in each pack's "
+    L = [f"# HO {'Fine-Detail Scenery Scenes' if scenes else 'Scenery Packs'}: Pricing and Listings", "",
+         f"_{'The' if scenes else 'All'} {len(D)} {'fine-detail scenery scenes (0.2 mm nozzle, 0.10 mm layers)' if scenes else 'scenery packs'}. Updated {time.strftime('%d %B %Y').lstrip('0')}. Prices are the ones in each pack's "
          "LISTING.txt; costs use the flatcar loads' sheet's assumptions for a small parcel._", "",
          "## The short version", "",
          "Every count in this sheet is **per sale**: what goes in the box for one buyer. Each pack's section below lists "
@@ -86,13 +89,19 @@ def sheet():
     L += ["",
           "- **Every piece prints in its colours, ready to place:** one colour, or one filament change at a height the "
           "whole plate shares. Say \"printed in color, no painting\" in every listing.",
-          "- **Seasonal packs:** list the Christmas tree lot by late September and the cemetery by late August, when "
-          "village and Halloween buyers shop.",
-          "- **The fine-detail scenes** (Victorian Garden to Construction Site: 0.2 mm nozzle, 0.10 mm layers) are priced as "
-          "whole scenes. Say \"0.10 mm layers\" and show a close-up. The pumpkin patch sells from August, the garden and "
-          "camp in spring.",
-          "- **Bundle them:** the pallets, drums, clutter and track crew stock go together on any industrial layout; "
-          "offer a discount on two or more and set combined shipping.",
+          *(["- **When to list:** the pumpkin patch from August; the garden, backyard and camp from early spring; the rest "
+             "sell on layouts all year. Say \"0.10 mm layers\" and show a close-up: the detail is what the price is for.",
+             "- **Bundle them:** the depot platform with the blacksmith yard, the rooftops with Main Street, the farmyard "
+             "with the pumpkin patch. Offer a discount on two or more and set combined shipping.",
+             "- **The prices are drafts.** They follow what the fine-detail loads list at and have not been checked "
+             "against sold listings. Print and photograph one of each before listing it."] if scenes else
+            ["- **Seasonal packs:** list the Christmas tree lot by late September and the cemetery by late August, when "
+             "village and Halloween buyers shop.",
+             "- **The fine-detail scenes** (Victorian Garden to Construction Site: 0.2 mm nozzle, 0.10 mm layers) are priced "
+             "as whole scenes. Say \"0.10 mm layers\" and show a close-up. The pumpkin patch sells from August, the garden "
+             "and camp in spring.",
+             "- **Bundle them:** the pallets, drums, clutter and track crew stock go together on any industrial layout; "
+             "offer a discount on two or more and set combined shipping."]),
           "- **Pieces per sale** is what one buyer gets. One run of a pack's plates makes several sales' worth (the last "
           "column of the costs table below), so keep the extras in stock.", "",
           "## What each pack costs you", "",
@@ -162,7 +171,7 @@ def sheet():
               "if you like.",
               "Not a toy: small parts, for ages 14+.",
               "```", ""]
-    path = os.path.join(OUT, "listings", "HO_Scenery_Packs_Pricing_and_Listings.md")
+    path = os.path.join(OUT, "listings", "HO_Fine_Detail_Scenery_Scenes_Pricing_and_Listings.md" if scenes else "HO_Scenery_Packs_Pricing_and_Listings.md")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w").write("\n".join(L))
     print(path)
@@ -173,4 +182,4 @@ def sheet():
 
 
 if __name__ == "__main__":
-    sheet()
+    sheet("--scenes" in sys.argv[1:])
