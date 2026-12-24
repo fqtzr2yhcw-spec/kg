@@ -33,6 +33,9 @@ uniqueness tables are in `hoarch/COLLECTION.md`.
 - Supports:
   - None, except under window and door frames.
   - No support squiggles inside eaves or under trim.
+- No slicer brims: the owner's brims never attach, at any setting (December 2026, the locomotive engine's
+  turbocharger). A part that is tall for its foot gets a wider base, or a thin peel-off foot built into the
+  part itself (`hoarch/NOTES.md`). The owner does not want such a part split.
 - Window glass needs at least 2 layers; one layer lets light through.
 - Everything in front of the glass (sash bars, door leaves, rails, panels) needs at least 4 layers over
   it; at 1-2 layers the glass colour showed through the Ashby's doors.

@@ -598,7 +598,9 @@ def write_project(key, path=None, verbose=True):
              ' <build p:UUID="2c7c17d8-22b5-4d84-8835-1976022ea369">\n' + "\n".join(items) + '\n </build>\n</model>\n')
     cfg = project_config(slots, len(plates), P)
     from .packs import PACKS                      # a load's own process settings (process={...} in its entry)
-    over = PACKS.get(key, {}).get("process", {})
+    over = dict(PACKS.get(key, {}).get("process", {}))
+    if key in AS.NO_BRIM:                         # nothing in the kit needs a brim: keep Bambu Studio from adding one
+        over["brim_type"] = "no_brim"
     if over:
         cfg.update(over)
         diff = cfg["different_settings_to_system"]

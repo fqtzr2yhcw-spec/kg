@@ -84,7 +84,7 @@ def notes(key, man, guide_pdf=None):
         head += f"\nThe illustrated build guide, with pictures of each stage, is {os.path.basename(guide_pdf)}."
     text = f"""{head}
 
-{AS.COMMON_TOP}{deck}{cornice}{changes}
+{AS.common_top(key)}{deck}{cornice}{changes}
 Plates ({nparts} parts, {plate_head} - no AMS needed):
 """ + "\n".join(plate_rows(man)) + f"""
   TOTAL about {hm(tot.get('print_minutes', 0))}, {tot.get('filament_g', 0):.0f} g (PrusaSlicer estimate; Bambu Studio is usually faster)

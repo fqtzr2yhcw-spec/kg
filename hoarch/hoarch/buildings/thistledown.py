@@ -38,9 +38,9 @@ from hoarch.shell import Block
 NAME = "The Thistledown"
 COLORS = {"Plaster": "#E6DFCB", "Timber": "#4F3F24", "Shingle": "#6F5034", "Shutters": "#950051", "Stone": "#8C8D8F", "Caps": "#AE835B",
           "Ivy": "#057748", "Water": "#0078BF", "Lawn": "#3F8E43", "Earth": "#7D6556", "Path": "#A6A9AA", "Thistle": "#AE96D4", "Pots": "#9D432C",
-          "Windows_Timber": "#4F3F24", "Windows_Leaves": "#950051"}
+          "Windows_Doors": "#4F3F24", "Windows_Leaves": "#950051"}
 RENDER_MAT = {"Plaster": "plaster", "Timber": "timber", "Shingle": "shingle", "Shutters": "shutters", "Stone": "fieldstone", "Caps": "caps", "Ivy": "ivy",
-              "Water": "water", "Lawn": "lawngreen", "Earth": "earth", "Path": "path", "Thistle": "thistle", "Pots": "pots", "Windows_Timber": "timber",
+              "Water": "water", "Lawn": "lawngreen", "Earth": "earth", "Path": "path", "Thistle": "thistle", "Pots": "pots", "Windows_Doors": "timber",
               "Windows_Leaves": "shutters", "Glass": "glass"}
 PALETTE = {"plaster": ["#E6DFCB", 0.92, 0.0], "timber": ["#4F3F24", 0.8, 0.0], "shingle": ["#6F5034", 0.75, 0.0], "shutters": ["#950051", 0.8, 0.0],
            "fieldstone": ["#8C8D8F", 0.9, 0.0], "caps": ["#AE835B", 0.75, 0.0], "ivy": ["#057748", 0.8, 0.0], "water": ["#0078BF", 0.25, 0.0],
@@ -384,14 +384,14 @@ class House:
                 self.w1 = self.w1 - cut
             else:
                 self.w2 = self.w2 - cut
-            col = "Windows_Leaves" if kind == "door" else "Windows_Timber"
+            col = "Windows_Leaves" if kind == "door" else "Windows_Doors"
             zones = [("Glass", sp["glass"]), (col, sp["sash"]), ("Timber", sp["frame"])]
             kit.add(("DOOR-" if kind == "door" else "WIN-") + name, col, sp["insert"].transform(A), P=inv34(A), group="inserts",
                     render=[(c, m.transform(A)) for c, m in zones], change=(sp["change"], "Timber") if kind == "door" else None)
         for name, f, sp in self.dormers:
             A = f.A
-            zones = [("Glass", sp["glass"]), ("Windows_Timber", sp["sash"]), ("Timber", sp["frame"])]
-            kit.add("WIN-" + name, "Windows_Timber", sp["insert"].transform(A), P=inv34(A), group="inserts", render=[(c, m.transform(A)) for c, m in zones])
+            zones = [("Glass", sp["glass"]), ("Windows_Doors", sp["sash"]), ("Timber", sp["frame"])]
+            kit.add("WIN-" + name, "Windows_Doors", sp["insert"].transform(A), P=inv34(A), group="inserts", render=[(c, m.transform(A)) for c, m in zones])
         for i, (f, u, v, w, h, seed, sense) in enumerate(SHUTTERS):
             m, cs = S.shutter(w, h, seed, sense)
             for q in self.wins:
