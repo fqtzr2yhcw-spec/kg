@@ -37,13 +37,15 @@ from hoarch.storybook import peel_foot
 
 MIT, RND = JoinType.Miter, JoinType.Round
 NAME = "The Donnelly Tenements"
-_A = {"A_Brick": "#9D2235", "A_Trim": "#D1D3D5", "A_Tin": "#847D48", "Windows_A": "#D1D3D5", "Windows_A_Shops": "#847D48", "A_Iron": "#000000",
-      "A_Roof": "#8C8D8F", "A_Wood": "#6F5034", "A_Green": "#3F8E43", "A_Bloom": "#E8AFCF"}
-_B = {"B_Brick": "#AE835B", "B_Trim": "#E8DBB7", "B_Tin": "#042F56", "Windows_B": "#E8DBB7", "Windows_B_Shops": "#042F56", "B_Iron": "#000000",
-      "B_Roof": "#8C8D8F", "B_Paving": "#D1D3D5", "B_Wood": "#6F5034", "B_Green": "#3F8E43", "B_Bloom": "#C12E1F"}
+HOUSE = {"A": "Donnelly", "B": "Brandt"}                        # every plate and part carries its house's name
+_A = {"Donnelly_Brick": "#9D2235", "Donnelly_Trim": "#D1D3D5",
+      "Donnelly_Tin": "#847D48", "Windows_Donnelly": "#D1D3D5", "Windows_Donnelly_Shops": "#847D48", "Donnelly_Iron": "#000000",
+      "Donnelly_Roof": "#8C8D8F", "Donnelly_Wood": "#6F5034", "Donnelly_Green": "#3F8E43", "Donnelly_Bloom": "#E8AFCF"}
+_B = {"Brandt_Brick": "#AE835B", "Brandt_Trim": "#E8DBB7", "Brandt_Tin": "#042F56", "Windows_Brandt": "#E8DBB7", "Windows_Brandt_Shops": "#042F56", "Brandt_Iron": "#000000",
+      "Brandt_Roof": "#8C8D8F", "Brandt_Paving": "#D1D3D5", "Brandt_Wood": "#6F5034", "Brandt_Green": "#3F8E43", "Brandt_Bloom": "#C12E1F"}
 COLORS = {**_A, **_B}
 _M = {"Brick": 0.9, "Trim": 0.8, "Tin": 0.6, "Iron": 0.7, "Roof": 0.9, "Wood": 0.85, "Green": 0.8, "Bloom": 0.8, "Paving": 0.92}
-RENDER_MAT = {k: ("lightgray" if v == "#D1D3D5" else k.lower().replace("windows_a_shops", "a_tin").replace("windows_b_shops", "b_tin").replace("windows_b", "b_trim")) for k, v in COLORS.items()}
+RENDER_MAT = {k: "lightgray" if v == "#D1D3D5" else {"windows_donnelly_shops": "donnelly_tin", "windows_brandt_shops": "brandt_tin", "windows_brandt": "brandt_trim"}.get(k.lower(), k.lower()) for k, v in COLORS.items()}
 RENDER_MAT["Glass"] = "glass"
 PALETTE = {RENDER_MAT[k]: [v if v != "#000000" else "#161616", _M.get(k.split("_")[-1], 0.7), 0.0] for k, v in COLORS.items()}
 VIEWS = {"hero": [-30, 11, 70, 0.80, [0, 0, -6]], "front": [0, 6, 85, 0.72, [0, 0, 0]], "rear": [152, 15, 70, 0.80, [0, 0, -4]], "left": [-78, 10, 85, 0.80, [0, 0, 0]],
@@ -84,7 +86,7 @@ EAVE_B = dict(pitch=20.55, margin=0.0, layers=[dict(kind="course", h=3.0, orn="r
 PADS = {"A": [1.9, 29.3, 56.7, 84.1], "B": [1.9, 22.45, 43.0, 63.55, 84.1]}
 FINS = {"A": (30.0, 56.0), "B": (28.4, 57.6)}
 FLIGHT = {"A": 1, "B": -1}                          # which way the first flight climbs, seen from the street
-GATE = {"A": -10.0, "B": -14.6}                     # where the drop ladder is drawn up, from the landing's middle
+GATE = {"A": -10.0, "B": -11.4}                     # where the drop ladder is drawn up, from the landing's middle
 SHOPS = {"A": [("deli", 17.0, 27.2, 1, "DELI"), ("barber", 69.0, 27.2, -1, "BARBER")],
          "B": [("tailor", 35.6, 28.6, 1, "TAILOR"), ("laundry", 67.9, 28.6, -1, "LAUNDRY")]}
 GW, GH = 36.0, 27.0                                 # one board of the painted sign on the blind flank
@@ -93,7 +95,7 @@ AWN = {"A": "deli", "B": "laundry"}
 
 def _windows(k):
     """[(facade, name, u, v, spec, kind, colour)]"""
-    w, s = f"Windows_{k}", f"Windows_{k}_Shops"
+    w, s = f"Windows_{HOUSE[k]}", f"Windows_{HOUSE[k]}_Shops"
     out = []
     if k == "A":
         sty = [D.win_bow(), D.win_curl(), D.win_drape()]
@@ -120,7 +122,7 @@ def _windows(k):
 
 WINS = {k: _windows(k) for k in "AB"}
 BLOCKS = [Block(n, [(x + X0[k], y + YF) for x, y in PTS], ZF, ZE) for k, n in (("A", "donnelly"), ("B", "brandt"))]
-OPENINGS = [SimpleNamespace(name=k + "-" + n, kind=kind, block=BLOCKS["AB".index(k)], edge=EDGE[fk], u=u, v0=v - ZF, spec=dict(cut=sp["cut"], landing=sp["seat"]))
+OPENINGS = [SimpleNamespace(name=HOUSE[k] + "-" + n, kind=kind, block=BLOCKS["AB".index(k)], edge=EDGE[fk], u=u, v0=v - ZF, spec=dict(cut=sp["cut"], landing=sp["seat"]))
             for k in "AB" for fk, n, u, v, sp, kind, _ in WINS[k]]
 
 
@@ -217,7 +219,7 @@ class House:
         print(self.k, *a, round(time.time() - self.t0, 1), flush=True)
 
     def col(self, c):
-        return c if c.startswith("Windows") else f"{self.k}_{c}"
+        return c if c.startswith("Windows") else f"{HOUSE[self.k]}_{c}"
 
     def add(self, name, colour, m, P=None, A=None, group="", change=None, render=None, foot=False):
         """A part in the house's own frame, moved to its lot. ``A``: the frame it is printed face up in."""
@@ -227,7 +229,7 @@ class House:
             P = inv34(np.c_[A[:, :3], A[:, 3] + self.o])
         if change:
             change = (round(change[0], 1), self.col(change[1]))
-        p = self.kit.add(f"{self.k}-{name}", self.col(colour), mv(m), P=P, group=group, change=change, render=[(c if c == "Glass" else self.col(c), mv(q)) for c, q in render] if render else None)
+        p = self.kit.add(f"{HOUSE[self.k]}-{name}", self.col(colour), mv(m), P=P, group=group, change=change, render=[(c if c == "Glass" else self.col(c), mv(q)) for c, q in render] if render else None)
         if foot:
             p.foot = peel_foot
         return p
@@ -256,6 +258,8 @@ class House:
             cut = sp["cut"] + (rect(-60, 20, 60, 60) ^ rect(sp["cut"].bounds()[0], 20, sp["cut"].bounds()[2], S1 - ZF + 2) if kind == "shop" else CS())
             cuts.append(ext(cut, -9.0, 3.0).transform(A))
             seats.append(ext(sp["seat"].offset(0.15, MIT, 4.0), 0.0, 6.0).transform(A))
+            if name == "street-door":
+                self.street_door = ext(sp["seat"].offset(0.15, MIT, 4.0), -1.0, 2.6).transform(A)
         cut = union(cuts + seats)
         inner = OUT.offset(-T, MIT, 4.0)
         post = cs_union([rect(x - 2.7, y - 2.4, x + 2.7, y + 2.4) for x, y in POSTS]) ^ OUT.offset(-T + 0.4, MIT, 4.0)
@@ -280,6 +284,7 @@ class House:
             w = w - cut - tong - slab(hole, z - 1, z + 1.9)
             if k == "B":
                 w = self.basket(w, z)
+            w = w - union([box([x - 1.35, y0, z - 1], [x + 1.35, y1, z + 12.2]) for x in (43 - D.LL / 2 + 0.75, 43 + D.LL / 2 - 0.75) for y0, y1 in ((-2, 0), (DP, DP + 2))])      # flat where a landing's rails end
             w = w + slab(pin, z + HW - 0.05, z + HW + HB + (1.6 if i < 2 else 1.1))
             self.add(f"WALLS-{i + 2}", "Brick", _main(w), group="walls")
         self.say("walls")
@@ -378,6 +383,8 @@ class House:
         for o, a, b in ((0.0, ZP - 1.21, ZP - 1.0), (0.3, ZP - 1.01, ZP - 0.8), (0.6, ZP - 0.81, ZP)):      # the coping steps out as it climbs
             m = m + slab((OUT.offset(o, MIT, 4.0) ^ rect(0, 0, W, DP + 2)) - OUT.offset(-T - o, MIT, 4.0), a, b)
         m = m - box([0.8, -1, ZR + 0.25], [W - 0.8, 0.8, ZP - 0.25])
+        x = W - 43.0 + 13.0                                     # a pad on the rear coping for the roof ladder's back
+        m = m + M.hull(box([x - 2.9, DP - 0.5, ZP - 1.6], [x + 2.9, DP + 0.05, ZP]) + box([x - 2.9, DP, ZP - 0.6], [x + 2.9, DP + 1.0, ZP]))
         self.add("PARAPET", "Brick", _main(m), group="cornice", change=(ZP - ZR - 1.2, "Trim"), render=_bycolour(m, ZP - 1.2, "Brick", "Trim"))
         # the frieze
         L, h = W - 1.9, ZP - ZR - 0.8
@@ -519,7 +526,7 @@ class House:
             st = union([box([35.0, -3.2 * (3 - j) - 0.4, pw - 0.5], [51.0, -0.05, pw + 1.6 * (j + 1)]) for j in range(3)])
             ck = poly([(0.05, -0.5), (12.0, -0.5), (12.0, 1.6), (10.6, 3.0), (8.6, 3.4), (6.4, 5.2), (4.0, 6.7), (0.05, 6.9)]) + (circle((10.9, 1.7), 1.7, 28) ^ rect(0, -0.5, 20, 9))
             st = st + union([(ext(ck, -1.1, 1.1) - ext(circle((10.9, 1.7), 0.8, 16), -3, -0.7) - ext(circle((10.9, 1.7), 0.8, 16), 0.7, 3)).transform(np.array([[0, 0, 1.0, x], [-1.0, 0, 0, 0], [0, 1.0, 0, pw]])) for x in (34.0, 52.0)])
-            self.add("STOOP", "Trim", _main(st), group="stoop")
+            self.add("STOOP", "Trim", _main(st - self.street_door), group="stoop")
             self.pock.append(slab(rect(32.9, -12.2, 53.1, 0), G - 0.5, 60))
         else:
             c = 10.6
@@ -530,15 +537,14 @@ class House:
                 x = c + s * 8.4
                 st = st + ext(ck, -1.0, 1.0).transform(np.array([[0, 0, 1.0, x], [-1.0, 0, 0, 0], [0, 1.0, 0, pw]]))
                 # an iron rail, flat: it steps down with the cheek; its foot goes into a slot
-                T_ = [(0.5, 6.4), (3.6, 5.0), (6.4, 3.4), (9.6, 1.8)]
-                r_ = poly([(0.5, 6.2), (3.5, 6.2), (3.5, 4.8), (6.3, 4.8), (6.3, 3.2), (9.5, 3.2), (9.5, 1.6), (11.4, 1.6), (11.4, 11.2), (10.2, 12.4), (9.0, 11.6), (2.0, 15.0), (0.5, 15.0)])
-                hole = cs_union([rect(a, b, a + 1.75, 30) for a, b in ((1.6, 7.4), (4.2, 6.0), (6.9, 4.4))]) ^ poly([(0.5, 0), (9.0, 0), (9.0, 10.3), (2.0, 13.7), (0.5, 13.7)])
+                r_ = poly([(2.5, 6.45), (3.65, 6.45), (3.65, 5.05), (6.45, 5.05), (6.45, 3.45), (9.65, 3.45), (9.65, 1.85), (11.4, 1.85), (11.4, 11.2), (10.2, 12.4), (9.0, 11.6), (3.6, 14.2), (2.5, 14.2)])
+                hole = cs_union([rect(a, b, a + 1.75, 30) for a, b in ((4.3, 6.1), (7.1, 4.5))]) ^ poly([(0.5, 0), (9.0, 0), (9.0, 10.3), (3.6, 12.9), (0.5, 12.9)])
                 r_ = r_ - hole + circle((10.4, 12.6), 1.35, 20)
-                ft = rect(1.6, 5.4, 3.2, 6.6) + rect(9.8, 0.6, 11.1, 1.8)
+                ft = rect(2.7, 3.7, 4.1, 6.6) + rect(9.8, 0.4, 11.1, 2.0)
                 A = np.array([[0, 0, 1.0, x - 0.8], [-1.0, 0, 0, 0], [0, 1.0, 0, pw]])
                 self.add("STOOP-RAIL-" + nm, "Iron", ext(r_ + ft, 0, 1.6).transform(A), A=A, group="stoop")
                 slot.append(ext(ft.offset(0.16, MIT, 4.0), -0.14, 1.74).transform(A))
-            self.add("STOOP", "Trim", _main(st - union(slot)), group="stoop")
+            self.add("STOOP", "Trim", _main(st - union(slot) - self.street_door), group="stoop")
             self.pock.append(slab(rect(c - 9.55, -11.75, c + 9.55, 0), G - 0.5, 60))
         self.escapes()
         self.boxes()
@@ -573,8 +579,10 @@ class House:
             cut.append((circle((x, a1[1] - drop + 1.0), q / 2 + 0.12, 24) + rect(x - q / 2, a1[1] - drop + 1.0, x + q / 2, 99)) if k == "A" else
                        (poly([(x - q / 2, a1[1] - drop + 1.4), (x, a1[1] - drop), (x + q / 2, a1[1] - drop + 1.4)]) + rect(x - q / 2, a1[1] - drop + 1.39, x + q / 2, 99)))
         F = np.array([[1.0, 0, 0, u], [0, 0, -1.0, 0], [0, 1.0, 0, 0]])
+        m = m - box([u - L, -a0[0], 0], [u + L, 9, 90])
         m = m - ext(rect(-L, 0, L, a1[1] - 0.8) - cs_union(cut), a1[0] - 1.6, a1[0] + 1).transform(F)
         st = ext(cs_union([rect(-L / 2 + q * j, 0.0, -L / 2 + q * (j + 1), ln) for j in range(0, n, 2)]), 0.0, 0.65).transform(A)
+        st = st - box([u - L, -a0[0], 0], [u + L, 9, 90])
         self.add("AWNING-" + nm, "Trim", m + st, A=A, group="street", change=(0.6, "Green" if k == "A" else "Bloom"), render=[("Trim", st - m), ("Green" if k == "A" else "Bloom", m)])
 
     def escapes(self):
@@ -588,13 +596,13 @@ class House:
         turn = lambda m, r: m.rotate([0, 0, 180]).translate([W, DP, 0]) if r else m
         for r, nm in ((0, "front"), (1, "rear")):
             for i, m in enumerate((L1, L2, L3)):
-                self.add(f"ESCAPE-{nm}-{i + 2}", "Iron", turn(m.translate([43.0, 0, ZU[i]]), r), group="balcony")
+                self.add(f"ESCAPE-{nm}-{i + 2}", "Iron", turn(m.translate([43.0, 0, ZU[i]]), r), group="escape")
             A = np.array([[1.0, 0, 0, 43.0 + GATE[k]], [0, 0, -1.0, -D.LD - 0.35], [0, 1.0, 0, z0]])
             if r:
                 A = np.array([[-1.0, 0, 0, W - 43.0 - GATE[k]], [0, 0, 1.0, DP + D.LD + 0.35], [0, 1.0, 0, z0]])
-            self.add(f"LADDER-{nm}", "Iron", drop.transform(A), A=A, group="balcony")
-        A = np.array([[-1.0, 0, 0, W - 43.0 + 13.0], [0, 0, 1.0, DP + 1.12], [0, 1.0, 0, ZU[2] + D.LT - 0.75]])
-        self.add("LADDER-roof", "Iron", up.transform(A), A=A, group="balcony")
+            self.add(f"LADDER-{nm}", "Iron", drop.transform(A), A=A, group="escape")
+        A = np.array([[-1.0, 0, 0, W - 43.0 + 13.0], [0, 0, 1.0, DP + 1.03], [0, 1.0, 0, ZU[2] + D.LT - 0.75]])
+        self.add("LADDER-roof", "Iron", up.transform(A), A=A, group="escape")
 
     def boxes(self):
         """Flower boxes under three of the front windows, standing on the string courses."""
@@ -602,12 +610,12 @@ class House:
         for i, (f, x) in enumerate(((0, 69.0), (1, 17.0), (2, 69.0)) if k == "A" else ((0, 14.0), (1, 72.0), (2, 14.0))):
             z = ZU[f]
             L = 10.4
-            m = box([-L / 2, -4.6, 0], [L / 2, -0.05, 3.5]) + box([-L / 2 - 0.4, -5.0, 2.5], [L / 2 + 0.4, -2.75, 3.5])
+            m = box([-L / 2, -4.6, 0], [L / 2, -0.35, 3.5]) + box([-L / 2 - 0.4, -5.0, 2.5], [L / 2 + 0.4, -2.75, 3.5])
             m = m - union([box([q - 0.25, -9, 0.6], [q + 0.25, -4.3, 2.0]) for q in np.linspace(-L / 2 + 1.4, L / 2 - 1.4, 6)])
             lv, bl = D.flowers(L - 0.4, seed=i + (3 if k == "A" else 9), z=3.4, hmax=3.0)
             lv, bl = lv.translate([0, -3.75, 0]), bl.translate([0, -3.75, 0])
             q = _main(((m + lv + bl) ^ box([-9, -9, 0], [9, -2.6, 20])) + m).translate([x, 0, z])
-            self.add(f"FLOWERS-{i + 1}", "Green", q, group="street", change=(5.0, "Bloom"), render=_bycolour(q, z + 5.0, "Green", "Bloom"))
+            self.add(f"FLOWERS-{i + 1}", "Green", q, group="street", change=(5.0, "Bloom"), render=_bycolour(q, z + 5.0, "Green", "Bloom"), foot=True)
 
 
 def _ccw(p):
@@ -637,8 +645,8 @@ def _roof(h):
         return h.add(name, colour, q, group=kw.pop("group", "roof"), foot=foot, **kw)
     crs = (lambda cs, a, b: brick_a(cs, CS(), a, b)) if k == "A" else (lambda cs, a, b: brick_b(cs, CS(), a, b))
     if k == "A":
-        put("CHIMNEY-1", "Brick", D.stack(6.0, 12.0, 25.0, crs, 3, "a"), 5.6, 25.0)
-        put("CHIMNEY-2", "Brick", D.stack(6.0, 9.0, 23.0, crs, 2, "a"), W - 5.6, 101.0)
+        put("CHIMNEY-1", "Brick", D.stack(6.0, 12.0, 25.0, crs, 3, "a"), 5.6, 25.0, foot=True)
+        put("CHIMNEY-2", "Brick", D.stack(6.0, 9.0, 23.0, crs, 2, "a"), W - 5.6, 101.0, foot=True)
         # the stair's bulkhead: matched boards, a door to the front, a tin lid
         w, d = 15.0, 21.0
         body = M.hull_points([(x, y, q) for x in (-w / 2, w / 2) for y, q in ((-d / 2, 0), (d / 2, 0), (-d / 2, 23.0), (d / 2, 11.0))])
@@ -682,8 +690,8 @@ def _roof(h):
         h.add("TANK", "Wood", D.tank().translate([x, y, zd]) + rung, group="roof")
         h.add("TANK-roof", "Roof", D.tank_cap().translate([x, y, zd + 17.02]), group="roof")
     else:
-        put("CHIMNEY-1", "Brick", D.stack(6.0, 11.0, 24.0, crs, style="b"), W - 5.6, 25.0)
-        put("CHIMNEY-2", "Brick", D.stack(6.0, 9.0, 22.0, crs, style="b"), 5.6, 100.0)
+        put("CHIMNEY-1", "Brick", D.stack(6.0, 11.0, 24.0, crs, style="b"), W - 5.6, 25.0, foot=True)
+        put("CHIMNEY-2", "Brick", D.stack(6.0, 9.0, 22.0, crs, style="b"), 5.6, 100.0, foot=True)
         # the bulkhead: a little gabled house with its door to the side and a round light in the gable
         w, d = 17.0, 19.0
         body = M.hull_points([(x, y, q) for y in (-d / 2, d / 2) for x, q in ((-w / 2, 0), (w / 2, 0), (-w / 2, 15.0), (w / 2, 15.0), (0, 21.0))])
@@ -705,10 +713,11 @@ def _roof(h):
             A = np.array([[0, -s * math.cos(a), s * math.sin(a), 43.0 + s * w / 2], [1.0, 0, 0, 60.0], [0, math.sin(a), math.cos(a), zt - 0.8 + 15.0]])
             if np.linalg.det(A[:, :3]) < 0:
                 A = np.array([[0, -s * math.cos(a), s * math.sin(a), 43.0 + s * w / 2], [-1.0, 0, 0, 60.0], [0, math.sin(a), math.cos(a), zt - 0.8 + 15.0]])
-            e = ln if s < 0 else ln + 1.25
+            e = ln - 0.75 if s < 0 else ln + 2.0
             sh = rect(-d / 2 - 1.2, -1.5, d / 2 + 1.2, e)
             lap = cs_union([rect(-d / 2 - 1.2, q, d / 2 + 1.2, q + 1.35) for q in np.arange(-1.5, e - 0.8, 1.75)]) ^ sh
-            h.add("BULKHEAD-roof-" + nm, "Roof", (ext(sh, 0.02, 1.2) + ext(lap, 1.15, 1.6)).transform(A), A=A, group="roof")
+            q = (ext(sh, 0.02, 1.2) + ext(lap, 1.15, 1.6)).transform(A)      # the second sheet laps over the ridge
+            h.add("BULKHEAD-roof-" + nm, "Roof", q, A=A, group="roof")
         # a hipped skylight
         w = 15.0
         kb = box([-w / 2, -w / 2, 0], [w / 2, w / 2, 3.2]) + box([-w / 2 - 0.5, -w / 2 - 0.5, 2.6], [w / 2 + 0.5, w / 2 + 0.5, 3.6])
@@ -741,23 +750,27 @@ def _roof(h):
         ln = d / math.cos(a)
         rf = rect(-w / 2 - 1.2, -2.4, w / 2 + 1.2, ln + 1.0)
         q = ext(rf, 0.02, 1.2) + ext(cs_union([rect(-w / 2 - 1.2, -2.4 + 4.5 * j, w / 2 + 1.2, -2.4 + 4.5 * j + 3.9) for j in range(4)]) ^ rf, 1.15, 1.6)
-        for x, y, t in ((-9.5, 1.2, 20), (-5.4, 2.4, 200), (2.0, 0.8, -30), (8.4, 9.4, 80), (-2.0, 9.6, 150)):
-            q = q + D.pigeon(1.0).rotate([0, 0, t]).translate([x, y, 1.0])
+        for x, y, t in ((-9.4, 1.4, 20), (-4.6, 3.0, 200), (3.6, 1.0, -30), (9.0, 9.6, 80), (-2.6, 10.4, 150)):
+            q = q + D.pigeon(1.3).rotate([0, 0, t]).translate([x, y, 1.0])
         h.add("LOFT-roof", "Roof", _main(q).transform(A), A=A, group="roof")
-        # the wash line in its two sockets, and tomatoes in tubs
+        # the wash line in its two sockets, and tomatoes in troughs
         A = np.array([[1.0, 0, 0, 43.0], [0, 0, -1.0, 27.0], [0, 1.0, 0, zt + 0.6]])
         wl = D.wash_line(46.0, 19.5)
         h.add("WASH-LINE", "Trim", wl.transform(A), A=A, group="roof")
         for s in (-1, 1):
             sk.append(box([43.0 + s * 23.0 - 1.4, 24.6, zt - 1.05], [43.0 + s * 23.0 + 1.4, 27.2, zt + 9]))
         m = m + union([box([43.0 + s * 23.0 - 3.0, 23.0, zt - 0.01], [43.0 + s * 23.0 + 3.0, 28.8, zt + 1.0]) for s in (-1, 1)])
-        for i, (x, y) in enumerate(((27.0, 46.0), (60.0, 47.0))):
-            tb = M.cylinder(4.6, 3.0, 3.5, 24) + M.cylinder(0.8, 3.7, 3.7, 24).translate([0, 0, 3.4])
+        for i, (x, y) in enumerate(((27.0, 46.0), (60.0, 47.0))):      # tomatoes in troughs, bushy, the fruit on top
+            tb = M.hull(box([-6.2, -2.2, 0], [6.2, 2.2, 0.1]) + box([-6.8, -2.8, 3.0], [6.8, 2.8, 3.4])) + box([-7.2, -3.2, 2.7], [7.2, 3.2, 3.4])
             rng = np.random.default_rng(5 + i)
-            lv = union([M.sphere(1.9, 9).translate([1.3 * math.cos(a_), 1.3 * math.sin(a_), 5.6 + 1.1 * j]) for j, a_ in enumerate(np.linspace(0, 9, 4))]) + M.cylinder(5.0, 2.4, 1.6, 12).translate([0, 0, 4.4])
-            to = union([M.sphere(0.95, 9).translate([1.9 * math.cos(a_), 1.9 * math.sin(a_), 10.1]) for a_ in (0.3, 2.4, 4.5)]) + M.sphere(1.0, 9).translate([0, 0, 11.0])
-            q = _main(tb + lv + to)
-            p = put(f"TOMATOES-{i + 1}", "Green", q, x, y, change=(9.6, "Bloom"), render=_bycolour(q.translate([x, y, zt - 0.8]), zt - 0.8 + 9.6, "Green", "Bloom"))
+            lv = [box([-6.2, -2.2, 3.3], [6.2, 2.2, 4.4])]
+            for q_ in np.linspace(-5.4, 5.4, 7):
+                for v in (-1.5, 1.5):
+                    c = np.array([q_ + rng.uniform(-0.3, 0.3), v + rng.uniform(-0.2, 0.2)])
+                    lv.append(M.hull(M.cylinder(0.1, 1.5, 1.5, 9).translate([c[0], c[1], 3.3]) + M.cylinder(0.1, 0.8, 0.8, 9).translate([c[0], c[1], 4.9])).rotate([0, 0, 0]))
+            to = [M.sphere(1.05, 12).translate([q_ + rng.uniform(-0.2, 0.2), v, 5.5]) + M.cylinder(1.0, 0.8, 0.95, 12).translate([q_, v, 4.4]) for q_, v in ((-4.8, 1.0), (-2.7, -1.1), (-0.6, 1.2), (1.5, -1.0), (3.4, 1.1), (5.2, -0.9))]
+            q = _main(tb + union(lv) + union(to))
+            put(f"TOMATOES-{i + 1}", "Green", q, x, y, change=(5.0, "Bloom"), render=_bycolour(q.translate([x, y, zt - 0.8]), zt - 0.8 + 5.0, "Green", "Bloom"))
     h.add("ROOF", "Roof", _main(m - union(sk)), group="roof")
     h.say("roof")
 
@@ -811,7 +824,7 @@ def _site(h):
     can, heap = D.ash_can(), D.ash_can(lid=False)
     if k == "A":
         for i, (x, y, q) in enumerate(((58.0, DP + 6.0, can), (66.4, DP + 5.2, heap), (74.4, DP + 6.4, can))):
-            item(f"ASH-CAN-{i + 1}", "Iron", q, x, y, 20 * i)
+            item(f"ASH-CAN-{i + 1}", "Iron", q, x, y, 20 * i, foot=True)
         w, d = 19.0, 12.0                                       # the privy: two doors, a moon in each, a lean-to roof
         pr = M.hull_points([(x, y, q) for x in (-w / 2, w / 2) for y, q in ((-d / 2, 0), (d / 2, 0), (-d / 2, 20.6), (d / 2, 17.0))])
         F = np.array([[1.0, 0, 0, 0], [0, 0, -1.0, -d / 2], [0, 1.0, 0, 0]])
@@ -828,16 +841,18 @@ def _site(h):
         h.add("PRIVY-roof", "Roof", (ext(rect(-w / 2 - 1.0, -1.6, w / 2 + 1.0, ln + 0.6), 0.02, 1.2) + ext(cs_union([rect(q - 0.45, -1.6, q + 0.45, ln + 0.6) for q in np.linspace(-w / 2 - 0.4, w / 2 + 0.4, 6)]), 1.15, 1.8)).transform(A), A=A, group="extras")
         cb = M.hull_points([(x, y, q) for x in (-8, 8) for y, q in ((-4.4, 0), (4.4, 0), (-4.4, 6.0), (4.4, 9.4))]) - union([box([q - 0.22, -9, 0.8], [q + 0.22, -4.1, 5.4]) for q in np.arange(-6, 7, 2.0)])
         a = math.atan2(3.4, 8.8)
-        item("COAL-BIN", "Wood", cb + (box([-8.4, -0.4, 0], [8.4, 9.9, 1.0]).rotate([math.degrees(a), 0, 0]).translate([0, -4.4, 5.6]) - box([-0.2, -9, 5], [0.2, 9, 20])), 74.0, y1 - 8.2)
-        item("CRATES-1", "Wood", D.crate(full=1) + D.crate().translate([0, 0, 0]), 9.0, -5.4)
-        item("CRATES-2", "Wood", D.crate() + D.crate(full=1).rotate([0, 0, 14]).translate([0.2, 0.1, 4.9]), 57.6, -5.2, 6)
+        item("COAL-BIN", "Wood", cb + (box([-8.4, 0.35, 0], [8.4, 9.9, 1.0]).rotate([math.degrees(a), 0, 0]).translate([0, -4.4, 5.6]) - box([-0.2, -9, 5], [0.2, 9, 20])), 74.0, y1 - 8.2)
+        item("CRATES-1", "Wood", D.crate(full=1) + D.crate().translate([0, 0, 0]), 9.0, -5.4, foot=True)
+        item("CRATES-2", "Wood", D.crate() + D.crate(full=1).rotate([0, 0, 14]).translate([0.2, 0.1, 4.9]), 57.6, -5.2, 6, foot=True)
         br = union([M.cylinder(4.1, 2.6, 3.3, 28), M.cylinder(4.1, 3.3, 2.6, 28).translate([0, 0, 4.0])]) + union([M.cylinder(0.8, 3.0 if q in (0.0, 7.3) else 3.35, 3.0 if q in (0.0, 7.3) else 3.35, 28).translate([0, 0, q]) for q in (0.0, 2.4, 4.9, 7.3)])
-        item("BARREL", "Wood", br - M.cylinder(2, 2.1, 2.1, 24).translate([0, 0, 7.3]), 18.4, -5.6)
-        hatch = (66.0, -11.0)
+        item("BARREL", "Wood", br - M.cylinder(2, 2.1, 2.1, 24).translate([0, 0, 7.3]), 18.4, -5.6, foot=True)
+        hatch = (69.0, -11.2)
     else:
         for i, (x, y, q) in enumerate(((60.0, DP + 5.6, heap), (68.2, DP + 6.2, can))):
-            item(f"ASH-CAN-{i + 1}", "Iron", q, x, y, 30 * i)
-        bn = box([-11, -4, 5.4], [11, 4, 6.8]) + union([box([s * 8.6 - 1.2, -3.4, 0], [s * 8.6 + 1.2, 3.4, 5.6]) for s in (-1, 1)]) + box([-8.6, -0.8, 1.2], [8.6, 0.8, 5.6])      # two wash tubs on a bench, a board in one
+            item(f"ASH-CAN-{i + 1}", "Iron", q, x, y, 30 * i, foot=True)
+        bn = box([-11, -4, 5.4], [11, 4, 6.8]) + box([-10.4, -3.4, 0], [10.4, 3.4, 5.5])      # two wash tubs on a boarded stand, a board in one
+        for f in (-1, 1):
+            bn = bn - union([box([q - 0.22, min(f * 3.05, f * 9), 0.9], [q + 0.22, max(f * 3.05, f * 9), 4.6]) for q in np.arange(-8.4, 9, 2.1)])
         for s in (-1, 1):
             tb = M.cylinder(4.4, 3.4, 4.0, 28).translate([s * 5.4, 0, 6.7]) + M.cylinder(0.8, 4.2, 4.2, 28).translate([s * 5.4, 0, 10.3]) + M.cylinder(0.8, 3.85, 3.95, 28).translate([s * 5.4, 0, 7.8]) - M.cylinder(3, 3.0, 3.2, 28).translate([s * 5.4, 0, 9.4])
             bn = bn + tb
@@ -846,12 +861,11 @@ def _site(h):
         item("WASH-TUBS", "Wood", bn, 66.0, y1 - 13.0)
         pu = M.cylinder(1.4, 3.0, 3.0, 24) + M.cylinder(11.0, 1.7, 1.5, 20) + M.cylinder(1.0, 2.1, 2.1, 20).translate([0, 0, 8.6]) + M.sphere(1.7, 20).translate([0, 0, 11.4])      # the yard's water tap, a trough before it
         pu = pu + M.hull(box([-0.8, -3.6, 7.0], [0.8, -3.2, 8.0]) + box([-0.8, -0.6, 6.0], [0.8, -0.2, 9.4])) + box([-3.6, -9.4, 0], [3.6, -2.4, 3.4]) - box([-2.7, -8.5, 1.4], [2.7, -3.3, 9.0]) + box([-1.0, -3.2, 0], [1.0, 0, 1.4])
-        item("WATER-TAP", "Iron", _main(pu), 18.0, y1 - 9.0)
-        item("CRATES-1", "Wood", D.crate(full=1), 56.6, -5.4, -8)
-        item("CRATES-2", "Wood", D.crate() + D.crate().rotate([0, 0, -10]).translate([0, 0, 4.9]), 33.0, DP + 5.6)
-        lb = rect(-7.6, 0, 7.6, 1.0) + rect(-7.6, 0, -6.2, 6.0) + rect(6.2, 0, 7.6, 6.0) + rect(-8.6, 4.6, 8.6, 6.0)
+        item("WATER-TAP", "Iron", _main(pu), 18.0, y1 - 9.0, foot=True)
+        item("CRATES-1", "Wood", D.crate(full=1), 56.6, -5.4, -8, foot=True)
+        item("CRATES-2", "Wood", D.crate() + D.crate().rotate([0, 0, -10]).translate([0, 0, 4.9]), 33.0, DP + 5.6, foot=True)
         bh = box([-8.6, -2.4, 4.6], [8.6, 2.4, 6.0]) + union([box([s * 6.6 - 0.9, -2.0, 0], [s * 6.6 + 0.9, 2.0, 5.0]) for s in (-1, 1)]) + box([-6.6, -0.6, 1.4], [6.6, 0.6, 4.8])
-        item("BENCH", "Wood", bh, 32.4, -4.6)
+        item("BENCH", "Wood", bh, 32.4, -4.6, P=print_flip())
         hatch = (76.0, -11.6)
     # the cellar doors
     hx, hy = hatch

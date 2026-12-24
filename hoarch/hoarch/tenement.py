@@ -19,7 +19,8 @@ import numpy as np
 from manifold3d import CrossSection as CS, JoinType, Manifold as M
 
 from .core import box, circle, cs_union, poly, rect, slab, union
-from .desertdeco import PL, _fit, _insert, _spline, line, main_, open_
+from . import desertdeco as _DD
+from .desertdeco import CLR, PL, _fit, _spline, line, main_, open_
 from .ornament import ext
 
 MIT, RND = JoinType.Miter, JoinType.Round
@@ -27,6 +28,18 @@ MIT, RND = JoinType.Miter, JoinType.Round
 
 def _inside(op):
     return op.offset(-0.5, MIT, 4.0)
+
+
+def _insert(op, bars, frame, seat, **kw):
+    """One part (``desertdeco._insert``); what reaches back into the opening keeps inside the plug."""
+    plug, fr = op.offset(-CLR, MIT, 4.0), []
+    for c, a, b in frame:
+        if a < 0:
+            fr.append((c ^ plug, a, min(b, 0.01)))
+            a = 0.0
+        if b > a:
+            fr.append((c, a, b))
+    return _DD._insert(op, bars, fr, seat, **kw)
 
 
 # ------------------------------------------------------------------ flowing lines
@@ -409,7 +422,9 @@ def win_twin(h=17.4, head="round", lw=6.6, d=4.4):
     seat = cs_union([base, hood, (f ^ keep) - glass, drops, s, drip, op])
     fr = [(base - ins, 0.0, 0.8), (hood - ins, 0.0, 1.0), (rib - ins, 0.99, 1.4), ((f ^ keep) - glass, 0.0, 1.6), ((e - k) ^ keep, 1.59, 2.2), (col + cap + foot, -0.8, 0.8), (cap + foot, 0.79, 1.4), (rect(-0.45, 1.5, 0.45, h - lw * 0.7), 0.79, 1.2),
           (drops, 0.0, 1.4), (s - ins, 0.0, 2.0), (drip, 0.0, 1.0)]
-    return _insert(op, bars, fr, seat, sash=0.75)
+    fill = rect(-d, h * 0.6, d, h) - a - b                      # no brick hangs between the two heads: the insert fills it
+    fr.append(((fill ^ base.offset(0.3, MIT, 4.0)) - glass, 0.0, 0.8))
+    return _insert(op + fill, bars + fill, fr, seat + fill, sash=0.75)
 
 
 def win_plume(h=17.4, head="round", w=6.4):
@@ -465,7 +480,8 @@ def win_droop(h=16.6, lw=6.6, d=4.4):
     drip = cs_union([poly([(q - 0.9, -1.3), (q + 0.9, -1.3), (q, -2.5)]) for q in np.linspace(-W / 2 - 0.6, W / 2 + 0.6, 7)])
     seat = cs_union([base, rail, W1, drops, s, drip, op])
     fr = [(base - ins, 0.0, 0.8), (rail - ins, 0.0, 1.0), (W1 - ins, 0.0, 1.6), (E - K - ins, 1.59, 2.2), (col + cap, -0.8, 0.8), (cap, 0.79, 1.4), (drops - ins, 0.0, 1.4), (s - ins, 0.0, 2.0), (drip, 0.0, 1.0)]
-    return _insert(op, bars, fr, seat, sash=0.75)
+    fill = rect(-d, h - 3.0, d, h) - a - b                      # no brick hangs between the two heads: the insert fills it
+    return _insert(op + fill, bars + fill, fr, seat + fill, sash=0.75)
 
 
 def win_nod(h=16.6, w=6.4, side=1):
@@ -699,7 +715,7 @@ def shop(w, ht, kind, side=1, style="a", hg=26.0, dw=8.6, board=False):
     fr = [(frame, 0.0, 1.0), (cs_union(cols), -0.7, 1.0), (cap - (lights ^ rect(-60, 0, 60, yt)), -0.7, 1.8), (fil, 0.99, 1.6), (sill, -0.7, 0.9), (trb, -0.7, 0.5), (bulk + rel + knob, -0.65, 0.0),
           (rect(-w / 2 + 0.15, hg, w / 2 - 0.15, ht - 0.15), -0.7, 0.0)]
     r = _insert(op, bars, fr, seat, sash=0.0001)
-    r["hg"] = hg
+    r["insert"] = main_(r["insert"] - ext(rect(-60, hg, 60, 99), 0.0, 9.0))      # flush where the sign lies over it
     return r
 
 
@@ -812,6 +828,8 @@ def landing(style="a", flight=0, hatch=0, slot=0, gate=0):
         r = r + slab(rect(min(s * X, s * (X - 1.8)), -1.6, max(s * X, s * (X - 1.8)), 0), 0, LT + RAIL)
     m = m + r
     m = m + union([box([u - 3.1, -0.5, 0], [u + 3.1, 1.55, 1.4]) for u in (-13.0, 0.0, 13.0)])
+    if gate:                                                    # a pad proud of the rail, for the drop ladder's whole back
+        m = m + box([gate - 3.0, -D - 0.3, 0], [gate + 3.0, -D + 0.6, LT + RAIL])
     if slot:
         m = m - box([slot - 2.95, -2.9, LT - 0.8], [slot + 2.95, -1.0, LT + 1])
     if flight:
