@@ -1001,7 +1001,7 @@ def tower_head(w=26.0, z=(0.0, 17.0, 24.0, 28.0, 33.0), T=2.2, dy=26.0):
             mer.append(f.place(ext(rect(a, s3 - 0.01, b, s4 - 1.0), -2.6, 0.0) + many([ext(rect(a - q + (q if k == 0 else 0) * 0, s4 - 1.0 + h0, b + q, s4 - 1.0 + h1), -2.6 - q, q) for q, h0, h1 in ((0.2, -0.4, -0.2), (0.4, -0.21, 0.4), (0.1, 0.39, 1.0))])))
     m = many([m] + top + mer) - slab(off(P, 0.6), s2 + 1.6, 99)
     # a foot inside, on the roof, and a seat for the deck
-    m = m + slab(off(P, -T + 0.05) - off(P, -T - 2.6), 0.0, 0.8)
+    m = m + slab(off(P, -T + 0.05) - off(P, -T - 4.2), 0.0, 0.8)
     m = m + many([slab(off(P, -T + 0.05) - off(P, -T - 0.2 * (k + 1)), s2 - 2.4 + 0.2 * k, s2 - 2.2 + 0.2 * k + 0.001 * (k < 7)) for k in range(8)])
     return m, m.trim_by_plane([0, 0, 1.0], s1)
 
