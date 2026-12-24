@@ -25,7 +25,7 @@ back of the leaves, inside the house.
 
 # Buildings designed so that nothing relies on a brim (the owner's brims don't stick): their notes say so
 # in place of COMMON_TOP's brim sentence, and their Bambu projects have the brim off.
-NO_BRIM = {"aurelia", "calloway", "dockett", "donnelly", "ellery", "halfway", "harkness", "tannenbrook", "thistledown", "windward"}
+NO_BRIM = {"aurelia", "calloway", "dockett", "donnelly", "ellery", "halfway", "harkness", "lockridge", "tannenbrook", "thistledown", "windward"}
 _BRIM = """Brim ON (Bambu 'Auto' is fine) for the tall or thin parts: wall shells, roof, the porch tops
 (they print upside down on the roof's flat top, the posts and railings standing up), chimneys,
 finials, and the flat gable ornaments and lace. Windows and doors"""
@@ -41,7 +41,12 @@ _TWO_SUPPORTS = """every plate except the Windows_Doors and Windows_Leaves plate
 FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise"), "harkness": ("Windows_White", "Windows_Blue"),
           "calloway": ("Windows_Green", "Windows_Rust"), "dockett": ("Windows_Stone", "Windows_Leaves"), "windward": ("Windows_Silver", "Windows_Wood"),
           "ellery": ("Windows_White", "Windows_Green"),
+          "lockridge": ("Windows_Iron",),
           "donnelly": ("Windows_Donnelly", "Windows_Donnelly_Shops", "Windows_Brandt", "Windows_Brandt_Shops")}
+# Buildings whose windows are printed dark, glass and sashes together, and change to the frame's colour: no painting of glass.
+DARK_GLASS = {"lockridge": """The windows are printed in two colours:
+glass and sashes dark iron, the frame cream, one change at 2.2 mm. Nothing on them needs painting.
+"""}
 # Several complete models in one set of files: the name each one's plates and parts start with (the guide lists them apart).
 SETS = {"donnelly": ("Donnelly", "Brandt")}
 assert _BRIM in COMMON_TOP and _SUPPORTS in COMMON_TOP
@@ -56,10 +61,12 @@ def common_top(key):
         t = t.replace(_SUPPORTS, _TWO_SUPPORTS)
     if key in FRAMES:
         f = FRAMES[key]
-        names = ", ".join(f[:-1]) + " and " + f[-1]
-        t = t.replace(_SUPPORTS, f"every plate except the {names} plates.\n  SUPPORTS ON for those plates only:")
+        names = ", ".join(f[:-1]) + " and " + f[-1] if len(f) > 1 else f[0]
+        t = t.replace(_SUPPORTS, f"every plate except the {names} plate{'s' * (len(f) > 1)}.\n  SUPPORTS ON for {'those plates' if len(f) > 1 else 'that plate'} only:")
         t = t.replace("on the Windows_Doors plate the first", "on the Windows_ plates the first").replace("Start that plate in", "Start each in")
         t = t.replace("back of the leaves, inside the house.", "back of the leaves, inside the building.")
+    if key in DARK_GLASS:
+        t = t[:t.index("Windows and doors are one colour")] + DARK_GLASS[key]
     return t
 
 
@@ -2083,9 +2090,9 @@ green at 0.6 mm (the glass); the SAW walls and rails buff to green at 3.4 mm; th
 signs, friezes, tiles, plaques, rain heads and portal green to buff; the yard walls buff to green at 10 mm; the
 docks light gray to walnut at 11.4 mm (the planks); the skids walnut to green or brown-red at 2 mm.
 """),
-    "harkness": ("THE HARKNESS FOUNDRY - SANDSTONE IRON FOUNDRY WITH A TRACK THROUGH ITS DOORS", """  Your track runs in at the great doors. The way through them is 54 mm wide and 75 mm high above the layout's surface, with no floor or sill in it, and stays open 190 mm into the building: a 40-foot car stands wholly inside, a 50-foot car just fits. Lay the track straight, its middle 127 mm from the ground plate's office side, and set the foundry down over it; check your tallest car on your own track and roadbed first.
+    "harkness": ("THE HARKNESS FOUNDRY - SANDSTONE IRON FOUNDRY WITH A TRACK THROUGH ITS DOORS", """  Your track runs in at the great doors. The way through them is 54 mm wide and 75 mm high above the layout's surface, with no floor or sill in it, and stays open 190 mm into the building: a 40-foot car stands wholly inside, a 50-foot car just fits. Lay the track straight, its middle 127 mm from the ground plate's office side, and set the foundry down over it; check your tallest car on your own track and roadbed first. Modern double-stack container cars are too tall for it.
   1. BASE-west and BASE-east slide together on the dovetail behind (dry-fit WALLS-1 over both before the glue sets).
-  2. WALLS-1 (the aisles, the nave's arcades, the office's ground floor and the foot of the cupola house, one part) down over the lips of the base.
+  2. WALLS-1 (the aisles, the nave's arcades, the office's ground floor and the foot of the cupola house, one part) down over the lips of the base. The kerb and the girder across the arcades' arches belong there: they hold the slim piers.
   3. The lower openings, pushed in from outside: thirteen WINDOW-aisle; seven WINDOW-counting and DOOR-office in the office; WINDOW-cupola-low-1 to -3 in the cupola house; DOOR-castings under its sign at the front; the three DOOR-back behind. SIGN-office and SIGN-castings on the bare stone over their doors.
   4. The aisles' eaves: COURSE-aisle- (the pig ends), then GUTTER-aisle- on it, west, east-front and east-rear, along the outer walls. Then ROOF-aisle-west and ROOF-aisle-east straight down onto the gutters, the sloping end walls and the ledge along the nave. They must go on before any upper wall.
   5. Push the ten WINDOW-clerestory into WALLS-2 on the bench and glue a STAR on each star of bare stone between them, then set it over the nave's lip. The two FRIEZE-nave strips stand on the ledge under the eaves, ladles below, stars above. The five TRUSSes into their guides, the two pointed ones at the ends. CROWN-nave-west and -east on the wall tops, high edge inwards.
@@ -2239,6 +2246,35 @@ their frames only. One change each: water blue to white foam, roofs slate to pal
 white, strips, signs and bridge panels green to white, courses white to green, dials white to green, the office door green
 to white.
 """),
+    "lockridge": ("LOCKRIDGE & VANE - A CORNER DEPARTMENT STORE", """  1. At the bench: press every window into its wall ring from outside. Glue the seven SHOW pictures on the inside of WALLS-1,
+     one behind each big opening, picture outward: trunks, gowns, tea, toys along the front from the round corner;
+     cloth, hats, lamps along the side. BOW-3 and BOW-4, the dark curved glass, go inside the round corner of WALLS-3
+     and WALLS-4, bars outward.
+  2. WALLS-1 into the groove in the PAVEMENT. The round corner: the three DOORs into their flat beds, then DRUM-1 round them.
+     IRON-FRONT-1 (four bays) and IRON-SIDE-1 (three bays) flat on the two streets, bottom edge on the pavement.
+  3. CANOPY on top of DRUM-1, its inner edge in the groove. COURSE-1 down over the pins on the wall, then WALLS-2 over its
+     pins.
+  4. BOW-2 round the corner of WALLS-2, bars outward; DRUM-2 over it, the bars showing through its five arches. IRON-FRONT-2
+     and IRON-SIDE-2. SIGN-BELT over the pins, then SIGN-FRONT (the long one) and SIGN-SIDE under its shelf.
+  5. COURT-ROOF into the ledge at the back of the belt. WALLS-3 over the pins (it stands on the edge of that roof), COURSE-3,
+     WALLS-4, CONSOLES, ROOF-SLAB, each over the one below. COURT-PARAPET round the open sides of the court roof.
+  6. The skylight: SKYLIGHT-GLASS inside its kerb, SKYLIGHT-RIBS dropped into its slots.
+  7. ROOF inside the edge of the slab, PARAPET round it. On the round corner CROWN-DRUM, then CROWN-LEAVES, CROWN-BUD inside
+     them and CROWN-MAST on its tip.
+  8. The tea room: SOUTH, NORTH, WEST (the door) and EAST on the four sides of TEA-ROOM, then ROOF-1, the one with leaves along
+     its edge, on the street side, and ROOF-2 up against it. Stand it in its pocket. STAIR-ROOF on STAIR-HEAD, into
+     the other pocket. Five PLANTERs in the round pockets.
+  9. Behind: DOCK against the wall, BAY-DOOR on it, DOCK-CANOPY over the door, SIGN-GOODS above; BACK-DOOR by the steps; HATCH
+     under the HOIST; SIGN-WALL on the blind wall. CRATES and HAT-BOXES on the dock, CARPETS and CRATE-OF-CLOTH in the yard, four
+     PLANTERs on the pavement between the show windows.
+""", """Peel off the thin feet first (the two DRUMs, the three BOWs and the CROWN-MAST): bend the sheet down along its scored line.
+Walls, belt, parapet, DRUM-2, curved glass, crown leaves, bud, skylight, stair head and yard pieces print upright; DRUM-1,
+COURSE-1, COURSE-3, CONSOLES, ROOF-SLAB, CROWN-DRUM, COURT-PARAPET and DOCK-CANOPY upside down; ironwork, show windows, doors,
+signs and the tea room's sides on their backs; the hoist on its back too. The windows (the Windows_ plate) print face up
+with supports ON, which stand under their frames only. One change each: ironwork, doors and tea room dark iron to
+bronze, show windows and signs purple to cream, windows dark iron to cream, canopy purple to bronze, planters
+bronze to purple, roof slab cream to bronze, COURSE-3 cream to purple, court roof gray to cream.
+"""),
     "donnelly": ("THE DONNELLY TENEMENTS - TWO CITY WALK-UPS OVER SHOPS", """  Two complete houses. Every plate and part is named for its house: Donnelly (maroon) or Brandt (caramel). Build one, or
   build both; the steps are the same for each.
   1. At the bench: press every window and door into its wall ring from outside, and the two shop windows into the notches in
@@ -2330,6 +2366,7 @@ JOINERY = dict(
     laurel="the site one part with a seat cut for everything standing on it, the water cast to drop into the creek; the wheel in two halves on an axle carried by a pier and a bearing; the flume on its bents; the footbridge one piece",
     thistledown="the roofs cut where their slopes flatten: hollow tops onto flat-soffited eaves that drop over pegs on the wall tops; every window, shutter, timber and cornice in its own crooked seat, so it fits one way; the chimney in five short tenoned lengths; built-in feet to peel off instead of a brim; every garden piece in a pocket in the ground",
     ellery="wall rings stacked on corner pins through every string course; the mill over the water held between the other two; the coverlet strips under a shelf and up round its brackets; the wheel on a six-sided axle that lies in a notch on the pit wall and a hole in the mill; monitor strips between the gables; the bell cast in one with its frame, in two pockets; the footbridge's panels and everything in the yards in a groove or a pocket",
+    lockridge="wall rings stacked on square pins through every course; each street's ironwork one flat plate a floor, glued by its whole back; the show windows flat pictures glued inside; the round corner's bronze in two curved shells over curved glass; the canopy in one piece in a groove; the skylight's ribs a star of walls that drops into slots in the glass; tea room, stair head and planters in pockets in the roof; built-in feet to peel off instead of a brim",
     donnelly="each fire escape landing one piece with its rails and the flight above it, on two brackets of the string course, three tongues locked under the wall of the next floor; wall rings stacked on pins through every string course; each crest in a slot in the crown with a buttressed back; frieze, wall signs and shopfronts in shallow beds; fences, stoops and everything in the yards and on the roofs in a groove or a pocket; two hidden keys under the pavement to join the pair",
     halfway="each canopy in one piece with its two thick tapered piers, the feet in sockets under glazed collars, the other end on the belt and glued to the parapet and the tower; the tower's lifts on square lips with long sign panels let in across the joint; pegs on the wall tops and the belt; friezes, pilasters and signs in shallow beds; built-in feet to peel off instead of a brim; everything on the forecourt in a pocket",
     ashgrove="the passage a vaulted liner of its own, printed upside down, the ground storey lowered over it; the stone arch faces flush on its ends; the jettied upper storey on the joist cornice; the bargeboards glued by their whole backs; ridge and hip rolls printed with the tiles",
@@ -2361,6 +2398,7 @@ ZIPNAME.update({"windtower": "Wind_Tower_Section_Load", "nacelle": "Wind_Nacelle
                 "vessel": "Pressure_Vessel_Load", "propeller": "Ship_Propeller_Load"})
 ZIPNAME["halfway"] = "Halfway_Station_and_Cafe"
 ZIPNAME["ellery"] = "Ellery_Mills"
+ZIPNAME["lockridge"] = "Lockridge_and_Vane"
 ZIPNAME["donnelly"] = "Donnelly_Tenements"
 from .loadnames import ZIPNAMES as _LOADS2       # the second series (hoarch.flatloads2)
 ZIPNAME.update(_LOADS2)

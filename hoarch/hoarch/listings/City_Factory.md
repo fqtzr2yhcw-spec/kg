@@ -1,6 +1,6 @@
 # HO City and Factory Batch (Buildings 115-126): Pricing and Listings
 
-_So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Foundry (117), the Calloway Machine Works (118), the Aurelia Theatre (120), the Halfway Station and Cafe (121), the Donnelly Tenements (122), the Dockett Terminal Stores (123) and the Thistledown (124). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house, the theatre about one and a half times); they have not been checked against sold listings._
+_So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Foundry (117), the Calloway Machine Works (118), Lockridge & Vane (119), the Aurelia Theatre (120), the Halfway Station and Cafe (121), the Donnelly Tenements (122), the Dockett Terminal Stores (123) and the Thistledown (124). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house, the theatre about one and a half times); they have not been checked against sold listings._
 
 ## The short version
 
@@ -10,6 +10,7 @@ _So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Fou
 | 116 | The Tannenbrook Brewery | Tower brewery with stock house and rail dock | $149 | $329 | $102 | $253 | 40 h 19 m | 173 |
 | 117 | The Harkness Foundry | Sandstone iron foundry your track runs into, with yard and jib crane | $129 | $289 | $91 | $225 | 25 h 8 m | 155 |
 | 118 | The Calloway Machine Works | Sawtooth-roofed factory with a corner office, tank tower and yard gantry | $129 | $289 | $92 | $226 | 24 h 0 m | 148 |
+| 119 | Lockridge & Vane | Corner department store with dressed show windows and a rooftop tea room | $129 | $289 | $93 | $227 | 20 h 39 m | 108 |
 | 120 | The Aurelia Theatre | Streamline movie house on a corner, with eight shops | $129 | $289 | $89 | $223 | 24 h 10 m | 142 |
 | 121 | The Halfway Station and Cafe | Desert roadside station, shop and cafe | $99 | $219 | $72 | $171 | 15 h 36 m | 144 |
 | 122 | The Donnelly Tenements (the pair; one house: kit $79, built $179) | Two city walk-ups over shops, 1889 and 1891 | $139 | $309 | $102 | $244 | 26 h 25 m | 173 |
@@ -24,6 +25,7 @@ _So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Fou
 | The Tannenbrook Brewery | 1100 g, $22.00 | 40 h 19 m | 173 | 26 | $25.30 / $29.30 | 9.9 x 8.1 x 12.7 in |
 | The Harkness Foundry | 768 g, $15.37 | 25 h 8 m | 155 | 19 | $18.67 / $22.67 | 9.3 x 9.6 x 6.2 in |
 | The Calloway Machine Works | 707 g, $14.15 | 24 h 0 m | 148 | 23 | $17.45 / $21.45 | 9.7 x 9.6 x 6.2 in |
+| Lockridge & Vane | 655 g, $13.10 | 20 h 39 m | 108 | 22 | $16.40 / $20.40 | 8.1 x 8.4 x 8.1 in |
 | The Aurelia Theatre | 865 g, $17.30 | 24 h 10 m | 142 | 29 | $20.60 / $24.60 | 9.9 x 9.8 x 9.6 in |
 | The Halfway Station and Cafe | 445 g, $8.90 | 15 h 36 m | 144 | 22 | $12.20 / $16.20 | 9.8 x 7.8 x 7.5 in |
 | The Donnelly Tenements (the pair) | 656 g, $13.11 | 26 h 25 m | 173 | 28 | $16.41 / $20.41 | 6.9 x 7.6 x 7.3 in |
@@ -280,6 +282,80 @@ MATERIAL
 - PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they disappear into the brick.
 
 Track is not included. Perfect for HO model railroads, industrial scenes and dioramas.
+Not a toy: small parts, for ages 14+. Ships in a padded box.
+```
+
+---
+
+## Lockridge & Vane: corner department store with dressed show windows (building 119)
+
+**Suggested price:** kit $129, built & painted $289. Print time 20 h 39 m, 585 g of filament without waste, 108 parts on 22 plates. Your net on eBay: $93 kit, $227 built.
+
+Photo tip: shoot from the street corner, a little above the canopy, so both signs, the doors and the purple dome all show. Then go in close on the show windows: they sell it.
+
+### eBay titles
+
+- **Kit** (76/80): `HO Scale Department Store Kit 1:87 Corner City Building Display Windows Dome`
+- **Built & painted** (78/80): `HO Scale Department Store Built Painted 1:87 Corner City Building Show Windows`
+
+### Etsy titles
+
+- **Kit** (134/140): `HO Scale Corner Department Store Kit, 1:87 City Building with Dressed Show Windows, Leaf Ironwork and Rooftop Tea Room, Model Railroad`
+- **Built & painted** (134/140): `HO Scale Corner Department Store, Built and Painted, 1:87 City Building with Dressed Show Windows and Rooftop Tea Room, Model Railroad`
+
+### Etsy tags (13)
+
+`ho scale building, department store, ho scale store, model railroad, train layout, 1:87 scale, city building model, corner building, downtown diorama, art nouveau building, miniature shop, main street model, ho scale kit`
+
+### Description (paste, then keep the Kit or Built paragraph)
+
+```
+LOCKRIDGE & VANE - HO SCALE (1:87) CORNER DEPARTMENT STORE
+
+Mr. Lockridge knew cloth and Miss Vane knew hats, and in 1905 they took the best corner in town. They spent the money where people would see it: leaves of bronze round every window on the street, a different window dressed each week, and a purple dome you can find from the station. Tea is on the roof, among the palms. The goods come in at the back.
+
+An original design, drawn and 3D printed by us. The name is made up, so the store fits any town.
+
+THE SHOW WINDOWS
+- Seven big windows, each dressed differently: trunks and a hat box, two gowns, a tea table, a rocking horse and toys, rolls of cloth, hats on their stands, a gramophone and a lamp
+- Two floors of dark iron covered in bronze leaves, pods and scrolls round them
+
+THE CORNER
+- Three pairs of doors under a curved canopy with a scalloped edge
+- Bowed windows on every floor above
+- A crown of twelve bronze leaves round a purple dome shaped like a bud
+- The name on both streets
+
+THE UPPER FLOORS
+- Cream glazed tile, and a different window on every floor
+- A wide slab roof with its underside carved in leaves
+- A glasshouse tea room on the roof, with palms and tables behind the glass
+
+THE BACK
+- A light court with an oval skylight of purple glass
+- A delivery dock with its canopy, crates and hat boxes, a goods hoist, an enclosed stair
+- A painted wall: GOWNS, HATS, HOUSEWARES
+- Every side is finished
+- Vehicles and figures in photos, if any, are not included
+
+KIT VERSION
+- 108 parts, each printed in its own colours: it looks finished without painting.
+- Windows are one piece each: the frame and glass push into the wall opening. The ironwork of each street and floor is one piece.
+- Supports removed, parts bagged by assembly step, with an illustrated build guide.
+- Walls stack on pins. Assemble with CA (super) glue.
+
+BUILT & PAINTED VERSION
+- Fully assembled and glued, details hand-painted. Ready to set on your layout.
+
+SIZE
+- 8.1 x 8.4 in (206 x 214 mm), 8.1 in (205 mm) tall to the tip of the dome, with its pavement and yard.
+- Hollow rooms with space for LED lighting (not included).
+- [Only after an LED test: The printed window glass glows softly when lit from inside.]
+
+MATERIAL
+- PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as tile and iron.
+
+Perfect for HO model railroads and dioramas.
 Not a toy: small parts, for ages 14+. Ships in a padded box.
 ```
 

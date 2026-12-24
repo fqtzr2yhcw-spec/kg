@@ -276,7 +276,7 @@ def walls(kit, keep):
     # ---- the first floor, boat house and all
     gp = GAR - L1
     m = slab(L1 - CL1, ZF, ZT1) + slab(GAR - CLG - CL1, ZF, ZTG)
-    door = many([ext(poly([(-14, 0), (14, 0), (14, 18), (4, 28), (-4, 28), (-14, 18)]), -9, 9).transform(_face(E, X1 - T / 2, y, ZF + 1.0)) for y in (111.0, 140.0)])      # (nobody sees the wall between house and boat house)
+    door = many([ext(poly([(-14, 0), (14, 0), (14, 18), (4, 28), (-4, 28), (-14, 18)]), -9, 9).transform(_face(E, X1 - T / 2, y, ZF + 1.0)) for y in (126.0,)])      # (nobody sees the wall between house and boat house)
     both = L1 + GAR
     rb = Run(both, (160, 76))
     inn = CL1 + (CLG - L1)
@@ -290,6 +290,7 @@ def walls(kit, keep):
     m = m + (sk + s1 + s2 - foot0 - ext_ - pan - nb - ext(_plaque().offset(0.25), -1.2, 9).transform(_plaque_frame()) - _lands("1"))
     m = m - strip - _cuts("1") - door - ext(_plaque().offset(0.25), 0.0, 9).transform(_plaque_frame())
     m = m + _lip(CL1, ZT1, ZG1 + 1.0 - ZT1) + (_lip(CLG, ZTG, ZGG + 1.0 - ZTG) - slab(off(L1, 0.4), 0, 99))
+    m = m + box([195.0, 157.0, ZF], [200.0, 162.0, ZTG - 3.0])                         # (a rib behind the slim pier between the boat doors)
     m = (m - tw).trim_by_plane([0, 0, 1.0], ZF)
     _up(kit, "WALLS-1", "Black", "Ivory", m, FOOT, ZF, "walls")
     # ---- the second and the third
@@ -872,7 +873,7 @@ def base(kit, keep):
     b = slab(off(both, 0.7) - off(lipc, -1.8), z, ZF) - slab(off(L1, 3) ^ off(H0, 0.4), 0, 0.01)
     lp = slab(off(lipc, -0.2) - off(lipc, -1.8), ZF - 0.01, ZF + 1.4)
     b = b + (lp - slab(_flatwall(0.2), 0, 99))
-    door = many([box([o.block.facades()[o.edge].world(o.u, 0)[0] - 11, 150, ZF], [o.block.facades()[o.edge].world(o.u, 0)[0] + 11, 170, 9]) for o in OPENINGS if o.name.startswith("DOOR-boat")])
+    door = box([183.0 - 11, 150, ZF], [212.0 + 11, 170, 9])
     part = off(L1, 0.2) - off(CL1, -0.0)
     b = b - door - slab(off(H1, 0.0) - off(L1, 0.1) - off(STAIR, 0.1), 0, 99) - (slab(off(L1 - CL1, 0.2) ^ GAR, ZF - 0.001, 99)) - (slab(off(STAIR - CLT, 0.2), ZF - 0.001, 99))
     kit.add("WATERLINE", "Red", many([c for c in b.decompose() if c.volume() > 5]), group="foundation")

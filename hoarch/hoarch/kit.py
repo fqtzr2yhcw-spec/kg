@@ -98,7 +98,12 @@ class Part:
         s = s.translate([-(b[0] + b[3]) / 2, -(b[1] + b[4]) / 2, -b[2]])
         # (a two-colour part keeps its pose: its change height is measured from its bottom)
         s = unmid(s if self.change else ground(s), layer=layer)
-        return self.foot(s) if self.foot else s
+        if self.foot is None:
+            return s
+        f = self.foot(s)
+        if f.is_empty() or f.volume() < s.volume():             # an invalid foot would empty the piece without a word
+            raise ValueError(f"{self.name}: its peel-off foot spoils the piece ({f.status()})")
+        return f
 
 
 class Kit:

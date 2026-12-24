@@ -743,6 +743,9 @@ reads. What they added to the rules:
   the plate for a slender piece (or one touching with under 70 % of its base); a neck under 15 % of
   the layer above it in the bottom 4 mm (the join to the base, dunnage or stand); floating regions.
   What fixed the first audit (46 pieces flagged, none now):
+- Slim legs (December 2026): a piece that starts on thin separate legs, tied together only high up, wobbles or comes loose while it prints,
+  and the strength audit does not see it. `tools/legcheck.py <building>` lists them from the exported pieces. Turn the piece over so it starts
+  on the part that ties the legs (Lockridge's door shell), tie them lower down (the foundry's arcades), or give each a rib (the theatre's shop piers).
   - posts are built onto their fence runs or railings, and gate posts onto the gate, so no post
     stands alone on 6 to 9 mm2 (as the porch posts are one piece with the porch top);
   - slender uprights stand on a thin footing (0.4 mm): lamps, headstones, obelisks, a root mound

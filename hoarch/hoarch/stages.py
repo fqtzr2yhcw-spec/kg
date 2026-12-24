@@ -27,8 +27,8 @@ LATER = {"roof", "cupola", "top", "dormers", "extras", "street", "addins", "pavi
 OPEN = {"porch": "porch", "portico": "portico", "balcony": "balcony", "escape": "fire escapes", "gallery": "gallery", "stoop": "steps",
         "boardwalk": "boardwalk", "dock": "dock and its canopy", "walkway": "walkway and chutes",
         "signtower": "sign tower", "river": "weir, race, wheel and footbridge"}
-EARLY = {"harkness": ("ROOF-aisle",), "calloway": ("RAINHEAD", "ROOF-office", "SIGN-roof")}      # roofs that go on before the upper walls: shown with the storeys
-EARLY_WORD = {"calloway": "the saw-tooth roof and the docks"}
+EARLY = {"harkness": ("ROOF-aisle",), "calloway": ("RAINHEAD", "ROOF-office", "SIGN-roof"), "lockridge": ("COURT-ROOF",)}      # roofs that go on before the upper walls: shown with the storeys
+EARLY_WORD = {"calloway": "the saw-tooth roof and the docks", "lockridge": "the light court's roof"}
 TOPS = re.compile(r"roof|finial|crest|spire|chimney|weathervane", re.I)
 
 
