@@ -850,7 +850,7 @@ def landing(style="a", flight=0, hatch=0, slot=0, gate=0):
         S0 = P0 + nn * (-ph - 0.7)
         par = lambda lo, hi: poly([S0 - d * far + upv * lo, S0 + d * far + upv * lo, S0 + d * far + upv * hi, S0 - d * far + upv * hi])
         pan = par(-0.1, hv) ^ clip ^ rect(xs - 1.0, 0, 99, 99)
-        gaps = cs_union([rect(xs + 0.4 + 2.9 * k, 0, xs + 2.35 + 2.9 * k, 99) for k in range(9)]) ^ par(0.0, hv - 1.25)
+        gaps = cs_union([rect(xs + 0.4 + 2.9 * k, 0, xs + 2.35 + 2.9 * k, 99) for k in range(9)]) ^ par(0.0, hv - 1.85)
         pan = pan - gaps
         yo = -D
         zz = lambda cs, y0, y1: ext(cs, -y1, -y0).transform(np.array([[1.0, 0, 0, 0], [0, 0, -1.0, 0], [0, 1.0, 0, 0]]))      # (x, z) section between two y
