@@ -628,12 +628,36 @@ def export(key):
     return rel, proj
 
 
+def repack(key):
+    """Refresh the released zip's renders, README and LISTING without slicing again (the pieces must be unchanged
+    since the export: new pictures or new wording only)."""
+    from . import versions as V
+    out, top = os.path.join(OUT, key), PACKS[key]["zipname"]
+    man = json.load(open(os.path.join(out, "kit", "manifest.json")))
+    path = os.path.join(OUT, f"{top}_Print_Files_v{V.version(key)}.zip")
+    texts = {"README.txt": readme(key, man), "LISTING.txt": listing_text(key, man)}
+    for name, t in texts.items():
+        open(os.path.join(out, name), "w").write(t)
+    with zipfile.ZipFile(path) as old, zipfile.ZipFile(path + ".part", "w", zipfile.ZIP_DEFLATED) as z:
+        for name, t in texts.items():
+            z.writestr(zipfile.ZipInfo(f"{top}/{name}", time.localtime()[:6]), t)
+        for it in old.infolist():
+            if not (it.filename.startswith(f"{top}/renders/") or it.filename[len(top) + 1:] in texts):
+                z.writestr(it, old.read(it.filename), zipfile.ZIP_DEFLATED)
+        for v in ("hero", "rear"):
+            z.writestr(zipfile.ZipInfo(f"{top}/renders/{v}.jpg", time.localtime()[:6]), photo(os.path.join(out, "renders", f"{v}.png")))
+    os.replace(path + ".part", path)
+    return path
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     keys = list(PACKS) if "all" in args else [a for a in args if a in PACKS]
-    steps = [a for a in args if a in ("render", "export")] or ["render", "export"]
+    steps = [a for a in args if a in ("render", "export", "repack")] or ["render", "export"]
     for k in keys:
         if "render" in steps:
             print(k, "renders", render(k))
         if "export" in steps:
             print(k, "export", export(k))
+        if "repack" in steps:
+            print(k, "repack", repack(k))
