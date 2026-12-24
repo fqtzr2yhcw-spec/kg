@@ -801,14 +801,13 @@ def _site(h):
     item("TIRES-1", "Iron", D.tires(0, 0, 5), 138.4, 97.4)
     item("TIRES-2", "Iron", D.tires(0, 0, 3), 76.0, 192.0)
     item("TIRES-3", "Iron", D.tires(0, 0, 4), 71.0, 175.0)
-    booth = slab(rect(-5.4, -5.4, 5.4, 5.4), 0, 1.6) + slab(rect(-4.8, -4.8, 4.8, 4.8), 1.5, 24.0) + slab(rect(-5.6, -5.6, 5.6, 5.6), 23.2, 24.0) + slab(rect(-5.6, -5.6, 5.6, 5.6), 23.99, 25.2) + \
-        slab(rect(-3.0, -3.0, 3.0, 3.0), 25.1, 26.2)
-    for f in facades(rect(-4.8, -4.8, 4.8, 4.8)):
-        pan = cs_union([rect(1.2, 2.6 + 6.9 * k, 4.4, 8.6 + 6.9 * k) + rect(5.2, 2.6 + 6.9 * k, 8.4, 8.6 + 6.9 * k) for k in range(3)])
-        booth = booth - f.place(ext(pan, -0.7, 2))
-    item("BOOTH", "Tile", booth, 143.0, 19.0, 0, foot_=True)
-    top = slab(rect(-5.9, -5.9, 5.9, 5.9), 25.2, 26.4) + slab(rect(-4.4, -4.4, 4.4, 4.4), 26.3, 28.0) + slab(rect(-2.8, -2.8, 2.8, 2.8), 27.9, 29.6) - slab(rect(-3.2, -3.2, 3.2, 3.2), 25.0, 26.4)
-    kit.add("BOOTH-cap", "Trim", top.translate([143.0, 19.0, G - 0.6]), group="extras")
+    booth, (fy, board) = D.phone_booth()
+    item("BOOTH", "Wood", booth, 143.0, 19.0, 0, foot_=True)
+    t, tw = D.text("PHONE", 4.1, thin=0.7, heavy=0.22, wide=0.80, gap=0.5)
+    assert tw < 14.4, tw
+    q = board.offset(-0.15, MIT, 4.0)
+    A = np.c_[[1.0, 0, 0], [0, 0, 1.0], [0, -1.0, 0], [143.0, 19.0 + fy, G - 0.6]]
+    h.flat("SIGN-phone", A, ext(q, 0, 1.4) + ext((q - q.offset(-0.6, MIT, 4.0)) + t.translate((-tw / 2, 27.2)), 1.35, 2.2), 1.4, "Tile", "Trim", "extras")
     air = slab(rect(-3.4, -2.6, 3.4, 2.6), 0, 1.8) + M.hull(slab(rect(-2.8, -2.1, 2.8, 2.1), 1.7, 1.9) + slab(rect(-2.2, -1.7, 2.2, 1.7), 11.0, 11.2)) + slab(rect(-2.8, -2.1, 2.8, 2.1), 11.1, 12.4) + \
         D._ring_y(0.0, 3.0, -1.6, 1.6, (0, 15.2)) + slab(rect(-2.4, -1.6, 2.4, 1.6), 12.3, 14.0)
     for s in (-1, 1):

@@ -624,6 +624,45 @@ def tires(x, y, n=4, r=3.9):
     return union(p).translate([x, y, 0])
 
 
+def phone_booth(w=12.4, d=11.4):
+    """A wooden telephone booth of the 1930s, its door to -y: tall open lights on two sides, a folding door half open, the
+    telephone on the back wall over a shelf, a signboard over the door. Returns (solid, (face y, foot of the sign))."""
+    a, b, zl, zh = w / 2, d / 2, 7.4, 21.4
+    p = [box([-a - 0.7, -b - 0.7, 0], [a + 0.7, b + 0.7, 1.6]), box([-a, b - 1.6, 1.5], [a, b, 24.6])]
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x, y = sorted((sx * a, sx * (a - 2.0))), sorted((sy * b, sy * (b - 2.0)))
+            p.append(box([x[0], y[0], 1.5], [x[1], y[1], 24.6]))
+        x = sorted((sx * (a - 0.3), sx * (a - 1.7)))
+        side = rect(-b, 1.5, b, 24.6) - cs_union([rect(s0, z0, s0 + 3.1, z1) for s0 in (-3.55, 0.45) for z0, z1 in ((zl, 13.9), (14.9, zh))])
+        p.append(ext(side, 0, 1.4).transform(np.array([[0, 0, 1.0, x[0]], [1.0, 0, 0, 0], [0, 1.0, 0, 0]])))
+        for z0, z1 in ((2.6, 3.4), (5.6, 6.4)):                 # a raised panel under the lights
+            e = sorted((sx * (a - 0.4), sx * (a + 0.1)))
+            p.append(box([e[0], -3.2, z0], [e[1], 3.2, z1]))
+    p.append(box([-a, -b, zh], [a, -b + 1.8, 24.6]))
+    # the door: two leaves folded in, hung from the right-hand post
+    for q0, q1 in (((a - 1.6, -b + 1.0), (a - 3.7, 0.0)), ((a - 3.7, 0.0), (a - 5.9, -b + 1.0))):
+        q0, q1 = np.array(q0), np.array(q1)
+        u = (q1 - q0) / np.linalg.norm(q1 - q0)
+        L = np.linalg.norm(q1 - q0)
+        leaf_ = rect(-0.5, 1.5, L + 0.5, 24.0) - rect(L / 2 - 1.35, zl, L / 2 + 1.35, zh)
+        p.append(ext(leaf_, -0.6, 0.6).transform(np.array([[u[0], 0, u[1], q0[0]], [u[1], 0, -u[0], q0[1]], [0, 1.0, 0, 0]])))
+    # the telephone, its shelf and the handset at its side
+    y = b - 1.6
+    x = -2.2
+    p.append(M.hull_points([(x + s * 1.7, y_, z) for s in (-1, 1) for y_, z in ((y + 0.1, 9.6), (y - 2.2, 12.0), (y - 2.2, 16.2), (y - 1.4, 17.4), (y + 0.1, 17.4))]))
+    p.append(_ring_y(0.4, 1.2, y - 2.8, y - 2.1, (x, 14.4)))
+    p.append(M.hull_points([(x + s * 0.55 + 2.2, y_, z) for s in (-1, 1) for y_, z in ((y + 0.1, 10.0), (y - 1.4, 11.6), (y - 1.4, 16.4), (y + 0.1, 16.4))]))
+    p.append(M.hull_points([(s * (a - 1.5), y_, z) for s in (-1, 1) for y_, z in ((y + 0.1, 5.2), (y - 2.4, 7.8), (y - 2.4, 8.6), (y + 0.1, 8.6))]))
+    # the roof: a flat lid and, over the door, the low curved board that carries the sign
+    p.append(M.hull(box([-a, -b, 23.6], [a, b, 23.7]) + box([-a - 0.9, -b - 0.9, 24.6], [a + 0.9, b + 0.9, 25.8])))
+    x_ = np.linspace(-8.6, 8.6, 21)
+    top = 31.4 + 1.6 * (1 - (x_ / 8.6) ** 2)
+    board = poly([(-7.7, 25.7), (7.7, 25.7), (8.6, 26.6), *zip(x_[::-1], top[::-1]), (-8.6, 26.6)])
+    p.append(ext(board, 0, 2.6).transform(np.array([[1.0, 0, 0, 0], [0, 0, -1.0, -b + 1.9], [0, 1.0, 0, 0]])))
+    return main_(union(p)), (-b - 0.7, board)
+
+
 # ------------------------------------------------------------------ the desert
 def saguaro(x, y, h=24.0, r=1.9, arms=((8.5, 0, 4.6, 7.5), (11.5, 180, 4.4, 5.5)), turn=0.0):
     """A ribbed trunk with arms that leave it at 45 degrees and turn up: (height, bearing, reach, length) each."""
