@@ -60,7 +60,7 @@ flat_roof(m, drum, ZD, ph=5.0)
 for z in (ZD - 10.0, ZD - 6.5, ZD - 3.0):
     m.add("trim", slab(circle(C, R + 1.0, 128), z, z + 1.4))
 wedge = poly([C] + [(C[0] + 120 * np.cos(np.radians(a)), C[1] + 120 * np.sin(np.radians(a))) for a in np.linspace(-176, -94, 12)])
-m.cut("wall", slab((drum.offset(2.0) - circle(C, R - 17, 96)) ^ wedge, ZF, 34.0))
+m.cut("wall", slab((drum.offset(2.0) - circle(C, R - 17, 96)) ^ wedge, ZF - 1.0, 34.0))
 for az in (-166, -150, -120, -104):
     win_drum(m, C, R - 17, az, 7.4, ZF + 0.4, 29.0, bars=(1, 2), pane="leaf", d=0.8)
 win_drum(m, C, R - 17, -135, 7.4, ZF + 0.4, 29.0, bars=(1, 2), pane="leaf", d=0.8)

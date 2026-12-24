@@ -106,7 +106,7 @@ win(m, "y", -1, K0, KY0 + 16, KY0 + 38, 13, 32, bars=(3, 1))
 grid(m, "y", 1, K1, even(KY0 + 6, KY1 - 6, 5), 14.0, [(13, 32)], bars=(2, 2))
 grid(m, "x", 1, KY1, (K0 + 14,), 9.0, [(16, 32)], bars=(2, 2))
 win(m, "x", 1, KY1, K0 + 34, K0 + 44, G, 30, bars=(1, 2), sill=False, pane="leaf")
-m.add("trim", slab((cf.offset(8.0, JoinType.Round, 2.0, 64) - cf.offset(-1.0)) ^ rect(K0 - 20, KY0 - 20, K1, KY0 + 41), 35.0, 37.2))
+m.add("trim", slab((cf.offset(8.0, JoinType.Round, 2.0, 64) - cf.offset(-1.0)) ^ rect(K0 - 20, KY0 - 20, K1 + 0.8, KY0 + 41), 35.0, 37.2))
 # the cafe's own pylon
 PX = K0 + 47.0
 for w, z in ((9.0, 62.0), (6.6, 76.0), (4.2, 90.0)):

@@ -609,7 +609,7 @@ def pipe_rail(m, cs, region, z, h=11.0, pitch=13.0, mat="trim", bars=3):
 def finish(m, out, bed=256.0):
     """Save, print the size, and check: nothing floating, the plan inside the print bed."""
     for v, (az, el, lens) in dict(hero=(-38, 16, 70), front=(0, 6, 85), rear=(150, 18, 70), aerial=(-30, 42, 60)).items():
-        m.views.setdefault(v, [az, el, lens, 0.85, [0, 0, 0]])                # closer in than the old sheets
+        m.views.setdefault(v, [az, el, lens, 0.92 if v in ("hero", "aerial") else 0.86, [0, 0, 0]])
     lo, hi = m.save(out + ".npz", out + "_palette.json")
     fl = m.floating()
     size = hi - lo
