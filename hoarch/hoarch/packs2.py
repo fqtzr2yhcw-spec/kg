@@ -19,7 +19,7 @@ def scene_pack(key, title, per_run, blurb, pieces, price, title_listing, tags, e
     assert len(extra["ebay"]) <= 80 and len(title_listing) <= 140, (key, len(extra["ebay"]), len(title_listing))
     d = dict(title=title, zipname=SCENE_ZIPNAMES[key], per_run=per_run, blurb=blurb + NOTE, pieces=pieces, scene=scene, standins=standins,
              listing=dict(price=price, title=title_listing, tags=tags), extra=extra,
-             views={"hero": [-30, 26, 60, 0.7, [0, 0, 0]], "rear": [150, 28, 60, 0.7, [0, 0, 0]], "close": [-24, 14, 85, 0.36, [0, 0, 2]]},
+             views={"hero": [-30, 26, 60, 0.7, [0, 0, 0]], "rear": [150, 28, 60, 0.7, [0, 0, 0]]},
              shown="The ground and anything else in the pictures that the list above does not name is not included.", **more)
     if assembly:
         d["assembly"] = assembly
