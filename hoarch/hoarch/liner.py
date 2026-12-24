@@ -157,16 +157,30 @@ def breaker(p, h):
     f = lambda q: [(x * p, y * h) for x, y in q]
     w = blob(f([(-0.05, 0.10), (0.20, 0.17), (0.40, 0.40), (0.55, 0.76), (0.72, 0.96), (0.90, 0.88), (1.00, 0.62), (0.985, 0.44), (0.93, 0.60), (0.83, 0.68), (0.74, 0.58), (0.72, 0.40),
                 (0.80, 0.22), (1.00, 0.12), (1.05, 0.0), (0.5, -0.02), (-0.05, 0.0)]), 6)
-    return w + circle((1.07 * p - 0.02 * p, 0.86 * h), 0.42, 10)
+    return w + circle((1.05 * p, 0.86 * h), 0.42, 10)
 
 
-def fr_waves(L, h, pitch=9.2):
+def _repeat(L, pitch, fn):
     n = max(1, int(round(L / pitch)))
     p = L / n
-    u = breaker(p, h - 0.2)
-    f = cs_union([u.translate((p * k, 0)) for k in range(-1, n + 1)] + [rect(-1, -1, L + 1, 0.7)])
-    sw = cs_union([line(spline([(p * k + p * a, h * b) for a, b in ((0.07, 0.42), (0.22, 0.47), (0.34, 0.66), (0.44, 0.92))], 5, False), 0.75) for k in range(n)])
-    return [(f ^ rect(0, 0, L, h), 1.0), (sw ^ rect(0, 0, L, h), 0.6)]
+    return cs_union([fn(k, p).translate((p * (k + 0.5), 0.0)) for k in range(n)])
+
+
+def ct_waves(L, h, pitch=8.4):
+    """The sky over a running sea: what to cut from the skin so that breakers are left, each leaning no more than it can
+    be printed, an eye in every curl."""
+    def one(k, p):
+        f = lambda q: [((x - 0.5) * p, y * h) for x, y in q]
+        w = poly(np.vstack([spline(f([(-0.06, 0.13), (0.12, 0.16), (0.34, 0.34), (0.54, 0.70), (0.74, 0.93), (0.99, 1.0)]), 8, False),
+                            spline(f([(0.99, 1.0), (0.86, 0.80), (0.79, 0.58), (0.80, 0.36), (0.90, 0.20), (1.06, 0.12)]), 8, False), f([(1.06, -1), (-0.06, -1)])]))
+        c = ((0.60 - 0.5) * p, 0.47 * h)
+        eye = circle(c, 0.62, 16) + line(spline([(c[0], c[1] + 0.3), (c[0] - 1.0, c[1] - 0.15), (c[0] - 2.0, c[1] - 0.95)], 5, False), 0.55)
+        return (rect(-p / 2 - 0.01, -0.5, p / 2 + 0.01, h + 1) - w) + eye
+    n = max(1, int(round(L / pitch)))
+    p = L / n
+    sky = rect(-0.01, 0, L + 0.01, h + 1)
+    sea = cs_union([(rect(-p / 2 - 0.01, -0.5, p / 2 + 0.01, h + 1) - one(0, p)).translate((p * (k + 0.5), 0)) for k in range(n)])
+    return sky - sea
 
 
 def gull(w, h):
@@ -174,7 +188,7 @@ def gull(w, h):
     q = [(0.0, 0.18), (0.10, 0.52), (0.22, 0.84), (0.34, 0.86), (0.50, 0.60)]
     a = spline([(x * w, y * h) for x, y in q], 6, False)
     t = np.linspace(0, 1, len(a))
-    wd = 0.42 + 0.95 * np.sin(np.clip(t, 0, 1) * pi) ** 0.8 * (1 - 0.35 * t)
+    wd = 0.55 + 0.80 * np.sin(np.clip(t, 0, 1) * pi) ** 0.8 * (1 - 0.35 * t)
     d = np.gradient(a, axis=0)
     n = np.c_[-d[:, 1], d[:, 0]] / np.hypot(*d.T)[:, None]
     wing = poly(np.vstack([a - n * wd[:, None] / 2, (a + n * wd[:, None] / 2)[::-1]]))
@@ -182,35 +196,29 @@ def gull(w, h):
     return wing + wing.mirror((1.0, 0.0)) + body
 
 
-def fr_gulls(L, h, pitch=11.0):
-    n = max(1, int(round(L / pitch)))
-    p = L / n
-    g = cs_union([gull(p * 1.0, h).translate((p * (k + 0.5), 0.0)) for k in range(n)])
-    sun = cs_union([circle((p * k, h * 0.24), 0.85, 16) for k in range(n + 1)])
-    return [(g ^ rect(0, 0, L, h), 0.8), (sun ^ rect(0, 0, L, h), 0.8)]
+def ct_gulls(L, h, pitch=11.4):
+    g = _repeat(L, pitch, lambda k, p: gull(p - 1.6, h * 0.92).translate((0, 0.1 * h)))
+    return g
 
 
-def flag(k, s):
-    """A signal flag ``s`` square, its fields told apart in relief (our own designs, they spell nothing)."""
-    b = rect(0, 0, s, s)
-    q = s / 2
-    art = [poly([(0, 0), (s, s), (0, s)]), rect(q - 0.45, 0, q + 0.45, s) + rect(0, q - 0.45, s, q + 0.45), b - rect(0.8, 0.8, s - 0.8, s - 0.8) + rect(q - 0.5, q - 0.5, q + 0.5, q + 0.5),
-           rect(0, 0, q, s), rect(0, q * 1.33, s, s) + rect(0, 0, s, q * 0.67), circle((q, q), s * 0.27, 16), poly([(0, 0), (q, q), (0, s)]) + poly([(s, 0), (s, s), (q, q)]),
-           rect(0, 0, q, q) + rect(q, q, s, s)][k % 8]
-    return b, art
-
-
-def fr_flags(L, h, pitch=None):
-    s = h - 0.9
-    n = max(1, int(round(L / (s + 0.9))))
-    p = L / n
+def ct_flags(L, h, pitch=4.4):
+    """Signal flags on a halyard (our own designs, they spell nothing)."""
+    s = min(3.1, h)
+    q, e = s / 2, 0.55
+    F = [poly([(-q, 0), (q, s), (-q, s)]), rect(-q, 0, -e / 2, s) + rect(e / 2, 0, q, q - e / 2), rect(-q, 0, q, s) - rect(-q + 0.8, 0.8, q - 0.8, s - 0.8), rect(-q, q + e, q, s) + rect(-q, 0, q, q - e),
+         circle((0, q), 1.15, 20), poly([(-q, 0), (-0.25, q), (-q, s)]) + poly([(q, 0), (q, s), (0.25, q)]), rect(-q, q, 0, s) + rect(0, 0, q, q), poly([(-q, 0), (q, q), (-q, s)])]
+    F[2] = rect(-0.95, q - 0.95, 0.95, q + 0.95)
     order = (0, 5, 1, 3, 6, 2, 4, 7)
-    a, b = [], []
-    for k in range(n):
-        x, y = flag(order[(k * 3 + k // 8) % 8], s)
-        t = (p * k + (p - s) / 2, 0.0)
-        a.append(x.translate(t)), b.append(y.translate(t))
-    return [(cs_union(a), 0.4), (cs_union(b), 0.8), (rect(0, h - 1.0, L, h), 0.8)]
+    return _repeat(L, pitch, lambda k, p: F[order[(k * 3 + k // 8) % 8]].translate((0, (h - s) / 2)))
+
+
+def fish(L=5.0, h=2.2):
+    b = blob([(L * 0.5, 0), (L * 0.26, h * 0.42), (-L * 0.06, h * 0.46), (-L * 0.30, h * 0.14), (-L * 0.30, -h * 0.14), (-L * 0.06, -h * 0.46), (L * 0.26, -h * 0.42)], 6)
+    return b + poly([(-L * 0.22, 0), (-L * 0.5, h * 0.5), (-L * 0.42, 0), (-L * 0.5, -h * 0.5)]) - circle((L * 0.27, h * 0.10), 0.28, 8)
+
+
+def ct_fish(L, h, pitch=6.8):
+    return _repeat(L, pitch, lambda k, p: fish(5.2, min(h, 2.3)).translate((0, h / 2 + (0.12 if k % 2 else -0.12))))
 
 
 def ring_buoy(c, r, w=1.2):
@@ -220,38 +228,26 @@ def ring_buoy(c, r, w=1.2):
     return o, b
 
 
-def fr_buoys(L, h, pitch=7.6):
-    n = max(1, int(round(L / pitch)))
-    p, r = L / n, h / 2 - 0.1
-    a, b, c = [], [], []
-    for k in range(n):
-        x, y = ring_buoy((p * (k + 0.5), h / 2), r, 1.0)
-        a.append(x), b.append(y)
-        c.append(line([(p * (k + 0.5) + r + 0.2 + (p - 2 * r - 0.4) * t, h * 0.62 - 0.9 * sin(pi * t)) for t in np.linspace(0, 1, 7)], 0.75))
-    return [(cs_union(a), 0.6), (cs_union(b), 1.0), (cs_union(c), 0.6)]
-
-
 def propeller(r, n=3, a0=90.0):
     """A ship's propeller seen from astern."""
     b = blob([(0.0, 0.10 * r), (0.16 * r, 0.42 * r), (0.44 * r, 0.72 * r), (0.40 * r, 0.96 * r), (0.06 * r, 1.0 * r), (-0.22 * r, 0.74 * r), (-0.20 * r, 0.36 * r)], 6)
     return cs_union([b.rotate(360.0 * k / n + a0 - 90) for k in range(n)]), circle((0, 0), 0.26 * r, 16)
 
 
-def fr_props(L, h, pitch=6.2):
-    n = max(1, int(round(L / pitch)))
-    p, r = L / n, h / 2 + 0.25
-    w, hub = zip(*[tuple(c.translate((p * (k + 0.5), h / 2 - 0.12)) for c in propeller(r, 3, 90.0 + 180.0 * (k % 2))) for k in range(n)])
-    return [(cs_union(list(w)), 0.6), (cs_union(list(hub)), 1.0), (cs_union([rect(p * k - 0.4, 0.5, p * k + 0.4, h - 0.5) for k in range(n + 1)]) ^ rect(0, 0, L, h), 0.6)]
+def ct_props(L, h, pitch=5.8):
+    def one(k, p):
+        w, hub = propeller(h / 2 + 0.30, 3, 90.0 + 180.0 * (k % 2))
+        return (w + hub).translate((0, h / 2 - (0.2 if k % 2 == 0 else -0.2)))
+    return _repeat(L, pitch, one)
 
 
-def frieze(run, cs, void, z, h, fn, base=0.2, lip=0.8, **kw):
-    """One ring of a band: its relief wrapped round, a fillet at the head."""
-    m = slab(off(cs, base) - void, z, z + h)
-    if lip:
-        k = int(round(lip / 0.2))
-        m = m + many([slab(off(cs, base + 0.2 * (i + 1)) - void, z + h - lip + 0.2 * i, z + h - lip + 0.2 * (i + 1)) for i in range(k)])
-    rel = many([rise(c ^ rect(0, 0, run.L, h - lip + 0.1), d, base) for c, d in fn(run.L, h - lip, **kw)])
-    return m + (run.wrap(rel, z) - slab(void, z - 1, z + h + 1))
+def frieze(run, cs, void, z, h, cut, foot=0.8, head=0.5, skin=1.2, p=0.4):
+    """A band in two rings: a coloured one, a foot under a skin that its pattern is cut through, and a plain one that
+    drops in behind and shows through. ``cut`` = pattern(L, height). (skin ring, ring behind)"""
+    a = slab(off(cs, p) - void, z, z + foot) + slab(off(cs, p) - off(cs, p - skin), z + foot - 0.01, z + h)
+    hh = h - foot - head
+    a = a - run.wrap(ext(cut(run.L, hh), -2.6, 2.0), z + foot)
+    return a, slab(off(cs, p - skin - 0.15) - void, z + foot, z + h)
 
 
 # ================================================================== the decks
@@ -347,24 +343,28 @@ def window_port(r=4.4, dogs=6):
     return _insert(op, g, [], [(circle((0, 0), r + 2.5, 64) - op, 0.6), (circle((0, 0), r + 0.8, 56) - op, 1.2), (dg - op, 1.2), (nt, 1.6), (brow, 1.4)], top=r + 3.3, bottom=-r - 2.5)
 
 
-def window_block(w=9.0, h=92.0, W=13.0, n=3):
-    """The stair's tall light: glass block, every block a cushion with the black joint round it, in a frame that ends
-    in three stepped bars top and bottom."""
-    op = rrect(-w / 2, 0, w / 2, h, 1.0)
-    g = off(op, -0.7)
-    b = g.bounds()
-    p = (b[2] - b[0] + 0.6) / n
-    m = int(round((b[3] - b[1] + 0.6) / p))
-    q = (b[3] - b[1] + 0.6) / m
-    lo, hi = [], []
-    for j in range(m):
-        for i in range(n):
-            x, y = b[0] + p * i, b[1] + q * j
-            lo.append(rect(x, y, x + p - 0.6, y + q - 0.6))
-            hi.append(rect(x + 0.5, y + 0.5, x + p - 1.1, y + q - 1.1))
+def glass_block(h=88.0, W=13.8, n=3, b=3.0, j=0.75):
+    """The stair's tall light: chunky blocks of pale glass in silver joints. Every fourth joint is wide, and each
+    column's wide joints stand a block higher than its neighbour's, so that they climb with the stair behind.
+    (panel, blocks, their crowns, [frame outlines with their heights], half the height it takes)"""
+    w = n * b + (n - 1) * j
+    cs, hi = [], []
+    for c in range(n):
+        x = -w / 2 + c * (b + j)
+        v = (c - 3) * (b + j)
+        k = 0
+        while v < h:
+            a, e = max(v, 0.6), min(v + b, h - 0.6)
+            if e - a > 1.4:
+                cs.append(rrect(x, a, x + b, e, 0.5)), hi.append(rrect(x + 0.55, a + 0.55, x + b - 0.55, e - 0.55, 0.3))
+            k += 1
+            v += b + j + (1.1 if k % 4 == 0 else 0.0)
+    op = rrect(-w / 2 - 0.45, 0, w / 2 + 0.45, h, 0.8)
     f = rrect(-W / 2, -1.8, W / 2, h + 1.8, 1.6)
-    st = [(rect(-W / 2 + 0.9 * k, h + 1.8 + 1.4 * k, W / 2 - 0.9 * k, h + 3.2 + 1.4 * k + 0.01), 1.6 - 0.4 * k) for k in range(3)] + [(rect(-W / 2 + 0.9 * k, -3.2 - 1.4 * k, W / 2 - 0.9 * k, -1.79 - 1.4 * k), 1.6 - 0.4 * k) for k in range(3)]
-    return _insert(op, g, [(cs_union(lo) ^ g, -0.8), (cs_union(hi) ^ g, -0.4)], [(f - op, 0.6), (f - off(f, -0.8), 1.4), ((op.offset(0.5, RND, 2.0, 12) - op), 1.0)] + st, top=h + 6.0, bottom=-6.0)
+    fr = [(f - op, 1.4), (f - off(f, -0.8), 2.0), (off(op, 0.8) - op, 1.8)]
+    for k in range(3):
+        fr += [(rect(-W / 2 + 0.9 * k, h + 1.7 + 1.4 * k, W / 2 - 0.9 * k, h + 3.2 + 1.4 * k), 2.0 - 0.4 * k), (rect(-W / 2 + 0.9 * k, -3.2 - 1.4 * k, W / 2 - 0.9 * k, -1.7 - 1.4 * k), 2.0 - 0.4 * k)]
+    return rrect(-w / 2 - 1.0, -0.8, w / 2 + 1.0, h + 0.8, 0.6), cs_union(cs), cs_union(hi), fr
 
 
 def window_bridge(w=11.0, h=10.6, screen=False):
@@ -391,9 +391,9 @@ def door_front(w=15.6, h=25.0):
     P = [(s * 4.4, v) for s in (-1, 1) for v in (6.6, 10.6, 14.6)]
     head = circle((0, vs + 0.6), r - 1.2, 72) ^ rect(-r, vs + 0.6, r, h)
     g = cs_union([circle(p, 1.25, 24) for p in P] + [head - circle((0, vs + 0.6), 2.0, 32)])
-    A = np.radians(np.arange(22.5, 170, 22.5))
+    A = np.radians((30.0, 60.0, 90.0, 120.0, 150.0))
     c = (0.0, vs + 0.6)
-    wh = cs_union([bar((c[0] + 1.6 * cos(a), c[1] + 1.6 * sin(a)), (c[0] + 7.0 * cos(a), c[1] + 7.0 * sin(a)), 0.8) for a in A]) + ((circle(c, 4.9, 48) - circle(c, 4.0, 48)) ^ rect(-9, c[1], 9, 99))
+    wh = cs_union([bar((c[0] + 1.6 * cos(a), c[1] + 1.6 * sin(a)), (c[0] + 7.0 * cos(a), c[1] + 7.0 * sin(a)), 0.8) for a in A]) + ((circle(c, 5.0, 48) - circle(c, 4.2, 48)) ^ rect(-9, c[1], 9, 99))
     seam = rect(-0.25, -1, 0.25, vs - 0.2)
     rims = cs_union([circle(p, 1.95, 28) - circle(p, 1.25, 24) for p in P])
     hd = circle((0, 10.6), 2.7, 36) - circle((0, 10.6), 1.75, 32)
@@ -532,13 +532,13 @@ def rail(L, h=8.4, kind="pipe", foot=3.0, ends=(True, True)):
     hi = [rect(0, h - 1.2, L, h)] + [rect(u - 0.6, foot, u + 0.6, h) for u in us]
     v0, v1 = foot, h - 1.2
     if kind == "pipe":
-        a += [rect(0, v0 + (v1 - v0) * t - 0.45, L, v0 + (v1 - v0) * t + 0.45) for t in (0.5,)]
+        a += [rect(0, v0 + (v1 - v0) * t - 0.6, L, v0 + (v1 - v0) * t + 0.6) for t in (0.5,)]
     elif kind == "swell":
-        a += [line([(u, (v0 + v1) / 2 + (v1 - v0) / 2 * 0.86 * sin(pi * n * (u - 0.6) / (L - 1.2))) for u in np.linspace(0.3, L - 0.3, 24 * n)], 0.9)]
+        a += [line([(u, (v0 + v1) / 2 + (v1 - v0) / 2 * 0.86 * sin(pi * n * (u - 0.6) / (L - 1.2))) for u in np.linspace(0.3, L - 0.3, 24 * n)], 1.2)]
     else:
         for p, q in zip(us, us[1:]):
             m = ((p + q) / 2, (v0 + v1) / 2)
-            a += [line([(p, v0), (q, v1)], 0.9), line([(p, v1), (q, v0)], 0.9), circle(m, 1.3, 16)]
+            a += [line([(p, v0), (q, v1)], 1.1), line([(p, v1), (q, v0)], 1.1), circle(m, 1.5, 16)]
     return cs_union(a) ^ rect(0, 0, L, h), cs_union(hi)
 
 
@@ -554,20 +554,20 @@ def ngon_cs(n, a, a0=0.0):
     return poly([(r * cos(math.radians(a0) + pi * (2 * k + 1) / n), r * sin(math.radians(a0) + pi * (2 * k + 1) / n)) for k in range(n)])
 
 
-def mast(H=33.0, W=24.0, t=1.2):
+def mast(H=33.0, W=24.0):
     """The mast, dressed overall: pole, yard and two stays in one flat frame, a string of flags along each stay, a
     solid pennant at the truck. (low, flags)"""
     pole = poly([(-1.3, 0), (1.3, 0), (0.8, H - 1.0), (-0.8, H - 1.0)]) + circle((0, H - 1.0), 1.3, 16)
     foot = rect(-W / 2, 0, W / 2, 2.4)
     st, fl = [], []
-    top, s = np.array([0.0, H - 2.6]), 3.1
+    top, s = np.array([0.0, H - 2.6]), 3.5
     for sg in (-1, 1):
-        bot = np.array([sg * (W / 2 - 0.7), 1.6])
-        st.append(bar(tuple(top), tuple(bot), 1.2))
+        bot = np.array([sg * (W / 2 - 0.7), 1.9])
+        st.append(bar(tuple(top), tuple(bot), 1.5))
         d = (bot - top) / np.hypot(*(bot - top))
         for i in range(5):
-            p = top + d * (6.6 + 4.5 * i)
-            q = poly([p, p + d * s, p + d * s + np.array([-sg * 2.6, -0.4]), p + np.array([-sg * 2.6, -0.4])] if i % 2 == 0 else [p, p + d * s, p + d * s / 2 + np.array([-sg * 3.0, -0.3])])
+            p = top + d * (6.2 + 4.55 * i)
+            q = poly([p, p + d * s, p + d * s + np.array([-sg * 3.0, -0.5]), p + np.array([-sg * 3.0, -0.5])] if i % 2 == 0 else [p, p + d * s, p + d * s / 2 + np.array([-sg * 3.6, -0.4])])
             fl.append(q.offset(0.15, RND, 2.0, 12))
     yard = rrect(-8.6, H * 0.60, 8.6, H * 0.60 + 1.3, 0.6) + poly([(-2.6, H * 0.6), (2.6, H * 0.6), (0.8, H * 0.6 - 2.6), (-0.8, H * 0.6 - 2.6)])
     return cs_union([pole, foot, yard] + st + fl), cs_union(fl)
@@ -599,9 +599,8 @@ def funnel():
     lip = lambda v: raked(a, b, v - 0.01, v + 1.6, r, -2.2) - raked(a, b, v - 1, v + 3, r, -3.8)
     hole = lambda v0, v1: raked(a, b, v0 - 0.01, v1, r, -2.0)
     lo = lo + pipe + rung + lip(z[1]) - raked(a, b, -0.01, z[1] - 3.0, r, -2.6)
-    band = raked(a, b, z[1], z[2], r) + lip(z[2]) - hole(z[1], z[1] + 1.8)
-    band = band + hoop(z[1] + 0.0, 1.2, 0.4) + hoop(z[2] - 1.2, 1.2, 0.4)
-    band = band ^ box([-99, -99, z[1]], [99, 99, z[2] + 5])
+    band = raked(a, b, z[1], z[2], r) + hoop(z[1] + 0.0, 1.2, 0.4) + hoop(z[2] - 1.2, 1.2, 0.4)
+    band = (band ^ box([-99, -99, z[1]], [99, 99, z[2]])) + lip(z[2]) - hole(z[1], z[1] + 1.8)
     top = raked(a, b, z[2], z[3], r) + hoop(z[3] - 2.6, 1.6, 0.8) - hole(z[2], z[2] + 1.8) - raked(a, b, z[3] - 5.0, z[3] + 1, r, -1.6)
     top = top + raked(3.2, 3.2, z[3] - 5.2, z[3] - 0.6, 0).translate([r * z[3] - 4.0, 0, 0]) + raked(2.4, 2.4, z[3] - 5.2, z[3] - 0.6, 0).translate([r * z[3] + 3.6, 0, 0])
     return lo, band, top
@@ -703,9 +702,9 @@ def parasol(r=10.5, h=4.6, n=8):
     hi = dome ^ (slab(off(rect(-99, -99, 99, 99) - A, -0.05), -1, 99) + slab(circle((0, 0), hub, 32), 1.75, 99))
     hi = hi - slab(circle((0, 0), hub + 0.1, 32), -1, 1.75)
     knob = M.revolve(poly([(0, h - 0.5), (1.3, h - 0.5), (1.3, h + 0.5), (0.5, h + 1.4), (0, h + 1.5)]), 16)
-    lo = lo - M.cylinder(1.3, 1.35, 1.35, 24).translate([0, 0, -0.01])
+    lo = lo - M.cylinder(1.3, 1.65, 1.65, 24).translate([0, 0, -0.01])
     H = 21.0
-    pole = M.revolve(poly([(0, 0), (3.6, 0), (3.6, 1.0), (1.4, 2.6), (1.2, 5.6), (4.6, 8.6), (4.6, 9.8), (1.2, 9.8), (1.2, H + 1.2), (0, H + 1.2)]), 32)
+    pole = M.revolve(poly([(0, 0), (3.6, 0), (3.6, 1.0), (1.7, 2.6), (1.5, 5.4), (4.6, 8.6), (4.6, 9.8), (1.5, 9.8), (1.5, H + 1.2), (0, H + 1.2)]), 32)
     return lo, hi + knob, pole, H
 
 
@@ -741,22 +740,37 @@ def bollard(h=7.6, slots=(0.0, 180.0)):
     return b
 
 
-def chain(L, h=4.6, foot=1.6):
-    """A length of mooring chain in one flat piece with a kerb under it: the chain hangs from post to post and lies on
-    the kerb in the middle; a solid end each side for the post's slot."""
+def chain(L, h=4.4, foot=1.6):
+    """A length of mooring chain hung between two posts, over a kerb, filled in solid beneath so that it prints
+    upright with them: (the web, the links to stand proud of it on both sides)."""
     f = lambda u: foot - 0.3 + (h - foot - 0.6) * abs(2 * u / L - 1) ** 1.8 + 0.9
-    n = int(round(L / 2.7))
-    a = [rect(0, 0, L, foot), rect(0, 0, 1.6, h), rect(L - 1.6, 0, L, h)]
-    hi = []
-    us = np.linspace(1.2, L - 1.2, n + 1)
+    n = int(round(L / 2.9))
+    top = [(u, f(u) + 0.35) for u in np.linspace(0, L, 33)]
+    web = poly([(0, 0), (L, 0)] + top[::-1])
+    us = np.linspace(1.4, L - 1.4, n + 1)
+    lk, eye = [], []
     for k, (u, v) in enumerate(zip(us, us[1:])):
         p, q = np.array([u - 0.35, f(u)]), np.array([v + 0.35, f(v)])
+        d = (q - p) / np.hypot(*(q - p))
         if k % 2 == 0:
-            d = (q - p) / np.hypot(*(q - p))
-            a.append(bar(tuple(p + d * 0.5), tuple(q - d * 0.5), 2.0, 12)), hi.append(bar(tuple(p + d * 0.5), tuple(q - d * 0.5), 2.0, 12) - bar(tuple(p + d * 0.9), tuple(q - d * 0.9), 0.7, 8))
+            lk.append(bar(tuple(p + d * 0.5), tuple(q - d * 0.5), 2.1, 12)), eye.append(bar(tuple(p + d * 0.9), tuple(q - d * 0.9), 0.7, 8))
         else:
-            a.append(bar(tuple(p), tuple(q), 0.95))
-    return cs_union(a) ^ rect(0, 0, L, 99), cs_union(hi)
+            lk.append(bar(tuple(p), tuple(q), 1.0))
+    return web, cs_union(lk), cs_union(eye)
+
+
+def mooring(P, h=7.6, z=0.0):
+    """Mooring posts at the points ``P`` and the chain between them, all one piece, as it stands."""
+    P = [np.array(p, float) for p in P]
+    m = [bollard(h, ()).translate([p[0], p[1], z]) for p in P]
+    for p, q in zip(P, P[1:]):
+        L = float(np.hypot(*(q - p)))
+        d = (q - p) / L
+        F = np.array([[d[0], 0, d[1], p[0]], [d[1], 0, -d[0], p[1]], [0, 1.0, 0, z]])
+        web, lk, eye = chain(L)
+        c = ext(web, -0.7, 0.7) + ext(lk.offset(-0.2), -1.4, 1.4) + ext(lk, -1.2, 1.2) + ext(rect(0, 0, L, 1.4), -1.2, 1.2)
+        m.append((c - ext(eye, 0.7, 9) - ext(eye, -9, -0.7)).transform(F))
+    return many(m)
 
 
 def capstan():
@@ -816,3 +830,24 @@ def board_text(t, L, h, cap):
     """A ship's name board: (outline, raised letters and border)."""
     b = rrect(0, 0, L, h, h * 0.42)
     return b, ship_text(t, cap).translate((L / 2, h / 2 - cap / 2)) + (b - off(b, -0.7))
+
+
+def bower(s=7.6):
+    """A bow anchor housed on its plate, for the hull: (plate, anchor)."""
+    b = rrect(-s / 2 - 0.9, 0, s / 2 + 0.9, s + 0.6, 1.6)
+    a = bar((0, 1.6), (0, s - 0.9), 1.1) + (circle((0, s - 1.2), 1.25, 20) - circle((0, s - 1.2), 0.5, 12)) + line([(3.3 * sin(t), 4.2 - 3.1 * cos(t)) for t in np.linspace(-1.35, 1.35, 21)], 1.05)
+    return b, a + cs_union([poly([(q * 2.3, 3.0), (q * 4.0, 3.2), (q * 3.1, 5.2)]) for q in (-1, 1)])
+
+
+def seahorse(h=15.0):
+    """A sea horse, tail curled: (body, fin and rings to cut, eye), standing on v = 0."""
+    k = h / 15.0
+    C = spline([(1.0, 11.6), (0.1, 12.6), (-0.8, 11.6), (-0.9, 10.2), (0.1, 8.6), (0.9, 7.2), (0.7, 5.4), (-0.3, 4.0), (-1.1, 2.8), (-0.9, 1.5), (0.3, 1.0), (1.2, 1.7), (1.0, 2.7), (0.35, 2.75)], 10, False)
+    t = np.linspace(0, 1, len(C))
+    wd = np.interp(t, [0, .08, .16, .26, .38, .48, .60, .72, .86, 1.0], [2.0, 2.5, 2.0, 1.9, 3.1, 3.5, 2.3, 1.5, 1.15, 0.9])
+    b = cs_union([(circle(tuple(p), w / 2, 20) + circle(tuple(q), v / 2, 20)).hull() for p, q, w, v in zip(C, C[1:], wd, wd[1:])])
+    b = b + poly([(1.4, 12.3), (3.9, 11.2), (4.3, 11.5), (4.3, 10.4), (3.7, 10.3), (1.2, 10.7)]).offset(0.15, JoinType.Round)
+    b = b + poly([(-0.9, 13.0), (-1.6, 14.8), (-0.5, 14.1), (0.1, 15.0), (0.6, 14.0), (1.5, 14.2), (1.0, 13.0)])
+    fin = poly([(-0.9, 9.0), (-3.0, 9.4), (-2.6, 8.4), (-3.4, 7.8), (-2.5, 7.1), (-2.8, 6.2), (-0.6, 6.2)])
+    n = [bar((-0.4, 8.9 - 1.15 * i), (2.9, 8.4 - 1.15 * i), 0.45) for i in range(4)]
+    return tuple(q.scale((k, k)) for q in (b + fin, cs_union(n), circle((1.0, 12.2), 0.42, 12)))

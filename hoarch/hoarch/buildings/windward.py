@@ -33,14 +33,14 @@ from hoarch.storybook import peel_foot
 from hoarch.streamline import ledge
 
 NAME = "The Windward"
-COLORS = {"Ivory": "#FFFFFF", "Black": "#000000", "Red": "#BB3D43", "Wood": "#AE835B", "Silver": "#C8C8C8", "Blue": "#0078BF", "Sand": "#E8DBB7", "Green": "#3F8E43",
+COLORS = {"Ivory": "#FFFFFF", "Black": "#000000", "Red": "#BB3D43", "Wood": "#AE835B", "Silver": "#C8C8C8", "Blue": "#0078BF", "Sand": "#E8DBB7", "Gray": "#D1D3D5", "Sky": "#76D9F4", "Green": "#3F8E43",
           "Windows_Silver": "#C8C8C8", "Windows_Wood": "#AE835B"}
-RENDER_MAT = {"Ivory": "ivory", "Black": "hull", "Red": "red", "Wood": "wood", "Silver": "silver", "Blue": "blue", "Sand": "sand", "Green": "green",
+RENDER_MAT = {"Ivory": "ivory", "Black": "hull", "Red": "red", "Wood": "wood", "Silver": "silver", "Blue": "blue", "Sand": "sand", "Gray": "paving", "Sky": "block", "Green": "green",
               "Windows_Silver": "silver", "Windows_Wood": "wood", "Glass": "glass"}
 PALETTE = {"ivory": ["#F6F3EA", 0.7, 0.0], "hull": ["#15171A", 0.5, 0.0], "red": ["#BB3D43", 0.6, 0.0], "wood": ["#AE835B", 0.7, 0.0], "silver": ["#C8C8C8", 0.32, 0.55], "blue": ["#0078BF", 0.55, 0.0],
-           "sand": ["#E8DBB7", 0.9, 0.0], "green": ["#3F8E43", 0.8, 0.0], "glass": ["#0C1218", 0.12, 0.0]}
-VIEWS = {"hero": [-36, 20, 70, 0.70, [0, 0, -12]], "steps": [-36, 28, 70, 0.84, [0, 0, -30]], "front": [0, 8, 85, 0.68, [0, 0, -10]], "rear": [146, 22, 70, 0.70, [0, 0, -12]],
-         "door": [-20, 16, 85, None, [116, 58, 30], 440], "bow": [-68, 22, 85, None, [60, 100, 50], 560], "bridge": [-30, 14, 85, None, [160, 82, 140], 400], "top": [-30, 50, 80, 0.62, [0, 0, -10]]}
+           "sand": ["#E8DBB7", 0.9, 0.0], "paving": ["#C9CBCD", 0.9, 0.0], "block": ["#8FDDF2", 0.18, 0.0], "green": ["#3F8E43", 0.8, 0.0], "glass": ["#0C1218", 0.12, 0.0]}
+VIEWS = {"hero": [-36, 20, 70, 0.62, [0, 0, -8]], "steps": [-36, 28, 70, 0.84, [0, 0, -30]], "front": [0, 8, 85, 0.68, [0, 0, -10]], "rear": [146, 22, 70, 0.62, [0, 0, -8]],
+         "door": [-24, 17, 85, None, [116, 62, 32], 330], "bow": [-68, 22, 85, None, [60, 100, 50], 560], "bridge": [-30, 14, 85, None, [160, 82, 140], 400], "top": [-30, 50, 80, 0.62, [0, 0, -10]]}
 
 # ================================================================== the plan and the heights
 T = 2.4
@@ -54,18 +54,18 @@ L2 = corners(circle(C2, R2, 176) + rect(C2[0], YC - R2, X2, YC + R2), 6.0)
 L3 = corners(circle(C3, R3, 144) + rect(C3[0], YC - R3, X3, YC + R3), 5.0)
 GAR = corners(rect(158, 94, 236, 164), 9.0)
 STAIR = circle(ST, RS, 144)
-TWR = circle(ST, RS + 0.65, 144)                     # what the other pieces keep clear of
+TWR = circle(ST, RS + 0.2, 144)                     # what the other pieces keep clear of
 ZP, ZS, ZF = 2.4, 3.0, 4.6                           # paving, gravel, the foot of the walls on the red waterline
 FOOT = 6.4                                           # the black foot of the walls
-ZD0 = 11.6                                           # the terrace deck
-ZT1, ZG1, ZD1 = 46.0, 50.4, 53.4                     # first floor wall top, over its frieze, main deck
-ZT2, ZG2, ZD2 = 88.0, 92.4, 95.4
-ZT3, ZG3, ZR3 = 126.0, 130.0, 133.4
-ZTG, ZGG, ZDG = 38.0, 41.6, 44.6                     # the boat house
-ZTS, ZB0, ZB1, ZB2, ZB3 = 130.0, 134.0, 137.4, 152.6, 155.6      # the stair tower: shaft, band, flare, bridge, its roof
+ZD0 = 13.6                                           # the terrace deck
+ZT1, ZG1, ZD1 = 48.0, 52.4, 55.4                     # first floor wall top, over its frieze, main deck
+ZT2, ZG2, ZD2 = 90.0, 94.4, 97.4
+ZT3, ZG3, ZR3 = 128.0, 132.0, 135.4
+ZTG, ZGG, ZDG = 40.0, 43.6, 46.6                     # the boat house
+ZTS, ZB0, ZB1, ZB2, ZB3 = 132.0, 136.0, 139.4, 154.6, 156.2      # the stair tower: shaft, band, flare, bridge, its roof
 S1, ZE = ZT1, ZT2                                    # (storeys, for the audit)
 XP, WP = 131.5, 31.4                                 # the door panel
-XB, BB = 70.0, 52.0                                  # the hull: where its sides run straight, half its beam
+XB, BB = 62.0, 52.0                                  # the hull: where its sides run straight, half its beam
 HX0, HXR = 6.0, 86.0                                 # its stem at the deck, the end of its rear side
 
 
@@ -101,7 +101,7 @@ PA, WA = _facets(C1, R1, NA, X1)
 PB, WB = _facets(C2, R2, NB, X2)
 PC, WC = _facets(C3, R3, NC, X3)
 AZ = -108.0                                          # the way the stair's tall light looks
-_h = math.asin(6.7 / RS)
+_h = math.asin(7.4 / RS)
 PT = [(ST[0] + RS * math.cos(a), ST[1] + RS * math.sin(a)) for a in np.linspace(math.radians(AZ) + _h, math.radians(AZ) - _h + 2 * math.pi, 100)]
 BA, BB_, BC = Block("main", PA, ZF, ZT1), Block("promenade", PB, ZD1 - 0.6, ZT2), Block("sun", PC, ZD2 - 0.6, ZT3)
 BG = Block("boathouse", [(158, 94), (236, 94), (236, 164), (158, 164)], ZF, ZTG)
@@ -142,7 +142,7 @@ def _edge(blk, n, pt):
     return best[1]
 
 
-SILL = {"A": 19.4, "B": 62.0, "C": 103.4}
+SILL = {"A": 21.4, "B": 64.0, "C": 105.4}
 
 
 def _ops():
@@ -180,20 +180,18 @@ def _ops():
     at(BC, E, (X3, YC), ZD2 + 0.2, W.door_plain(k=1), "DOOR-sun", "DOOR-sun", "3", "door")
     # behind and at the end
     gal, cab, port = W.window_galley(), W.window_cabin(), W.window_port()
-    for k, x in enumerate((79.0, 98.0)):
-        at(BA, N, (x, YC + R1), 21.0, gal, f"WINDOW-galley-{k + 1}", "WINDOW-galley", "1")
-    at(BA, N, (149.0, YC + R1), ZD0 + 0.2, W.door_plain(k=0), "DOOR-galley", "DOOR-galley", "1", "door", col="Windows_Wood")
+    for k, x in enumerate((81.0, 99.0)):
+        at(BA, N, (x, YC + R1), 22.0, gal, f"WINDOW-galley-{k + 1}", "WINDOW-galley", "1")
+    at(BA, N, (150.6, YC + R1), ZD0 + 0.2, W.door_plain(k=0), "DOOR-galley", "DOOR-galley", "1", "door", col="Windows_Wood")
     for k, x in enumerate((108.0, 127.0, 146.0)):
-        at(BB_, N, (x, YC + R2), 67.0, cab, f"WINDOW-cabin-{k + 1}", "WINDOW-cabin", "2")
+        at(BB_, N, (x, YC + R2), 69.0, cab, f"WINDOW-cabin-{k + 1}", "WINDOW-cabin", "2")
     for k, y in enumerate((113.0, 135.0)):
-        at(BB_, E, (X2, y), 67.0, cab, f"WINDOW-cabin-{k + 4}", "WINDOW-cabin", "2")
+        at(BB_, E, (X2, y), 69.0, cab, f"WINDOW-cabin-{k + 4}", "WINDOW-cabin", "2")
     for k, (n, p) in enumerate(((S, (196.0, 94)), (S, (210.0, 94)), (S, (224.0, 94)), (E, (236, 111.0)), (E, (236, 129.0)), (E, (236, 147.0)))):
-        at(BG, n, p, 20.4, port, f"PORTHOLE-{k + 1}", "PORTHOLE", "1")
+        at(BG, n, p, 21.0, port, f"PORTHOLE-{k + 1}", "PORTHOLE", "1")
     for k, x in enumerate((183.0, 212.0)):
         at(BG, N, (x, 164), ZF + 0.2, W.door_garage(), f"DOOR-boat-{k + 1}", "DOOR-boat", "1", "door", col="Windows_Wood")
-    # the stair tower
-    i = int(np.argmax([f.L for f in BT.facades()]))
-    add(BT, i, BT.facades()[i].L / 2, 24.0, W.window_block(h=88.0), "WINDOW-stair", "WINDOW-stair", "T")
+    # the bridge
     br = [W.window_bridge(), W.window_bridge(screen=True)]
     for k, d in enumerate((-144, -108, -72, -36, 0)):
         v = np.array([math.cos(math.radians(d - 18 + 0)), math.sin(math.radians(d - 18 + 0))])
@@ -277,8 +275,7 @@ def walls(kit, keep):
     # ---- the first floor, boat house and all
     gp = GAR - L1
     m = slab(L1 - CL1, ZF, ZT1) + slab(GAR - CLG - CL1, ZF, ZTG)
-    door = many([ext(poly([(-14, 0), (14, 0), (14, 18), (4, 28), (-4, 28), (-14, 18)]), -9, 9).transform(_face(E, X1 - T / 2, y, ZF + 1.0)) for y in (118.0, 146.0)])      # (nobody sees the wall between house and boat house)
-    m = m - door
+    door = many([ext(poly([(-14, 0), (14, 0), (14, 18), (4, 28), (-4, 28), (-14, 18)]), -9, 9).transform(_face(E, X1 - T / 2, y, ZF + 1.0)) for y in (111.0, 140.0)])      # (nobody sees the wall between house and boat house)
     both = L1 + GAR
     rb = Run(both, (160, 76))
     inn = CL1 + (CLG - L1)
@@ -287,10 +284,10 @@ def walls(kit, keep):
     s2 = W.plating(GAR, RUNG, ZF + FOOT, ZTG, CLG, seed=1) - slab(L1, 0, 99)
     strip = _strip(L1, BA, SILL["A"], 20.0)
     ext_ = box([C1[0], 0, SILL["A"] - 1.6], [C1[0] + 3 * WA + 0.1, YC, SILL["A"] + 21.6]) ^ slab(off(L1, 3.0) - BA.cs, 0, 99)
-    foot0 = slab(off(L1, 3.0) - L1, 0, 99) ^ slab(off(H1, -0.5), 0, ZD0 + 0.1)              # (the terrace deck comes up to the bare wall)
-    nb = ext(rect(-20.4, -0.4, 20.4, 7.0), 0.0, 3.0).transform(_face(S, 206.5, 94, 29.8))
-    m = m + (sk + s1 + s2 - foot0 - ext_ - pan - nb - _lands("1"))
-    m = m - strip - _cuts("1")
+    foot0 = slab(off(L1, 3.0) - L1, 0, 99) ^ slab(off(H1, 0.75), 0, ZD0 + 0.1)              # (the terrace deck comes up to the bare wall)
+    nb = ext(rect(-20.4, -0.4, 20.4, 7.0), 0.0, 3.0).transform(_face(S, 206.5, 94, 32.0))
+    m = m + (sk + s1 + s2 - foot0 - ext_ - pan - nb - ext(_plaque().offset(0.25), -1.2, 9).transform(_plaque_frame()) - _lands("1"))
+    m = m - strip - _cuts("1") - door - ext(_plaque().offset(0.25), 0.0, 9).transform(_plaque_frame())
     m = m + _lip(CL1, ZT1, ZG1 + 1.0 - ZT1) + (_lip(CLG, ZTG, ZGG + 1.0 - ZTG) - slab(off(L1, 0.4), 0, 99))
     m = (m - tw).trim_by_plane([0, 0, 1.0], ZF)
     _up(kit, "WALLS-1", "Black", "Ivory", m, FOOT, ZF, "walls")
@@ -306,24 +303,61 @@ def walls(kit, keep):
     n = np.array([math.cos(a), math.sin(a)])
     A = frame([ST[0], ST[1], 0], [-n[1], n[0], 0], [n[0], n[1], 0], [0, 0, 1])
     flat = RS * math.cos(_h)
-    far = slab(rect(-40, flat - 2.6, 40, 40), 0, 300).transform(A).slice(1.0)
+    far = slab(rect(-40, flat - 3.2, 40, 40), 0, 300).transform(A).slice(1.0)
     m = slab(STAIR - (CLT - far), ZF, ZTS)
-    z0, z1 = 17.2, 118.8
+    z0, z1 = 19.2, 120.8
     beyond = lambda e: slab(rect(-40, flat + e, 40, 40), 0, 300).transform(A).slice(1.0)
-    keep_ = _lands("T", 0.4)
-    m = m + (W.plating(STAIR, RUNT, ZF + FOOT, ZTS, CLT) + W.plating(STAIR, RUNT, ZF, ZF + FOOT, CLT, rows=True, out=FOOT - 0.2) - slab(off(H1, -0.5), 0, ZD0 + 0.1))
-    m = m - slab(beyond(0.0), z0, z1) - many([slab(beyond(0.2 * (k + 1)), z1 - 0.01 + 0.2 * k, z1 + 0.2 * (k + 1)) for k in range(9)]) - keep_ - _cuts("T", 6.0)
+    # beside the storeys its skin is left smooth, so that their walls run straight into it
+    bare = many([slab(off(H1, 3.4), 0, ZD0 + 9.0), slab(off(L1, 3.4), 0, ZG1), slab(off(L1, 4.6), ZG1, ZD1 + 9.0), slab(off(L2, 3.4), ZD1, ZG2), slab(off(L2, 4.6), ZG2, ZD2 + 9.0), slab(off(L3, 3.4), ZD2, ZT3), slab(off(L3, 9.0), ZT3, ZTS + 1),
+                 slab(off(GAR, 3.4), 0, ZGG), slab(off(GAR, 4.6), ZGG, ZDG + 9.0)] + [slab(rect(RS - 3, -2.0, 40, 2.0).rotate(AZ + q * FAZ).translate(ST), 0, 300) for q in (-1, 1)])
+    m = m + (W.plating(STAIR, RUNT, ZF + FOOT, ZTS, CLT) + W.plating(STAIR, RUNT, ZF, ZF + FOOT, CLT, rows=True, out=FOOT - 0.2) - bare)
+    pl, blk_, crown, fr = W.glass_block()
+    G = _light_frame()
+    m = m - slab(beyond(0.0), z0, z1) - many([slab(beyond(0.2 * (k + 1)), z1 - 0.01 + 0.2 * k, z1 + 0.2 * (k + 1)) for k in range(9)]) - ext(pl.offset(0.2), 0, 9).transform(G)
     fg = [_fin_box(s) for s in (-1, 1)]
-    m = m - many(fg) + _lip(CLT, ZTS, ZB1 - ZTS - 0.4, wide=1.9)
+    m = m - many(fg) - ext(rect(-2.95, 0, 2.95, 99), 0, 9).transform(_ladder_frame()) + _lip(CLT, ZTS, ZB1 - ZTS - 0.4, wide=1.9)
     _up(kit, "TOWER", "Black", "Ivory", m, FOOT, ZF, "walls")
-    _place(kit, "123T")
+    _place(kit, "123")
+    _flat(kit, "STAIRLIGHT", "Silver", "Sky", ext(pl, 0, 1.2) + ext(blk_, 1.19, 2.0) + ext(crown, 1.99, 2.4), 1.2, G, "inserts")
+    G2 = G.copy()
+    G2[:, 3] = G2[:, 3] + G[:, 2] * 1.2
+    kit.add("STAIRLIGHT-frame", "Silver", many([ext(c, 0, t) for c, t in fr]).transform(G2), P=inv34(G2), group="inserts")
     fin = _fin()
     for s in (-1, 1):
         A = _fin_frame(s)
-        kit.add(f"FIN-{'left' if s < 0 else 'right'}", "Silver", ext(fin, 0, 1.6).transform(A), P=inv34(A), key="FIN", group="inserts")
+        kit.add(f"FIN-{'left' if s < 0 else 'right'}", "Blue", ext(fin, 0, 1.6).transform(A), P=inv34(A), key="FIN", group="inserts")
 
 
-FAZ = 27.0
+FAZ = 31.0
+
+
+def _flatwall(g=0.0):
+    """The thicker wall behind the stair tower's flat, in plan."""
+    a = math.radians(AZ)
+    f = RS * math.cos(_h) - 3.2 - g
+    return rect(-40, f, 40, 40).rotate(AZ - 90.0).translate(ST)
+
+
+def _light_frame():
+    """The tall light's place, sunk in the tower's flat."""
+    a = math.radians(AZ)
+    n, f = np.array([math.cos(a), math.sin(a), 0.0]), RS * math.cos(_h) - 1.2
+    return frame([ST[0] + f * n[0], ST[1] + f * n[1], 26.0], [-n[1], n[0], 0], [0, 0, 1], n)
+
+
+def _ladder_frame():
+    """The ladder up the back of the stair tower, from the boat deck to the bridge."""
+    a = math.radians(58.0)
+    n, t = (math.cos(a), math.sin(a), 0), (-math.sin(a), math.cos(a), 0)
+    return frame([ST[0] + (RS - 0.6) * n[0], ST[1] + (RS - 0.6) * n[1], ZDG + 1.6], t, [0, 0, 1], n)
+
+
+def _plaque():
+    return W.rrect(-5.6, 0.0, 5.6, 18.4, 5.4)
+
+
+def _plaque_frame():
+    return _face(N, 124.0, YC + R1 - 1.2, 27.6)
 
 
 def _fin_frame(s):
@@ -340,11 +374,9 @@ def _fin_box(s):
 
 
 def _fin():
-    """A fin like a ship's bilge keel turned on end: it swells out of the wall, steps, and dies away under the bridge."""
+    """A straight blade, its head stepped back three times and its foot twice."""
     H = ZTS - ZD0 - 4.6
-    p = [(0, 0), (1.3, 0), (4.6, 5.0), (5.0, 8.0), (5.0, 30.0), (4.0, 33.0), (4.0, 62.0), (5.0, 65.0), (5.0, H - 9.0), (4.4, H - 4.0), (1.3, H), (0, H)]
-    f = poly(p)
-    return f - cs_union([circle((3.0, v), 0.8, 16) for v in (12.0, 17.0, 22.0)][:0] or [rect(0, 0, 0.001, 0.001)])
+    return cs_union([rect(0, 0, 1.6, H), rect(0, 2.4, 2.9, H - 3.0), rect(0, 4.8, 4.2, H - 6.0), rect(0, 4.8, 5.4, H - 9.0)])
 
 
 # ================================================================== the bands, gunwales and decks
@@ -422,18 +454,19 @@ def bands(kit, keep):
     tw = slab(TWR, 0, 300)
     pan = box([XP - WP / 2 - 0.25, 0, ZD0 - 0.1], [XP + WP / 2 + 0.25, YC - R1 + 0.001, 200])
     # ---- the boat house: life rings on a rope, an ogee strake
-    lo = slab(off(L1, 0.6), 0, ZT1 - 0.01) + slab(off(L1, 2.3), ZT1 - 0.02, 300)
+    lo = slab(off(L1, 0.8), 0, ZT1 - 0.01) + slab(off(L1, 2.3), ZT1 - 0.02, 300)
     gsk = off(L1, 0.6)
-    m = W.frieze(RUNG, GAR, CLG, ZTG, ZGG - ZTG, W.fr_buoys, lip=0.6) - tw - slab(gsk, 0, 99)
-    kit.add("BAND-rings", "Blue", m, group="bands")
+    def band(nm, run, cs, cel, z, h, cut, less, group="bands"):
+        a, b = W.frieze(run, cs, cel, z, h, cut)
+        kit.add("BAND-" + nm, "Blue", a - less, group=group)
+        kit.add(f"BAND-{nm}-back", "Ivory", b - less, group=group)
+    band("fish", RUNG, GAR, CLG, ZTG, ZGG - ZTG, W.ct_fish, tw + slab(gsk, 0, 99))
     mg = [0.4, 0.8, 1.2, 1.5, 1.7, 1.8, 1.8, 1.7, 1.5, 1.0, 0.8, 1.0, 1.2, 1.2, 1.0]
     kb = [_xz(_sweep(223.0, 11.0, ZDG + 1.2, ZDG + 7.6, -1), 0, 300)]
     m = _gunwale(GAR, ZGG, ZDG, ZDG + 7.6, mg, kb, [(182.5, 211.5, 0, YC), (167.5, 211.5, YC, 300)], tw + lo, _ovals(RUNG, 6.4), RUNG)
     kit.add("GUNWALE-boat", "Ivory", m, group="bands")
     # ---- the main deck: breaking waves
-    cb = many([box([0, 0, 0], [0, 0, 0])]) if False else M()
-    m = W.frieze(RUN1, L1, CL1, ZT1, ZG1 - ZT1, W.fr_waves) - tw - pan
-    kit.add("BAND-waves", "Blue", m, group="bands")
+    band("waves", RUN1, L1, CL1, ZT1, ZG1 - ZT1, W.ct_waves, tw + pan)
     m1 = half_round(8, 1.5, 0.2) + [0.4, 0.4] + half_round(5, 0.7, 0.4)
     top = ZD1 + 7.6
     kb = [_xz(_sweep(64.0, 12.0, ZD1 + 1.2, top, 1), 0, 300), box([XP - WP / 2 - 0.2, 0, 0], [170, YC, top]), _xz(_sweep(158.0, 11.0, ZD1 + 1.2, top, -1), YC, 300), box([158, 90, 0], [180, 300, top])]
@@ -441,8 +474,7 @@ def bands(kit, keep):
     m = _gunwale(L1, ZG1, ZD1, top, m1, kb, [(76.5, 115.2, 0, YC), (88.0, 146.5, YC, 300)], tw + pan + land, _ovals(RUN1, 6.4), RUN1)
     kit.add("GUNWALE-1", "Ivory", m, group="bands")
     # ---- the promenade deck: gulls
-    m = W.frieze(RUN2, L2, CL2, ZT2, ZG2 - ZT2, W.fr_gulls) - tw
-    kit.add("BAND-gulls", "Blue", m, group="bands")
+    band("gulls", RUN2, L2, CL2, ZT2, ZG2 - ZT2, W.ct_gulls, tw)
     m2 = half_round(5, 0.9, 0.2) + [0.3] + half_round(5, 0.9, 0.3) + [0.3] + half_round(4, 0.8, 0.3)
     top = ZD2 + 7.6
     kb = [_xz(_sweep(93.0, 12.0, ZD2 + 1.2, top, 1), 0, 300), _xz(_sweep(151.0, 11.0, ZD2 + 1.2, top, -1), YC, 300), box([151, 90, 0], [180, 300, top])]
@@ -451,11 +483,9 @@ def bands(kit, keep):
     m = m + ((RUN2.wrap(ext(st, -0.3, 0.6), ZD2 + 1.2) ^ many(kb)) - tw)
     kit.add("GUNWALE-2", "Ivory", m, group="bands")
     # ---- the sun deck's roof: signal flags under a wide cap
-    m = W.frieze(RUN3, L3, CL3, ZT3, ZG3 - ZT3, W.fr_flags, lip=0.0) - tw
-    kit.add("BAND-flags", "Blue", m, group="bands")
+    band("flags", RUN3, L3, CL3, ZT3, ZG3 - ZT3, W.ct_flags, tw)
     # ---- the stair tower
-    m = W.frieze(RUNT, STAIR, CLT, ZTS, ZB0 - ZTS, W.fr_props)
-    kit.add("BAND-propellers", "Blue", m, group="top")
+    band("propellers", RUNT, STAIR, CLT, ZTS, ZB0 - ZTS, W.ct_props, M(), "top")
 
 
 def _stars(run, h, pitch=9.0):
@@ -488,6 +518,29 @@ def decks(kit, keep):
 
 # ================================================================== the hull and its deck
 STEPX = (XP - 13.0, XP + 13.0)
+NL = 41.0                                            # the length of the name on the bow
+
+
+def _name_frame(sg):
+    """A flat place for the name on one bow, leaning out with the flare: origin at its left foot, u along, v up."""
+    def pt(s, x):
+        x0, b = HX0 + 5.0 * (1 - s), BB - 1.5 * (1 - s)
+        t = (x - x0) / (XB - x0)
+        return np.array([x, YC + sg * b * (1 - (1 - t) ** 1.7)])
+    ha, hb = (5.0 - ZP + 0.6) / (ZD0 - 1.4 - ZP), (11.0 - ZP + 0.6) / (ZD0 - 1.4 - ZP)
+    A, B = pt(0.55, 16.0), pt(0.55, 45.0)
+    u = (B - A) / np.hypot(*(B - A)) * (-sg)
+    n = np.array([u[1], -u[0]])
+    top = lambda s: max(float(pt(s, x) @ n) for x in np.linspace(14, 48, 60))
+    lo, hi = top(ha), top(hb)
+    mid = (A + B) / 2
+    q = mid - n * (mid @ n)
+    v = np.array([*(n * (hi - lo)), 6.0])
+    v = v / np.linalg.norm(v)
+    U = np.array([u[0], u[1], 0.0])
+    N = np.cross(U, v)
+    o = np.array([*(q + n * (lo - 0.9)), 5.0]) - U * NL / 2
+    return frame(o, U, v, N)
 
 
 def terrace(kit, keep):
@@ -503,23 +556,33 @@ def terrace(kit, keep):
         if x < HXR:
             rib.append(rect(x - 0.8, YC, x + 0.8, 300))
     rib += [rect(0, YC - 0.8, 60, YC + 0.8), rect(14, YC - 25.8, 60, YC - 24.2), rect(14, YC + 24.2, 60, YC + 25.8)]
-    m = m - slab(void - cs_union(rib), 0, 99)
-    # rivets: two rows along the sheer, one over the waterline, and the plates' ends
-    rn = Run(H1, (150, YC))
-    sk = lambda f, v: many([])
-    rows = W.rivets(rn.L, (6.9, 1.6 + 2.8), 2.3, 0.42) + cs_union([W.rivets(rn.L, (0,), 1, 0.4) ^ rect(0, 0, 0, 0)])
-    # the bow flares, so the rows are wrapped round the outline at their own height
-    for v in (4.4, 6.6):
+    m = m - slab(void, 0, ZP + 0.05) - slab(void - cs_union(rib), 0, 99)
+    # two rows of rivets; the bow flares, so each row is wrapped round the outline at its own height
+    for v in (4.6, 8.6):
         r = Run(hull(v / (z1 - z0)), (150, YC))
         m = m + r.wrap(ext(W.rivets(r.L, (v,), 2.3, 0.45), -0.3, 0.35), z0)
-    for s in np.arange(9.0, rn.L, 24.0):
-        p, q = rn.at(s)
-    # the anchors' places at the bow, and the name of the ship
+    # the bow anchors, each on its plate let into the flare
+    b, an = (c.scale((0.74, 0.74)) for c in W.bower())
+    r = Run(hull(0.6), (150, YC))
+    for k, pt in enumerate(((11.5, YC - 8.4), (11.5, YC + 8.4))):
+        p, nn = r.at(r.s_of(pt))
+        nv = nn[0] / np.hypot(*nn[0])
+        F = frame([*(p[0] - nv * 0.7), z0 + 2.6], [-nv[1], nv[0], 0], [0, 0, 1.0], [nv[0], nv[1], 0])
+        m = m + ext(b.offset(0.9, JoinType.Round, 2.0, 16), -3.0, 0.2).transform(F) - ext(b.offset(0.15), 0, 9).transform(F)
+        q = (ext(b, 0, 1.2) + ext(an, 1.1, 2.0)).transform(F)
+        kit.add(f"BOWER-{k + 1}", "Black", q, P=inv34(F), key="BOWER", group="foundation", change=(1.2, "Ivory"), render=[("Black", ext(b, 0, 1.2).transform(F)), ("Ivory", ext(an, 1.212, 2.0).transform(F))])
+    # her name on both bows, each board let into the flare on its own seat
+    b, tx = W.board_text("WINDWARD", NL, 6.2, 4.0)
+    for sg, nm in ((-1, "left"), (1, "right")):
+        F = _name_frame(sg)
+        m = m + many([ext(b.offset(-0.2 * k, JoinType.Round, 2.0, 24), -4.0, -0.2 * k) for k in range(12)]).transform(F) - ext(b.offset(0.15, JoinType.Round, 2.0, 24), 0, 9).transform(F)
+        _flat(kit, "NAME-" + nm, "Black", "Ivory", ext(b, 0, 1.2) + ext(tx, 1.1, 2.0), 1.2, F, "foundation")
     m = m - slab(house, 0, 99) - slab(tw, 0, 99)
+    m = m.trim_by_plane([0, 0, -1.0], -(ZD0 - 2.0))
     _up(kit, "HULL", "Red", "Black", m, ZF - z0, z0, "foundation")
     # ---- the deck
     o = off(H1, 0.5)
-    under = cs_union([H1 - off(H1, -2.7) - rect(STEPX[0], 0, STEPX[1], 80), rect(XP - WP / 2 - 0.2, YC - R1 - 3.4, XP + WP / 2 + 0.2, YC)])
+    under = cs_union([H1 - off(H1, -2.7) - rect(STEPX[0], 0, 160, 80), rect(XP - WP / 2 - 0.2, YC - R1 - 3.4, XP + WP / 2 + 0.2, YC)])
     d = (o - house - tw)
     e = slab(off(H1, 0.3), ZD0 - 2.0, ZD0 - 1.8) + slab(o, ZD0 - 1.81, ZD0 - 0.6)
     e = e - slab(house, 0, 99) - slab(tw, 0, 99)
@@ -539,7 +602,7 @@ def terrace(kit, keep):
     port = cs_union([circle((p * (i + 0.5), 3.0), 1.5, 24) for i in range(k)])
     bw = bw + (rr.wrap(ext(port.offset(0.8, JoinType.Round, 2.0, 24), -0.3, 0.5), toe) ^ many(kb)) - rr.wrap(ext(port, -3, 2), toe)
     m = m + bw - (slab(H1 - off(H1, -1.5), toe - 1.8 + 0.6, 99) ^ box([64.0, 0, 0], [117.6, YC, 99]))
-    ends = box([STEPX[0] - 0.4, 0, 0], [STEPX[1] + 0.4, 90, 99]) + box([HXR - 9.0, 0, 0], [300, 170, 99]) ^ box([0, YC, 0], [300, 169, 99])
+    ends = box([STEPX[0] - 0.4, 0, 0], [160, 90, 99]) + box([HXR - 9.0, YC, 0], [300, YC + BB - 0.8, 99])
     sc = many([box([x - 1.6, 0, ZD0 + 0.0], [x + 1.6, YC, ZD0 + 0.6]) for x in np.arange(72, 116, 9.0)])
     m = m - ends - slab(house, 0, 99) - slab(tw, 0, 99) - sc
     m = many([c for c in m.decompose() if c.volume() > 20])
@@ -579,9 +642,18 @@ def front(kit, keep):
     C = np.array([[1.0, 0, 0, XP], [0, -1.0, 0, y - t], [0, 0, 1.0, ZD0 + sv + 0.1]])
     cn = W.canopy()
     kit.add("CANOPY", "Silver", cn.mirror([0, 1, 0]).translate([XP, y - t, ZD0 + sv + 0.1]), group="portal")
+    # behind: a ladder up the stair tower, a sea horse on the wall over the gangway
+    H = ZTS - ZDG - 2.6
+    ld = cs_union([rect(s * 2.0 - 0.55, 0, s * 2.0 + 0.55, H) for s in (-1, 1)] + [rect(-2, v, 2, v + 0.9) for v in np.arange(1.6, H - 1, 3.1)])
+    _flat(kit, "LADDER", "Black", "Ivory", ext(rect(-2.7, 0, 2.7, H), 0, 1.2) + ext(ld, 1.19, 2.2), 1.2, _ladder_frame(), "portal")
+    sh, cut, eye = W.seahorse(14.6)
+    pq = _plaque()
+    q = _plaque_frame()
+    rim = pq - pq.offset(-0.9, JoinType.Round, 2.0, 24)
+    _flat(kit, "SEAHORSE", "Ivory", "Blue", ext(pq, 0, 2.8) + ext(sh.translate((-0.35, 1.9)) + rim, 2.79, 3.6) - ext((cut + eye).translate((-0.35, 1.9)), 3.2, 9), 2.8, q, "portal")
     b, tx = W.board_text("WINDWARD", 40.0, 6.6, 3.8)
-    D = _face(S, 186.5, 94.0, 29.8)
-    _flat(kit, "NAMEBOARD", "Black", "Silver", ext(b, 0, 1.2) + ext(tx, 1.1, 1.8), 1.2, D, "portal")
+    D = _face(S, 186.5, 94.0, 32.0)
+    _flat(kit, "NAMEBOARD", "Black", "Ivory", ext(b, 0, 1.2) + ext(tx, 1.1, 1.8), 1.2, D, "portal")
 
 
 # ================================================================== the bridge, the roof, the funnel
@@ -596,7 +668,6 @@ def tops(kit, keep):
         if k >= n - 4:
             c = ng(AB0 + 1.0) + off(STAIR, 0.4 + 0.2 * (n - 4))
         m.append(slab(c - off(CLT, 0.0), ZB0 + 0.2 * k, ZB0 + 0.2 * (k + 1) + (0.001 if k < n - 1 else 0)))
-    fl = slab(CLT, ZB1 - 1.2, ZB1) if False else M()
     lp = slab(ng(AB0 - T - 0.25) - ng(AB0 - T - 2.2), ZB1 - 0.01, ZB1 + 1.6)
     kit.add("BRIDGE-floor", "Ivory", many(m) + lp + slab(ng(AB0 - T - 0.25) - CLT, ZB1 - 1.0, ZB1), group="top")
     # ---- the bridge: ten raked sides
@@ -622,27 +693,38 @@ def tops(kit, keep):
     _place(kit, "B", "top")
     at = AB0 + H * g
     r = at / math.cos(math.pi / NBR)
-    cap = many([slab(circle(ST, r + e, 144), ZB2 + 0.2 * k, ZB2 + 0.2 * (k + 1) + (0.001 if k < 14 else 0)) for k, e in enumerate([2.0, 2.4, 2.6, 2.8, 2.8, 2.8, 2.6, 2.3, 1.2, 1.2, 1.2, 1.2, 0.8, 0.4, -0.2])])
-    lug = slab(ng(at - T - 0.3) - ng(at - T - 2.0), ZB2 - 0.01, ZB2 + 0.2)
-    grv = slab(rect(-12.2, -0.75, 12.2, 0.75).translate((ST[0], ST[1] + 3.0)), ZB3 - 1.8, ZB3 + 1) + slab(circle((ST[0], ST[1] - 9.0), 2.35, 28), ZB3 - 0.8, ZB3 + 1)
-    pk = off(circle(ST, r - 3.4, 120), 0)
-    lines = slab(cs_union([circle(ST, q, 120) - circle(ST, q - 0.5, 120) for q in (r - 1.4, r - 3.0)]), ZB3 - 0.4, ZB3 + 1)
-    kit.add("BRIDGE-roof", "Ivory", cap - grv - lines, group="top")
+    cap = many([slab(circle(ST, r + e, 144), ZB2 + 0.2 * k, ZB2 + 0.2 * (k + 1) + (0.001 if k < 7 else 0)) for k, e in enumerate([1.2, 1.6, 1.9, 2.0, 2.0, 1.9, 1.6, 1.0])])
+    RD = 17.4                                        # the compass deck over it: a dodger round a planked floor
+    cap = cap - slab(circle(ST, RD + 0.95, 120) - circle(ST, RD - 2.0, 120), ZB3 - 0.4, ZB3 + 1) - slab(cs_union([rect(-0.25, RD + 2.2, 0.25, r - 0.4).rotate(t).translate(ST) for t in np.arange(9, 360, 18.0)]), ZB3 - 0.4, ZB3 + 1)
+    kit.add("BRIDGE-roof", "Ivory", cap, group="top")
+    dg = circle(ST, RD, 144)
+    rn = Run(dg, (ST[0], ST[1] + RD))
+    dgr = layers(dg, circle(ST, RD - 1.8, 120), ZB3 - 0.4, [0.8, 0.8, 0.8, 0.6, 0.4, 0.2]) + slab(dg - circle(ST, RD - 1.6, 120), ZB3 + 0.79, ZB3 + 5.4) + layers(dg, circle(ST, RD - 1.8, 120), ZB3 + 5.2, [0.2, 0.4, 0.6, 0.6, 0.4])
+    n_, p_ = rn.fit(9.0)
+    ov = cs_union([W.rrect(p_ * (k + 0.5) - 2.2, 1.9, p_ * (k + 0.5) + 2.2, 4.0, 1.0) for k in range(n_)])
+    dgr = dgr + rn.wrap(ext(ov.offset(0.7, JoinType.Round, 2.0, 16), -0.3, 0.4), ZB3) - rn.wrap(ext(ov, -3, 2), ZB3)
+    kit.add("COMPASS-dodger", "Ivory", dgr, group="top")
+    zd = ZB3 + 2.0
+    fl = circle(ST, RD - 1.95, 120)
+    sl = slab(rect(-12.2, -0.95, 12.2, 0.95).translate((ST[0], ST[1] + 3.0)), zd - 1.8, zd + 1) + slab(circle((ST[0], ST[1] - 9.0), 2.35, 28), zd - 0.6, zd + 1)
+    m = slab(fl, ZB3, zd - 0.6) + slab(W.planks(fl, ST[1] - 4.5), zd - 0.61, zd) - sl
+    _up(kit, "COMPASS-deck", "Black", "Wood", m, 1.4, ZB3, "top")
     lo, fg = W.mast(31.0, 24.0)
-    A = _face(S, ST[0], ST[1] + 3.0 - 0.6, ZB3 - 1.8)
-    A[:, 3] = [ST[0], ST[1] + 3.0 + 0.6, ZB3 - 1.8]
-    _flat(kit, "MAST", "Silver", "Red", ext(lo, 0, 1.2) + ext(fg, 1.1, 1.8), 1.2, A, "top")
-    kit.add("BINNACLE", "Black", W.binnacle().translate([ST[0], ST[1] - 9.0, ZB3 - 0.8]), group="top")
+    A = _face(S, ST[0], 0, 0)
+    A[:, 3] = [ST[0], ST[1] + 3.0 + 0.8, zd - 1.8]
+    _flat(kit, "MAST", "Silver", "Red", ext(lo, 0, 1.6) + ext(fg, 1.5, 2.2), 1.6, A, "top")
+    kit.add("BINNACLE", "Black", W.binnacle().translate([ST[0], ST[1] - 9.0, zd - 0.6]), group="top")
     # ---- the sun deck's roof
     offs = [5.0, 5.6, 6.0, 6.3, 6.5, 6.5, 6.5, 6.4, 6.2, 5.6, 4.0, 4.0, 4.0, 4.0, 3.8, 3.6, 3.2]
     z = ZG3
     m = many([slab(soft(L3, e, 144), z + 0.2 * k, z + 0.2 * (k + 1) + (0.001 if k < len(offs) - 1 else 0)) for k, e in enumerate(offs)])
-    m = m - slab(off(CL3, 0.05) - off(CL3, -2.6), z - 1, z + 1.2) - slab(off(circle(ST, 20.0, 120), 1.7), 0, 300)
+    m = m - slab(off(CL3, 0.05) - off(CL3, -2.6), z - 1, z + 1.2) - slab(circle(ST, RS + 0.65, 144), 0, 300)
     FX, FY = 124.0, YC
     a, b = W.FUN["a"], W.FUN["b"]
     fo = lambda e: W.raked(a, b, 0, 0.01, 0, e).slice(0.005).translate((FX, FY))
     rays = cs_union([rect(0, -0.4, 90, 0.4).rotate(t).translate((FX, FY)) for t in np.arange(0, 360, 15.0)]) ^ off(L3, 2.0)
-    m = m + slab(rays - fo(2.4), ZR3 - 0.01, ZR3 + 0.6) + slab(soft(L3, 2.8, 144) - soft(L3, 2.0, 144), ZR3 - 0.01, ZR3 + 0.6) - slab(off(circle(ST, 20.0, 120), 1.7), 0, 300)
+    COW = [(103.0, YC - 13.0), (103.0, YC + 13.0)]
+    m = m + slab(rays - fo(2.4) - cs_union([circle(c, 3.6, 24) for c in COW]), ZR3 - 0.01, ZR3 + 0.6) + slab(soft(L3, 2.8, 144) - soft(L3, 2.0, 144), ZR3 - 0.01, ZR3 + 0.6) - slab(circle(ST, RS + 0.65, 144), 0, 300)
     m = m + slab(fo(-3.0), ZR3 - 0.01, ZR3 + 1.4)
     m = m - slab(_holes(off(CL3, -4.0) - fo(4.0), 24.0, 4.0), z - 1, z + 1.8)
     kit.add("ROOF-sun", "Ivory", m, group="roof")
@@ -654,7 +736,7 @@ def tops(kit, keep):
     kit.add("FUNNEL-3", "Black", tp.translate(at_), group="roof")
     body, mouth, G = W.cowl()
     for k, (x, y, zz) in enumerate(((103.0, YC - 13.0, ZR3), (103.0, YC + 13.0, ZR3), (228.0, 104.0, ZDG), (228.0, 154.0, ZDG))):
-        kit.add(f"COWL-{k + 1}", "Ivory", body.translate([x, y, zz]), key="COWL", group="roof")
+        kit.add(f"COWL-{k + 1}", "Ivory", body.trim_by_plane([0, 0, 1.0], 0.0).translate([x, y, zz]), key="COWL", group="roof")
         g_ = G.copy()
         g_[:, 3] = g_[:, 3] + np.array([x, y, zz])
         kit.add(f"COWL-mouth-{k + 1}", "Red", mouth.transform(g_), P=inv34(g_), key="COWL-mouth", group="roof")
@@ -668,7 +750,7 @@ def tops(kit, keep):
 
 # ================================================================== behind: the galley porch and the gangway
 def rear(kit, keep):
-    y0 = YC + R1 + 0.45
+    y0 = YC + R1 + 0.75
     # ---- the porch: a planked floor on a riveted foot, its steps, a round-ended roof on one post and a wind screen
     X0, X1_ = 141.0, 157.0
     pl = corners(rect(X0, y0 - 9, X1_, y0 + 11.0), 4.0) ^ rect(0, y0, 300, 300)
@@ -679,7 +761,7 @@ def rear(kit, keep):
     wood = off(pl, -0.0) - off(scr(), 0.15) - circle(pegs[0], 1.75, 24)
     m = m + slab(W.planks(wood, y0 + 5.0, king=2.4, margin=1.4), ZD0 - 0.61, ZD0)
     m = m - slab(circle(pegs[0], 1.75, 24), ZD0 - 2.6, 99)
-    m = m - slab(off(GAR, 0.6), 0, 99)
+    m = m - slab(off(GAR, 0.95), 0, 99) - slab(off(L1 + GAR, 0.95), 0, ZF + FOOT + 0.2)
     _up(kit, "PORCH-floor", "Black", "Wood", m, ZD0 - 0.6 - ZP, ZP, "porch")
     zt = ZD0 + 25.6
     rf = many([slab(off(pl, e), zt + 0.2 * k, zt + 0.2 * (k + 1) + 0.001) for k, e in enumerate([0.6, 1.0, 1.2, 1.2, 1.2, 1.0, 0.6, 0.6, 0.6, 0.6, 0.2])])
@@ -689,7 +771,7 @@ def rear(kit, keep):
     pt = circle((0, 0), 2.6, 32)
     sc = sc - ext(pt, -3, 3).transform(f) + (ext(pt.offset(0.9, JoinType.Round, 2.0, 32) - pt, -0.3, 0.6).transform(f))
     ps = M.cylinder(zt - ZD0 + 2.4, 1.6, 1.6, 28).translate([*pegs[0], ZD0 - 2.4]) + M.cylinder(1.6, 1.6, 3.0, 28).translate([*pegs[0], zt - 1.59]) + M.cylinder(1.2, 2.4, 1.61, 28).translate([*pegs[0], ZD0]) + M.cylinder(0.8, 2.4, 2.4, 28).translate([*pegs[0], ZD0])
-    m = rf + sc + ps - slab(off(GAR, 0.6), 0, 99)
+    m = rf + sc + ps - slab(off(GAR, 0.95), 0, 99)
     kit.add("PORCH-top", "Ivory", m, P=print_flip(), group="porch")
     # ---- the gangway up to the main deck
     n, rise_, run_ = 17, (ZD1 - ZP) / 17, 2.95
@@ -758,12 +840,13 @@ def base(kit, keep):
     m = slab(off(LAND, -0.4), 0, 0.4) + slab(LAND, 0.39, ZP)
     both = L1 + GAR + STAIR
     # the waterline ring's place, the hull's place
-    ringc = off(both, 0.9) - off(CL1 + (CLG - L1) + CLT, -2.0)
+    LIPC = (CL1 + (CLG - L1)) - off(STAIR, 0.7) + CLT
+    ringc = off(both, 0.9) - off(LIPC, -2.0)
     seat = off(ringc, 0.15)
     hs = off(H0, 0.2) - off(H0, -2.6)
     house = off(L1, 0.25) + off(TWR, 0.1)
     paths = cs_union([rect(PATH[0], 0, PATH[1], 80), rect(141 - 2, 160, 300, 300), rect(84, 162, 160, 300), soft(_pool(), 6.4)])
-    keepc = cs_union([off(both, 1.4), off(H0, 0.4), soft(_pool(), 3.2), rect(141 - 3, 160, 158, 176), rect(90, 161, 142, 173)])
+    keepc = cs_union([off(both, 1.4), off(H0, 1.0), soft(_pool(), 3.2), rect(141 - 3, 160, 158, 176), rect(90, 161, 142, 173)] + [circle(c, 5.2, 32) for c in ((119.2, 45.0), (143.8, 45.0))])
     g = off(LAND, -1.6) - paths - keepc
     # the gravel, raked in long ripples off the hull like a bow wave
     src = H0 + both
@@ -779,15 +862,15 @@ def base(kit, keep):
     m = m - slab(off(_pool(), 0.4), 0.8, 9)
     hid = _holes(off(CL1, -6.0) - off(TWR, 4), 30, 8) + _holes(off(CLG, -5.0) - off(L1, 6) - off(TWR, 4), 30, 8)
     m = m - slab(hid, -1, 9) + grav
-    holes = many([slab(circle(p, 2.95, 24), ZP - 0.6, 9) for p in BOLL] + [_chain_slot(i) for i in range(len(BOLL) - 1)])
+    holes = slab(cs_union([circle(p, 2.95, 24) for p in BOLL] + [W.bar(tuple(p), tuple(q), 2.8) for p, q in zip(BOLL, BOLL[1:])]), ZP - 0.6, 9)
     m = m - holes
-    _up(kit, "GROUND", "Ivory", "Sand", m, ZP, 0.0, "foundation")
+    _up(kit, "GROUND", "Gray", "Sand", m, ZP, 0.0, "foundation")
     # ---- the red waterline the house stands on
-    lipc = CL1 + (CLG - L1) + CLT
+    lipc = LIPC
     z = ZP - 0.6
     b = slab(off(both, 0.7) - off(lipc, -1.8), z, ZF) - slab(off(L1, 3) ^ off(H0, 0.4), 0, 0.01)
     lp = slab(off(lipc, -0.2) - off(lipc, -1.8), ZF - 0.01, ZF + 1.4)
-    b = b + lp
+    b = b + (lp - slab(_flatwall(0.2), 0, 99))
     door = many([box([o.block.facades()[o.edge].world(o.u, 0)[0] - 11, 150, ZF], [o.block.facades()[o.edge].world(o.u, 0)[0] + 11, 170, 9]) for o in OPENINGS if o.name.startswith("DOOR-boat")])
     part = off(L1, 0.2) - off(CL1, -0.0)
     b = b - door - slab(off(H1, 0.0) - off(L1, 0.1) - off(STAIR, 0.1), 0, 99) - (slab(off(L1 - CL1, 0.2) ^ GAR, ZF - 0.001, 99)) - (slab(off(STAIR - CLT, 0.2), ZF - 0.001, 99))
@@ -807,21 +890,22 @@ def base(kit, keep):
     q = many([slab(soft(pw, e) - off(pw, -i), ZP + 0.2 * k, ZP + 0.2 * (k + 1) + 0.001) for k, (e, i) in enumerate(((2.6, 0.0), (2.8, 0.0), (3.0, 0.2), (3.0, 0.4), (3.0, 0.6), (3.0, 0.8), (2.8, 0.8), (2.6, 0.8), (2.2, 0.6), (1.8, 0.2)))])
     kit.add("POOL-coping", "Silver", q - slab(off(H0, 0.4), 0, 99), group="garden")
     # ---- beside it: the springboards, parasols and steamer chairs
-    A = np.array([[1.0, 0, 0, 44.0], [0, 0, -1.0, 55.4], [0, 1.0, 0, ZS]])
+    A = np.array([[1.0, 0, 0, 43.0], [0, 0, -1.0, 54.8], [0, 1.0, 0, ZS]])
     kit.add("DIVINGBOARD", "Ivory", W.diving_tower().transform(A), P=inv34(A), group="garden")
     lo, hi, pole, hp = W.parasol()
-    for k, (x, y, zz) in enumerate(((34.0, 42.0, ZS), (222.0, 62.0, ZS))):
+    for k, (x, y, zz) in enumerate(((31.5, 42.0, ZS), (222.0, 60.0, ZS))):
         kit.add(f"PARASOL-pole-{k + 1}", "Silver", pole.translate([x, y, zz]), key="PARASOL-pole", group="garden")
         kit.add(f"PARASOL-red-{k + 1}", "Red", lo.rotate([0, 0, 12]).translate([x, y, zz + hp]), key="PARASOL-red", group="garden")
         kit.add(f"PARASOL-ivory-{k + 1}", "Ivory", hi.rotate([0, 0, 12]).translate([x, y, zz + hp]), key="PARASOL-ivory", group="garden")
     ch = W.deck_chair()
-    for k, (x, y, zz, a) in enumerate(((50.0, 38.0, ZS, 200), (56.0, 29.5, ZS, 215), (212.0, 50.0, ZS, 245), (45.0, 104.0, ZD1, 158), (45.0, 128.0, ZD1, 178), (75.0, 114.0, ZD2, 160))):
+    for k, (x, y, zz, a) in enumerate(((50.0, 38.0, ZS, 200), (56.0, 29.5, ZS, 215), (209.0, 46.0, ZS, 235), (54.0, 106.0, ZD1, 165), (54.0, 133.0, ZD1, 190), (84.0, 114.0, ZD2, 170))):
         c_, s_ = math.cos(math.radians(a)), math.sin(math.radians(a))
         F = np.array([[c_, 0, s_, x], [s_, 0, -c_, y], [0, 1.0, 0, zz]])
+        F[2, 3] += 0.03
         kit.add(f"DECKCHAIR-{k + 1}", "Wood", ch.transform(F), P=inv34(F), key="DECKCHAIR", group="garden")
     # ---- tubs of agave, the anchor on its stone, the mooring posts and chains
     tb, ag = W.tub(), W.agave()
-    for k, (x, y, zz) in enumerate(((112.0, 54.0, ZP), (151.0, 50.0, ZS), (190.0, 84.0, ZS), (204.0, 84.0, ZS), (218.0, 84.0, ZS))):
+    for k, (x, y, zz) in enumerate(((119.2, 45.0, ZP), (143.8, 45.0, ZP), (196.0, 82.0, ZS), (210.0, 82.0, ZS), (224.0, 82.0, ZS))):
         m = tb + ag.translate([0, 0, 6.3])
         _up(kit, f"AGAVE-{k + 1}", "Red", "Green", m.rotate([0, 0, 37.0 * k]).translate([x, y, zz]), 6.6, zz, "garden", key="AGAVE")
     x, y = 186.0, 52.0
@@ -832,18 +916,10 @@ def base(kit, keep):
     kit.add("ANCHOR", "Black", an.transform(F), P=inv34(F), group="garden")
     pn = slab(corners(rect(-8.5, -4.4, 8.5, 4.4), 3.0), 0, 1.0) + slab(corners(rect(-7.3, -3.4, 7.3, 3.4), 2.4), 0.99, 3.0) - box([-3.4, -1.05, 0.5], [3.4, 1.05, 9])
     kit.add("ANCHOR-stone", "Ivory", pn.rotate([0, 0, -20]).translate([x, y, ZS]), group="garden")
-    for i, p in enumerate(BOLL):
-        sl = [math.degrees(math.atan2(*(np.array(q) - p)[::-1])) for q in ([BOLL[i - 1]] if i else []) + ([BOLL[i + 1]] if i < len(BOLL) - 1 else [])]
-        nm = "BOLLARD-end" if len(sl) < 2 else "BOLLARD"
-        # (every post is the same piece, turned: the slots of a middle one are 180 or so apart, so each is its own)
-        kit.add(f"MOORING-{i + 1}", "Black", W.bollard(slots=sl).translate([p[0], p[1], ZP - 0.6]), key=f"MOORING-{i + 1}", group="garden")
-    for i in range(len(BOLL) - 1):
-        F, L = _chain_frame(i)
-        a_, h_ = W.chain(L)
-        kit.add(f"CHAIN-{i + 1}", "Black", (ext(a_, 0, 1.2) + ext(h_, 0, 1.6)).transform(F), P=inv34(F), key="CHAIN", group="garden")
+    kit.add("MOORING", "Black", W.mooring(BOLL, z=ZP - 0.6), group="garden")
 
 
-def _posts(L=21.0, n=9):
+def _posts(L=21.0, n=7):
     """Where the mooring posts stand along the ground's front edge, a chain apart."""
     r = Run(soft(LAND, -5.0), (150, 30))
     s = r.s_of((152.0, 31.0))
@@ -856,20 +932,6 @@ def _posts(L=21.0, n=9):
 
 
 BOLL = _posts()
-
-
-def _chain_frame(i):
-    p, q = BOLL[i], BOLL[i + 1]
-    d = (q - p) / np.hypot(*(q - p))
-    a, b = p + d * 0.8, q - d * 0.8
-    F = frame([a[0], a[1], ZP - 0.4], [d[0], d[1], 0], [0, 0, 1.0], [d[1], -d[0], 0])
-    F[:, 3] = F[:, 3] - F[:, 2] * 0.7
-    return F, round(float(np.hypot(*(b - a))), 2)
-
-
-def _chain_slot(i):
-    F, L = _chain_frame(i)
-    return ext(rect(0, 0, L, 9), -0.15, 1.75).transform(F)
 
 
 SECTIONS = (walls, bands, decks, terrace, front, tops, rear, base)
