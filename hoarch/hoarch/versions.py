@@ -476,6 +476,9 @@ for _k, _t in _AIR.items():
     _maj, _min = (_h[-1][0] if _h else "1.0").split(".")
     _h.append((f"{_maj}.{int(_min) + 1}", "2026-12-23", _t))
 
+HISTORY.setdefault("tannenbrook", []).append(("1.1", "2026-12-24", "Guide text only: the description on the build guide's second page is now "
+                                              "written for the buyer. The print files are unchanged; nothing to reprint."))
+
 
 def version(key):
     h = HISTORY.get(key)
