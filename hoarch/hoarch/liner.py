@@ -578,7 +578,7 @@ def mast(H=33.0, W=24.0):
 
 
 def binnacle():
-    return M.revolve(poly([(0, 0), (2.2, 0), (2.2, 0.8), (1.3, 1.7), (1.3, 3.6), (2.1, 4.4), (2.1, 5.2), (1.5, 6.2), (0.7, 6.9), (0, 7.1)]), 24)
+    return M.revolve(poly([(0, 0), (3.2, 0), (3.2, 0.8), (2.0, 1.2), (1.5, 1.9), (1.4, 3.6), (2.1, 4.4), (2.1, 5.2), (1.5, 6.2), (0.7, 6.9), (0, 7.1)]), 24)
 
 
 # ================================================================== funnel, cowls, boat
@@ -633,11 +633,14 @@ def cowl(r=2.1, h=6.6, R=4.0):
     t = np.array([-sin(A[-1]), 0, cos(A[-1])])
     path.append(tuple(end + t * 1.0)), rs.append(rs[-1] + 0.15)
     body, e, _ = tube(path, rs)
-    body = body + M.cylinder(0.8, r + 2.0, r + 2.0, 32) + M.cylinder(1.6, r + 1.7, r, 32).translate([0, 0, 0.79]) + M.cylinder(0.8, r + 0.35, r + 0.35, 32).translate([0, 0, h * 0.55])
+    body = body + M.cylinder(0.8, r + 2.9, r + 2.9, 32) + M.cylinder(1.8, r + 1.9, r, 32).translate([0, 0, 0.79]) + M.cylinder(0.8, r + 0.35, r + 0.35, 32).translate([0, 0, h * 0.55])
     F = frame(e, [0, 1.0, 0], np.cross(t, [0, 1.0, 0]), t)
     if np.linalg.det(F[:, :3]) < 0:
         F = frame(e, [0, -1.0, 0], np.cross(t, [0, 1.0, 0]), t)
     q = rs[-1]
+    lip = ext(circle((0, 0), q, 40), -0.8, 0.0).transform(F)                       # (filled in under the bell, so that it stands on the stem)
+    b = lip.bounding_box()
+    body = body + (lip + M.cylinder(0.4, r, r, 32).translate([0, 0, max(1.6, b[2] - (-b[0] - r) - 0.4)])).hull()
     body = body - ext(circle((0, 0), q - 0.8, 32), -1.4, 1.0).transform(F)
     mouth = ext(circle((0, 0), q - 0.95, 32), 0.0, 0.8) + ext(circle((0, 0), q - 0.95, 32) - circle((0, 0), q - 1.9, 28), 0.0, 1.2) + ext(circle((0, 0), 0.9, 16), 0, 1.2)
     G = F.copy()
@@ -682,8 +685,8 @@ def anchor(h=22.0, w=1.7):
 
 def deck_chair(w=5.4):
     """A steamer chair, on its side: slatted seat, long back, foot rest."""
-    seat = line(spline([(0.2, 3.0), (4.6, 3.2), (8.0, 3.4), (10.0, 5.6), (12.4, 9.4)], 6, False), 1.3)
-    legs = bar((1.2, 3.0), (0.6, 0.6), 1.3) + bar((8.4, 3.6), (10.4, 0.6), 1.3) + bar((8.6, 3.2), (6.4, 0.6), 1.3) + bar((0.4, 0.6), (10.6, 0.6), 1.2) + bar((5.6, 3.4), (7.0, 6.2), 1.1) + bar((6.8, 6.2), (10.6, 6.4), 1.2)
+    seat = line(spline([(0.2, 3.0), (4.6, 3.2), (8.0, 3.4), (10.0, 5.6), (12.4, 9.4)], 6, False), 1.6)
+    legs = bar((1.2, 3.0), (0.75, 0.75), 1.5) + bar((8.4, 3.6), (10.4, 0.75), 1.5) + bar((8.6, 3.2), (6.4, 0.75), 1.5) + bar((0.4, 0.75), (10.6, 0.75), 1.5) + bar((5.6, 3.4), (7.0, 6.2), 1.1) + bar((6.8, 6.2), (10.6, 6.4), 1.2)
     m = ext(seat + legs, 0, w)
     c = spline([(0.2, 3.0), (4.6, 3.2), (8.0, 3.4), (10.0, 5.6), (12.4, 9.4)], 6, False)
     g = []
@@ -701,15 +704,16 @@ def parasol(r=10.5, h=4.6, n=8):
     dome = many([M.hull_points([(x * q, y * q, z) for q, z in ((1.0, 0.0), (1.0, 0.8), (0.62, 0.8 + (h - 0.8) * 0.56), (0.20, h)) for x, y in P])])
     A = cs_union([poly([(0, 0), tuple(1.3 * np.array(P[k])), tuple(1.3 * np.array(P[(k + 1) % n]))]) for k in range(0, n, 2)])
     hub = 3.4
-    lo = dome ^ (slab(off(A, -0.05), -1, 99) + slab(circle((0, 0), hub, 32), -1, 1.6))
-    lo = lo - slab(circle((0, 0), hub + 0.1, 32), 1.6, 99)
-    hi = dome ^ (slab(off(rect(-99, -99, 99, 99) - A, -0.05), -1, 99) + slab(circle((0, 0), hub, 32), 1.75, 99))
-    hi = hi - slab(circle((0, 0), hub + 0.1, 32), -1, 1.75)
+    core = M.cylinder(1.6, hub, hub, 32) + M.cylinder(2.2, hub, 1.2, 32).translate([0, 0, 1.6])          # (the red hub, a cone on a drum)
+    over = M.cylinder(1.6, hub + 0.1, hub + 0.1, 32).translate([0, 0, -0.01]) + M.cylinder(2.3, hub + 0.1, 1.2, 32).translate([0, 0, 1.59])
+    drum = slab(circle((0, 0), hub, 32), -1, 99)
+    lo = ((dome ^ slab(off(A, -0.05), -1, 99)) - drum) + (dome ^ core)
+    hi = (dome ^ (slab(off(rect(-99, -99, 99, 99) - A, -0.05), -1, 99) + drum)) - over
     knob = M.revolve(poly([(0, h - 0.5), (1.3, h - 0.5), (1.3, h + 0.5), (0.5, h + 1.4), (0, h + 1.5)]), 16)
     lo = lo - M.cylinder(1.3, 1.95, 1.95, 24).translate([0, 0, -0.01])
     H = 21.0
-    pole = M.revolve(poly([(0, 0), (4.2, 0), (4.2, 1.0), (2.1, 2.8), (1.9, 5.8), (4.6, 8.6), (4.6, 9.8), (1.8, 9.8), (1.8, H + 1.2), (0, H + 1.2)]), 32)
-    return lo, hi + knob, pole, H
+    pole = M.revolve(poly([(0, 0), (5.4, 0), (5.4, 0.8), (3.4, 1.4), (2.1, 2.8), (1.9, 5.8), (4.6, 8.6), (4.6, 9.8), (1.8, 9.8), (1.8, H + 1.2), (0, H + 1.2)]), 32)
+    return lo, hi + knob - over, pole, H
 
 
 def agave(r=8.0, seed=0, n=(9, 7, 4)):
@@ -733,8 +737,8 @@ def agave(r=8.0, seed=0, n=(9, 7, 4)):
 
 
 def tub(r=4.6, h=6.6):
-    """A tub like a ship's bucket, hooped. The plant grows out of it."""
-    return M.revolve(poly([(0, 0), (r - 1.0, 0), (r - 0.7, 1.4), (r - 0.4, 1.4), (r - 0.2, 2.2), (r - 0.5, 2.6), (r - 0.2, h - 1.4), (r + 0.3, h - 1.0), (r + 0.3, h - 0.2), (r, h), (0, h)]), 36)
+    """A tub like a ship's bucket, hooped, on a saucer. The plant grows out of it."""
+    return M.revolve(poly([(0, 0), (r + 0.8, 0), (r + 0.8, 0.8), (r - 0.4, 1.0), (r - 0.7, 1.4), (r - 0.4, 1.4), (r - 0.2, 2.2), (r - 0.5, 2.6), (r - 0.2, h - 1.4), (r + 0.3, h - 1.0), (r + 0.3, h - 0.2), (r, h), (0, h)]), 36)
 
 
 def bollard(h=7.6, slots=(0.0, 180.0)):
@@ -778,13 +782,13 @@ def mooring(P, h=7.6, z=0.0):
 
 
 def capstan():
-    b = M.revolve(poly([(0, 0), (2.8, 0), (2.8, 0.8), (1.9, 1.6), (1.5, 2.8), (2.3, 4.0), (2.5, 4.6), (2.0, 5.2), (0, 5.4)]), 28)
+    b = M.revolve(poly([(0, 0), (3.8, 0), (3.8, 0.8), (2.6, 1.2), (1.9, 1.8), (1.5, 2.8), (2.3, 4.0), (2.5, 4.6), (2.0, 5.2), (0, 5.4)]), 28)
     return b + many([box([0, -0.4, 0], [2.3, 0.4, 3.6]).rotate([0, 0, 45 * k]) for k in range(8)]) ^ M.cylinder(9, 2.8, 2.8, 28)
 
 
 def bitts():
     p = M.revolve(poly([(0, 0), (1.4, 0), (1.2, 0.6), (1.2, 2.6), (1.7, 3.2), (1.7, 3.8), (1.1, 4.3), (0, 4.4)]), 20)
-    return box([-3.6, -1.7, 0], [3.6, 1.7, 0.8]) + p.translate([-2.0, 0, 0.6]) + p.translate([2.0, 0, 0.6])
+    return slab(corners(rect(-4.6, -2.5, 4.6, 2.5), 1.2), 0, 0.8) + p.translate([-2.0, 0, 0.6]) + p.translate([2.0, 0, 0.6])
 
 
 def diving_tower(w=6.4):
@@ -794,7 +798,7 @@ def diving_tower(w=6.4):
     st = cs_union([rect(-1.0 + 1.1 * k, 0, 6.0, 2.6 * (k + 1)) for k in range(5)]) ^ rect(-2, 0, 7.4, 18.6)
     cs = s + st + poly([(3.2, 0), (7.6, 0), (7.6, 18.6), (4.4, 18.0)])
     port = circle((5.6, 14.0), 1.3, 24)
-    return ext(cs, 0, w) - ext(port, -1, w + 1) - ext(port.offset(0.8, RND, 2.0, 24), w - 0.6, w + 1) - ext(port.offset(0.8, RND, 2.0, 24), -1, 0.6)
+    return ext(cs, 0, w) - ext(port, -1, w + 1) - ext(port.offset(0.8, RND, 2.0, 24), w - 0.6, w + 1)
 
 
 def rose(r, n=8):

@@ -2155,7 +2155,7 @@ and most signs black to yellow; SIGN-rear black to tan, SIGN-TEA and SIGN-CLOTH 
   13. BOAT-chocks on the boat deck, the BOAT in them, BOAT-cover on the boat.
   14. Behind: PORCH-floor against the wall under the galley door; PORCH-top from behind, its post into the hole and its screen into the slot; the GANGWAY with the GANGWAY-rail on its outer face, its top step on the main deck.
   15. The bow deck: the CAPSTAN in its round seat and the two BITTS.
-  16. The garden: the POOL into its hole, POOL-coping round it, the DIVINGBOARD at its left end; for each parasol a PARASOL-pole, then the red gores and the ivory ones over them; six DECKCHAIRs, three in the garden and three on the decks; five AGAVEs; the ANCHOR in its stone; the MOORING posts and chain in their groove along the front right edge.
+  16. The garden: the POOL into its hole, POOL-coping round it, the DIVINGBOARD at its left end; six DECKCHAIRs, three in the garden and three on the decks; for each parasol a PARASOL-pole, then the red gores and the ivory ones over them; five AGAVEs; the ANCHOR in its stone; the MOORING posts and chain in their groove along the front right edge.
 """, """Walls, tower, bands, gunwales, decks, bridge, hull, ground, funnel, cowls, boat and tubs print
 upright, the porch roof and the ship's boat upside down. The mast, the rails, the gangway and its rail,
 the name boards, the ladder, the fins, the door panel, the sea horse, the stair's light and its frame, the

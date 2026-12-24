@@ -319,7 +319,8 @@ def walls(kit, keep):
     m = m - slab(beyond(0.0), z0, z1) - many([slab(beyond(0.2 * (k + 1)), z1 - 0.01 + 0.2 * k, z1 + 0.2 * (k + 1)) for k in range(9)]) - ext(pl.offset(0.2), 0, 9).transform(G)
     fg = [_fin_box(s) for s in (-1, 1)]
     m = m - many(fg) - ext(rect(-2.95, 0, 2.95, 99), 0, 9).transform(_ladder_frame()) + _lip(CLT, ZTS, ZB1 - ZTS - 0.4, wide=1.9)
-    _up(kit, "TOWER", "Black", "Ivory", m, FOOT, ZF, "walls")
+    _up(kit, "TOWER", "Black", "Ivory", m, FOOT, ZF, "shaft")
+    kit.parts[-1].foot = peel_foot
     _place(kit, "123")
     _flat(kit, "STAIRLIGHT", "Silver", "Sky", ext(pl, 0, 1.2) + ext(blk_, 1.19, 2.0) + ext(crown, 1.99, 2.4), 1.2, G, "inserts")
     G2 = G.copy()
@@ -590,7 +591,7 @@ def terrace(kit, keep):
     e = slab(off(H1, 0.3), ZD0 - 2.0, ZD0 - 1.8) + slab(o, ZD0 - 1.81, ZD0 - 0.6)
     e = e - slab(house, 0, 99) - slab(tw, 0, 99)
     wood = (off(H1, 0.0) - under - house - tw)
-    seat = slab(cs_union([circle((19.5, YC), 3.0, 32)]), ZD0 - 0.6, 99)
+    seat = slab(cs_union([circle((19.5, YC), 4.0, 32)]), ZD0 - 0.6, 99)
     m = e + (slab(W.planks(wood, YC), ZD0 - 0.61, ZD0) - seat)
     _up(kit, "DECK-0", "Black", "Wood", m, 1.4, ZD0 - 2.0, "foundation")
     # ---- its gunwale: a toe with scuppers, the bulwark round the bow and down the rear side
@@ -709,7 +710,7 @@ def tops(kit, keep):
     kit.add("COMPASS-dodger", "Ivory", dgr, group="top")
     zd = ZB3 + 2.0
     fl = circle(ST, RD - 1.95, 120)
-    sl = slab(rect(-12.2, -0.95, 12.2, 0.95).translate((ST[0], ST[1] + 3.0)), zd - 1.8, zd + 1) + slab(circle((ST[0], ST[1] - 9.0), 2.35, 28), zd - 0.6, zd + 1)
+    sl = slab(rect(-12.2, -0.95, 12.2, 0.95).translate((ST[0], ST[1] + 3.0)), zd - 1.8, zd + 1) + slab(circle((ST[0], ST[1] - 9.0), 3.35, 28), zd - 0.6, zd + 1)
     m = slab(fl, ZB3, zd - 0.6) + slab(W.planks(fl, ST[1] - 4.5), zd - 0.61, zd) - sl
     _up(kit, "COMPASS-deck", "Black", "Wood", m, 1.4, ZB3, "top")
     lo, fg = W.mast(31.0, 24.0)
@@ -727,9 +728,9 @@ def tops(kit, keep):
     fo = lambda e: W.raked(a, b, 0, 0.01, 0, e).slice(0.005).translate((FX, FY))
     rays = cs_union([rect(0, -0.4, 90, 0.4).rotate(t).translate((FX, FY)) for t in np.arange(0, 360, 15.0)]) ^ off(L3, 2.0)
     COW = [(103.0, YC - 13.0), (103.0, YC + 13.0)]
-    m = m + slab(rays - fo(2.4) - cs_union([circle(c, 4.5, 24) for c in COW]), ZR3 - 0.01, ZR3 + 0.6) + slab(soft(L3, 2.8, 144) - soft(L3, 2.0, 144), ZR3 - 0.01, ZR3 + 0.6) - slab(circle(ST, RS + 0.65, 144), 0, 300)
+    m = m + slab(rays - fo(2.4) - cs_union([circle(c, 5.4, 24) for c in COW]), ZR3 - 0.01, ZR3 + 0.6) + slab(soft(L3, 2.8, 144) - soft(L3, 2.0, 144), ZR3 - 0.01, ZR3 + 0.6) - slab(circle(ST, RS + 0.65, 144), 0, 300)
     m = m + slab(fo(-3.0), ZR3 - 0.01, ZR3 + 1.4)
-    m = m - slab(_holes(off(CL3, -4.0) - fo(4.0), 24.0, 4.0), z - 1, z + 1.8)
+    m = m - slab(_holes(off(CL3, -4.0) - fo(4.0), 12.0, 2.6), z - 1, z + 1.8)
     kit.add("ROOF-sun", "Ivory", m, group="roof")
     lo, bd, tp = W.funnel()
     hole = slab(fo(-2.6), -1, 99)
@@ -738,7 +739,7 @@ def tops(kit, keep):
     kit.add("FUNNEL-2", "Ivory", bd.translate(at_), group="roof")
     kit.add("FUNNEL-3", "Black", tp.translate(at_), group="roof")
     body, mouth, G = W.cowl()
-    for k, (x, y, zz) in enumerate(((103.0, YC - 13.0, ZR3), (103.0, YC + 13.0, ZR3), (228.0, 104.0, ZDG), (228.0, 154.0, ZDG))):
+    for k, (x, y, zz) in enumerate(((103.0, YC - 13.0, ZR3), (103.0, YC + 13.0, ZR3), (226.0, 106.0, ZDG), (226.0, 152.0, ZDG))):
         kit.add(f"COWL-{k + 1}", "Ivory", body.trim_by_plane([0, 0, 1.0], 0.0).translate([x, y, zz]), key="COWL", group="roof")
         g_ = G.copy()
         g_[:, 3] = g_[:, 3] + np.array([x, y, zz])
@@ -765,9 +766,9 @@ def rear(kit, keep):
     m = m + slab(W.planks(wood, y0 + 5.0, king=2.4, margin=1.4), ZD0 - 0.61, ZD0)
     m = m - slab(circle(pegs[0], 1.75, 24), ZD0 - 2.6, 99)
     m = m - slab(off(GAR, 0.95), 0, 99) - slab(off(L1 + GAR, 0.95), 0, ZF + FOOT + 0.2)
-    _up(kit, "PORCH-floor", "Black", "Wood", m, ZD0 - 0.6 - ZP, ZP, "porch")
+    _up(kit, "PORCH-floor", "Black", "Wood", m, ZD0 - 0.6 - ZP, ZP, "galley")
     zt = ZD0 + 25.6
-    rf = many([slab(off(pl, e), zt + 0.2 * k, zt + 0.2 * (k + 1) + 0.001) for k, e in enumerate([0.6, 1.0, 1.2, 1.2, 1.2, 1.0, 0.6, 0.6, 0.6, 0.6, 0.2])])
+    rf = many([slab(off(pl, e), zt + 0.2 * k, zt + 0.2 * (k + 1) + 0.001) for k, e in enumerate([0.6, 1.0, 1.2, 1.2, 1.2, 1.0, 0.6, 0.6, 0.6, 0.6, 0.6])])
     rf = rf ^ box([0, y0, 0], [300, 300, 300])
     sc = slab(scr(), ZD0 - 0.6, zt + 0.01)
     f = _face(Wt, X0 + 0.8, y0 + 4.6, ZD0 + 12.0)
@@ -775,7 +776,7 @@ def rear(kit, keep):
     sc = sc - ext(pt, -3, 3).transform(f) + (ext(pt.offset(0.9, JoinType.Round, 2.0, 32) - pt, -0.3, 0.6).transform(f))
     ps = M.cylinder(zt - ZD0 + 2.4, 1.6, 1.6, 28).translate([*pegs[0], ZD0 - 2.4]) + M.cylinder(1.6, 1.6, 3.0, 28).translate([*pegs[0], zt - 1.59]) + M.cylinder(1.2, 2.4, 1.61, 28).translate([*pegs[0], ZD0]) + M.cylinder(0.8, 2.4, 2.4, 28).translate([*pegs[0], ZD0])
     m = rf + sc + ps - slab(off(GAR, 0.95), 0, 99)
-    kit.add("PORCH-top", "Ivory", m, P=print_flip(), group="porch")
+    kit.add("PORCH-top", "Ivory", m, P=print_flip(), group="galley").foot = peel_foot
     # ---- the gangway up to the main deck
     n, rise_, run_ = 17, (ZD1 - ZP) / 17, 2.95
     xb, xt = 88.0 + run_ * 16, 88.0
@@ -796,7 +797,7 @@ def rear(kit, keep):
     pad = many([ext(rect(x - 2.5, (xb - x) * sl - 2.0 - 6.4, x + 2.5, (xb - x) * sl - 2.0), W_ - 0.1, W_ + 2.05) for x in (104.0,)])
     ton = ext(rect(77.4, zl - 0.6, 87.0, zl), W_ - 0.1, W_ + 2.5 + 0.9)
     m = m + ton
-    kit.add("GANGWAY", "Silver", m.transform(G), P=inv34(G), group="porch")
+    kit.add("GANGWAY", "Silver", m.transform(G), P=inv34(G), group="galley")
     # its rail: a solid string with portholes, stanchions and two pipes
     dx, dz = -(run_ * 16), rise_ * 16
     s0 = np.array([xb - 0.4, rise_ * 0.55])
@@ -818,7 +819,7 @@ def rear(kit, keep):
     a = cs_union(a) ^ rect(0, 0.0, 300, 300)
     Gr = np.array([[-1.0, 0, 0, 0], [0, 0, 1.0, yg + W_], [0, 1.0, 0, ZP]])
     fl = lambda c: c.mirror((1.0, 0.0))
-    kit.add("GANGWAY-rail", "Silver", (ext(fl(a), 0, 1.2) + ext(fl(cs_union(hi)), 0, 1.6)).transform(Gr), P=inv34(Gr), group="porch")
+    kit.add("GANGWAY-rail", "Silver", (ext(fl(a), 0, 1.2) + ext(fl(cs_union(hi)), 0, 1.6)).transform(Gr), P=inv34(Gr), group="galley")
 
 
 # ================================================================== the ground
@@ -849,7 +850,7 @@ def base(kit, keep):
     hs = off(H0, 0.2) - off(H0, -2.6)
     house = off(L1, 0.25) + off(TWR, 0.1)
     paths = cs_union([rect(PATH[0], 0, PATH[1], 80), rect(141 - 2, 160, 300, 300), rect(84, 162, 160, 300), soft(_pool(), 6.4)])
-    keepc = cs_union([off(both, 1.4), off(H0, 1.0), soft(_pool(), 3.2), rect(141 - 3, 160, 158, 176), rect(90, 161, 142, 173)] + [circle(c, 5.2, 32) for c in ((119.2, 45.0), (143.8, 45.0))])
+    keepc = cs_union([off(both, 1.4), off(H0, 1.0), soft(_pool(), 3.2), rect(141 - 3, 160, 158, 176), rect(90, 161, 142, 173)] + [circle(c, 5.8, 32) for c in ((119.2, 45.0), (143.8, 45.0))])
     g = off(LAND, -1.6) - paths - keepc
     # the gravel, raked in long ripples off the hull like a bow wave
     src = H0 + both
