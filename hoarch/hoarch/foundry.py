@@ -331,7 +331,7 @@ def _grid(op, us=(), vs=(), w=0.7):
     return cs_union([rect(u - w / 2, b[1], u + w / 2, b[3]) for u in us] + [rect(b[0], v - w / 2, b[2], v + w / 2) for v in vs])
 
 
-def window_aisle(w=13.4, h=21.0):
+def window_aisle(w=12.0, h=21.0):
     """The aisles' great shop windows: many panes under a half wheel; the hood ends in curls, a tongue
     of fire for its keystone, bolts down the jambs; under the sill a bail with a star hung in it."""
     r = w / 2
@@ -341,15 +341,15 @@ def window_aisle(w=13.4, h=21.0):
     wheel = (circle((0, vs), 2.5, 24) - circle((0, vs), 1.3, 20)) + cs_union([bar((1.9 * math.cos(a), vs + 1.9 * math.sin(a)), (r * math.cos(a), vs + r * math.sin(a)), 0.7) for a in np.linspace(0, math.pi, 6)[1:-1]])
     grid = (_grid(op, us, [vs * k / 4 for k in (1, 2, 3)]) ^ rect(-r, 0, r, vs)) + rect(-r, vs - 0.45, r, vs + 0.45) + (wheel ^ _above(vs))
     jamb = op.offset(1.5, RND) ^ _above(0.0)
-    hood = ((op.offset(2.7, RND) - op.offset(1.4, RND)) ^ _above(vs + 0.4)) + _curl((-r - 2.5, vs - 0.3), 1.35, 0.0, -1) + _curl((r + 2.5, vs - 0.3), 1.35, math.pi, 1)
+    hood = ((op.offset(2.7, RND) - op.offset(1.4, RND)) ^ _above(vs + 0.4)) + _curl((-r - 1.6, vs - 0.3), 1.35, 0.0, -1) + _curl((r + 1.6, vs - 0.3), 1.35, math.pi, 1)
     key = flame(5.4, 3.6).translate((0.0, h + 0.2))
     bolts = cs_union([circle((sg * (r + 0.75), v), 0.55, 10) for sg in (-1, 1) for v in np.arange(1.8, vs - 2.4, 3.0)])
-    sill = rect(-r - 2.6, -1.4, r + 2.6, 0.05)
+    sill = rect(-r - 2.4, -1.4, r + 2.4, 0.05)
     bail = curve(lambda t: ((r - 0.3) * math.cos(t), -1.3 - 3.2 * math.sin(t)), 0.0, math.pi, 1.0, 20)
     return _insert(op, op, [(grid, -0.6)], [(jamb - op, 0.6), (bolts - op, 1.0), (hood - op, 1.2), (key - op, 1.8), (sill, 1.6), (bail, 0.8), (star((0, -3.6), 1.9, 0.5), 1.2)], top=h + 6.0, bottom=-5.4)
 
 
-def window_clere(w=16.6, h=9.0):
+def window_clere(w=13.6, h=9.0):
     """The clerestory: a long low light of ten panes with a pivoted sash in its middle; its head a
     shallow bow between two star bolts, wedges under the sill."""
     r = w / 2
@@ -359,7 +359,7 @@ def window_clere(w=16.6, h=9.0):
     frame_ = rect(-r - 1.2, 0, r + 1.2, h + 1.2)
     bow = _seg(w + 2.4, h + 3.2, 2.2) ^ _above(h + 0.6)
     bow2 = bow - bow.offset(-0.75, MIT, 4.0)
-    ends = cs_union([star((sg * (r + 1.3), h + 0.9), 1.7, 0.5) for sg in (-1, 1)])
+    ends = cs_union([star((sg * (r + 1.0), h + 0.9), 1.7, 0.5) for sg in (-1, 1)])
     sill = rect(-r - 2.0, -1.2, r + 2.0, 0.05)
     wed = cs_union([poly([(u - 1.1, -1.1), (u - 0.5, -2.6), (u + 0.5, -2.6), (u + 1.1, -1.1)]) for u in (-r + 0.6, 0.0, r - 0.6)])
     return _insert(op, op, [(grid, -0.6)], [(frame_ - op, 0.6), (bow - op, 0.6), (bow2 - op, 1.2), (ends - op, 1.4), (sill, 1.4), (wed, 1.0)], top=h + 3.2, bottom=-2.6)
@@ -377,25 +377,25 @@ def window_counting(w=9.2, h=19.2):
     op = _seg(w, h, 1.6)
     grid = _grid(op, (-r + 2.6, r - 2.6), (3.0, h * 0.52, h - 3.8))
     hv = lambda x: h + 0.9 + 5.0 * (1 - abs(x)) ** 1.9 - 0.9 * abs(x) ** 3
-    R = r + 1.9
+    R = r + 1.4
     under = poly([(-R, h - 1.2), (R, h - 1.2)] + [(R * x, hv(x)) for x in np.linspace(1, -1, 31)])
-    hood = line([(R * x, hv(x)) for x in np.linspace(-1, 1, 31)], 1.15) + _curl((-R - 0.5, h - 0.9), 1.25, 1.2, 1) + _curl((R + 0.5, h - 0.9), 1.25, math.pi - 1.2, -1)
-    jamb = rect(-r - 1.4, 0, r + 1.4, h - 0.6)
-    sill = rect(-r - 2.4, -1.3, r + 2.4, 0.05)
+    hood = line([(R * x, hv(x)) for x in np.linspace(-1, 1, 31)], 1.15) + _curl((-R - 0.2, h - 0.9), 1.05, 1.2, 1) + _curl((R + 0.2, h - 0.9), 1.05, math.pi - 1.2, -1)
+    jamb = rect(-r - 1.3, 0, r + 1.3, h - 0.6)
+    sill = rect(-r - 2.2, -1.3, r + 2.2, 0.05)
     scr = cs_union([_curl((sg * (r - 0.4), -2.3), 1.2, math.pi / 2, -sg) for sg in (-1, 1)]) + rect(-r + 0.4, -2.0, r - 0.4, -1.2)
     return _insert(op, op, [(grid, -0.6)], [(jamb - op, 0.6), (under - op, 0.6), (_shoe((0, h + 2.5), 1.3), 1.2), (hood - op, 1.4), (flame(3.6, 2.4).translate((0, h + 5.2)), 1.4), (sill, 1.6), (scr, 1.0)],
                    top=h + 8.8, bottom=-3.6)
 
 
-def window_drafting(w=9.0, h=16.4):
+def window_drafting(w=8.2, h=16.4):
     """The drawing office, upstairs: a shouldered light, big panes for the drafting tables; for a crest two
     scrolls turned back to back with a star between, for an apron three drops of iron, the middle one longest."""
     r = w / 2
     s = 1.7
     op = rect(-r, 0, r, h - s) + rect(-r + s, 0, r - s, h) + cs_union([(circle((sg * (r - s), h - s), 0.02, 8) + poly([(sg * (r - s), h - s - 0.1), (sg * r, h - s - 0.1), (sg * (r - s), h)])) for sg in (-1, 1)])
     grid = _grid(op, (0.0,), (h * 0.33, h * 0.66))
-    ear = rect(-r - 1.2, 0, r + 1.2, h + 1.2) + rect(-r - 2.2, h - 2.6, r + 2.2, h + 1.2)
-    scr = cs_union([line([(sg * (0.9 + 3.6 * t), h + 1.7 + 1.5 * math.sin(math.pi * t)) for t in np.linspace(0, 1, 9)], 1.0) + _curl((sg * 4.5, h + 1.9), 1.15, math.pi / 2, sg) for sg in (-1, 1)]) ^ _above(h + 0.8)
+    ear = rect(-r - 1.2, 0, r + 1.2, h + 1.2) + rect(-r - 1.8, h - 2.6, r + 1.8, h + 1.2)
+    scr = cs_union([line([(sg * (0.9 + 3.0 * t), h + 1.7 + 1.5 * math.sin(math.pi * t)) for t in np.linspace(0, 1, 9)], 1.0) + _curl((sg * 3.9, h + 1.9), 1.15, math.pi / 2, sg) for sg in (-1, 1)]) ^ _above(h + 0.8)
     sill = rect(-r - 1.9, -1.2, r + 1.9, 0.05)
     drops = cs_union([poly([(u - 0.75, -1.1), (u + 0.75, -1.1), (u + 0.35, -1.1 - q), (u - 0.35, -1.1 - q)]) + circle((u, -1.3 - q), 0.75, 12) for u, q in ((-r + 0.6, 1.2), (0.0, 2.2), (r - 0.6, 1.2))])
     return _insert(op, op, [(grid, -0.6)], [(ear - op, 0.6), (band(ear, -0.65, 0.0) - op, 1.0), (scr, 1.2), (star((0, h + 2.7), 1.9, 0.5), 1.6), (sill, 1.4), (drops, 1.0)], top=h + 4.6, bottom=-4.0)
@@ -407,7 +407,7 @@ def _crucible(w, h, n=31):
     return poly([(-r, 0.0), (r, 0.0)] + [(r * x, h - (w * 0.95) * abs(x) ** 2.0) for x in np.linspace(1, -1, n)])
 
 
-def window_cupola(w=8.4, h=22.0, lick=1.0):
+def window_cupola(w=7.4, h=22.0, lick=0.6):
     """The cupola house: tall lights whose heads run up like a flame, tongues of fire licking off the frame
     all round the head; a sill in three weathered steps."""
     r = w / 2
@@ -593,7 +593,7 @@ def _P(ro, th):
     return (OPW * ro * math.cos(th), LZ + 0.2 + 22.8 * ro * math.sin(th))
 
 
-def fan_iron(n=9):
+def fan_iron(n=7):
     """The fan in the arch's head: petals of iron spread from a hub like a tail, in every one a tongue of
     fire on a stem. (iron, flames)"""
     iron, fire = [], []
@@ -608,13 +608,13 @@ def fan_iron(n=9):
         for s in np.linspace(1, 0, 17):
             pts.append((0.2 + 0.58 * s, 0.47 * d * min(1.0, 0.45 + 0.7 * s)))
         iron.append(line([_P(ro, t0 + e) for ro, e in pts], 1.0))
-        iron.append(bar(_P(0.18, t0), _P(0.6, t0), 0.9))
+        iron.append(bar(_P(0.25, t0), _P(0.6, t0), 1.0))
         a, b = np.array(_P(0.55, t0)), np.array(_P(0.7, t0))
         ang = math.degrees(math.atan2(*(b - a)[::-1])) - 90
-        f = flame(6.0, 3.6).rotate(ang).translate(tuple(np.array(_P(0.52, t0))))
+        f = flame(6.6, 4.0).rotate(ang).translate(tuple(np.array(_P(0.52, t0))))
         iron.append(f.offset(0.3, RND))
         fire.append(f)
-    hub = _over(ell(OPW * 0.23, 22.8 * 0.23, c=(0, LZ + 0.2)), LZ)
+    hub = _over(ell(OPW * 0.27, 22.8 * 0.27, c=(0, LZ + 0.2)), LZ)
     return cs_union(iron) ^ _over(ell(OPW + 0.2, 23.2, c=(0, LZ)), LZ), cs_union(fire), hub
 
 
@@ -664,7 +664,7 @@ def leaf_frame(sg):
 
 
 def leaf_box(sg, g):
-    return box([-g, -9.0, -g], [LW + g, LH + 0.3, LT + g]).transform(leaf_frame(sg))
+    return box([-g, -9.0, -g], [LW + g, LH + 1.3, LT + g]).transform(leaf_frame(sg))
 
 
 def fan_glass():
@@ -715,7 +715,7 @@ def doors_rear(w=39.7, h=51.7, r=11.9):
     cs = _seg(w, h, r)
     fr = cs - off(cs, -2.4) + rect(-w / 2, 0, w / 2, 3.4) + rect(-2.6, 0, 2.6, h) + (rect(-w / 2, 30.2, w / 2, 33.0) ^ cs)
     sl = cs_union([bar((0, v), (sg * 40, v - 30), 0.5) for sg in (-1, 1) for v in np.arange(0, 90, 3.4)])
-    m = ext(cs, 0.0, 1.4) + ext(cs - ((cs - fr) ^ sl), 1.39, 1.8) + ext((fr ^ cs) - rect(-0.25, 0, 0.25, h), 1.79, 2.2)
+    m = ext(cs, 0.0, 1.6) + ext(cs - ((cs - fr) ^ sl), 1.59, 2.0) + ext((fr ^ cs) - rect(-0.25, 0, 0.25, h), 1.99, 2.4)
     st = []
     for sg in (-1, 1):
         for v in (7.0, 31.6):
@@ -725,9 +725,42 @@ def doors_rear(w=39.7, h=51.7, r=11.9):
             st.append(star((sg * (w / 2 - 3.0), v), 1.9, 0.5))
     st.append(bar((-9.5, 19.4), (9.5, 19.4), 1.6))
     st += [rect(sg * 6.4 - 0.9, 17.6, sg * 6.4 + 0.9, 21.2) for sg in (-1, 1)]
-    m = m + ext(cs_union(st) ^ cs, 1.3, 3.0)
+    m = m + ext(cs_union(st) ^ cs, 1.5, 3.2)
     big = rect(-99, -9, 99, 199)
-    return m, m ^ ext(big, -1, 2.2), m ^ ext(big, 2.2, 9)
+    return m, m ^ ext(big, -1, 2.4), m ^ ext(big, 2.4, 9)
+
+
+def ladle(s=1.0):
+    """A pouring ladle seen from the side, its lip to the right: (iron, the metal in it). Foot at the origin."""
+    b = poly([(-3.6, 0.0), (3.6, 0.0), (4.7, 7.4), (7.4, 8.8), (7.4, 9.9), (-5.0, 9.9)])
+    bail = curve(lambda t: (5.0 * math.cos(t), 9.2 + 7.0 * math.sin(t)), 0.0, math.pi, 1.7, 22)
+    lug = cs_union([circle((sg * 4.8, 9.0), 1.3, 14) for sg in (-1, 1)])
+    hot = rect(-4.1, 7.9, 4.2, 9.0) + poly([(4.0, 7.9), (6.6, 9.0), (4.0, 9.0)]) + rect(-3.5, 1.2, 3.5, 2.0) + star((0.0, 4.9), 2.0, 0.5)
+    return tuple(c.scale((s, s)) for c in (b + bail + lug, hot))
+
+
+def scales_iron():
+    """The yard gable's ironwork, one flat piece: a toothed wheel round the flywheel light, two bent arms out
+    of it like a pair of scales with a ladle hung from each, and the works' date on a plate at the top.
+    Origin at the light's middle. (outline, gold relief)"""
+    r0 = 12.6
+    cs = gear_cs(17.2, 28, 1.7) - circle((0, 0), r0, 72)
+    gold = cs_union([circle((14.1 * math.cos(a), 14.1 * math.sin(a)), 0.75, 12) for a in np.arange(16) * math.pi / 8 + math.pi / 16])
+    for sg in (-1, 1):
+        arm = curve(lambda t: (sg * (12.8 + 14.4 * t), 8.0 - 7.0 * t + 5.4 * math.sin(math.pi * t)), 0.0, 1.0, 2.6, 20)
+        brace = curve(lambda t: (sg * (15.2 + 8.0 * t), -3.5 + 9.0 * t ** 1.6), 0.0, 1.0, 1.8, 14)
+        curl = _curl((sg * 27.6, 2.8), 2.3, -math.pi / 2, sg, 1.4)
+        l, h = ladle(0.88)
+        if sg > 0:
+            l, h = l.mirror((1.0, 0.0)), h.mirror((1.0, 0.0))
+        at = (sg * 26.6, -14.6)
+        cs = cs + arm + brace + curl + l.translate(at)
+        gold = gold + h.translate(at) + circle((sg * 27.6, 2.8), 1.0, 14)
+    plate_ = rect(-13.6, 18.6, 13.6, 27.0) - cs_union([circle((sg * 13.6, v), 1.7, 20) for sg in (-1, 1) for v in (18.6, 27.0)])
+    plate_ = plate_ + rect(-5.0, 15.0, 5.0, 19.0) + star((0.0, 29.6), 4.4, 0.5).offset(0.4, RND)
+    cs = cs + plate_ - circle((0, 0), r0, 72)
+    gold = gold + text("1879", 5.2, 0.72, 1.0, 1.3).translate((0.0, 20.2)) + star((0.0, 29.6), 3.6, 0.5)
+    return cs, gold
 
 
 def gable_rear(ve, p, wheel_v, wheel_cut, side, side_u, side_v):
@@ -754,6 +787,7 @@ def gable_rear(ve, p, wheel_v, wheel_cut, side, side_u, side_v):
         i += 1
     wc = wheel_cut.translate((0, wheel_v))
     wl = circle((0, wheel_v), wheel_cut.bounds()[2] + 3.6, 64)
+    wl = wl + scales_iron()[0].translate((0, wheel_v)).offset(0.3, MIT, 4.0)
     s_cut = cs_union([side["cut"].translate((sg * side_u, side_v)) for sg in (-1, 1)])
     s_land = cs_union([side["landing"].translate((sg * side_u, side_v)) for sg in (-1, 1)]).offset(0.3, MIT, 4.0)
     return _gable(cs, blk, fl, top, ve, arch + wc + s_cut, wl + s_land, [(cs_union(vs), 1.4), (cs_union(jb), 1.2)], 2, ve - 13.0, (6.0, 4.6))
@@ -921,18 +955,18 @@ def crane():
     """The yard's jib crane, a flat frame of timber printed on its side: a mast on a foot, the jib and its
     strut, a hook block hung on a solid fall. Local u along the jib from the mast, v up, foot at v = -5.
     (outline, iron relief)"""
-    mast = rect(-2.4, -5.0, 2.4, 60.0)
+    mast = rect(-3.0, -5.0, 3.0, 60.0)
     jib = bar((-7.0, 54.0), (34.0, 54.0), 4.0, 4) + rect(-7.0, 52.0, 34.0, 56.0)
-    strut = bar((1.0, 24.0), (25.0, 53.0), 3.6)
-    back = bar((-6.0, 53.0), (-1.0, 38.0), 3.0)
-    tie = bar((0.0, 60.0), (24.0, 55.0), 2.4)
-    fall = rect(29.3, 30.0, 31.9, 54.0)
-    block = circle((30.6, 31.0), 3.2, 24)
-    hook = curve(lambda t: (30.6 + 2.6 * math.cos(t), 24.6 + 2.9 * math.sin(t)), -math.pi * 1.05, math.pi * 0.55, 1.6, 18) + rect(29.6, 26.6, 31.6, 30.0)
-    foot = cs_union([bar((sg * 1.0, 11.0), (sg * 7.4, 1.6), 2.8) for sg in (-1, 1)]) + rect(-9.0, 0.0, 9.0, 2.6)
+    strut = bar((1.0, 24.0), (25.0, 53.0), 4.0)
+    back = bar((-5.6, 53.0), (-1.4, 39.0), 4.0)
+    tie = poly([(-3.0, 61.0), (0.0, 62.0), (27.0, 56.0), (27.0, 54.0), (0.0, 54.0)])
+    fall = rect(28.8, 30.0, 32.4, 54.0)
+    block = circle((30.6, 31.4), 4.0, 28)
+    hook = curve(lambda t: (30.6 + 2.6 * math.cos(t), 24.6 + 2.9 * math.sin(t)), -math.pi * 1.05, math.pi * 0.55, 2.6, 18) + rect(29.0, 26.0, 32.2, 31.0)
+    foot = cs_union([bar((sg * 1.0, 13.0), (sg * 7.4, 2.4), 3.4) for sg in (-1, 1)]) + rect(-9.6, 0.0, 9.6, 3.6)
     cs = mast + jib + strut + back + tie + fall + block + hook + foot
-    iron = [rect(-2.4, v, 2.4, v + 1.8) for v in (14.0, 34.0, 48.0, 57.6)] + [rect(u, 52.0, u + 1.8, 56.0) for u in (-6.0, 6.0, 20.0, 31.6)]
-    iron += [circle((30.6, 31.0), 2.2, 20), circle((30.6, 53.8), 2.6, 20), circle((0.0, 26.0), 1.6, 16), fall ^ rect(0, 34, 99, 51), hook, tie.offset(-0.5), gear_cs(4.2, 12, 1.0).translate((0.0, 41.0))]
+    iron = [rect(-3.0, v, 3.0, v + 1.8) for v in (17.0, 34.0, 48.0, 57.6)] + [rect(u, 52.0, u + 1.8, 56.0) for u in (-6.0, 6.0, 20.0, 31.6)]
+    iron += [circle((30.6, 31.4), 3.0, 20), circle((30.6, 53.8), 2.6, 20), circle((0.0, 26.0), 1.6, 16), fall ^ rect(0, 36, 99, 51), hook ^ rect(0, 0, 99, 27.0), bar((1.6, 59.6), (25.0, 55.2), 1.2), gear_cs(4.2, 12, 1.0).translate((0.0, 41.0))]
     return cs, cs_union(iron)
 
 
@@ -1027,7 +1061,7 @@ def pig_pile(w, d, rows=4, base=1.0):
     return many(out)
 
 
-def pallet(cs, h=1.8):
+def pallet(cs, h=2.0):
     """A timber skid under castings: planks on three bearers."""
     b = cs.bounds()
     m = slab(cs, 0, h)

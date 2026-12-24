@@ -40,14 +40,14 @@ from hoarch.storybook import peel_foot
 from hoarch.streamline import ledge
 
 NAME = "The Harkness Foundry"
-COLORS = {"Stone": "#D3B7A7", "Brown": "#7D6556", "Iron": "#43403D", "Gray": "#8C8D8F", "Blue": "#042F56", "Gold": "#E4BD68", "Walnut": "#4F3F24",
-          "Black": "#1A1A1A", "Windows_White": "#FFFFFF", "Windows_Blue": "#042F56"}
-RENDER_MAT = {"Stone": "stone", "Brown": "brown", "Iron": "iron", "Gray": "gray", "Blue": "blue", "Gold": "gold", "Walnut": "walnut", "Black": "black",
+COLORS = {"Stone": "#AE835B", "Brown": "#7D6556", "Iron": "#43403D", "Gray": "#8C8D8F", "Blue": "#042F56", "Gold": "#E4BD68", "Walnut": "#4F3F24",
+          "Black": "#1A1A1A", "Orange": "#F99963", "Windows_White": "#FFFFFF", "Windows_Blue": "#042F56"}
+RENDER_MAT = {"Stone": "stone", "Brown": "brown", "Iron": "iron", "Gray": "gray", "Blue": "blue", "Gold": "gold", "Walnut": "walnut", "Black": "black", "Orange": "orange",
               "Windows_White": "white", "Windows_Blue": "blue", "Glass": "glass"}
-PALETTE = {"stone": ["#D3B7A7", 0.85, 0.0], "brown": ["#7D6556", 0.85, 0.0], "iron": ["#43403D", 0.45, 0.5], "gray": ["#8C8D8F", 0.8, 0.0], "blue": ["#042F56", 0.6, 0.0],
-           "gold": ["#E4BD68", 0.4, 0.3], "walnut": ["#4F3F24", 0.8, 0.0], "black": ["#1A1A1A", 0.7, 0.0], "white": ["#FFFFFF", 0.6, 0.0]}
+PALETTE = {"stone": ["#AE835B", 0.85, 0.0], "brown": ["#7D6556", 0.85, 0.0], "iron": ["#43403D", 0.45, 0.5], "gray": ["#8C8D8F", 0.8, 0.0], "blue": ["#042F56", 0.6, 0.0],
+           "gold": ["#E4BD68", 0.4, 0.3], "walnut": ["#4F3F24", 0.8, 0.0], "black": ["#1A1A1A", 0.7, 0.0], "orange": ["#F99963", 0.5, 0.0], "white": ["#FFFFFF", 0.6, 0.0]}
 VIEWS = {"hero": [-36, 14, 70, 0.62, [0, 0, 0]], "steps": [-36, 24, 70, 0.76, [0, 0, -20]], "front": [0, 6, 85, 0.62, [0, 0, 0]], "rear": [146, 18, 70, 0.62, [0, 0, 0]],
-         "arch": [-14, 4, 85, None, [128, 36, 66], 470], "yard": [-128, 20, 85, None, [34, 160, 30], 560], "cupola": [48, 12, 85, None, [204, 130, 84], 600]}
+         "arch": [-14, 4, 85, None, [128, 36, 66], 470], "yard": [-128, 20, 85, None, [34, 160, 30], 560], "fan": [-10, 4, 85, None, [128, 36, 92], 330], "cupola": [48, 12, 85, None, [204, 130, 84], 600]}
 
 
 def _q(z):
@@ -73,11 +73,11 @@ AX0, AX1, AY0, AY1 = 42.0, 214.0, 40.0, 230.0        # the aisles
 OX0, OX1, OY0, OY1 = 4.0, 56.0, 10.0, 86.0           # the office
 CX0, CX1, CY0, CY1 = 180.0, 232.0, 118.0, 168.0      # the cupola house
 ZA, ZAE, PA = 40.0, 44.4, 0.36                       # the aisles: wall top, the roof's underside over the wall face, its pitch
-ZN, ZNF, ZNW, ZNE, PN = 50.0, 82.0, 90.0, 91.6, 0.8  # the nave: the joint (under the aisle roofs), the frieze's foot, the wall top, the roof's underside, its pitch
+ZN, ZNF, ZNW, ZNE, PN = 60.0, 82.0, 90.0, 91.6, 0.8  # the nave: the joint (under the aisle roofs), the frieze's foot, the wall top, the roof's underside, its pitch
 ZO1, ZO2, ZOF, ZOW, ZOE, PO = 40.0, 44.2, 70.0, 75.0, 77.0, 0.9
 ZC1, ZC2, ZCF, ZCW, ZCE = 62.0, 66.6, 98.0, 103.0, 106.4
 S1, RJ, ZE, ZW = ZO1, HJ(OFFICE_JOINT), ZNW, ZNE
-BAY = 27.6                                           # the clerestory's bays
+BAY, CLER = 27.6, 38.64                              # the arcades' bays, the clerestory's
 TR = 38.8                                            # half a truss
 MY0, MY1 = 52.0, 218.0                               # the ventilator
 
@@ -91,7 +91,8 @@ AISLW = Block("aisle-west", _r(AX0, AY0, NX0, AY1), ZF, ZA)
 AISLE = Block("aisle-east", _r(NX1, AY0, AX1, AY1), ZF, ZA)
 OFFICE = Block("office", _r(OX0, OY0, OX1, OY1), ZF, ZOW)
 CUPOLA = Block("cupola", _r(CX0, CY0, CX1, CY1), ZF, ZCW)
-BLOCKS = [OFFICE, NAVE, AISLW, AISLE, CUPOLA]
+OFFGAB = Block("office-gables", _r(OX0, OY0, OX1, OY1), ZOE, ZOE + PO * 26.0)
+BLOCKS = [OFFICE, NAVE, AISLW, AISLE, CUPOLA, OFFGAB]
 NAVEP = rect(NX0, NY0, NX1, NY1)
 GP = cs_union([NAVEP, AISLW.cs, AISLE.cs, OFFICE.cs, CUPOLA.cs])
 OFFI, CUPI = off(OFFICE.cs, -T), off(CUPOLA.cs, -T)
@@ -124,10 +125,10 @@ OFFY = (21.0, 48.0, 75.0)
 CUPY = (CY0 + 12.6, CY1 - 12.6)
 XHOIST = 224.4
 WHEELV, SIDEU, SIDEV = 82.0, 31.4, 14.0              # the yard gable's lights, over the ground plate
-STARS = [("w", (OX0, 34.5), 22.0), ("w", (OX0, 61.5), 22.0), ("w", (OX0, 34.5), 57.0), ("w", (OX0, 61.5), 57.0),
-         ("e", (CX1, 143.0), 30.0), ("e", (CX1, 143.0), 82.0), ("s", (206.0, CY0), 82.0), ("s", (206.0, CY0), 0.0), ("W", (CX0, 143.0), 82.0), ("n", (207.6, CY1), 82.0)]
+STARS = [("w", (OX0, 34.5), 22.0), ("w", (OX0, 61.5), 22.0), ("w", (OX0, 34.5), 57.0), ("w", (OX0, 61.5), 57.0), ("s", (30.0, OY0), 57.0),
+         ("e", (CX1, 143.0), 30.0), ("e", (CX1, 143.0), 82.0), ("s", (206.0, CY0), 82.0), ("W", (CX0, 143.0), 82.0), ("n", (207.6, CY1), 82.0)]
+STARS += [(k, (x, NY0 + CLER * i), 71.6) for k, x in (("w", NX0), ("e", NX1)) for i in (1, 2, 3, 4)]
 GV = 8.2                                             # the office gable's light, over the crown
-STARS = [s for s in STARS if s[2] > 1]
 
 
 def _ops():
@@ -152,17 +153,17 @@ def _ops():
     add(AISLW, (0, 1), (51.8, AY1), ZF + 0.6, db, "DOOR-back-1", "DOOR-back", B, "W1", "door")
     add(AISLE, (0, 1), (204.0, AY1), ZF + 0.6, db, "DOOR-back-2", "DOOR-back", B, "W1", "door")
     add(AISLE, (0, -1), (192.8, AY0), ZF + 0.6, F.door_freight(), "DOOR-castings", "DOOR-castings", B, "W1", "door")
-    wc = F.window_clere(w=16.0)
+    wc = F.window_clere()
     for j, (n, x) in enumerate(((-1, NX0), (1, NX1))):
-        for k in range(7):
-            add(NAVE, (n, 0), (x, NY0 + BAY * (k + 0.5)), 67.2, wc, f"WINDOW-clerestory-{7 * j + k + 1}", "WINDOW-clerestory", W, "W2")
-    wn = F.window_counting(w=7.4, h=17.0)
+        for k in range(5):
+            add(NAVE, (n, 0), (x, NY0 + CLER * (k + 0.5)), 67.2, wc, f"WINDOW-clerestory-{5 * j + k + 1}", "WINDOW-clerestory", W, "W2")
+    wn = F.window_counting(w=6.3, h=17.0)
     add(OFFICE, (0, -1), (30.0, OY0), ZF + 0.6, F.door_office(), "DOOR-office", "DOOR-office", B, "W1", "door")
     for k, (n, p) in enumerate([((0, -1), (13.0, OY0)), ((0, -1), (47.0, OY0))] + [((-1, 0), (OX0, y)) for y in OFFY] + [((1, 0), (OX1, 25.0)), ((0, 1), (14.0, OY1))]):
         add(OFFICE, n, p, 11.0, wn, f"WINDOW-counting-{k + 1}", "WINDOW-counting", W, "W1")
     add(OFFICE, (0, 1), (31.4, OY1), ZF + 0.6, db, "DOOR-back-3", "DOOR-back", B, "W1", "door")
     wd = F.window_drafting(h=13.6)
-    for k, (n, p) in enumerate([((0, -1), (x, OY0)) for x in (12.8, 30.0, 47.2)] + [((-1, 0), (OX0, y)) for y in OFFY] + [((1, 0), (OX1, 25.0)), ((0, 1), (14.0, OY1)), ((0, 1), (31.4, OY1))]):
+    for k, (n, p) in enumerate([((0, -1), (x, OY0)) for x in (13.0, 47.0)] + [((-1, 0), (OX0, y)) for y in OFFY] + [((1, 0), (OX1, 25.0)), ((0, 1), (14.0, OY1)), ((0, 1), (31.4, OY1))]):
         add(OFFICE, n, p, 48.8, wd, f"WINDOW-drawing-{k + 1}", "WINDOW-drawing", W, "O2")
     wl, wu = F.window_cupola(h=22.0), F.window_cupola(h=18.6)
     for k, y in enumerate(CUPY):
@@ -176,7 +177,7 @@ def _ops():
         add(NAVE, (0, 1), (XC + s * SIDEU, FY1), ZF + SIDEV, wl, f"WINDOW-cupola-low-{k + 4}", "WINDOW-cupola-low", W, "F")
     wh = F.window_wheel(4.2, 4, 10)
     for k, (n, y) in enumerate(((-1, OY0), (1, OY1))):
-        add(OFFICE, (0, n), (30.0, y), ZOE + GV, wh, f"WINDOW-gable-{k + 1}", "WINDOW-gable", W, "G")
+        add(OFFGAB, (0, n), (30.0, y), ZOE + GV, wh, f"WINDOW-gable-{k + 1}", "WINDOW-gable", W, "G")
     return out
 
 
@@ -285,9 +286,9 @@ def walls(kit, keep):
             parts.append(box([x0 - 0.1, y, ZF], [x1 + 0.1, y + T, ZA]))
     nv = slab(NAVEP - off(NAVEP, -T), ZF, ZN)
     Y = np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]])
-    nv = nv - many([M.extrude(_pointed(19.0, 0.0, 30.0).translate((NY0 + BAY * (k + 0.5), 0.0)), 200).transform(Y) for k in range(7)])
+    nv = nv - many([M.extrude(_pointed(19.0, 0.0, 36.0).translate((NY0 + BAY * (k + 0.5), 0.0)), 200).transform(Y) for k in range(7)])
     nv = nv - box([XC - WAY, 0, 0], [XC + WAY, NY0 + 9, 99])
-    nv = nv - M.extrude(_pointed(34.0, 0.0, 28.0), 9.0).transform(XZ(NY1 - T - 1)).translate([XC, 0, 0])
+    nv = nv - M.extrude(_pointed(34.0, 0.0, 34.0), 9.0).transform(XZ(NY1 - T - 1)).translate([XC, 0, 0])
     m = many(parts + [nv]) - slab(off(OFFICE.cs, -0.05) + off(CUPOLA.cs, -0.05), 0, 99) - slab(OFFICE.cs, ZO1, 99)
     m = m + slab(OFFICE.cs - OFFI, ZF, ZO1) + slab(CUPOLA.cs - CUPI, ZF, ZC1)
     # the plinth, in big blocks
@@ -316,7 +317,7 @@ def walls(kit, keep):
              _stonework(AISLW, zs, 60.0, "W1", [(0, -1), (0, 1)], OFFICE.solid(0.1) + nave + slab(rect(0, 0, AX0 + T, 300), ZA, 99), 31, fw),
              _stonework(AISLE, zs, 60.0, "W1", [(0, -1), (0, 1)], CUPOLA.solid(0.1) + nave + slab(rect(AX1 - T, 0, 300, 300), ZA, 99) + sb, 43, fe),
              _stonework(OFFICE, zs, ZO1, "W1", [(0, -1), (-1, 0), (1, 0), (0, 1)], _prism(True, 9.0) + sb + _star_beds(), 57),
-             _stonework(CUPOLA, zs, ZC1, "W1", [(0, -1), (1, 0), (0, 1), (-1, 0)], _prism(False, 3.6) + nave + _star_beds(), 71)]
+             _stonework(CUPOLA, zs, ZC1, "W1", [(0, -1), (1, 0), (0, 1), (-1, 0)], _prism(False, 3.4) + nave + _star_beds(), 71)]
     # a dressed raking band under the aisles' roof ends
     rk = []
     for blk, d, sgn in ((AISLW, fw, 1), (AISLE, fe, -1)):
@@ -328,24 +329,24 @@ def walls(kit, keep):
             rk.append(f.place(rise(poly([(a, v(a, 2.2)), (b, v(b, 2.2)), (b, v(b, 0.05)), (a, v(a, 0.05))]), 0.8)))
     rk = many(rk) - slab(off(OFFICE.cs, 0.05), 0, 99) - CUPOLA.solid(0.0) - nave - slab(rect(0, 0, 300, 30), 0, 99)
     m = m + (pl - _lands("W1")) + many(bt) + many(skins) + rk
-    m = m - _cuts("W1")
+    m = m - _cuts("W1") - slab(NAVEP, ZN, 99)
     m = m + _lip(OFFI, ZO1, HJ(OFFICE_JOINT) + 1.2) + _lip(CUPI, ZC1, HJ(CUPOLA_JOINT) + 1.2)
     ni = off(NAVEP, -T)
     m = m + (_lip(ni, ZN, 3.0) - box([XC - WAY, 0, 0], [XC + WAY, NY0 + 9, 99]))
+    for sg, x in ((1, NX0), (-1, NX1)):                                                  # what the aisles' roofs lie on
+        z = aisle_top(44.0)
+        pr = poly([(0.05, z - 5.0), (-2.2, z - 2.75), (-2.2, z - 2.2 * PA - 0.05), (0.0, z - 0.05), (0.0, z - 0.5), (0.05, z - 0.5)])
+        m = m + (M.extrude(pr, AY1 - AY0 - 2 * T - 0.6).transform(np.array([[sg * 1.0, 0, 0, x], [0, 0, 1.0, AY0 + T + 0.3], [0, 1.0, 0, 0]])) if sg > 0 else
+                 M.extrude(pr.mirror((1.0, 0.0)), AY1 - AY0 - 2 * T - 0.6).transform(np.array([[1.0, 0, 0, x], [0, 0, 1.0, AY0 + T + 0.3], [0, 1.0, 0, 0]])))
     m = m.trim_by_plane([0, 0, 1.0], ZF)
     kit.add("WALLS-1", "Brown", m, group="walls", change=(HT, "Stone"),
             render=[("Brown", m.trim_by_plane([0, 0, -1.0], -(ZF + HT))), ("Stone", m.trim_by_plane([0, 0, 1.0], ZF + HT))])
     # ---- the nave's upper walls: the clerestory
     m = slab(NAVEP - ni, ZN, ZNW) - box([XC - WAY, 0, 0], [XC + WAY, NY0 + 9, 99])
-    m = m - M.extrude(poly([(-14, 60), (14, 60), (14, 68), (0.4, 81.6), (-0.4, 81.6), (-14, 68)]), 9.0).transform(XZ(NY1 - T - 1)).translate([XC, 0, 0])
+    m = m - M.extrude(poly([(-14, 64), (14, 64), (14, 68), (0.4, 81.6), (-0.4, 81.6), (-14, 68)]), 9.0).transform(XZ(NY1 - T - 1)).translate([XC, 0, 0])
     NB = Block("n", _r(NX0, NY0, NX1, NY1), ZN, ZNW)
-    m = m + (_stonework(NB, 56.0, ZNF - 1.2, "W2", [(-1, 0), (1, 0)], _prism(True, 3.7, gy=2.0) + _prism(False, 3.7, gy=2.0), 83, ends=(0, 0)) ^ box([0, NY0, 0], [300, NY1, 99]))
+    m = m + (_stonework(NB, 64.0, ZNF - 1.2, "W2", [(-1, 0), (1, 0)], _star_beds(), 83, ends=(0, 0)) ^ box([0, NY0, 0], [300, NY1, 99]))
     m = m + ((_shelf(NAVEP, ZNF) - slab(NAVEP, 0, 99)) ^ box([0, NY0, 0], [300, NY1, 99]))
-    for sg, x in ((1, NX0), (-1, NX1)):                                                  # what the aisles' roofs lie on
-        z = aisle_top(44.0)
-        pr = poly([(0.05, z - 5.0), (-2.2, z - 2.75), (-2.2, z - 2.2 * PA - 0.05), (0.05, z - 0.05)])
-        m = m + (M.extrude(pr, AY1 - AY0 - 2 * T - 0.6).transform(np.array([[sg * 1.0, 0, 0, x], [0, 0, 1.0, AY0 + T + 0.3], [0, 1.0, 0, 0]])) if sg > 0 else
-                 M.extrude(pr.mirror((1.0, 0.0)), AY1 - AY0 - 2 * T - 0.6).transform(np.array([[1.0, 0, 0, x], [0, 0, 1.0, AY0 + T + 0.3], [0, 1.0, 0, 0]])))
     m = m - _cuts("W2")
     sides = box([0, NY0 + T, 0], [300, NY1 - T, 200])
     m = m + (ledge(ni, ZNF, 2.4) ^ sides)
@@ -470,14 +471,18 @@ def gables(kit, keep):
     A = _yz(FY0, -1)
     m, a, b = F.portal()
     kit.add("PORTAL", "Iron", m.transform(A), P=inv34(A), group="doors", change=(2.8, "Gold"), render=[("Iron", a.transform(A)), ("Gold", b.transform(A))])
-    kit.add("PORTAL-glass", "Black", ext(F.fan_glass(), -0.8, 0.0).transform(A), P=inv34(A), group="doors")
+    kit.add("PORTAL-glass", "Orange", ext(F.fan_glass(), -0.8, 0.0).transform(A), P=inv34(A), group="doors")
     for sg, tag in ((-1, "west"), (1, "east")):
         m, a, b = F.big_leaf(wicket=sg > 0, left=sg < 0)
         B = _mul(A, F.leaf_frame(sg))
         kit.add("LEAF-" + tag, "Blue", m.transform(B), P=inv34(B), group="doors", change=(2.4, "Iron"), render=[("Blue", a.transform(B)), ("Iron", b.transform(B))])
     m, a, b = F.doors_rear()
     B = _yz(NY1, 1)
-    kit.add("DOORS-yard", "Blue", m.transform(B), P=inv34(B), group="doors", change=(2.2, "Iron"), render=[("Blue", a.transform(B)), ("Iron", b.transform(B))])
+    kit.add("DOORS-yard", "Blue", m.transform(B), P=inv34(B), group="doors", change=(2.4, "Iron"), render=[("Blue", a.transform(B)), ("Iron", b.transform(B))])
+    cs, gold = F.scales_iron()
+    B = _yz(FY1, 1)
+    B[:, 3] = B[:, 3] + B[:, 1] * WHEELV
+    _sign(kit, "IRONWORK-yard", "Iron", "Gold", cs, gold, B, group="doors")
     _place(kit, "F", group="doors")
 
 
@@ -500,8 +505,8 @@ def roofs(kit, keep):
         d0, d1 = -2.6, 43.85
         A = _slope(x, ZAE, PA, s)
         cs = rect(min(-s * (AY0 - 1.3), -s * (AY1 + 1.3)), d0 * ca, max(-s * (AY0 - 1.3), -s * (AY1 + 1.3)), d1 * ca)
-        gone = rect(0, 0, OX1 + 0.15, OY1 + 0.15) + rect(0, 0, AX0 + 0.2, OY1 + 1.5) if s > 0 else rect(CX0 - 0.15, CY0 - 0.15, 300, CY1 + 0.15) + rect(AX1 - 0.2, CY0 - 1.5, 300, CY1 + 1.5)
-        m = F.plates(cs, u0=9.0).transform(A) - slab(gone, 0, 99)
+        gone = rect(0, 0, OX1 + 0.15, OY1 + 0.15) + rect(0, 0, AX0 + 0.2, OY1 + 1.5) if s > 0 else rect(CX0 - 0.95, CY0 - 0.95, 300, CY1 + 0.95) + rect(AX1 - 0.2, CY0 - 1.5, 300, CY1 + 1.5)
+        m = F.plates(cs, u0=9.0).transform(A) - slab(gone, 0, 99)            # it drops in past the cupola house's stones
         kit.add("ROOF-aisle-" + tag, "Gray", m, P=inv34(A), group="roof")
     # ---- the nave: trusses, two slopes of slate, the ventilator
     ze = ZNE + PN * (42.0 - TR) - ZNF - 0.1
@@ -514,7 +519,7 @@ def roofs(kit, keep):
     hole = box([XC - 12.75, MY0 - 0.8, 90], [XC + 12.75, MY1 + 0.8, 200])
     for tag, s, x in (("west", 1, NX0), ("east", -1, NX1)):
         A = _slope(x, ZNE, PN, s)
-        cs = rect(min(-s * (NY0 + 0.1), -s * (NY1 - 0.1)), -6.6 * c, max(-s * (NY0 + 0.1), -s * (NY1 - 0.1)), 46.0 * c)
+        cs = rect(min(-s * (NY0 + 0.25), -s * (NY1 - 0.25)), -6.6 * c, max(-s * (NY0 + 0.25), -s * (NY1 - 0.25)), 46.0 * c)
         m = F.slates(cs, -6.6 * c, 42.0 * c, seed=3 if s > 0 else 4).transform(A)
         m = m.trim_by_plane([-s * 1.0, 0, 0], -s * XC + 0.05) - hole
         kit.add("ROOF-nave-" + tag, "Gray", m, P=inv34(A), group="roof")
@@ -579,17 +584,17 @@ def yard(kit, keep):
         kit.add(name, c1, m.transform(T_), P=inv34(T_) if P is None else P, key=key, group="extras", change=(h, c2), render=[(c1, a.transform(T_)), (c2, b.transform(T_))])
     at = lambda x, y, r=0.0, z=ZF: frame([x, y, z], [math.cos(math.radians(r)), math.sin(math.radians(r)), 0], [-math.sin(math.radians(r)), math.cos(math.radians(r)), 0], [0, 0, 1])
     # the jib crane, standing in its stone block
-    cs, iron = F.crane()
-    a = math.radians(CRANE[2])
-    B = frame([CRANE[0], CRANE[1], ZF + 5.0], [math.cos(a), math.sin(a), 0], [0, 0, 1], [math.sin(a), -math.cos(a), 0])
-    B[:, 3] = B[:, 3] - B[:, 2] * 2.0
-    m = ext(cs, 0.0, 3.2)
-    up = ext(iron ^ cs, 3.19, 4.0)
-    kit.add("CRANE", "Walnut", (m + up).transform(B), P=inv34(B), group="extras", change=(3.2, "Iron"), render=[("Walnut", m.transform(B)), ("Iron", ((m + up) ^ ext(rect(-99, -99, 99, 99), 3.2, 9)).transform(B))])
-    ped = M.hull_points([(x * q, y * q2, z) for x in (-1, 1) for y in (-1, 1) for q, q2, z in ((11.0, 6.5, 0.0), (11.0, 6.5, 3.4), (10.2, 5.7, 5.0))])
-    ped = ped - box([-20, -9, 1.8], [20, -6.1, 2.3]) - box([-20, 6.1, 1.8], [20, 9, 2.3])
+    cs, iron = (c.mirror((1.0, 0.0)) for c in F.crane())                                    # its irons to the street side
+    a = math.radians(CRANE[2] + 180.0)
+    B = frame([CRANE[0], CRANE[1], ZF + 5.4], [math.cos(a), math.sin(a), 0], [0, 0, 1], [math.sin(a), -math.cos(a), 0])
+    B[:, 3] = B[:, 3] - B[:, 2] * 2.4
+    m = ext(cs, 0.0, 4.0)
+    up = ext(iron ^ cs, 3.99, 4.8)
+    kit.add("CRANE", "Walnut", (m + up).transform(B), P=inv34(B), group="extras", change=(4.0, "Iron"), render=[("Walnut", m.transform(B)), ("Iron", ((m + up) ^ ext(rect(-99, -99, 99, 99), 4.0, 9)).transform(B))])
+    ped = M.hull_points([(x * q, y * q2, z) for x in (-1, 1) for y in (-1, 1) for q, q2, z in ((12.4, 7.2, 0.0), (12.4, 7.2, 5.0), (11.4, 6.2, 6.8))])
+    ped = ped - box([-20, -9, 2.4], [20, -6.8, 2.8]) - box([-20, 6.8, 2.4], [20, 9, 2.8])
     ped = ped.rotate([0, 0, CRANE[2]]).translate([CRANE[0], CRANE[1], ZF])
-    sock = ext(rect(-2.6, -5.0, 2.6, 0.1), -0.15, 4.15).transform(B)
+    sock = ext(rect(-3.15, -5.0, 3.15, 2.0) + rect(-9.75, -0.1, 9.75, 2.0), -0.15, 4.95).transform(B)
     kit.add("CRANE-block", "Stone", ped - sock, group="extras")
     for k, (n, x, y, r) in enumerate(FLASKS):
         kit.add(f"FLASKS-{k + 1}", "Iron", F.flask_stack(n, seed=k).rotate([0, 0, r]).translate([x, y, ZF]), group="extras")
@@ -602,8 +607,8 @@ def yard(kit, keep):
     for nm, x, y, r, (w, d), items in SKIDS:
         c = rect(-w / 2, -d / 2, w / 2, d / 2)
         lo = F.pallet(c)
-        hi = many([_CAST[k]().rotate([0, 0, q]).translate([u, v, 1.6]) for k, u, v, q in items])
-        two("SKID-" + nm, lo, hi, "Walnut", "Iron" if nm != "brass" else "Gold", 1.8, at(x, y, r))
+        hi = many([_CAST[k]().rotate([0, 0, q]).translate([u, v, 1.8]) for k, u, v, q in items])
+        two("SKID-" + nm, lo, hi, "Walnut", "Iron" if nm != "brass" else "Gold", 2.0, at(x, y, r))
     # the skip hoist: two trestle sides and the deck across them
     run, up_ = HOIST["run"], HOIST["rise"]
     y1 = CY1 + 2.4
@@ -624,7 +629,7 @@ FLASKS = [(4, 11.0, 98.5, 0.0), (3, 26.5, 99.0, 90.0), (2, 10.0, 113.5, 90.0), (
 BINS = (5.0, 172.0)
 SKIDS = [("castings", 194.0, 21.0, 0.0, (36.0, 17.0), [("pulley", -11.6, 2.0, 0), ("wheel", 3.6, 0.6, 0), ("column", -17.0, -5.6, 0), ("gear2", 14.0, 3.0, 0)]),
          ("columns", 226.0, 96.0, 90.0, (26.0, 12.0), [("column", -10.0, -3.2, 0), ("column", -10.0, 3.0, 0)]),
-         ("brass", 70.0, 23.0, 0.0, (26.0, 14.0), [("bell", -6.8, 0.6, 0), ("gear", 5.6, 0.0, 0)])]
+         ("brass", 71.4, 22.6, 0.0, (25.0, 14.0), [("bell", -5.8, 0.4, 0), ("gear", 5.8, 0.0, 0)])]
 HOIST = dict(run=71.0, rise=64.0)
 
 
