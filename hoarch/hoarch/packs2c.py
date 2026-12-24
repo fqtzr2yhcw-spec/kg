@@ -153,7 +153,7 @@ PACKS = dict([
                 _stand(_p("Sign-detour", J.sign_detour, "Pumpkin Orange", 1, (J.JS_SIGN, "Black"), "the sign orange, the legend black")),
                 _p("Sign-stand", J.sign_foot, "Titan Gray", 2)],
                "36.99", "HO Scale Construction Site Set 30 pc | Scaffold, Dumpsters, Mixer, Light Tower, Barricades, Cones, Signs | Color 1:87",
-               ["ho scale construction", "ho scaffolding", "ho scale dumpster", "ho traffic cones", "road work signs ho", "portable toilet ho",
+               ["ho construction site", "ho scaffolding", "ho scale dumpster", "ho traffic cones", "road work signs ho", "portable toilet ho",
                 "job site diorama", "ho street scene", "train layout scenery"] + TAIL,
                dict(ebay="HO Scale Construction Site Set 30 pc Scaffold Dumpster Barricade Cone Signs 1:87", era="modern"),
                J.SCENES["jobsite"], J.STANDINS, views=_views(0.72, 0.0),
