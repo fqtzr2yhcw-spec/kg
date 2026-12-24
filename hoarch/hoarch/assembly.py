@@ -25,7 +25,7 @@ back of the leaves, inside the house.
 
 # Buildings designed so that nothing relies on a brim (the owner's brims don't stick): their notes say so
 # in place of COMMON_TOP's brim sentence, and their Bambu projects have the brim off.
-NO_BRIM = {"aurelia", "calloway", "donnelly", "ellery", "halfway", "harkness", "tannenbrook", "thistledown"}
+NO_BRIM = {"aurelia", "calloway", "donnelly", "ellery", "halfway", "harkness", "lockridge", "tannenbrook", "thistledown"}
 _BRIM = """Brim ON (Bambu 'Auto' is fine) for the tall or thin parts: wall shells, roof, the porch tops
 (they print upside down on the roof's flat top, the posts and railings standing up), chimneys,
 finials, and the flat gable ornaments and lace. Windows and doors"""
@@ -41,6 +41,7 @@ _TWO_SUPPORTS = """every plate except the Windows_Doors and Windows_Leaves plate
 FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise"), "harkness": ("Windows_White", "Windows_Blue"),
           "calloway": ("Windows_Green", "Windows_Rust"),
           "ellery": ("Windows_White", "Windows_Green"),
+          "lockridge": ("Windows_Iron",),
           "donnelly": ("Windows_Donnelly", "Windows_Donnelly_Shops", "Windows_Brandt", "Windows_Brandt_Shops")}
 # Several complete models in one set of files: the name each one's plates and parts start with (the guide lists them apart).
 SETS = {"donnelly": ("Donnelly", "Brandt")}
@@ -2302,6 +2303,7 @@ ZIPNAME.update({"windtower": "Wind_Tower_Section_Load", "nacelle": "Wind_Nacelle
                 "vessel": "Pressure_Vessel_Load", "propeller": "Ship_Propeller_Load"})
 ZIPNAME["halfway"] = "Halfway_Station_and_Cafe"
 ZIPNAME["ellery"] = "Ellery_Mills"
+ZIPNAME["lockridge"] = "Lockridge_and_Vane"
 ZIPNAME["donnelly"] = "Donnelly_Tenements"
 from .loadnames import ZIPNAMES as _LOADS2       # the second series (hoarch.flatloads2)
 ZIPNAME.update(_LOADS2)

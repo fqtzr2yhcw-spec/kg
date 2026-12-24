@@ -175,7 +175,7 @@ def _glyph(ch, S, t):
     elif ch == "A":                                             # an arch with a high bar
         q = up(x0, 0, .62) + up(x1, 0, .62) + ((ring(w / 2, .60, w / 2, .40)) ^ rect(0, .60, w, 2)) + bar(x0, x1, .42)
     elif ch == "N":
-        q = up(x0) + up(x1, 0, .62) + (ring(w / 2, .60, w / 2, .40) ^ rect(0, .60, w, 2))
+        q = rect(0, 0, 1.2 * t, 1) + rect(w - 1.2 * t, 0, w, 1) + band([(t * .45, 1 - a * .55), (w * .42, .60), (w * .60, .38), (w - t * .45, a * .55)], (a * .85, a, a, a * .85), 6)
     elif ch == "U":
         q = up(x0, .38, 1) + up(x1, .38, 1) + (ring(w / 2, .40, w / 2, .40) ^ rect(0, -1, w, .40))
     elif ch == "H":
@@ -397,12 +397,13 @@ def display(k):
         lg = cs_union([band([(x, 5.6), (x + d, 1.6)], (1.0, .6), 3) for x, d in ((-9.0, -1.0), (-7.8, 1.0), (-2.4, -.6), (-1.6, 1.4))])
         rk = band([(-13.0, 2.4), (-9.0, .5), (-4.5, 0.0), (0.0, .5), (3.6, 2.6)], .55, 6)
         tl = band([(-10.0, 5.6), (-12.0, 6.6), (-12.4, 3.6)], (.6, .9, .5), 6)
-        out += [(lg + rk, .8), (b + nk + tl, 1.2), (oval(1.9, 1.2, (-5.4, 7.7)) + band([(-5.4, 7.4), (-5.6, 4.2)], .5, 2), 1.8), (band([(-1.6, 9.4), (-.8, 11.6), (.6, 12.9)], (.9, .8, .5), 6), 1.8)]
-        for x, y in ((6.6, 0.0), (10.4, 0.0), (8.5, 3.9)):
+        hs = [(lg + rk, .8), (b + nk + tl, 1.2), (oval(1.9, 1.2, (-5.4, 7.7)) + band([(-5.4, 7.4), (-5.6, 4.2)], .5, 2), 1.8), (band([(-1.6, 9.4), (-.8, 11.6), (.6, 12.9)], (.9, .8, .5), 6), 1.8)]
+        out += [(c.scale((0.96, 1.06)).translate((1.1, 0.4)), h) for c, h in hs]
+        for x, y in ((7.1, 0.0), (10.9, 0.0), (9.0, 3.9)):
             out.append((rect(x - 1.8, y, x + 1.8, y + 3.6), 1.0))
             out.append(((rect(x - 1.8, y, x + 1.8, y + 3.6) - rect(x - 1.0, y + .8, x + 1.0, y + 2.8)) if y == 0 else rect(x - .5, y + .6, x + .5, y + 3.0) + rect(x - 1.1, y + 1.3, x + 1.1, y + 2.2), 1.6))
-        out.append((circle((8.5, 10.0), 2.3, 28), 1.0))
-        out.append((circle((8.5, 10.0), 2.3, 28) ^ rect(5, 9.5, 12, 10.6), 1.6))
+        out.append((circle((9.0, 10.0), 2.3, 28), 1.0))
+        out.append((circle((9.0, 10.0), 2.3, 28) ^ rect(5, 9.5, 13, 10.6), 1.6))
     elif k == "cloth":                                           # three rolls seen from their ends, one length over a stand
         for c in ((-8.5, 3.8), (-0.8, 3.8), (-4.65, 10.5)):
             t = np.linspace(0, 1, 40)
@@ -477,8 +478,9 @@ def win_three(w=16.8, h=13.6):
     fest = both(band([(0.4, -2.0), (w / 4, -3.5), (w / 2 + 0.6, -2.0)], (0.55, 1.15, 0.55), 8)) + circle((0, -2.4), 1.15, 20) + both(circle((w / 2 + 0.9, -2.3), 1.0, 20))
     fest = fest + rect(-w / 2 - 1.2, -2.2, w / 2 + 1.2, -1.6)
     ring = fl - op.offset(-0.35, MIT, 4.0)
-    frame = [(ring, 0.0, 0.8), (slip, 0.0, 0.8), (buds, 0.79, 1.6), (hood, 0.0, 1.8), (roll, 0.0, 2.4), (eye, 2.39, 2.8), (pg, 0.0, 1.0), (palm + spray, 0.99, 2.2), (fest, 0.0, 1.4), (sill, 0.0, 2.0)]
-    return _insert(op, bars, frame, cs_union([fl, slip, sill, hood, roll, pg, fest]))
+    back = cs_union([fl, slip, sill, hood, roll, pg, fest]).offset(0.9, RND, 2.0, 16).offset(-0.9, RND, 2.0, 16) - op.offset(-0.35, MIT, 4.0)
+    frame = [(back, 0.0, 0.8), (ring, 0.0, 0.8), (slip, 0.0, 0.8), (buds, 0.79, 1.6), (hood, 0.0, 1.8), (roll, 0.0, 2.4), (eye, 2.39, 2.8), (pg, 0.0, 1.0), (palm + spray, 0.99, 2.2), (fest, 0.0, 1.4), (sill, 0.0, 2.0)]
+    return _insert(op, bars, frame, back + op)
 
 
 def win_four(w=19.6, h=17.0):
@@ -496,7 +498,11 @@ def win_four(w=19.6, h=17.0):
     feet = both(poly([(w / 2 - 4.0, -1.7), (w / 2 + 0.6, -1.7), (w / 2 - 0.6, -2.9), (w / 2 - 2.8, -2.9)]))
     clip = rect(-w / 2 - 1.6, -3, w / 2 + 1.6, 99)
     frame = [((fl - op.offset(-0.35, MIT, 4.0)) ^ clip, 0.0, 0.8), (both(col(q / 2)), -0.9, 1.4), (both(col(w / 2 + 0.05)) ^ clip, 0.0, 1.4), (hood ^ clip, 0.0, 1.3), (top ^ clip, 0.0, 1.8), (sill, 0.0, 1.8), (feet, 0.0, 1.2)]
-    return _insert(op, bars, frame, cs_union([fl, sill, top, feet, both(col(w / 2 + 0.05))]) ^ clip)
+    seat = (cs_union([fl, sill, top, feet, both(col(w / 2 + 0.05))]) ^ clip).offset(0.9, RND, 2.0, 16).offset(-0.9, RND, 2.0, 16)
+    m = _insert(op, bars, [((seat - op.offset(-0.35, MIT, 4.0)), 0.0, 0.8)] + frame, seat)
+    c = w / 2 - 0.45                                            # the hole in the wall: one flat-topped opening, no fingers hanging between the arches
+    m["cut"] = poly([(-c, 0), (c, 0), (c, h - 2.0), (c - 2.0, h), (2.0 - c, h), (-c, h - 2.0)]) + op
+    return m
 
 
 def win_two(w=12.4, h=15.6, kind=0):
@@ -596,14 +602,13 @@ def _leafed(op, glass, t=1.6, r=0.8, extra=None):
     return m
 
 
-def entry_door(mid=False):
-    """A pair of doors under a fan light, 14.8 wide and 29.4 high."""
-    op = rect(-7.4, 0, 7.4, 22.0) + circle((0, 22.0), 7.4, 48)
-    g = [both(rect(1.0, 6.0, 5.9, 18.4) + circle((3.45, 18.4), 0.01, 8))]
-    fan = (circle((0, 21.6), 6.1, 40) - circle((0, 21.6), 2.4, 24)) ^ rect(-9, 21.6, 9, 99)
-    fan = fan - cs_union([line([(0, 21.6), (9 * math.cos(math.radians(a)), 21.6 + 9 * math.sin(math.radians(a)))], 0.85) for a in (36, 72, 108, 144)])
-    ex = both(burst((3.45, 1.2), 4.2, 5, 14, 166, 1.2, 1.1, 0.8)) + both(rect(1.0, 11.4, 5.9, 12.4)) + circle((0, 21.6), 1.5, 24)
-    ex = ex + both(oval(0.6, 2.2, (0.95, 9.0)))
+def entry_door():
+    """A pair of doors under a fan light, 12.6 wide and 28.3 high."""
+    op = rect(-6.3, 0, 6.3, 22.0) + circle((0, 22.0), 6.3, 48)
+    g = [both(rect(1.0, 6.4, 4.9, 11.4)), both(rect(1.0, 12.4, 4.9, 18.6))]
+    fan = (circle((0, 21.0), 5.6, 40) - circle((0, 21.0), 2.2, 24)) ^ rect(-9, 21.0, 9, 99) ^ circle((0, 22.0), 5.1, 48)
+    fan = fan - cs_union([line([(0, 21.0), (9 * math.cos(math.radians(a)), 21.0 + 9 * math.sin(math.radians(a)))], 0.85) for a in (45, 90, 135)])
+    ex = both(burst((3.0, 1.3), 4.4, 5, 24, 156, 1.2, 1.1, 0.8)) + circle((0, 21.0), 1.4, 24) + both(oval(0.6, 2.4, (0.95, 11.9)))
     return _leafed(op, g + [fan], extra=ex)
 
 
@@ -628,15 +633,16 @@ def back_door(w=10.4, h=21.0):
     return _leafed(op, [both(rect(0.55, 9.6, 3.9, 19.2)), both(rect(0.55, 1.6, 3.9, 7.8))], extra=both(blade((0.5, 8.7), 4, 4.2, 1.5)) + circle((0, 8.7), 1.0, 18))
 
 
-def sign(s, L, H, h, wide=1.0, room=3.0):
-    """A name board from u = 0: a rim and letters of one height proud of it, a palmette at either end, and a vine too if there is room."""
+def sign(s, L, H, h, wide=1.0, room=3.0, dress=True):
+    """A name board from u = 0: a rim and letters of one height proud of it, a palmette at either end, and a vine too if there is room
+    (none of it unless ``dress``)."""
     c, w = text(s, h, thin=0.95, wide=wide)
     e = (L - w) / 2 - room
     assert e > 1.5, (s, w, L)
     g = rect(0, 0, L, H)
     rim = g - g.offset(-0.75, MIT, 4.0)
     a = min(e - 1.6, 5.0)
-    ends = burst((0, 0), a, 5, 24, 156, 1.35, 1.3, 1.05).rotate(-90).translate((1.7, H / 2)) if a > 2.6 else CS()
+    ends = burst((0, 0), a, 5, 24, 156, 1.35, 1.3, 1.05).rotate(-90).translate((1.7, H / 2)) if a > 2.6 and dress else CS()
     if e > 14:
         ends = ends + scrollwork(e - 7.6, H - 3.0, 9.0).translate((7.6, 1.5))
     rel = rim + c.translate(((L - w) / 2, (H - h) / 2)) + ends + mir(ends, L / 2)
@@ -707,7 +713,7 @@ def crown():
     P = np.array([(17.6, 0.0), (19.4, 4.0), (19.8, 8.0), (18.4, 13.0), (15.2, 19.0), (10.8, 25.0), (6.2, 30.4), (3.2, 34.0)])
     S = _spline(P, 8)
     out = _lathe([(0, 0)] + [tuple(p) for p in S] + [(0, 34.0)], 288)
-    inn = _lathe([(0, -0.1), (15.2, -0.1)] + [(max(r - 2.0, 0.0), z) for r, z in S if z < 27.0] + [(0, 29.0)], 90)
+    inn = _lathe([(0, -0.1), (15.2, -0.1)] + [(max(r - 2.0, 0.0), z) for r, z in S if z < 30.4] + [(2.2, 32.0), (0, 33.2)], 90)
     H, N = 34.0, 7
 
     def petals(v):
@@ -729,21 +735,24 @@ def crown():
     return d, main_(lv), main_(bud), main_(ms).translate([0, 0, 34.0])
 
 
-def skylight(a, b, h):
-    """An oval dome of glass on bronze ribs, from z = 0: solid inside, a berry on top."""
-    n = 14
-    t = np.linspace(0, 1, 15)
+def skylight(a, b, h, n=12):
+    """An oval dome of coloured glass, from z = 0, in two pieces that print standing up without support: the panes, one solid with
+    slots down to its foot, and the leading, a star of walls round a hub that drops into them. (panes, leading)"""
+    k, t = 20.0, np.linspace(0, 1, 15)
     pr = [(0, 0), (1.0, 0), (1.0, 1.4)] + [(math.cos(q * math.pi / 2) ** 0.9, 1.4 + (h - 1.4) * math.sin(q * math.pi / 2)) for q in t[1:-1]] + [(0, h)]
-    k = 20.0
-    dome = revolve([(float(r * k), float(z)) for r, z in pr], 112)
-    ribs = []
-    for i in range(n):
-        ribs.append((dome.scale((1.035, 1.035, 1.04)) ^ box([-0.9 / 2 * 1.4, 0, 1.0], [0.9 / 2 * 1.4, 40, 40])).rotate([0, 0, 360 * i / n]))
-    ring = (dome.scale((1.035, 1.035, 1.0))) ^ (box([-50, -50, h * 0.46], [50, 50, h * 0.46 + 1.2]))
-    m = dome + union(ribs) + ring + _lathe([(0, h - 1.6), (3.6, h - 1.2), (3.0, h + 0.6), (1.6, h + 1.4), (0, h + 1.8)], 24)
-    leaf = cs_union([blade((0, 0), 360 * (i + 0.5) / n, 13.4, 3.4) for i in range(n)])
-    m = m + (dome.scale((1.05, 1.05, 1.055)) ^ slab(leaf, h * 0.72, h + 9))
-    return m.scale((a / k / 1.035, b / k / 1.035, 1.0))
+    dome = revolve([(float(r * k), float(z)) for r, z in pr], 112).scale((a / k, b / k, 1.0))
+    out = dome.scale((1 + 0.7 / a, 1 + 0.7 / b, 1 + 0.6 / h))
+    x = b / a
+    m = 0.60 * a
+
+    def star(g):
+        c = cs_union([line([(0.01 if i % 2 == 0 else m * math.cos(w) / math.hypot(math.cos(w), math.sin(w)), 0.0 if i % 2 == 0 else m * x * math.sin(w)),
+                            (40 * math.cos(w), 40 * x * math.sin(w))], 1.3 + 2 * g) for i, w in enumerate(np.arange(n) * 2 * math.pi / n)])
+        ring = oval(m + 0.65 + g, m * x + 0.65 + g, n=96) - oval(m - 0.65 - g, m * x - 0.65 - g, n=96)
+        return c + ring + oval(4.4 + g, 3.8 + g)
+    lead = (out ^ slab(star(0.0), 2.5, 99)) + _lathe([(0, h - 1.0), (3.4, h - 1.0), (3.4, h + 0.6), (2.6, h + 1.2), (1.9, h + 2.4), (0.9, h + 3.4), (0, h + 3.6)], 32)
+    glass = main_(dome - slab(star(0.15), 2.3, 99))
+    return glass, main_(lead)
 
 
 def _palm(x, h, s=1.0):
@@ -840,31 +849,30 @@ def freight():
         return m
     cr = crate(11, 9, 8) + crate(8, 7, 6.4).rotate([0, 0, 14]).translate([0.6, 0, 7.99]) + crate(8, 8, 6.4).rotate([0, 0, -8]).translate([9.3, -0.4, 0])
     hb = M()
-    for x, y, z, r, h in ((0, 0, 0, 4.6, 5.0), (0.5, 0.2, 4.99, 3.9, 4.2), (-0.2, 0.0, 9.18, 3.2, 3.6), (8.2, 1.2, 0, 3.8, 4.4)):
+    for x, y, z, r, h in ((0, 0, 0, 4.7, 5.0), (0.3, 0.2, 4.99, 3.8, 4.2), (0.1, 0.0, 9.18, 3.0, 3.6), (8.2, 1.2, 0, 3.8, 4.4)):
         b = M.cylinder(h, r - 0.4, r - 0.4, 40) + M.cylinder(1.4, r, r, 40).translate([0, 0, h - 1.4]) + M.cylinder(0.41, r - 0.4, r, 40).translate([0, 0, h - 1.8])
-        hb = hb + (b + (box([-0.6, -r - 0.3, 0], [0.6, r + 0.3, h]) ^ M.cylinder(h, r + 0.3, r + 0.3, 40))).translate([x, y, z])
+        hb = hb + (b + (box([-0.6, -r - 0.2, 0], [0.6, r + 0.2, h]) ^ M.cylinder(h, r + 0.2, r + 0.2, 40))).translate([x, y, z])
     hb = hb + box([3.0, -1.0, 0], [6.0, 2.0, 3.0])
-    pf = [(0, 4.0), (3.0, 4.0), (3.0, 9.4), (1.9, 12.2), (2.9, 15.0), (2.7, 16.8), (1.2, 18.0), (1.0, 19.0), (1.6, 20.0), (0, 20.8)]
-    fm = crate(12, 10, 8.0) + _lathe(pf, 40).scale((1.1, 0.9, 1)) + union([M.sphere(1.6, 16).translate([x, y, 8.0]) for x, y in ((-3.4, 2.6), (3.6, 2.4), (-3.6, -2.4), (3.4, -2.6), (0.4, 3.0), (-0.4, -3.2))])
-    fm = fm ^ box([-20, -20, 0], [20, 20, 40])
+    pf = [(0, 3.0), (2.9, 3.0), (2.9, 7.0), (1.9, 9.8), (2.9, 12.6), (2.7, 14.4), (1.3, 15.6), (1.1, 16.6), (1.6, 17.6), (0, 18.4)]
+    fm = crate(12, 10, 6.0) + _lathe(pf, 40).scale((1.1, 0.9, 1))
     ca = union([M.cylinder(24, 2.5, 2.5, 32).rotate([0, 90, 0]).translate([0, y, z]) for y, z in ((-2.4, 2.1), (2.4, 2.1), (0, 6.2))]) + box([0, -2.4, 0], [24, 2.4, 3.0])
     ca = ca + union([box([x - 0.6, -5.2, 0], [x + 0.6, 5.2, 9.2]) ^ (union([M.cylinder(30, 2.9, 2.9, 32).rotate([0, 90, 0]).translate([-1, y, z]) for y, z in ((-2.4, 2.1), (2.4, 2.1), (0, 6.2))])) for x in (5.0, 19.0)])
     ca = (ca ^ box([-1, -9, 0], [30, 9, 20])).translate([-12, 0, 0])
-    return [("CRATES", cr, 51.4, 7.0, 4, "Bronze", None), ("HAT-BOXES", hb, 14.0, 8.0, 10, "Plum", None), ("DRESS-FORM", fm, 88.0, 12.5, -10, "Bronze", (8.0, "Tile")), ("CARPETS", ca, 30.0, 30.0, 6, "Plum", None)]
+    return [("CRATES", cr, 51.4, 7.0, 4, "Bronze", None), ("HAT-BOXES", hb, 14.0, 8.0, 10, "Plum", None), ("DRESS-FORM", fm, 88.0, 12.5, -10, "Bronze", (6.0, "Plum")), ("CARPETS", ca, 30.0, 30.0, 6, "Plum", None)]
 
 
 def parasol():
     """A tea table under its parasol, all one piece."""
-    f = _lathe([(0, 0), (3.2, 0), (3.2, 0.8), (1.4, 1.8), (1.2, 2.6), (3.0, 4.0), (3.0, 4.8), (1.3, 4.8), (1.2, 6.0), (0, 6.0)], 48)
-    c = _lathe([(0, 6.0), (1.2, 6.0), (5.0, 9.4), (5.0, 9.9), (0.9, 12.6), (1.1, 13.4), (0.6, 14.0), (0, 14.0)], 96)
+    f = _lathe([(0, 0), (4.2, 0), (4.2, 0.8), (2.4, 1.6), (1.9, 2.4), (3.2, 3.8), (3.2, 4.6), (1.9, 4.6), (1.9, 6.0), (0, 6.0)], 48)
+    c = _lathe([(0, 6.0), (1.9, 6.0), (5.0, 8.8), (5.0, 9.3), (1.0, 11.4), (1.2, 12.0), (0.6, 12.6), (0, 12.6)], 96)
 
     def gores(v):
         v = np.asarray(v)
         r, th = np.hypot(v[:, 0], v[:, 1]), np.arctan2(v[:, 1], v[:, 0])
-        k = 1 - 0.10 * (1 - np.abs(np.cos(4 * th))) * np.clip((r - 1.3) / 2.0, 0, 1)
+        k = 1 - 0.10 * (1 - np.abs(np.cos(4 * th))) * np.clip((r - 2.0) / 2.0, 0, 1)
         return np.c_[v[:, 0] * k, v[:, 1] * k, v[:, 2]]
     c = c.refine_to_length(0.8).warp_batch(gores)
-    return f + union([M.cylinder(1.0, 0.8, 0.7, 16).translate([1.9 * math.cos(a), 1.9 * math.sin(a), 4.7]) for a in (0.4, 2.5, 4.6)]) + c
+    return f + union([M.cylinder(1.0, 0.8, 0.7, 16).translate([2.5 * math.cos(a), 2.5 * math.sin(a), 4.5]) for a in (0.4, 2.5, 4.6)]) + c
 
 
 def hoist(w=17.0, d=13.0):
@@ -876,14 +884,20 @@ def hoist(w=17.0, d=13.0):
     pr = poly([(0, 2.4), (d - 2.6, 2.4), (d - 3.0, 0.6), (7.0, -1.0), (3.6, -4.0), (2.6, -9.0), (0, -10.0)])
     for x in (-w / 2 + 1.1, w / 2 - 1.1):
         m = m + ext(pr, x - 1.0, x + 1.0).transform(np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]]))
-    wh = poly([(0, 2.4), (d - 2.4, 2.4), (d - 2.4, 0.4), (0, 0.4)]) + circle((d - 5.0, -0.4), 2.9, 36) - circle((d - 5.0, -0.4), 0.9, 20)
+    wh = poly([(2.6, 2.4), (d - 2.4, 2.4), (d - 2.4, 0.4), (2.6, 0.4)]) + circle((d - 5.0, -0.4), 2.9, 36) - circle((d - 5.0, -0.4), 0.9, 20)
     return m + ext(wh, -1.1, 1.1).transform(np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]]))
 
 
 def planter():
-    """A bronze bowl of plum blossom."""
-    b = _lathe([(0, 0), (3.0, 0), (3.0, 0.9), (1.7, 1.6), (1.9, 2.4), (3.4, 4.2), (3.9, 5.4), (3.9, 6.0), (0, 6.0)], 48)
-    b = b + union([(M.sphere(1.0, 16).scale((0.7, 1.0, 1.7)) ^ box([-9, -9, -1.2], [9, 9, 9])).translate([3.0, 0, 3.9]).rotate([0, 0, 60 * k]) for k in range(6)])
+    """A lobed bronze bowl of purple blossom."""
+    b = _lathe([(0, 0), (3.7, 0), (3.7, 0.9), (2.5, 1.7), (2.5, 2.3), (3.7, 4.0), (4.1, 5.0), (4.1, 6.0), (0, 6.0)], 96)
+
+    def lobes(v):
+        v = np.asarray(v)
+        r, th, z = np.hypot(v[:, 0], v[:, 1]), np.arctan2(v[:, 1], v[:, 0]), v[:, 2]
+        k = 1 - 0.13 * (1 - np.abs(np.cos(5 * th))) * np.clip((z - 1.8) / 1.2, 0, 1) * np.clip((5.2 - z) / 0.8, 0, 1)
+        return np.c_[v[:, 0] * k, v[:, 1] * k, z]
+    b = b.refine_to_length(0.7).warp_batch(lobes)
     f = M.sphere(3.4, 28).scale((1, 1, 0.8)).translate([0, 0, 6.2]) ^ box([-9, -9, 5.9], [9, 9, 20])
     k = [(0, 0, 8.6)] + [(2.2 * math.cos(a), 2.2 * math.sin(a), 7.9) for a in np.linspace(0, 2 * math.pi, 6)[:-1]] + [(3.0 * math.cos(a + .6), 3.0 * math.sin(a + .6), 6.6) for a in np.linspace(0, 2 * math.pi, 8)[:-1]]
     return main_((b ^ box([-9, -9, 0], [9, 9, 6.0])) + f + (union([M.sphere(1.25, 14).translate(list(q)) for q in k]) ^ box([-9, -9, 5.95], [9, 9, 20])))
