@@ -1,6 +1,6 @@
 # HO City and Factory Batch (Buildings 115-126): Pricing and Listings
 
-_So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Foundry (117), the Calloway Machine Works (118), Lockridge & Vane (119), the Aurelia Theatre (120), the Halfway Station and Cafe (121), the Donnelly Tenements (122), the Dockett Terminal Stores (123), the Thistledown (124) and the Halloran (125). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house, the theatre about one and a half times); they have not been checked against sold listings._
+_All twelve: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Foundry (117), the Calloway Machine Works (118), Lockridge & Vane (119), the Aurelia Theatre (120), the Halfway Station and Cafe (121), the Donnelly Tenements (122), the Dockett Terminal Stores (123), the Thistledown (124), the Halloran (125) and the Windward (126). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house, the theatre about one and a half times); they have not been checked against sold listings._
 
 ## The short version
 
@@ -17,6 +17,7 @@ _So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Fou
 | 123 | The Dockett Terminal Stores | Railroad warehouse your track runs through, with four battlemented towers | $129 | $289 | $89 | $222 | 29 h 44 m | 141 |
 | 124 | The Thistledown | Storybook cottage with moat, bridge and garden | $99 | $219 | $69 | $168 | 21 h 45 m | 119 |
 | 125 | The Halloran | New England three-decker with three-tier porches, a round bow and a city yard | $139 | $309 | $100 | $242 | 29 h 28 m | 136 |
+| 126 | The Windward | Streamline Moderne house like an ocean liner, with a compass pool | $119 | $259 | $89 | $205 | 14 h 20 m | 161 |
 
 ## What each building costs you
 
@@ -33,6 +34,7 @@ _So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Fou
 | The Dockett Terminal Stores | 874 g, $17.48 | 29 h 44 m | 141 | 26 | $20.78 / $24.78 | 9.3 x 8.8 x 7.5 in |
 | The Thistledown | 565 g, $11.29 | 21 h 45 m | 119 | 22 | $14.59 / $18.59 | 9.2 x 8.1 x 5.9 in |
 | The Halloran | 774 g, $15.48 | 29 h 28 m | 136 | 27 | $18.78 / $22.78 | 8.9 x 9.3 x 8.4 in |
+| The Windward | 442 g, $8.85 | 14 h 20 m | 161 | 20 | $12.15 / $16.15 | 9.2 x 6.4 x 7.4 in |
 
 ---
 
@@ -761,5 +763,62 @@ MATERIAL
 - PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as clapboard, slate and stone.
 
 Perfect for HO model railroads and dioramas.
+Not a toy: small parts, for ages 14+. Ships in a padded box.
+```
+
+## The Windward: Streamline Moderne house like an ocean liner, with a compass pool (building 126)
+
+**Suggested price:** kit $119, built & painted $259.
+
+### eBay titles
+
+- **Kit** (80/80): `HO Scale House Building Kit 1:87 Art Deco Streamline Moderne Ocean Liner Mansion`
+- **Built & painted** (78/80): `HO Scale House Built 1:87 Art Deco Streamline Moderne Ocean Liner Mansion Pool`
+
+### Etsy titles
+
+- **Kit** (132/140): `HO Scale House Building Kit, 1:87 Art Deco Streamline Moderne Mansion Like an Ocean Liner, Funnel, Planked Decks, Pool, Train Layout`
+- **Built & painted** (130/140): `HO Scale House, Built and Painted, 1:87 Art Deco Streamline Moderne Mansion Like an Ocean Liner, Planked Decks, Pool, Train Layout`
+
+### Etsy tags (13)
+
+`ho scale building, ho scale house, art deco house, streamline moderne, ocean liner house, model railroad, train layout, 1:87 scale, nautical house, seaside building, diorama building, ho structure kit, model train gift`
+
+### Description (paste, then keep the Kit or Built paragraph)
+
+```
+THE WINDWARD - HO SCALE (1:87) STREAMLINE MODERNE HOUSE OF 1936, BUILT LIKE AN OCEAN LINER
+
+She never leaves port. The garden terrace is a ship's black hull, riveted plate by plate, with a red waterline, a sharp bow and her name on both sides of it. Three ivory decks rise behind, each set back from the one below round a sweep of curved metal windows; the chimney is a raked red funnel; and the round stair tower, lit by a tall ribbon of glass block, carries the captain's bridge and a mast dressed with flags. Two dolphins leap across the rising sun over the varnished front doors, and a compass lies on the floor of the half-round pool. After the great streamlined houses of the 1930s.
+
+An original design, drawn and 3D printed by us. The name is made up, so it fits any town, lake or seaside.
+
+FEATURES
+- A pointed bow with rivets, portholes, anchors, a capstan and the name WINDWARD in raised letters
+- Three planked decks with wooden cap rails and silver railings, each deck with a rail pattern of its own
+- Thirty-two windows round the curves in three patterns: a breaking wave, a rising sun, a compass card
+- Blue bands between the decks, cut through to ivory: waves, gulls, signal flags, fish and propellers
+- A ten-sided bridge with raked windows, a compass deck and a mast with red flags
+- A funnel in three colours, four cowl ventilators and a ship's boat under a blue cover
+- A half-round pool with a compass and dolphins, a springboard, striped parasols, deck chairs, agaves in red tubs, a mooring chain and a great anchor
+- Behind: a boat house with porthole doors, a galley porch with a curved screen, a gangway up to the main deck and a ladder up the tower
+- Finished on every side
+
+KIT VERSION
+- 161 parts, each printed in its own colours: it looks finished without painting.
+- Windows and doors push into the wall openings, frame and glass in one piece.
+- Supports removed, parts bagged by assembly step, with an illustrated build guide.
+- Parts locate on lips, slots or flat glue faces, so everything lines up square. Assemble with CA (super) glue.
+
+BUILT & PAINTED VERSION
+- Fully assembled and glued, details hand-painted. Ready to set on your layout.
+
+SIZE
+- Footprint 9.2 x 6.4 in (235 x 163 mm); 7.4 in (188 mm) tall to the mast.
+
+MATERIAL
+- PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they disappear into the plating and the planks.
+
+Perfect for HO model railroads, seaside scenes and dioramas.
 Not a toy: small parts, for ages 14+. Ships in a padded box.
 ```
