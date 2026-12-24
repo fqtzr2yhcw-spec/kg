@@ -49,6 +49,9 @@ BUILDINGS = [
     ("kenmore", "The Kenmore"), ("sakonnet", "The Sakonnet"), ("marisol", "The Marisol"), ("fevre", "The Fevre"), ("bethel", "The Bethel Grove Cottages"), ("piney", "The Piney"), ("marigny", "The Marigny"), ("paloma", "The Paloma"), ("severn", "The Severn"), ("raquette", "The Raquette"), ("sebago", "The Sebago"), ("prow", "The Prow"), ("laurel", "The Laurel"), ("ashgrove", "The Ashgrove"), ("ellery", "The Ellery Mills"), ("tannenbrook", "The Tannenbrook Brewery"), ("harkness", "The Harkness Foundry"), ("calloway", "The Calloway Machine Works"), ("aurelia", "The Aurelia Theatre"), ("halfway", "The Halfway Station and Cafe"), ("donnelly", "The Donnelly Tenements"), ("dockett", "The Dockett Terminal Stores"), ("thistledown", "The Thistledown"),
 ]
 NAMES = dict(BUILDINGS)
+# what a colour is used for, where the general words don't fit the building
+USED = {"dockett": {"Windows_Stone": "windows and the office door (printed with supports)", "Windows_Leaves": "shutters and iron doors, black over stone (printed with supports)",
+                    "Yellow": "vanes, lettering and badges"}}
 # building numbers: the place in the list, but for the city and factory batch, whose numbers were given in the plan
 # (BUILDINGS_BATCH_CITY.md) and which are finished out of order
 NUMBERS = {**{k: n for n, (k, _) in enumerate(BUILDINGS, 1)}, "ellery": 115, "tannenbrook": 116, "harkness": 117, "calloway": 118, "aurelia": 120, "halfway": 121, "donnelly": 122, "dockett": 123, "thistledown": 124}
@@ -272,6 +275,7 @@ def filament_table(G):
             what = "doors (printed with supports)"
         elif c.startswith("Windows_"):
             what = f"windows{' and doors' if G['key'] == 'ellery' else ', doors and shop fronts'} in this colour (printed with supports)" if G["key"] in AS.FRAMES else what
+        what = USED.get(G["key"], {}).get(c, what)
         rows.append([Paragraph(esc(c.replace("_", " ")), ST["small"]), "", Paragraph(esc(what), ST["small"]),
                      Paragraph(f"{grams[c]:.0f} g", ST["small"])])
         swatches.append(colors.HexColor(hexes[c]))
