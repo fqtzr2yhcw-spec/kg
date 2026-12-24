@@ -2181,7 +2181,7 @@ lilac, the ground earth to lawn, the water blue to lily pads, the top of the chi
   8. Lived in: the WASHING lines into the notches across the back posts, each on its whole length; FLOWERS boxes and the RUG on
      the railings; ICE-BOX by the back door, the second cat on the top floor.
   9. The lot: ARBOR over the walk with GRAPEVINE on top; WORKSHOP with its FRONT and ROOF; HEN-HOUSE and HEN-ROOF; GARDEN,
-     WOODPILE under the stair, WASH-BENCH with the WASH-TUB in it, BIRDBATH, CELLAR-HATCH, COAL-BIN, ASH-CANS and BUSHes into their pockets.
+     WOODPILE under the stair, WASH-BENCH and WASH-TUB, BIRDBATH, CELLAR-HATCH, COAL-BIN, ASH-CANS and BUSHes into their pockets.
 """, """Nothing needs a brim. The porch tiers print upside down: the floor boards on the bed, posts and railings
 standing up from them; so do the friezes with their corner boards, the shelves, EAVE and ARBOR. Walls, bow fronts, curved glass, roof, turret, cap, chimneys and the
 garden print upright; the stairs on their outer face; carvings, gable, washing, woodpile and the workshop's front on their

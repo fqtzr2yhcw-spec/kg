@@ -1,6 +1,6 @@
 # HO City and Factory Batch (Buildings 115-126): Pricing and Listings
 
-_So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Foundry (117), the Calloway Machine Works (118), Lockridge & Vane (119), the Aurelia Theatre (120), the Halfway Station and Cafe (121), the Donnelly Tenements (122), the Dockett Terminal Stores (123) and the Thistledown (124). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house, the theatre about one and a half times); they have not been checked against sold listings._
+_So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Foundry (117), the Calloway Machine Works (118), Lockridge & Vane (119), the Aurelia Theatre (120), the Halfway Station and Cafe (121), the Donnelly Tenements (122), the Dockett Terminal Stores (123), the Thistledown (124) and the Halloran (125). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house, the theatre about one and a half times); they have not been checked against sold listings._
 
 ## The short version
 
@@ -16,6 +16,7 @@ _So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Fou
 | 122 | The Donnelly Tenements (the pair; one house: kit $79, built $179) | Two city walk-ups over shops, 1889 and 1891 | $139 | $309 | $102 | $244 | 26 h 25 m | 173 |
 | 123 | The Dockett Terminal Stores | Railroad warehouse your track runs through, with four battlemented towers | $129 | $289 | $89 | $222 | 29 h 44 m | 141 |
 | 124 | The Thistledown | Storybook cottage with moat, bridge and garden | $99 | $219 | $69 | $168 | 21 h 45 m | 119 |
+| 125 | The Halloran | New England three-decker with three-tier porches, a round bow and a city yard | $139 | $309 | $100 | $242 | 29 h 28 m | 136 |
 
 ## What each building costs you
 
@@ -31,6 +32,7 @@ _So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Fou
 | The Donnelly Tenements (the pair) | 656 g, $13.11 | 26 h 25 m | 173 | 28 | $16.41 / $20.41 | 6.9 x 7.6 x 7.3 in |
 | The Dockett Terminal Stores | 874 g, $17.48 | 29 h 44 m | 141 | 26 | $20.78 / $24.78 | 9.3 x 8.8 x 7.5 in |
 | The Thistledown | 565 g, $11.29 | 21 h 45 m | 119 | 22 | $14.59 / $18.59 | 9.2 x 8.1 x 5.9 in |
+| The Halloran | 774 g, $15.48 | 29 h 28 m | 136 | 27 | $18.78 / $22.78 | 8.9 x 9.3 x 8.4 in |
 
 ---
 
@@ -683,6 +685,80 @@ SIZE
 
 MATERIAL
 - PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as shingles, stone and rough plaster.
+
+Perfect for HO model railroads and dioramas.
+Not a toy: small parts, for ages 14+. Ships in a padded box.
+```
+
+---
+
+## The Halloran: New England three-decker, three porches high, with a round bow and a city yard (building 125)
+
+**Suggested price:** kit $139, built & painted $309. Print time 29 h 28 m, 691 g of filament without waste, 136 parts on 27 plates. Your net on eBay: $100 kit, $242 built.
+
+Photo tip: shoot from the front left, a little above the porch roof, so the round corner with its dome, the three porches and the name in the gable all show. Then turn it round: the washing and the zigzag stair sell it as much as the front does.
+
+### eBay titles
+
+- **Kit** (76/80): `HO Scale Triple Decker House Kit 1:87 Victorian Apartment Porches Tower City`
+- **Built & painted** (76/80): `HO Scale Triple Decker House Built Painted 1:87 Victorian Porches Dome Tower`
+
+### Etsy titles
+
+- **Kit** (136/140): `HO Scale New England Triple Decker House Kit, 1:87 Victorian Apartment House with Three Tier Porches, Round Bow and Yard, Model Railroad`
+- **Built & painted** (134/140): `HO Scale New England Triple Decker, Built and Painted, 1:87 Victorian Apartment House with Three Tier Porches and Yard, Model Railroad`
+
+### Etsy tags (13)
+
+`ho scale building, ho scale house, triple decker, victorian house, model railroad, train layout, 1:87 scale, new england house, apartment house, dollhouse miniature, city diorama, painted lady, ho scale kit`
+
+### Description (paste, then keep the Kit or Built paragraph)
+
+```
+THE HALLORAN - HO SCALE (1:87) NEW ENGLAND THREE-DECKER
+
+Three flats, three families, one roof. In the mill cities of New England a house like this went up in a season, and everybody who lived in it did something to it. The first floor is olive with shamrocks sawn in the porch rail. The second is brick red, with gourds and a painted horse. The third is mustard, with maple leaves and snowshoes. The name and the year, 1894, are in the gable.
+
+An original design, drawn and 3D printed by us. The name is made up, so the house fits any town.
+
+THE FRONT
+- A round bow three floors high with twelve carved panels: shamrock, harp, painted horse, maple leaf, sailing ship, snowshoes
+- Its own ring of small windows and a fluted bell-shaped dome with a golden finial
+- Three tiers of plank-floored porches, with different posts, railings and sawn trim on every floor
+- Rocking chairs, flower boxes, a rug over the rail and a sleeping cat
+
+THE BACK
+- Three more porches, with an open stair climbing from one to the next
+- Wash day: shirts, sheets, stockings and red long johns on the lines
+- An ice box by the kitchen door and firewood under the stairs
+
+THE ROOF
+- Slate in staggered courses, a sawn balustrade round the deck, two brick chimneys that do not match
+- A pigeon loft with its birds, and tomatoes in tubs
+
+THE LOT
+- Grape arbor over a brick walk, bean poles and cabbages, a workshop, a hen-house with hens, a birdbath
+- Granite steps, and hopscotch on the sidewalk
+- Every side is finished
+- Vehicles and figures in photos, if any, are not included
+
+KIT VERSION
+- 136 parts, each printed in its own colours: it looks finished without painting.
+- Windows and doors are one piece each: the frame and glass push into the wall opening.
+- Each porch is one piece with its posts, railings and the floor above.
+- Supports removed, parts bagged by assembly step, with an illustrated build guide.
+- Walls and porches stack on pins. Assemble with CA (super) glue.
+
+BUILT & PAINTED VERSION
+- Fully assembled and glued, details hand-painted. Ready to set on your layout.
+
+SIZE
+- 8.9 x 9.3 in (226 x 236 mm), 8.4 in (214 mm) tall to the tip of the finial, with its yard.
+- Hollow rooms with space for LED lighting (not included).
+- [Only after an LED test: The printed window glass glows softly when lit from inside.]
+
+MATERIAL
+- PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as clapboard, slate and stone.
 
 Perfect for HO model railroads and dioramas.
 Not a toy: small parts, for ages 14+. Ships in a padded box.

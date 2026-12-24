@@ -34,9 +34,9 @@ RENDER_MAT = {"First": "hafirst", "Second": "hasecond", "Third": "hathird", "Tri
               "Windows_Cream": "hatrim", "Windows_Door": "hadoor", "Glass": "glass"}
 _R = {"First": 0.7, "Second": 0.7, "Third": 0.7, "Trim": 0.6, "Roof": 0.65, "Wood": 0.8, "Stone": 0.95, "Green": 0.9, "Windows_Door": 0.5}
 PALETTE = {RENDER_MAT[k]: [COLORS[k], r, 0.0] for k, r in _R.items()}
-VIEWS = {"hero": [-36, 14, 70, 0.72, [0, 0, -23]], "front": [0, 7, 85, 0.8, [0, 0, -2]], "rear": [150, 20, 70, 0.72, [0, 0, -23]], "left": [-90, 8, 85, 0.9, [0, 0, -4]], "right": [62, 14, 70, 0.95, [0, 0, -6]],
+VIEWS = {"hero": [-36, 14, 70, 0.71, [0, 0, -20]], "front": [0, 7, 85, 0.8, [0, 0, -2]], "rear": [150, 20, 70, 0.75, [0, 0, -22]], "left": [-90, 8, 85, 0.9, [0, 0, -4]], "right": [62, 14, 70, 0.95, [0, 0, -6]],
          "porch": [16, 9, 85, None, [126, 28, 62], 330], "bow": [-48, 8, 85, None, [44, 30, 74], 330], "crown": [-34, 14, 85, None, [60, 40, 166], 330], "back": [168, 12, 85, None, [92, 194, 62], 400],
-         "roof": [-30, 44, 70, 0.7, [0, 0, 30]], "yard": [140, 27, 85, None, [150, 196, 22], 400], "gable": [6, 8, 85, None, [140, 24, 140], 230]}
+         "roof": [-30, 44, 70, 0.7, [0, 0, 30]], "yard": [140, 27, 85, None, [150, 196, 22], 400], "gable": [6, 8, 85, None, [140, 24, 140], 230], "steps": [-36, 14, 70, 0.82, [0, 0, -20]]}
 
 # ------------------------------------------------------------------ the plan and the heights
 W, D = 226.0, 236.0                                # the lot
@@ -199,7 +199,7 @@ class House:
             sk = [slab(P.offset(d, MIT, 4.0) - P.offset(-0.3, MIT, 4.0), z0 + a, z0 + b) for a, b, d in X.SKIN[k](0.0, HW) if d > 0 and not (k == 3 and 26.5 < a < 32.0)]
             m = m + union(sk)
             if k == 3:                                          # a band of slanted boards right round the house, at the heads of the windows
-                m = m + union([ext(X.herring(b - a - 0.2, 5.0), -0.05, 0.5).transform(_at(f.A, a + 0.1, z0 + 26.9)) for f, a, b in RUNS + [(FRONT, 48.0, X1 - X0), (RIGHT, 0.0, 58.0), (REAR, 0.0, X1 - X0)]])
+                m = m + union([ext(X.herring(b - a - 0.2, 5.0), -0.05, 0.5).transform(_at(f.A, a + 0.1, z0 + 26.9)) for f, a, b in RUNS + [(FRONT, 51.0, X1 - X0), (RIGHT, 0.0, 58.0), (REAR, 0.0, X1 - X0)]])
             # bare wall where the bow's front, the corner boards, the porch beams' ends and the frames go
             m = m - slab(sector(AH + 0.6, RB, RB + 3), z0 - 1, z1 + 1) - slab(_legs(P, 1.2, 3.55), z0 - 1, z1 + 1)
             cut, bed = [], []
@@ -472,7 +472,7 @@ class House:
         z0 = F[k - 1]
         H = zt - z0
         full = reg + (tab if tab is not None else CS())
-        th = 2.4
+        th = 2.4 if wood else 1.6                                # (the top ones are ceilings: nothing stands on them)
         m = slab(full.offset(0.5, MIT, 4.0) - Q.offset(0.05, MIT, 4.0), zt - 1.4, zt) + slab(full - Q.offset(0.05, MIT, 4.0), zt - th, zt - 1.39)
         if wood:                                                 # the boards run out from the wall
             gr = [rect(x - 0.22, 0, x + 0.22, Y0 if front else 400) for x in np.arange(60, PX - 1, 2.9)] if front else [rect(x - 0.22, Y1, x + 0.22, BY - 0.0) for x in np.arange(BX0 + 2.2, BX1 - 1, 2.9)]
@@ -792,9 +792,10 @@ class House:
         self.add("WOODPILE", "Wood", (ext(b, 0, 6.4) - ext(c, 6.0, 9)).transform(A), A=A, group="garden")
         bed(rect(68.0, 196.2, 84.0, 202.6))
         b, t = X.washtub()
-        self.add("WASH-BENCH", "Wood", _main(b).translate([136.0, 199.4, z]), group="garden")
-        self.add("WASH-TUB", "Stone", _main(t).translate([136.0, 199.4, z]), group="garden")
-        bed(rect(128.0, 195.6, 144.0, 203.2))
+        self.add("WASH-BENCH", "Wood", _main(b).translate([139.4, 199.4, z]), group="garden")
+        self.add("WASH-TUB", "Stone", _main(t).translate([129.2, 199.4, z]), group="garden")
+        bed(rect(134.0, 196.2, 144.8, 202.6))
+        bed(circle((129.2, 199.4), 3.8, 32))
         # snowball bushes round the foot of the bow and along the walk side
         for i, (pts, sd) in enumerate((([(17.0, 24.6, 10.0), (23.4, 19.6, 8.4)], 2), ([(65.0, 18.6, 7.4), (71.4, 22.4, 9.4)], 3), ([(10.4, 82.0, 11.0), (12.0, 88.6, 8.6), (6.6, 86.6, 7.8)], 6), ([(124.0, 24.4, 8.0), (131.0, 24.8, 10.0), (138.0, 24.2, 7.6)], 4), ([(188.4, 30.0, 10.0), (188.8, 37.4, 8.0)], 5))):
             m = X.bush(pts, sd, 3.0).translate([0, 0, z + 0.8]) + slab(X.CS.batch_hull([circle((x, y), 3.0, 20) for x, y, _ in pts]), z, z + 1.8)

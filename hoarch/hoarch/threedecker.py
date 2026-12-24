@@ -529,7 +529,7 @@ def rail_cs(k, L):
         cut = rep(lambda q: shamrock((0, 6.75), 2.25, 0.0) + CS.hull_points([(-0.55, 4.9), (0.55, 4.9), (0.95, 2.6), (-0.95, 2.6)]) + both(rect(q / 2 - 0.45, 2.6, q / 2 + 0.01, 8.4)), L, 20, 6.2)
     elif k == 2:
         # gourds and drops: every opening comes to its foot in one curve, so nothing starts in the air when it prints upside down
-        cut = rep(lambda q: circle((0, 4.15), 1.55, 24) + circle((0, 6.75), 1.05, 20) + rect(-0.6, 4.2, 0.6, 6.8) + poly([(-0.45, 7.4), (0.45, 7.4), (1.0, 8.5), (0.2, 8.6)]) + both(CS.batch_hull([circle((q / 2, 6.6), 0.72, 16), circle((q / 2, 3.4), 0.42, 12)])), L, 20, 5.8)
+        cut = rep(lambda q: circle((0, 4.1), 1.35, 24) + circle((0, 6.6), 0.95, 20) + rect(-0.6, 4.2, 0.6, 6.8) + poly([(-0.45, 7.4), (0.45, 7.4), (1.0, 8.5), (0.2, 8.6)]) + both(CS.batch_hull([circle((q / 2, 7.0), 0.62, 16), circle((q / 2, 3.4), 0.4, 12)])), L, 20, 6.0)
     else:
         def web(q):
             o = oval(q / 2 + 0.42, 3.75, (0, 5.5), 40)
@@ -543,7 +543,7 @@ def frieze_cs(k, L, h=5.4):
     """Sawn boards hung under the beam between two posts: the top is at 0, everything below; a bracket at each end."""
     if k == 1:
         q = 4.4
-        c = rect(0, -2.4, L, 0) + rep(lambda q_: CS.hull_points([(-q_ / 2, 3), (q_ / 2, 3), (q_ / 2 - 0.5, 2.0), (0, 0.4), (0.5 - q_ / 2, 2.0)]), L, 3, q).translate((0, -4.6)) - rep(lambda q_: circle((0, 3.0), 0.75, 16), L, 6, q).translate((0, -5.0))
+        c = rect(0, -2.4, L, 0) + rep(lambda q_: CS.hull_points([(-q_ / 2, 3), (q_ / 2, 3), (q_ / 2 - 0.5, 2.0), (0, 0.4), (0.5 - q_ / 2, 2.0)]), L, 3, q).translate((0, -4.6)) - (rep(lambda q_: circle((0, 3.0), 0.75, 16), L, 6, q).translate((0, -5.0)) ^ rect(6.6, -9, L - 6.6, 9))
         br = CS.hull_points([(0, 0), (7.4, 0), (7.4, -1.8), (5.0, -2.2)]) + curve([(0, 0), (6.8, -0.4), (5.4, -3.6), (3.0, -4.8), (2.0, -8.2), (0, -9.2)], 6) - shamrock((2.9, -3.0), 1.9, 0.0)
     elif k == 2:
         x = np.linspace(0, L, 41)
@@ -554,7 +554,7 @@ def frieze_cs(k, L, h=5.4):
         c = rect(0, -2.2, L, 0) + rep(lambda q_: poly([(-q_ / 2, 3), (q_ / 2, 3), (0, 0.2)]), L, 3, 3.9).translate((0, -5.1)) - rep(lambda q_: poly([(-1.0, 1.0), (0, 2.0), (1.0, 1.0), (0, 0)]), L, 6, 3.9).translate((0, -2.9))
         br = poly([(0, 0), (7.0, 0), (7.0, -2.0), (5.4, -3.2), (4.4, -3.0), (4.6, -4.4), (3.2, -5.8), (2.2, -5.6), (2.4, -7.0), (0, -9.4)]) - poly([(1.2, -3.2), (2.6, -1.7), (4.0, -3.2 + 0.4), (2.6, -4.4)])
     c = (c + br + mir(br).translate((L, 0))).offset(0.3, RND, 2.0, 12).offset(-0.8, RND, 2.0, 12).offset(0.5, RND, 2.0, 16)      # no tip under 1 mm
-    return c + rect(0, -2.0, L, 0)
+    return c + rect(0, -0.9, L, 0)
 
 
 # ------------------------------------------------------------------ on the roof
@@ -585,17 +585,17 @@ def lobed_cap(prof, n=14, amp=0.05, seg=None, step=0.4):
 
 def cap_profile(R, H):
     """A bell: a wide flared skirt, a waist, a shoulder like a quince, drawn in to the finial's stalk. Laps every 2 mm."""
-    q = _spline(np.array([(R, 0.0), (R * 0.78, H * 0.09), (R * 0.655, H * 0.22), (R * 0.66, H * 0.36), (R * 0.64, H * 0.52), (R * 0.50, H * 0.72), (R * 0.27, H * 0.89), (3.4, H)]), 14)
+    q = _spline(np.array([(R, 0.0), (R * 0.78, H * 0.09), (R * 0.655, H * 0.22), (R * 0.66, H * 0.36), (R * 0.64, H * 0.52), (R * 0.50, H * 0.72), (R * 0.28, H * 0.89), (4.2, H)]), 14)
     z = np.arange(0.4, H - 1.0, 0.4)
     r = np.interp(z, q[:, 1], q[:, 0])
     saw = 0.42 * (1 - (z % 2.4) / 2.4)
-    out = [(R, 0.0)] + [(float(a + s), float(b)) for a, b, s in zip(r, z, saw)] + [(3.8, H - 0.4)]
+    out = [(R, 0.0)] + [(float(a + s), float(b)) for a, b, s in zip(r, z, saw)] + [(4.4, H - 0.4)]
     return out
 
 
 def finial(z, s=1.0):
     """What stands on the cap: [(r, z)], stout enough to hold."""
-    return [(r * s, z + h * s) for r, h in ((3.3, 0.0), (3.7, 0.8), (3.7, 1.7), (2.8, 2.8), (2.2, 4.2), (2.9, 5.6), (3.3, 7.0), (2.9, 8.4), (1.7, 9.8), (1.5, 11.0), (1.9, 11.8), (1.4, 12.8), (0.9, 16.0))]
+    return [(r * s, z + h * s) for r, h in ((3.9, 0.0), (4.0, 0.8), (3.8, 1.7), (2.8, 2.9), (2.2, 4.2), (2.9, 5.6), (3.3, 7.0), (2.9, 8.4), (1.7, 9.8), (1.5, 11.0), (1.9, 11.8), (1.4, 12.8), (0.9, 16.0))]
 
 
 def chimney(kind, h):
@@ -804,14 +804,13 @@ def woodpile(L=16.0, H=8.4, r=1.45):
 
 
 def washtub():
-    """A bench with a basket of wet things on it, and the tub of suds with its washboard that stands in a ring on the bench."""
-    m = box((-8.0, -3.8, 0), (8.0, 3.8, 3.0)) - box((-5.6, -9, 0.6), (5.6, -2.8, 2.0)) - box((-5.6, 2.8, 0.6), (5.6, 9, 2.0)) - M.cylinder(3, 3.2, 3.2, 28).translate([-3.6, 0, 2.4])
-    ring = lambda x, r0, r1, h: M.cylinder(h, r0, r1, 28).translate([x, 0, 2.95])
-    t = M.cylinder(4.15, 3.05, 3.4, 28).translate([-3.6, 0, 2.4]) + M.cylinder(0.7, 3.7, 3.7, 28).translate([-3.6, 0, 5.85]) - M.cylinder(3, 2.5, 2.5, 24).translate([-3.6, 0, 5.4])
-    suds = union([M.sphere(0.95, 10).translate([-3.6 + 1.4 * math.cos(a), 1.4 * math.sin(a), 5.5]) for a in np.arange(0, 6.2, 0.9)])
-    board = M.hull_points([(x, y, z) for x, z in ((-4.6, 4.4), (-3.2, 4.4), (-2.9, 9.4), (-4.1, 9.4)) for y in (-1.7, 1.7)])
-    b = ring(4.0, 2.3, 2.9, 2.4) + M.cylinder(0.6, 3.2, 3.2, 24).translate([4.0, 0, 5.1])
-    cl = M.sphere(2.4, 16).scale([1, 1, 0.55]).translate([4.0, 0, 5.5]) + M.sphere(1.2, 12).translate([4.9, 0.8, 6.2]) + M.sphere(1.1, 12).translate([3.1, -0.7, 6.3])
+    """A bench with a basket of wet things on it; a tub of suds with its washboard, to stand on the ground by it."""
+    m = box((-5.4, -3.2, 0), (5.4, 3.2, 3.0)) - box((-3.4, -9, 0.6), (3.4, -2.2, 2.0)) - box((-3.4, 2.2, 0.6), (3.4, 9, 2.0))
+    b = M.cylinder(2.4, 2.5, 3.1, 28).translate([0.6, 0, 2.95]) + M.cylinder(0.6, 3.4, 3.4, 24).translate([0.6, 0, 5.1])
+    cl = M.sphere(2.6, 16).scale([1, 1, 0.55]).translate([0.6, 0, 5.5]) + M.sphere(1.2, 12).translate([1.5, 0.8, 6.2]) + M.sphere(1.1, 12).translate([-0.3, -0.7, 6.3])
+    t = M.cylinder(5.0, 3.7, 4.2, 32) + M.cylinder(0.8, 4.5, 4.5, 32).translate([0, 0, 4.4]) + M.cylinder(0.6, 4.2, 4.2, 32).translate([0, 0, 1.6]) - M.cylinder(3, 3.4, 3.4, 28).translate([0, 0, 4.4])
+    suds = union([M.sphere(1.05, 10).translate([2.0 * math.cos(a), 2.0 * math.sin(a), 4.5]) for a in np.arange(0, 6.2, 0.7)])
+    board = M.hull_points([(x, y, z) for x, z in ((-1.4, 3.4), (0.2, 3.4), (0.6, 9.2), (-0.7, 9.2)) for y in (-2.1, 2.1)])
     return m + b + cl, t + suds + board
 
 
