@@ -102,6 +102,7 @@ def sheet(scenes=False):
              "and camp in spring.",
              "- **Bundle them:** the pallets, drums, clutter and track crew stock go together on any industrial layout; "
              "offer a discount on two or more and set combined shipping."]),
+          "- **Pieces per sale** is what one buyer gets, and one run of the plates makes one sale." if scenes else
           "- **Pieces per sale** is what one buyer gets. One run of a pack's plates makes several sales' worth (the last "
           "column of the costs table below), so keep the extras in stock.", "",
           "## What each pack costs you", "",
