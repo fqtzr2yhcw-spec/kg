@@ -31,7 +31,7 @@ CAMP_Z = 0.8                 # tents: the board floor below, canvas above
 GUNWALE_Z = 3.6              # canoes: painted hull below, wood above
 FIRE_Z = 1.8                 # the fire ring: stones below, flame above
 TABLE_Z = 9.0                # picnic tables: boards below, the cloth above
-BEAR_Z = 0.5                 # the bears: the ground below, the bears above
+BEAR_Z = 0.6                 # the bears: the ground below, the bears above
 SIGN_Z = 1.2                 # the trail sign: board below, letters above
 
 

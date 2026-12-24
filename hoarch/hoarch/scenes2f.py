@@ -19,9 +19,9 @@ from .scenes2d import rod
 from .scenes2e import rail_fence  # noqa: F401  (the pumpkin patch's fence, for the render's edge only)
 
 WASH_Z = 1.2                 # clothes lines: posts, line and sheets below, the coloured clothes above
-SOIL_Z = 0.9                 # garden beds: soil below, plants above
+SOIL_Z = 1.0                 # garden beds: soil below, plants above
 EAVE_Z = 7.4                 # the dog house: walls below, roof above
-PATIO_Z = 0.7                # the patio: flagstones below, chairs and table above
+PATIO_Z = 0.8                # the patio: flagstones below, chairs and table above
 SAND_Z = 2.6                 # the sandbox: sand below, seats and pail above
 
 

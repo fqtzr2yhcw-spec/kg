@@ -24,7 +24,7 @@ BIN_Z = 5.6                  # bins and baskets: wood below, pumpkins above
 WAGON_Z = 1.6                # the hay wagon's deck: boards below, bales above
 CROW_Z = 21.0                # the scarecrow: coat below, sack head and straw hat above
 MUM_Z = 4.0                  # boxes of mums: wood below, flowers above
-BALE_Z = 4.3                 # jack-o'-lanterns: the straw bale below, the pumpkin above
+BALE_Z = 4.4                 # jack-o'-lanterns: the straw bale below, the pumpkin above
 BOARD_Z = 1.0                # signs: board below, letters above
 
 
@@ -340,7 +340,7 @@ def mums():
 @solid
 def jack_bale(face=0, r=4.0):
     """A jack-o'-lantern set up on a straw bale."""
-    return _bale(seed=40 + face) + jack(face, r).rotate([0, 0, (4, -6, 3)[face]]).translate([(0.6, -0.8, 0.3)[face], 0, BALE_Z - 0.1])
+    return _bale(seed=40 + face) + jack(face, r).rotate([0, 0, (4, -6, 3)[face]]).translate([(0.6, -0.8, 0.3)[face], 0, BALE_Z - 0.25])
 
 
 @solid
