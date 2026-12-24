@@ -71,7 +71,7 @@ FC = dict(front=Facade((0, 0), (W, 0)), right=Facade((W, 0), (W, YA)), rwaist=Fa
           rear=Facade((W, DP), (0, DP)), lrear=Facade((0, DP), (0, YB)), lwaist=Facade((BITE, YB), (BITE, YA)), left=Facade((0, YA), (0, 0)))
 EDGE = dict(front=0, right=1, rwaist=3, rrear=5, rear=6, lrear=7, lwaist=9, left=11)
 POSTS = [(4.2, 6.4), (W - 4.2, 6.4), (4.2, DP - 6.4), (W - 4.2, DP - 6.4), (BITE + 4.2, YA + 5.2), (W - BITE - 4.2, YB - 5.2)]
-X0 = {"A": 6.0, "B": 6.0 + W + 0.2}
+X0 = {"A": 6.0, "B": 6.0 + W + 0.06}
 YF = 34.0
 
 JOINT_A1 = dict(pitch=4.3, margin=0.0, layers=[dict(kind="course", h=2.8, orn="ribbonfringe"), dict(kind="crown", h=1.2, orn="shopledgea")])
@@ -428,7 +428,7 @@ class House:
         m = m - ext(foot.offset(0.14, MIT, 4.0), -0.12, 1.55).transform(A)
         self.add("CROWN", "Tin", _main(m), P=print_flip(), group="cornice")
         self.flat("CREST", A, cr, back=self.back)
-        b0, b1, hw, hs = (-27.0, 27.0, 9.6, ((-21.0, 9.6), (-8.0, 18.0), (8.0, 18.0), (21.0, 9.6))) if k == "A" else (-25.0, 25.0, 8.6, ((-20.0, 8.6), (-7.0, 21.0), (7.0, 21.0), (20.0, 8.6)))
+        b0, b1, hw, hs = (-24.4, 24.4, 9.6, ((-21.0, 9.6), (-8.0, 18.0), (8.0, 18.0), (21.0, 9.6))) if k == "A" else (-25.0, 25.0, 6.2, ((-19.0, 8.6), (-7.0, 21.0), (7.0, 21.0), (19.0, 8.6)))
         y0, y1 = -3.35, 1.8                                     # from the crest's back to the crown's back edge
         bt = box([W / 2 + b0, y0, zt], [W / 2 + b1, y1, zt + 1.6]) + box([W / 2 + b0, y0, zt], [W / 2 + b1, y0 + 1.6, zt + hw])
         for x, h_ in hs:
@@ -590,7 +590,7 @@ class House:
         k, d = self.k, FLIGHT[self.k]
         s = k.lower()
         L1, L2, L3 = D.landing(s, d, 0, gate=GATE[k]), D.landing(s, -d, d), D.landing(s, 0, -d, slot=-13.0)
-        z0 = ZU[0] - 2.6                                        # the drop ladder, drawn up against the lowest landing's rail
+        z0 = ZU[0] + 0.1                                        # the drop ladder, drawn up against the lowest landing's rail
         drop = D.ladder(24.0)
         up = D.ladder(ZP + 5.0 - (ZU[2] + D.LT - 0.75))
         turn = lambda m, r: m.rotate([0, 0, 180]).translate([W, DP, 0]) if r else m
@@ -813,7 +813,7 @@ def _site(h):
     if k == "B":
         f = f + slab((fo.offset(0.5, MIT, 4.0) - fo.offset(-1.9, MIT, 4.0)) - rect(2.6, 0, W - 2.6, DP + 3) - rect(-1, 0, 100, DP + 0.4), zt - 0.01, zt + 0.9)
     gt = Facade((W - 0.6, y1 - 0.6), (0.6, y1 - 0.6))
-    gx = 20.0 if k == "A" else 62.0
+    gx = 20.0 if k == "A" else 57.7
     gate = rect(gx, G + 0.6, gx + 11.0, zt - 1.7)
     f = f - gt.place(ext(gate.offset(0.3, MIT, 4.0) - gate, -0.5, 2)) + gt.place(ext(cs_union([rect(gx + 0.4, v, gx + 8.0, v + 1.1) for v in (G + 2.4, zt - 5.0)]) + rect(gx + 9.0, G + 6.0, gx + 10.2, G + 7.4), -0.3, 0.5))
     f = f ^ slab(rect(0, 0, W, y1), 0, 90)
@@ -917,7 +917,7 @@ def _site(h):
     for y in (-13.0, DP + 26.0):
         m = m - slab(_key(x, y).offset(0.15, MIT, 4.0), -1, 1.6)
         if k == "A":
-            h.add("KEY-" + ("street" if y < 0 else "yard"), "Iron", slab(_key(x + 0.1, y), 0.0, 1.4), group="foundation")
+            h.add("KEY-" + ("street" if y < 0 else "yard"), "Iron", slab(_key(x + 0.03, y), 0.0, 1.4), group="foundation")
     h.add("GROUND", pv, _main(m), group="foundation")
     h.say("ground")
 
