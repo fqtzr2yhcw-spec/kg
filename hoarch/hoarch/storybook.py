@@ -608,9 +608,9 @@ def ivy(L, h, seed=0, pitch=5.0, s=1.0):
     return _clean(cs_union(out) ^ rect(0, -0.75, L, h - 0.1), 0.2)
 
 
-def eave_beam(L, h=3.0, seed=0, w=1.6, rel=1.0, s=1.0):
+def eave_beam(L, h=3.0, seed=0, w=1.2, rel=1.0, s=1.0):
     """The carved beam under an eave (back on w = 0, v 0..h): hewn, uneven along its lower edge, ivy growing along its face.
-    Prints on its back: timber to 2.0 mm, then the ivy's green (``change``)."""
+    Prints on its back, lower than it is wide: timber to 1.6 mm, then the ivy's green (``change``)."""
     n = Noise(400 + seed)
     u = np.linspace(0, L, max(8, int(L / 1.5)))
     lo = 0.28 + 0.26 * n(u / 7.0, 1.0)
@@ -841,6 +841,8 @@ def _window(op, leads, mull, parts, seat):
     lights = _lights(plug, mull)
     glass = ext(plug, -PL, -PL + GL)
     lead = cs_union([leads(c, i) for i, c in enumerate(lights)])
+    chips = [c.offset(0.06, MIT, 4.0) for c in (cs_union(lights) - lead).decompose() if c.offset(-0.75, RND, 2.0, 16).area() < 1e-6]
+    lead = lead + (cs_union(chips) ^ plug) if chips else lead      # (a corner too small to print open is lead)
     solid = plug - cs_union(lights)
     sash = ext(solid + lead, -PL + GL - 0.01, -PL + GL + 1.0) + ext(solid, -PL + GL, 0.02)
     # the frame's own lining stands in the opening's edge and carries the surround
@@ -1191,7 +1193,8 @@ def dormer_board(sec, zb, seed=0):
     hw = w * 0.27
     v0 = zb + 2.3
     # the light's head follows the gable: as high as leaves a board over it
-    h = 5.6 if w < 13 else 7.6
+    h = 4.4 if w < 13 else 7.6
+    hw = hw if w > 13 else w * 0.23
     op = _head([(xc - hw, v0), (xc + hw, v0 + 0.3), (xc + hw * 0.92, v0 + h - 0.3), (xc - hw * 0.94, v0 + h)], 1.0)
     inside = op.offset(-0.35, MIT, 4.0)
     board = sec.offset(-0.12, MIT, 4.0)
@@ -1391,11 +1394,13 @@ def twig_rail(curve, y0, y1, h=9.0, seed=0, deep=3.6):
     return cs.offset(0.3, RND, 2.0, 16).offset(-0.3, RND, 2.0, 16)
 
 
-def lantern_pier(seed=0, w=6.4, hs=9.0):
+def lantern_pier(seed=0, w=6.4, hs=7.8):
     """A squat field-stone pier with a lantern on it (stands on z = 0): stone to ``hs``, then the lantern in iron and timber
     brown (``change``): four corner bars round sunk panes, a crooked pointed hood with 45 degree eaves."""
     sq = rect(-w / 2, -w / 2, w / 2, w / 2).offset(-0.8, MIT, 4.0).offset(0.8, RND, 2.0, 24)
-    m = rubble_ring(sq, 0.0, hs - 1.2, seed=seed, t=1.0, w=3.6, h=2.6, dmax=0.6, batter=0.6) + slab(sq.offset(-0.4, MIT, 4.0), 0.0, hs - 1.2)
+    foot = sq.offset(1.7, RND, 2.0, 24)
+    m = slab(foot, 0.0, 1.6) + M.hull_points(np.r_[[(x, y, 1.59) for x, y in foot.offset(-0.2, RND).to_polygons()[0]], [(x, y, 2.4) for x, y in sq.offset(0.3, RND).to_polygons()[0]]])
+    m = m + rubble_ring(sq, 0.0, hs - 1.2, seed=seed, t=1.0, w=3.6, h=2.6, dmax=0.6, batter=0.6) + slab(sq.offset(-0.4, MIT, 4.0), 0.0, hs - 1.2)
     cap = sq.offset(0.9, RND, 2.0, 24)
     m = m + M.hull_points(np.r_[[(x, y, hs - 2.2) for x, y in sq.to_polygons()[0]], [(x, y, hs - 1.0) for x, y in cap.to_polygons()[0]]]) + slab(cap, hs - 1.01, hs)
     a = 2.1
@@ -1434,10 +1439,10 @@ def toadstool_seat(c, r, h, z0, seed=0, flat=False):
 def skeps(z0=0.0, n=3, L=22.0):
     """Straw bee skeps on a plank bench (one piece, stands on z0): the bench on two solid trestles in timber, the coiled straw domes
     above (``change`` at 4.0)."""
-    out = [M.cube([L, 7.4, 1.4]).translate([0, 0, z0 + 2.6]), M.cube([L, 4.4, 2.7]).translate([0, 1.5, z0])]
+    out = [M.cube([L, 7.4, 1.4]).translate([0, 0, z0 + 2.6]), M.cube([L, 6.4, 2.7]).translate([0, 0.5, z0])]
     for sg in (0, 1):
-        out.append(M.hull_points([(x, y, z) for x in (0.0, L) for (y, z) in ((1.5, z0 + 1.1), (1.5, z0 + 2.7), (0.0, z0 + 2.65))]) if sg == 0 else
-                   M.hull_points([(x, y, z) for x in (0.0, L) for (y, z) in ((5.8, z0 + 1.1), (5.8, z0 + 2.7), (7.4, z0 + 2.65))]))
+        out.append(M.hull_points([(x, y, z) for x in (0.0, L) for (y, z) in ((0.5, z0 + 2.0), (0.5, z0 + 2.7), (0.0, z0 + 2.65))]) if sg == 0 else
+                   M.hull_points([(x, y, z) for x in (0.0, L) for (y, z) in ((6.9, z0 + 2.0), (6.9, z0 + 2.7), (7.4, z0 + 2.65))]))
     for i in range(n):
         x = L * (i + 0.5) / n
         h, r = (6.6, 3.1) if i % 2 == 0 else (5.6, 2.9)
