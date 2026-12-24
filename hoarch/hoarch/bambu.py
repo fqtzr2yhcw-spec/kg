@@ -202,7 +202,7 @@ def _plan(key):
         parts = [n.split("__", 1)[-1] for n in p["parts"]]
         col, hexc = p["colour"], p["hex"].upper()
         c = p.get("change")
-        if col.startswith("Windows_"):            # glass, the frames over it, and a surround above (if any)
+        if col.startswith("Windows_") and col != "Windows_Leaves":     # (solid door leaves have no glass) glass, the frames over it, and a surround above (if any)
             bands = [(0.0, GLASS_HEX, "Glass"), (GLASS_TOP + GLASS_BOND, hexc, "Windows and doors")]
             if c:
                 bands.append((round(c["at_mm"], 2), c["to_hex"].upper(), c["to"]))

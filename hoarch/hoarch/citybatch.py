@@ -901,7 +901,7 @@ def window_tbcellar(w=9.0, h=17.0):
     r = w / 2
     g = one.offset(-0.85, MIT, 4.0)
     b = g.bounds()
-    bars = cs_union([rect(x - RIB / 2, -1, x + RIB / 2, h) for x in np.linspace(b[0], b[2], 4)[1:-1]] + [rect(-r, v - RIB / 2, r, v + RIB / 2) for v in np.linspace(b[1], b[3] - 0.5, 6)[1:-1]])
+    bars = cs_union([rect(x - RIB / 2, -1, x + RIB / 2, h) for x in np.linspace(b[0], b[2], 4 if w > 8.0 else 3)[1:-1]] + [rect(-r, v - RIB / 2, r, v + RIB / 2) for v in np.linspace(b[1], b[3] - 0.5, 6)[1:-1]])
     sash = _sashes(one, [0.0], bars)
     parts = []
     rad = (w * w / 4 + rise * rise) / (2 * rise)

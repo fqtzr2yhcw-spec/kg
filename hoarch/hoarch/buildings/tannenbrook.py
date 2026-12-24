@@ -41,7 +41,7 @@ PALETTE = {"brick": ["#BB3D43", 0.85, 0.0], "stone": ["#E8DBB7", 0.8, 0.0], "gre
            "gold": ["#E4BD68", 0.4, 0.35], "granite": ["#8C8D8F", 0.85, 0.0], "wood": ["#4F3F24", 0.75, 0.0]}
 VIEWS = {"hero": [-32, 11, 70, 0.66, [6, 0, -4]], "front": [0, 5, 85, 0.62, [0, 0, 0]], "rear": [150, 16, 70, 0.72, [0, 0, -4]],
          "track": [50, 11, 70, 0.70, [0, 0, -6]], "closeup": [-14, 3, 85, None, [80, 13, 74], 430],
-         "towers": [-26, 14, 85, None, [83, 30, 238], 400], "dock": [40, 9, 85, None, [238, 96, 40], 380], "yard": [160, 26, 85, None, [120, 160, 50], 420]}
+         "towers": [-26, 12, 85, None, [83, 30, 250], 440], "dock": [40, 9, 85, None, [238, 96, 40], 380], "yard": [160, 26, 85, None, [120, 160, 50], 420]}
 
 J3_ = JoinType.Miter
 LEDGE = 1.4
@@ -151,7 +151,7 @@ def _ops():
         out.setdefault(key, []).append(o)
     # pairs on the front, single lights on the sides and back: no wall more than half window
     mash, kettle, malt, hop = (fn(pitch=16.2) for fn in (T.window_tbmash, T.window_tbkettle, T.window_tbmalt, T.window_tbhop))
-    one, kettle1, malt1, hop1 = T.window_tbmash(n=1), T.window_tbkettle(n=1), T.window_tbmalt(n=1, pitch=13.2), T.window_tbhop(n=1)
+    one, kettle1, malt1, hop1 = T.window_tbmash(n=1), T.window_tbkettle(n=1), T.window_tbmalt(w=9.2, n=1, pitch=12.8), T.window_tbhop(w=9.2, n=1)
     hop3 = T.window_tbhop(w=8.0, h=18.6, n=3, pitch=12.8)
     z2, z3, z4 = ZU1 + 5.2, ZU2 + 4.4, ZU3 + 4.4
     for tag, x in (("L", LC), ("R", RC)):
@@ -175,7 +175,7 @@ def _ops():
     add("brew", BAY, (XM, TY), ZU1 + 4.4, T.window_tbgreat(), "GREAT:F")
     add("brew", BAY, (XM, TY), z4, hop3, "HOP3:F")
     # the boiler house
-    slim = T.window_tbmash(w=7.4, n=1)
+    slim = T.window_tbmash(w=7.0, n=1)
     for i, y in enumerate((132.0, 153.0, 174.0)):
         add("boil", BOIL, (X0, y), 16.0, slim, f"MASHB:W{i}")
     for i, y in enumerate((162.5, 177.5)):
@@ -186,7 +186,7 @@ def _ops():
         add("boil", BOIL, (x, BY1), 16.0, one, f"MASH1:B{i}")
     add("boil", BOIL, (xb, BY1), 48.4, T.window_tbeye(), "EYE:B")
     # the stock house
-    loop, cell, cell14 = T.window_tbloop(), T.window_tbcellar(w=8.2), T.window_tbcellar(h=14.0)
+    loop, cell, cell14 = T.window_tbloop(w=6.8), T.window_tbcellar(w=8.2), T.window_tbcellar(w=7.4, h=14.0)
     zl = 82.6
     for i, u in enumerate(FB):
         add("stock", STOCK, (SX0 + u, SY0), zl, loop, f"LOOP:F{i}")
@@ -690,7 +690,7 @@ def grounds(kit, keep):
     xd = SX1 + 1.0
     d = (T.dock_tb(Ld, 12.4, DOCK_Z).translate([xd, y0, 0.0]) + box([SX1 + 0.23, y0, ZF + ZS + 0.2], [xd + 0.5, y0 + Ld, DOCK_Z])) - slab(STOCK.cs.offset(1.8, J3_, 4.0), -1, ZF + 0.2) - house
     kit.add("DOCK", "Walnut", d, P=print_flip(), group="dock")
-    s = T.dock_steps_tb(9.0, DOCK_Z, 6, 2.5).rotate([0, 0, 180]).translate([xd + 11.2, y0, 0.0])
+    s = T.dock_steps_tb(9.0, DOCK_Z, 6, 2.5).rotate([0, 0, 180]).translate([xd + 11.2, y0 - 0.01, 0.0])
     kit.add("DOCK-steps", "Walnut", s, group="dock")
     ys_ = [1.6] + [y + 12.1 - y0 for y in BAYS[:6] if y + 12.1 - y0 > 3] + [Ld - 1.6]
     can = T.canopy_tb(Ld, 13.6, ys=ys_, h=12.6, hb=4.0)
