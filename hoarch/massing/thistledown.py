@@ -40,9 +40,9 @@ for i, (x, y, r) in enumerate(((26, 62, 5), (40, 44, 6), (74, 37, 4.5), (88, 35,
     m.add("base", boulder((x, y), r, squash=0.75, seed=70 + i).translate([0, 0, G - 3.0]) ^ slab(ground, 0, 60))
 
 # the long house, its back slope falling low; the tall front gable; the low kitchen wing
-zmain = sag_roof(m, 58.0, 84.0, 184.0, 168.0, G + 40.0, G + 112.0, axis="x", ridge=0.42, sag=11.0, power=1.45, ze2=G + 20.0, twist=3.0, over=8.0, rake=6.0, z0=2.0)
-zfront = sag_roof(m, 42.0, 56.0, 104.0, 130.0, G + 34.0, G + 134.0, axis="y", ridge=0.46, sag=7.0, power=1.62, ze2=G + 24.0, twist=2.5, over=8.0, rake=6.0, z0=2.0)
-zwing = sag_roof(m, 178.0, 104.0, 228.0, 160.0, G + 24.0, G + 74.0, axis="x", ridge=0.5, sag=6.0, power=1.4, twist=-2.0, over=7.0, rake=6.0, z0=2.0)
+zmain = sag_roof(m, 80.0, 84.0, 184.0, 168.0, G + 40.0, G + 112.0, axis="x", ridge=0.42, sag=11.0, power=1.45, ze2=G + 20.0, twist=3.0, over=8.0, rake=6.0, z0=2.0)
+zfront = sag_roof(m, 42.0, 56.0, 104.0, 130.0, G + 34.0, G + 134.0, axis="y", ridge=0.46, sag=7.0, power=1.62, ze2=G + 29.0, twist=2.5, over=8.0, rake=6.0, z0=2.0)
+zwing = sag_roof(m, 182.0, 98.0, 228.0, 154.0, G + 24.0, G + 74.0, axis="x", ridge=0.5, sag=6.0, power=1.4, twist=-2.0, over=7.0, rake=6.0, z0=2.0)
 
 # the stair turret with its leaning hat, the door at its foot
 TC, TR, ZT = (121.0, 80.0), 17.0, G + 62.0
@@ -93,29 +93,31 @@ crook("x", -1, 56.0, [(60, G + 13), (78, G + 12), (79, G + 32), (61, G + 34)], (
 crook("x", -1, 56.0, [(63.5, G + 47), (76, G + 48), (74.6, G + 66), (65, G + 65)], (3, 3))
 crook("x", -1, 56.0, [(67.4, G + 79), (74, G + 79.6), (72.4, G + 92), (69.4, G + 91.5)], (1, 2), shutters=False)
 crook("x", -1, 84.0, [(148, G + 12), (167, G + 13), (166, G + 31), (149, G + 32)], (4, 3))
-crook("y", -1, 42.0, [(76, G + 12), (90, G + 13), (89, G + 28), (77, G + 29)], (3, 2))
-crook("y", -1, 42.0, [(104, G + 13), (118, G + 12), (117, G + 28), (105, G + 27)], (3, 2))
-crook("y", -1, 58.0, [(138, G + 9), (148, G + 9.6), (147.4, G + 21), (138.8, G + 20.4)], (2, 2), shutters=False)
-crook("x", -1, 104.0, [(196, G + 10), (210, G + 9), (210.6, G + 22), (196.6, G + 21)], (3, 2), shutters=False)
-crook("y", 1, 228.0, [(124, G + 10), (140, G + 9), (139, G + 26), (125, G + 27)], (3, 3))
-crook("y", 1, 228.0, [(129, G + 40), (136, G + 40.4), (134, G + 51), (131, G + 50.6)], (1, 2), shutters=False)
-crook("x", 1, 130.0, [(66, G + 50), (78, G + 50), (76, G + 66), (68, G + 66)], (2, 2), shutters=False)
-crook("x", 1, 168.0, [(84, G + 5), (97, G + 5.6), (96.4, G + 14.6), (84.6, G + 14)], (3, 1), shutters=False)
+crook("y", -1, 42.0, [(68, G + 10), (84, G + 11), (83.4, G + 24), (68.6, G + 24.6)], (4, 2))
+crook("y", -1, 42.0, [(100, G + 11), (116, G + 10), (115.4, G + 24), (100.6, G + 23.4)], (4, 2))
+crook("y", -1, 80.0, [(139, G + 9), (152, G + 9.6), (151.4, G + 24), (139.8, G + 23.4)], (3, 2), shutters=False)
+crook("x", -1, 98.0, [(202, G + 10), (216, G + 9), (216.6, G + 22), (202.6, G + 21)], (3, 2), shutters=False)
+crook("y", 1, 228.0, [(118, G + 10), (134, G + 9), (133, G + 26), (119, G + 27)], (3, 3))
+crook("y", 1, 228.0, [(123, G + 40), (130, G + 40.4), (128, G + 51), (125, G + 50.6)], (1, 2), shutters=False)
+crook("x", 1, 130.0, [(56, G + 44), (68, G + 44), (67, G + 60), (58, G + 60)], (2, 2), shutters=False)
+crook("x", 1, 168.0, [(92, G + 4), (106, G + 4.6), (105.4, G + 14), (92.6, G + 13.6)], (3, 1), shutters=False)
 crook("x", 1, 168.0, [(140, G + 5.4), (153, G + 5), (152.4, G + 14), (140.6, G + 14.6)], (3, 1), shutters=False)
 crook("y", 1, 184.0, [(118, G + 72), (127, G + 72), (125.4, G + 86), (119.8, G + 86)], (2, 2), shutters=False)
 
 # a peaked dormer in the long front slope, a half-round one behind
-def dormer(x, y, w, h, zb, back, s):
+def dormer(x, y, w, h, zb, back, s, tilt=0.8):
     pts = [(-w, 0, 0), (w, 0, 0), (-w * 0.9, 0, h), (w * 0.9, 0, h), (0.8, 0, h + w * 1.15)]
     b = [(p[0] + x, y, p[2] + zb) for p in pts] + [(p[0] + x, y + s * back, p[2] + zb) for p in pts]
     m.add("wall", M.hull_points(b))
     r = [(-w - 3.0, h - 2.6), (0.8, h + w * 1.15 + 3.2), (w + 3.0, h - 2.6), (w + 1.6, h - 3.6), (0.8, h + w * 1.15 - 0.4), (-w - 1.6, h - 3.6)]
     c = poly([(x + a, zb + bb) for a, bb in r])
     m.add("roof", face_panel("x", -s, y, c, -back, 3.0))
+    crook("x", -s, y, [(x - w * 0.58, zb + 2.0), (x + w * 0.6, zb + 2.4), (x + w * 0.5, zb + h + 1.0), (x - w * 0.5, zb + h + 0.6)], (2, 2), shutters=False)
 
 
 dormer(157.0, 91.0, 8.0, 13.0, G + 50.0, 28.0, 1)
-crook("x", -1, 91.0, [(152.4, G + 52), (161.8, G + 52.4), (161, G + 64), (153, G + 63.6)], (2, 2), shutters=False)
+for x, y, w, h in ((104.0, 150.0, 7.0, 11.0), (133.0, 146.0, 10.0, 14.0), (161.0, 151.0, 6.5, 10.0)):
+    dormer(x, y, w, h, float(zmain(np.array([[x, y]]))[0]) - 1.0, 34.0, -1)
 
 # the crooked chimney up the east gable of the long house
 for (x, y, w, d, z), (x2, y2, w2, d2, z2) in zip(((196, 96, 26, 22, 2), (194, 97, 15, 14, G + 46), (191, 97, 12, 12, G + 88), (194, 96, 11, 11, G + 116)),
@@ -131,8 +133,8 @@ m.add("chimney", bx(184.6, 88.6, G + 129, 199.4, 103.4, G + 132.6) + M.cylinder(
 m.add("shadow", M.cylinder(0.6, 1.3, 1.3, 20).translate([189, 96, G + 140.8]) + M.cylinder(0.6, 1.3, 1.3, 20).translate([195.4, 96, G + 138.8]))
 
 # back door under a little hood; the humped bridge and the path
-m.cut("wall", face_panel("x", 1, 160.0, rect(198, G, 210, G + 21), -2.0, 4.0))
-m.add("leaf", face_panel("x", 1, 160.0, rect(198, G, 210, G + 21), -2.8, -1.6))
+m.cut("wall", face_panel("x", 1, 154.0, rect(198, G, 210, G + 21), -2.0, 4.0))
+m.add("leaf", face_panel("x", 1, 154.0, rect(198, G, 210, G + 21), -2.8, -1.6))
 BX0, BX1 = 114.0, 130.0
 def hump(y):
     return G + 0.6 + 7.0 * math.sin(math.pi * (y - 3.0) / 38.0) if 3.0 < y < 41.0 else G + 0.6

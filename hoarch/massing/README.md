@@ -29,5 +29,25 @@ New-layouts batch, houses 103 to 114 (each after a real building's plan and mass
 - `laurel.py`: a water-powered gristmill on a creek bank with the miller's cabin (Mabry Mill).
 - `ashgrove.py`: an estate gate lodge with the drive passing through it (Biltmore Lodge Gate).
 
+City and factory batch, buildings 115 to 126 (the plan is `BUILDINGS_BATCH_CITY.md`):
+
+- `ellery.py`: a textile mill built across its river on arches (Crown and Eagle Mills).
+- `tannenbrook.py`: a brewery with three towers and a stock house by the track (American Brewery, Baltimore).
+- `harkness.py`: an iron foundry, high nave and low aisles, a cupola house (Phoenix Iron Company foundry).
+- `calloway.py`: a machine works under six saw teeth (Kawneer's Sawtooth Building, Berkeley).
+- `lockridge.py`: a round-cornered department store (Carson Pirie Scott, Chicago).
+- `aurelia.py`: a corner movie theatre with shops and a sign tower (Tower Theatre, Fresno).
+- `halfway.py`: a highway filling station and cafe with two drive-under canopies (Tower Station, Shamrock).
+- `donnelly.py`: two dumbbell-plan tenements over shops (New York's Old Law tenements).
+- `dockett.py`: a terminal warehouse with a track through it (Terminal Warehouse, New York).
+- `thistledown.py`: a storybook cottage with sagging roofs and a moat (Spadena House).
+- `halloran.py`: a three-decker with stacked porches (Worcester, Massachusetts).
+- `windward.py`: a Streamline Moderne house in three decks (Earl Butler House, Des Moines).
+
+These use the "city batch helpers" at the end of `mk.py`: sunk windows with bars, cornices, flat roofs,
+fire escapes, tanks, sagging roofs, strip windows. `finish()` prints the size and checks that nothing
+floats and that the plan fits one bed. Anything added as `context` (a track, a boxcar, 20 mm figures)
+renders blue, is there for scale only, and is left out of the size. `heroes.py` makes the contact sheet.
+
 Each runs as `PYTHONPATH=. python3 massing/<key>.py massing out/massing/<key>`, rendered with
 `--views hero,front,rear,aerial`.

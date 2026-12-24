@@ -37,7 +37,7 @@ band(m, P, ZE - 6.0, ZE - 1.0, 1.0)
 OV = 9.0
 main = [(X0 - OV, Y0 - OV), (X1 + OV, Y0 - OV), (X1 + OV, Y1 + OV), (X0 - OV, Y1 + OV)]
 m.add("trim", slab(rect(X0 - OV, Y0 - OV, X1 + OV, Y1 + OV) + circle(C, R + OV, 96) + rect(X0 - 11 - 5, 87, X0, 143) + rect(X1, 99, X1 + 17, 151), ZE, ZE + 2.6))
-s = 0.3
+s = 0.36
 from mk import roof
 m.add("roof", roof(main, ZE + 2.4, hip_poly(main, ZE + 2.6, s)))
 m.add("roof", M.cylinder(11.0, R + OV - 0.6, 1.0, 96).translate([C[0], C[1], ZE + 2.4]))
@@ -53,11 +53,11 @@ for y in np.arange(Y0 + 6, Y1, 12.0):
         a, b = sorted((x - sgn * 0.5, x + sgn * 6.5))
         m.add("trim", bx(a, y - 0.9, ZE - 5.5, b, y + 0.9, ZE + 0.3))
 # a hipped dormer in the front slope
-DX = 104.0
-m.add("wall", bx(DX - 13, Y0 + 14, ZE + 4, DX + 13, Y0 + 50, ZE + 23))
-q = [(DX - 17, Y0 + 10), (DX + 17, Y0 + 10), (DX + 17, Y0 + 70), (DX - 17, Y0 + 70)]
-m.add("roof", roof(q, ZE + 22.0, hip_poly(q, ZE + 23.4, 0.42)))
-grid(m, "x", -1, Y0 + 14, (DX - 6.2, DX + 6.2), 8.6, [(ZE + 9.5, ZE + 20.5)], bars=(2, 2))
+DX = 97.0
+m.add("wall", bx(DX - 13, Y0 + 2, ZE + 2, DX + 13, Y0 + 48, ZE + 20.5))
+q = [(DX - 16.5, Y0 - 2), (DX + 16.5, Y0 - 2), (DX + 16.5, Y0 + 60), (DX - 16.5, Y0 + 60)]
+m.add("roof", roof(q, ZE + 19.6, hip_poly(q, ZE + 21.2, 0.3)))
+grid(m, "x", -1, Y0 + 2, (DX - 6.2, DX + 6.2), 8.6, [(ZE + 9.0, ZE + 18.0)], bars=(2, 2))
 stack(m, 66.0, 126.0, 9, 13, ZE + 8, ZE + 44)
 stack(m, 108.0, 168.0, 9, 13, ZE + 4, ZE + 40)
 
@@ -105,6 +105,7 @@ grid(m, "y", -1, X0 - 11, (104.0, 126.0), 10.0, rows, **kw)
 for sgn, y in ((-1, 92.0), (1, 138.0)):
     grid(m, "x", sgn, y, (X0 - 5.4,), 6.0, rows, **kw)
 grid(m, "y", -1, X0, (160.0, 186.0), 10.0, rows, **kw)
+grid(m, "y", -1, X0, (81.0,), 8.0, rows, **kw)
 grid(m, "y", 1, X1, (58.0, 82.0), 10.0, rows, **kw)
 grid(m, "y", 1, X1, (164.0, 188.0), 10.0, rows, **kw)
 grid(m, "y", 1, X1 + 12, (125.0,), 10.0, [(ZF + 30, ZF + 52), (Z[1] + 30, Z[1] + 52), (Z[2] + 16, Z[2] + 34)], **kw)
@@ -117,7 +118,7 @@ BY1 = Y1 + 26.0
 bd = rect(X0 + 12, Y1 - 1, X1 - 12, BY1)
 for i, z in enumerate(Z[:3]):
     m.add("deck", slab(bd, z - 2.0, z) - (bx(X0 + 24, Y1 + 13, z - 6, X1 - 40, BY1 - 3, z + 1) if i else M()))
-    m.add("trim", bx(X0 + 12, BY1 - 1.6, z - 4.4, X1 - 12, BY1, z - 1.0) if i else bx(X0 + 12, BY1 - 1.6, z - 3.0, X1 - 12, BY1, z - 1.0))
+    m.add("trim", bx(X0 + 11.4, BY1 - 1.6, z - (4.4 if i else 3.0), X1 - 11.4, BY1 + 0.6, z - 0.8))
     zz = Z[i + 1] - 1.6 if i < 2 else ZE + 0.2
     posts(m, [(x, BY1 - 1.6) for x in np.linspace(X0 + 13.6, X1 - 13.6, 4)], z - 0.3, zz, r=1.5)
     for h in (10.6, 5.6):

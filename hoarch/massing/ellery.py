@@ -14,7 +14,7 @@ sys.path.insert(0, sys.argv[1])
 from mk import (Model, bx, block, gable_x, gable_y, hip, win, grid, even, band, bar, man, finish, skin_roof, shed, stack,
                 rect_fp, boulder, face_panel, round_head)
 from manifold3d import Manifold as M, CrossSection as CS
-from hoarch.core import rect, slab
+from hoarch.core import rect, slab, poly
 import numpy as np
 
 m = Model()
@@ -40,7 +40,13 @@ for x0, x1 in ((W0, W1), (E0, E1)):
     for s, x in ((-1, x0 + i), (1, x1 - i)):
         grid(m, "y", s, x, even(YF + 8, YB - 8, 12), 9.0, [(zc - 6.8, zc - 1.6)], bars=(3, 1), mat="upper", d=1.2, sill=False)
 # the mill over the river: its ground storey is two open arches
-block(m, W1 - 1, YC, E0 + 1, YB, Z1 - 1, gable_x(YC, YB, ZE, SL), over=3.6, rake=0.0)
+# (its roof runs back into the bank mills' roofs as far as their ridges, meeting them in valleys)
+t = Model()
+block(t, W1 - 43, YC, E0 + 43, YB, Z1 - 1, gable_x(YC, YB, ZE, SL), over=3.6, rake=0.0)
+yr = (YC + YB) / 2
+plan = poly([(W1 + 4, YC - 4), (E0 - 4, YC - 4), (E0 + 42, yr), (E0 - 4, YB + 4), (W1 + 4, YB + 4), (W1 - 42, yr)])
+for mat in ("wall", "roof"):
+    m.add(mat, t.solid(mat) ^ (slab(plan, ZE - 6, ZE + 60) if mat == "roof" else slab(rect(W1 - 1, 0, E0 + 1, 300), 0, 300) + slab(plan, ZE + 0.5, ZE + 60)))
 arches = rect(W1 - 1, 0.0, E0 + 1, Z1)
 xm = (W1 + E0) / 2
 for a, b in ((W1 + 3, xm - 3.5), (xm + 3.5, E0 - 3)):

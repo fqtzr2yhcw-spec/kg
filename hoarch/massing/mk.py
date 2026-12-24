@@ -552,7 +552,7 @@ def sag_roof(m, x0, y0, x1, y1, ze, zr, axis="x", ridge=0.5, sag=6.0, power=1.4,
         k = np.where(lo, (br - b) / (br - b0), (b - br) / (b1 - br))           # 0 at the ridge, 1 at the wall
         e = np.where(lo, ze, ze2)
         zrr = zr - sag * (1 - (2 * u - 1) ** 2)
-        f = np.where(k <= 1, np.clip(1 - k, 0, 1) ** power, -(k - 1) * 0.35)   # flatter past the wall
+        f = np.where(k <= 1, np.clip(1 - k, 0, 1) ** power, -(k - 1) * 0.22)   # flatter past the wall
         return e + (zrr - e) * f - droop * np.sin(u * math.pi) * np.clip(k, 0, 1) + 0.8 * np.sin(a * 0.11 + b * 0.05)
 
     def shell(ea, eb, bot):

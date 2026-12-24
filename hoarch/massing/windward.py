@@ -40,9 +40,9 @@ def corners(cs, r):
 
 
 L1, GAR = L1, corners(GAR, 9.0)
-base = corners(rect(2, 26, 248, 182), 16.0) + circle((118, 40), 38.0, 128)
+terr = circle(C1, R1 + 12, 160) + rect(C1[0], C1[1] - R1 - 12, 158, C1[1] + 10)
+base = corners(rect(2, 26, 248, 182), 16.0) + circle((118, 40), 38.0, 128) + off(terr, 3.0)
 m.add("base", slab(base, 0.0, 3.0))
-terr = circle(C1, R1 + 16, 160) + rect(C1[0], C1[1] - R1 - 16, 158, C1[1] + 10)
 m.add("deck", slab(terr, 2.5, G))
 m.add("trim", slab(off(terr, 0.6) - off(terr, -1.4), 2.5, G + 0.8))
 # pool with a rim, half round
@@ -83,7 +83,7 @@ m.add("glass", face_panel("x", -1, C1[1] - R1, ring, -2.4, -1.4))
 m.add("trim", face_panel("x", -1, C1[1] - R1, off(ring, 1.0) - off(ring, -0.6), -1.6, 0.6))
 can = (circle((143, C1[1] - R1 + 2), 19.0, 96) ^ rect(100, 0, 200, C1[1] - R1 + 1))
 m.add("trim", slab(can, G + 33, G + 35.6))
-m.add("trim", M.cylinder(31.0, 1.2, 1.2, 20).translate([130, 66, G - 0.5]))
+m.add("trim", M.cylinder(34.5, 1.2, 1.2, 20).translate([130, 69, G - 0.5]))
 # the stair tower: a tall slit of glass block, portholes behind
 for az in (-104, -86):
     win_drum(m, ST, RS, az, 5.2, 16, ZS - 14, bars=(2, 26), d=1.2)
