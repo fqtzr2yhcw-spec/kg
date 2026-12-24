@@ -198,6 +198,10 @@ market). The pipe load competes with the best-selling Etsy pipe load.
 | propeller | Ship Propeller Load | 4-blade 10.5 ft bronze propeller face down on a timber platform | Cocoa Brown + Iridium Gold Metallic |
 
 ## Log
+- City and factory batch, the house pilot: the Thistledown (124), a storybook cottage. Its pieces are in
+  `hoarch/storybook.py`: swept, sagging roofs cut where they flatten out, trowelled plaster, toadstool, snail and ivy
+  cornices, bough window frames, the crooked chimney and the garden. Nothing relies on a slicer brim: the chimney is in
+  five tenoned lengths and what stands on a narrow foot has a scored peel-off sheet of its own (`storybook.peel_foot`).
 - New-layouts batch (101 on): each house starts from a real building's plan and massing, not
   from the collection's box with a corner tower (the owner found houses 91 to 100 reused one
   chassis: a rectangle, the mansard batch's roof generator or a flat deck, a corner tower and a
@@ -433,6 +437,7 @@ friezes, skirts), `hoarch/trimwork.py` (chimneys, finials, foundations, belts, b
 | Wisteria | wide-and-narrow lap siding, split shingles in the gables | river stones | none (a storey and a half) | clipped-corner shingles (dormers too) | tulip crown | none (spikes on the gables) |
 | Hawthorn | cove-and-bead siding, spade-cut slates in the gable | stacked ledge stones | zigzag | spade-cut slates (tower too) | octagonal shaft, corbelled crown | pineapple |
 | Magnolia | English cross bond brick below, step-cut shingles above and in the gables | V-jointed ashlar | brick corbel table with dentils | arch-cut shingles | pilastered | none (spikes on the gables) |
+| Thistledown | rough trowelled plaster with odd field stones pushing through it; bough half-timbering in the front gable | battered field rubble, corner stones climbing the plaster | none (a storey and a half: snail joist ends under a crooked log) | split shingles in wandering courses on sagging, swept roofs, a laced ridge roll; the same shingles round the turret's leaning hat | crooked field-stone stack in five lengths under a slab, two odd pots | a knob and spike on the hat |
 
 | Building | Porch: post / railing / frieze / skirt / piers; roof edge | Windows and door | Gable, shutters, brackets |
 |---|---|---|---|
@@ -467,6 +472,7 @@ friezes, skirts), `hoarch/trimwork.py` (chimneys, finials, foundations, belts, b
 | Wisteria | octagon / hearts / wisteria clusters / X-braced panels / river stone; arcaded roof edge | 1-over-1 with Y tracery under gablets; hexagonal-light doors, lozenge transom | crescent gables; no brackets |
 | Hawthorn | tapered / paddle / Tudor arches / chevron boards / ledge stone; sawtooth roof edge | 1-over-1 with a fan in the upper sash under incised sunflower heads; shoulder-headed doors, bow-tie transom | star gable; comma brackets |
 | Magnolia | an entry loggia: segmental arches on square piers with imposts and keystones; steps | 1-over-1 with a cross in the upper sash under lambrequin heads; wheel-light doors, arched-bar transom | arcade gables; no brackets |
+| Thistledown | - (a round stone step at the foot of the stair turret, behind a humped bridge with twig rails) | bough casements with crazy diamond leads, toadstool casements, burdock-leaf attic lights, carved dormer boards; a plum plank door in two old trunks grafted over it, fern-tip hinges, a leaded eye; a stable door under a horseshoe | thorn-bough bargeboards with ivy leaves and a rolled foot; crooked two-ledge shutters; no brackets (toadstool corbels) |
 
 
 | Building | Corners | Other trim of its own |

@@ -114,7 +114,7 @@ def _windows():
         (2, FS, "attic", 28.3, 85.0, ll([(-2.7, 0), (2.6, 0.3), (1.9, 7.2), (-2.0, 7.0)], 1.0, 12), "window"),
         (2, FN, "north", 41.5, 54.0, ct([(-4.4, 0.4), (4.2, 0), (3.8, 11.0), (-4.0, 11.6)], 0.9, 13), "window"),
         (2, ME, "loft", 36.0, 88.8, ll([(-2.6, 0), (2.6, 0.2), (2.0, 5.6), (-2.1, 5.4)], 0.8, 14), "window"),
-        (2, KE, "kitchen-loft", 28.0, 49.5, ll([(-2.8, 0.2), (2.7, 0), (2.1, 7.0), (-2.2, 7.4)], 1.0, 15), "window"),
+        (1, KE, "kitchen-loft", 28.0, 49.5, ll([(-2.8, 0.2), (2.7, 0), (2.1, 7.0), (-2.2, 7.4)], 1.0, 15), "window"),
         (2, _drum(-50.0, 16.45), "stair-1", 0.0, 47.0, ll([(-3.2, 0), (3.2, 0.5), (2.7, 6.6), (-2.8, 6.0)], 1.0, 16), "window"),
         (2, _drum(-128.0, 16.45), "stair-2", 0.0, 47.5, ll([(-3.2, 0.4), (3.2, 0), (2.8, 5.8), (-2.7, 6.4)], 1.0, 17), "window"),
         (1, FD, "front-door", 0.0, ZF, S.door_storybook(12.4, 22.0, 1), "door"),
@@ -318,6 +318,13 @@ class House:
         band_t = band_t ^ box([FX1 + 0.02, 0, 0], [150, MY0 - 0.02, 90])
         w1 = w1 - ab - band_t - box([MX1 + 0.02, 83.6, 0], [MX1 + 24.0, WY0 - 0.02, 90])       # (a flat seat for the chimney)
         self.band_t = band_t
+        # the kitchen's gable stands on the same ring (its plaster changes under the gable's lowest timber)
+        zg, inK = 36.6, RK.inside(0.2)
+        w1 = w1 - box([WX1 - 0.36, WY0, zg], [WX1 + 3.0, WY1, 90])
+        w1 = w1 + (S.plaster_face(KE, 0.0, WY1 - WY0, zg, 90.0, inK, T, 25) ^ box([0, WY0, 0], [300, WY1, 200]))
+        for u in (17.0, 39.0):                                   # ribs up its back
+            w1 = w1 + (KE.place(M.hull_points([(u + du, v, w) for du in (-1.0, 1.0) for v, w in ((ZF, -T + 0.1), (ZF, -T - 7.0), (74.0, -T + 0.1), (74.0, -T - 1.2))])) ^ inK) - \
+                KE.place(ext(rect(u - 1.2, ZF - 1, u + 1.2, ZF + 1.6), -T - 1.7, -T - 0.02))     # (over the plinth's lip)
         w1 = w1 - self.eaves["east"] - self.eaves["east"].translate([0, 0, -0.16])
         pg, so = _pegs([(53.0, FY0 + 1.5, True), (92.0, FY0 + 1.5, True), (152.0, MY0 + 1.5, True), (MX1 - 1.5, 142.0, False), (MX0 + 1.5, 142.0, False)], ZJ)
         pg2, so2 = _pegs([(FX0 + 1.5, 70.0, False), (FX0 + 1.5, 114.0, False)], SW)
@@ -371,7 +378,7 @@ class House:
             A[:, 3] = f.world(u, v, 0.0)
             cut = ext(sp["cut"], -T - 1.6, 4.0) + ext(sp["seat"].offset(G_, JoinType.Round, 2.0, 24), 0.0, 5.0)
             if name.startswith("stair"):                          # a little bay of plaster behind the flat frame
-                self.w2 = self.w2 + (ext(sp["seat"].offset(0.6, JoinType.Round, 2.0, 24), -3.0, 0.0).transform(A) - _cyl(TR - 3.0, 0, 99))
+                self.w2 = self.w2 + (ext(sp["seat"].offset(0.6, JoinType.Round, 2.0, 24), -3.0, 0.0).transform(A) - _cyl(TR - 3.0, 0, 99) - _cyl(TR + 6, ZT - 8.5, ZT + 9))
             cut = cut.transform(A)
             if st == 1:
                 self.w1 = self.w1 - cut
@@ -751,8 +758,9 @@ def _garden(kit, h):
     solids = [p.solid for p in kit.parts if p.name in ("PLINTH",)]
     for nm, cs, sd in (("GROUND-garden", island, 31), ("GROUND-lane", bank, 32)):
         g = _main(terrain(cs, sd) - cut)
-        for s_ in solids:
-            g = g - s_.translate([0, 0, -0.02])
+        for s_ in solids:                                        # a hair of room round the plinth's stones
+            low = s_ ^ box([0, 0, 0], [300, 300, G + 6.0])
+            g = g - union([low.translate([0.15 * math.cos(q), 0.15 * math.sin(q), -0.02]) for q in np.arange(8) * math.pi / 4])
         lo, hi = _split(g, 6.0)
         kit.add(nm, "Earth", _main(g), group="base", change=(6.0, "Lawn"), render=[("Earth", lo), ("Lawn", hi)])
     for (name, color, m, change, render, P, foot) in items:

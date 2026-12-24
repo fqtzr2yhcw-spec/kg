@@ -1117,8 +1117,6 @@ def chimney(path, seed=0, west=None):
             a = np.linspace(0, 2 * math.pi, 26, endpoint=False)
             A = [np.c_[x + px + lx * kk + rr * np.cos(a), y + py + rr * np.sin(a), np.full(26, zt + 3.18 + hh * kk)] for kk, rr in ((k0, r0), (k1, r1))]
             pots.append(M.hull_points(np.concatenate(A)))
-        pots.append(None)
-        pots[-1] = M()
         hole = M.cylinder(3.0, r * 0.52, r * 0.52, 20).translate([x + px + lx, y + py, zt + 3.18 + hh - 2.4])
         pots = [union(pots) - hole]
     return m, pots[0], round((zt + 3.2) / 0.2) * 0.2
@@ -1208,7 +1206,10 @@ def dormer_board(sec, zb, seed=0):
     ring = op.offset(0.9, RND, 2.0, 24) - inside
     sill = bough([(xc - w * 0.36, zb + 1.15), (xc + w * 0.36, zb + 1.2)], 1.7, 1.6, seed, wob=0.08)
     fill = board.offset(-0.9, MIT, 4.0) - op.offset(0.6, RND, 2.0, 24)
-    parts = [ext(board - inside, 0.0, 0.8), ext(edge - op, 0.79, 1.4), ext(ring, 0.79, 1.4), ext(_clean(cs_union(ribs) ^ fill, 0.2), 0.79, 1.3), ext(sill ^ board, 0.79, 1.8)]
+    parts = [ext(board - inside, 0.0, 0.8), ext(edge - op, 0.79, 1.4), ext(ring, 0.79, 1.4), ext(sill ^ board, 0.79, 1.8)]
+    fern = _clean(cs_union(ribs) ^ fill, 0.2)
+    if not fern.is_empty():                                      # (the small dormers' boards have no room for it)
+        parts.append(ext(fern, 0.79, 1.3))
     mull = [bough([(xc, v0 - 1), (xc + 0.1, v0 + h + 3)], 0.95, 0.9, 0, wob=0.0)] if hw * 2 > 6.6 else []
     return _window(op, lambda cs, i: lead_crazy(cs, seed + i, ch=2.9, cw=2.6), mull, parts, board)
 
@@ -1387,9 +1388,9 @@ def twig_rail(curve, y0, y1, h=9.0, seed=0, deep=3.6):
             q2 = p[i + 1]
             c2 = curve(q2)
             a, b = (0.12, 0.86) if (i + seed) % 2 else (0.86, 0.12)
-            out.append(bough([(q, c + h * a + 0.6), ((q + q2) / 2 + rng.uniform(-0.6, 0.6), (c + c2) / 2 + h * 0.5 + rng.uniform(-0.5, 0.8)), (q2, c2 + h * b + 0.6)], 1.25, 1.1, seed + 11 + i, wob=0.10, n=6))
+            out.append(bough([(q, c + h * a + 0.6), ((q + q2) / 2 + rng.uniform(-0.6, 0.6), (c + c2) / 2 + h * 0.5 + rng.uniform(-0.5, 0.8)), (q2, c2 + h * b + 0.6)], 1.45, 1.3, seed + 11 + i, wob=0.10, n=6))
             m0 = ((q + q2) / 2, (c + c2) / 2 + h * 0.52)
-            out.append(bough([m0, (m0[0] + rng.uniform(-1.5, 1.5), (c + c2) / 2 + (h if i % 2 else 0.0))], 1.1, 1.0, seed + 21 + i, wob=0.08, n=4))
+            out.append(bough([m0, (m0[0] + rng.uniform(-1.5, 1.5), (c + c2) / 2 + (h if i % 2 else 0.0))], 1.3, 1.25, seed + 21 + i, wob=0.08, n=4))
     cs = cs_union(out)
     return cs.offset(0.3, RND, 2.0, 16).offset(-0.3, RND, 2.0, 16)
 
