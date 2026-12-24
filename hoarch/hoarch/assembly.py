@@ -2056,20 +2056,22 @@ lilac, the ground earth to lawn, the water blue to lily pads, the top of the chi
   4. BELT onto the pegs on the walls. The three PARAPETs onto its pegs; the ROOF sheets down inside them onto the belt's
      ledge; the FRIEZE strips into their beds; the COPINGs; SUNRISE on the shop's front, its foot on the belt.
   5. TOWER-1 onto the belt with its four half suns; TOWER-belt; TOWER-2 over the belt's square lip and TOWER-3 over the lip on
-     TOWER-2. When that has set, the two HALFWAY signs (front and left) and the two stalk panels (right and back) into
-     their long beds, across the joint; CROWN-tray, the four CROWN suns, CROWN-lantern, and last VANE in its slot.
+     TOWER-2. When that has set, SIGN-tower-front and SIGN-tower-left (HALFWAY) and the TOWER-stalk panels (right and
+     back) into their long beds, across the joint; CROWN-tray, the four CROWN-suns in its slots, CROWN-lantern and its
+     cap, and last VANE down through the cap's slot.
   6. PYLON-cafe in the gap in the cafe's parapet, its shoulders and cap, then its sign. COOLER and CHIMNEY on the cafe's roof.
   7. The canopies: slip a COLLAR over each pier's foot, glue the feet into their sockets and the inner end down on the belt
      and against the wall and the tower. Then the FASCIA strips, the signs in the middle of each end (GAS to the front, TIRES
      to the side), the roof sheet and the coping. Press the collars down onto the paving.
-  8. The forecourt: ISLANDs, then PUMPS into them; booth, air stand, tires, ice chest, benches, drums, cans and tank into
-     their pockets; SIGN-eats and the plants into the sand.
+  8. The forecourt: ISLANDs, then PUMPS into them; BOOTH with SIGN-phone on the board over its door, ICE-CHEST with
+     SIGN-ice in its front, AIR-STAND, TIRES, BENCHes, DRUMS, CANs and TANK into their pockets; SIGN-eats and the plants
+     into the sand.
 """, """Peel off the thin feet first (the pumps, the booth, the air stand, the plants): bend the sheet down along its
 scored line. Ground, base, walls, belt, parapets and tower print upright; the canopies, each with its two piers, upside down on
 their flat tops, and CROWN-tray upside down too; every sign, frieze, pilaster, panel, sun, bench and the vane on their backs.
 Windows (Windows_Doors) and doors (Windows_Leaves: the blue leaves, then the frames) print face up with supports ON,
-which stand under their frames only. One change each: tile to orange (friezes, base, collars, sun panels),
-tile to bone (the words, the booth, the lantern), canopies bone to brick, pumps orange to their bone globes, beds
+which stand under their frames only. One change each: tile to orange (friezes, pilasters, base, collars, sun panels),
+tile to bone (the signs), canopies bone to brick, pumps orange to their bone globes, beds
 sand to their bone kerbs, barrel cactus green to its flower.
 """),
     "section4": ("SECTION HOUSE No. 4 - TOOL HOUSE AND SPEEDER SHED", """  1. TOOL-FOUNDATION on the layout, the door side toward the track; TOOL-WALLS onto it; the door and windows; TOOL-CORNICE-frieze, then TOOL-CORNICE-crown; TOOL-ROOF; STOVEPIPE down into the hole in the back slope.

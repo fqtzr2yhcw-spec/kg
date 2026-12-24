@@ -1,12 +1,13 @@
 # HO City and Factory Batch (Buildings 115-126): Pricing and Listings
 
-_So far: the Tannenbrook Brewery (116) and the Thistledown (124). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house); they have not been checked against sold listings._
+_So far: the Tannenbrook Brewery (116), the Halfway Station and Cafe (121) and the Thistledown (124). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house); they have not been checked against sold listings._
 
 ## The short version
 
 | # | Building | Style | Kit | Built & painted | Your net, kit (eBay) | Your net, built (eBay) | Print time | Parts |
 |---|---|---|---|---|---|---|---|---|
 | 116 | The Tannenbrook Brewery | Tower brewery with stock house and rail dock | $149 | $329 | $102 | $253 | 40 h 19 m | 173 |
+| 121 | The Halfway Station and Cafe | Desert roadside station, shop and cafe | $99 | $219 | $72 | $171 | 15 h 36 m | 144 |
 | 124 | The Thistledown | Storybook cottage with moat, bridge and garden | $99 | $219 | $69 | $168 | 21 h 45 m | 119 |
 
 ## What each building costs you
@@ -14,6 +15,7 @@ _So far: the Tannenbrook Brewery (116) and the Thistledown (124). Prepared Decem
 | Building | Filament (with ~12% waste) | Print time | Parts | Plates | Materials, kit / built | Size (W x D x H) |
 |---|---|---|---|---|---|---|
 | The Tannenbrook Brewery | 1100 g, $22.00 | 40 h 19 m | 173 | 26 | $25.30 / $29.30 | 9.9 x 8.1 x 12.7 in |
+| The Halfway Station and Cafe | 445 g, $8.90 | 15 h 36 m | 144 | 22 | $12.20 / $16.20 | 9.8 x 7.8 x 7.5 in |
 | The Thistledown | 565 g, $11.29 | 21 h 45 m | 119 | 22 | $14.59 / $18.59 | 9.2 x 8.1 x 5.9 in |
 
 ---
@@ -130,6 +132,70 @@ SIZE
 
 MATERIAL
 - PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as shingles, stone and rough plaster.
+
+Perfect for HO model railroads and dioramas.
+Not a toy: small parts, for ages 14+. Ships in a padded box.
+```
+
+---
+
+## The Halfway Station and Cafe: Desert roadside station, shop and cafe (building 121)
+
+**Suggested price:** kit $99, built & painted $219.
+
+### eBay titles
+
+- **Kit** (77/80): `HO Scale Gas Station and Cafe Kit 1:87 1930s Desert Roadside Building Diorama`
+- **Built & painted** (79/80): `HO Scale Gas Station and Cafe Built Painted 1:87 1930s Desert Roadside Building`
+
+### Etsy titles
+
+- **Kit** (138/140): `HO Scale Gas Station and Cafe Kit, 1:87 1930s Desert Roadside Building with Tower, Drive-Under Canopies and Pumps, Model Railroad Building`
+- **Built & painted** (132/140): `HO Scale Gas Station and Cafe, Built and Painted, 1:87 1930s Desert Roadside Building with Tower, Canopies and Pumps, Model Railroad`
+
+### Etsy tags (13)
+
+`ho scale building, ho gas station, roadside diner, art deco building, model railroad, train layout, 1:87 scale, vintage gas pumps, desert diorama, southwest decor, cafe building, miniature building, ho scale kit`
+
+### Description (paste, then keep the Kit or Built paragraph)
+
+```
+THE HALFWAY STATION AND CAFE - HO SCALE (1:87) DESERT ROADSIDE STATION
+
+Gas, eats, oil and tires, halfway from anywhere. Two canopies reach out at right angles, one to each road, wide enough to drive under. Where they meet, a tapering tower of thin desert brick carries HALFWAY down two sides, and at the top four half suns stand round a stepped lantern. Nobody has ever agreed whether they are coming up or going down. Next door is the shop, and past that the cafe, with one more sun across both leaves of its corner doors.
+
+An original design, drawn and 3D printed by us. The station and its name are made up, with no brands and no highway numbers, so it fits any road, town or desert crossing.
+
+FEATURES
+- A tapering tower 192 mm tall, with a crown of four half suns, a stepped lantern and a two-way arrow for a vane
+- Two drive-under canopies on thick battered piers, each canopy and its piers one solid piece
+- Long thin brick laid course by course round every corner, over a base of glazed blue tile with an orange cap
+- Sand-painting friezes in raised orange on blue: terraces, zigzags, agaves and half suns, a different one for each part
+- Window frames grown over with leaves, stepped like mesas or drifted with dunes; carved doors, two paneled service bay doors
+- Raised signs in a letter style of their own: HALFWAY, CAFE, GAS, TIRES, ICE and an EATS arrow out by the road
+- Two pump islands with dial pumps, hoses, globes and oil bottle racks
+- An air stand, tire stacks, ice chest, telephone booth, benches, oil drums and a tank
+- Saguaros, agaves, prickly pears and barrel cactus in two sand beds, and a half sun in the joints of the paving
+- Finished on every side, with service bays, storeroom and kitchen door at the back
+- Vehicles in photos, if any, are not included
+
+KIT VERSION
+- 144 parts, each printed in its own colours: it looks finished without painting.
+- Windows and doors are one piece each: the frame and glass push into the wall opening.
+- Supports removed, parts bagged by assembly step, with an illustrated build guide.
+- Signs, friezes and tile strips sit in shallow beds; walls, belt and tower register on pegs and lips. Assemble with CA (super) glue.
+
+BUILT & PAINTED VERSION
+- Fully assembled and glued, details hand-painted. Ready to set on your layout.
+
+SIZE
+- Footprint 9.8 x 7.8 in (248 x 198 mm) with its forecourt; 7.5 in (192 mm) to the top of the vane.
+- Clearance under the canopies 38 mm (about 11 scale feet).
+- Hollow rooms, open underneath, with room for LED lighting (not included).
+- [Only after an LED test: The printed window glass glows softly when lit from inside.]
+
+MATERIAL
+- PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as brick and tile.
 
 Perfect for HO model railroads and dioramas.
 Not a toy: small parts, for ages 14+. Ships in a padded box.
