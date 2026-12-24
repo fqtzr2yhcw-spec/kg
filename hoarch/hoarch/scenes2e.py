@@ -166,17 +166,17 @@ def scarecrow():
     ring = lambda rx, ry, f, jag=0.0: [(rx * (1 + f * math.cos(9 * a + 1)) * math.cos(a), ry * (1 + f * math.cos(9 * a + 1)) * math.sin(a)) for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]
     m.append(loft([(4.4, ring(0.9, 0.9, 0)), (6.3, ring(2.75, 2.1, 0.1)), (7.6, ring(2.7, 2.0, 0.11)), (11.5, ring(1.95, 1.55, 0.06)), (12.4, ring(1.9, 1.5, 0.05)), (16.0, ring(2.35, 1.55, 0.03)), (18.4, ring(2.3, 1.35, 0.0)), (19.4, ring(1.3, 1.1, 0.0)), (CROW_Z, ring(0.95, 0.95, 0))]))
     for s in (-1, 1):                                                            # sleeves, tattered below at 45 degrees
-        top = [(s * 1.0, 19.0), (s * 9.4, 19.4), (s * 9.7, 18.6), (s * 9.2, 17.7)]
-        x, low = 9.2, [(s * 9.2, 17.7)]
+        top = [(s * 1.0, 18.9), (s * 9.2, 20.9), (s * 9.7, 20.2), (s * 9.2, 19.2)]
+        x, low = 9.2, [(s * 9.2, 19.2)]
         while x > 2.6:
-            low += [(s * (x - 0.42), 17.7 - 1.05 * (9.2 - x) - 0.2), (s * (x - 0.95), 17.7 - 1.05 * (9.2 - x) - 1.0)]      # always lower toward the coat
+            low += [(s * (x - 0.42), 19.2 - 0.92 * (9.2 - x) - 0.2), (s * (x - 0.95), 19.2 - 0.92 * (9.2 - x) - 0.87)]      # always lower toward the coat
             x -= 0.95
         sec = poly(top + low[1:] + [(s * 1.0, low[-1][1] - 1.2)])
         m.append(along_y(sec, -0.85, 0.85))
-        m.append(M.hull(along_y(poly([(s * 1.0, 18.9), (s * 9.3, 19.2), (s * 9.5, 18.4), (s * 1.0, 16.6)]), -1.05, 1.05) + rod((s * 1.2, 0, 18.4), (s * 8.8, 0, 18.7), 0.6)))
+        m.append(M.hull(along_y(poly([(s * 1.0, 18.7), (s * 9.2, 20.7), (s * 9.5, 20.0), (s * 1.0, 16.2)]), -1.05, 1.05) + rod((s * 1.2, 0, 18.1), (s * 8.8, 0, 20.1), 0.6)))
         for k in range(7):                                                       # straw at the cuffs
             a = rng.uniform(-35, 50)
-            m.append(rod((s * 9.2, rng.uniform(-0.5, 0.5), 18.6), (s * (9.2 + 2.1 * math.cos(math.radians(a * 0.5))), rng.uniform(-1.0, 1.0), 18.9 + 1.9 * rng.uniform(0.75, 1.0)), 0.24, 0.16, 6))
+            m.append(rod((s * 9.2, rng.uniform(-0.5, 0.5), 20.1), (s * (9.2 + 2.0 * math.cos(math.radians(a * 0.5))), rng.uniform(-1.0, 1.0), 20.4 + 2.1 * rng.uniform(0.75, 1.0)), 0.24, 0.16, 6))
     m += [along_y(rrect(x - 0.65, z - 0.65, x + 0.65, z + 0.65, 0.1), -2.35, -1.0) for x, z in ((1.25, 8.4),)]       # a patch, buttons, a rope belt
     m += [M.sphere(0.26, 8).translate([0, -1.62 + 0.05 * k, 13.4 + 1.6 * k]) for k in range(3)]
     m.append(loft([(11.4, ring(2.1, 1.7, 0.0)), (11.75, ring(2.3, 1.9, 0.0)), (12.2, ring(2.3, 1.9, 0.0)), (12.5, ring(2.0, 1.6, 0.0))]))
@@ -257,7 +257,7 @@ def wagon_gear():
             m += [q.translate([x, 0, 0]) for q in w]
     m.append(box([14.0, -0.8, 0], [34.0, 0.8, 1.6]))                             # tongue, its ring, its prop
     m.append(ext_z(circle((34.6, 0), 1.5, 28) - circle((34.6, 0), 0.7, 20), 0, 1.4))
-    m.append(M.hull(box([29.4, -0.8, 1.5], [32.6, 0.8, 1.6]) + box([30.4, -0.7, 3.4], [31.6, 0.7, 3.5])) + box([30.4, -0.7, 3.4], [31.6, 0.7, zc + r]))
+    m.append(M.hull(box([29.4, -0.8, 1.5], [32.6, 0.8, 1.6]) + box([30.3, -0.8, 5.6], [31.7, 0.8, 5.7])) + box([30.3, -0.8, 5.6], [31.7, 0.8, zc + r]))
     return union(m) ^ box([-60, -40, 0], [60, 40, zc + r])
 
 
@@ -359,7 +359,7 @@ def scene_pumpkins():
     p = patch()
     for x, y, a in ((-58, 16, 0), (-12, 17, 180), (-56, 36, 180), (-12, 37, 0)):
         show_at(s, p, "Mistletoe Green", (VINE_Z, "Pumpkin Orange"), x, y, 0.2, a)
-    show_at(s, scarecrow(), "Brown", (CROW_Z, "Sunflower Yellow"), -34, 27, 0.2, 8)
+    show_at(s, scarecrow(), "Dark Blue", (CROW_Z, "Desert Tan"), -34, 27, 0.2, 8)
     sh = shock()
     for x, y in ((-76, 49), (-34, 51), (8, 49), (24, 6)):
         show_at(s, sh, "Desert Tan", None, x, y, 0.1, 40 * x)

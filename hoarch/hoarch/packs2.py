@@ -4,6 +4,7 @@ the backyard (geometry in hoarch.scenes2, scenes2d, scenes2e and scenes2f). hoar
 from . import scenes2 as G
 from . import scenes2d as C
 from . import scenes2e as K
+from . import scenes2f as Y
 from .loadnames import SCENE_ZIPNAMES
 from .loads2 import _p
 
@@ -85,7 +86,7 @@ PACKS = dict([
                "corn shocks, two stepped stacks of bales, six single bales, four lengths of split-rail fence and a HAYRIDES "
                "sign finish the set.",
                [_p("Pumpkin-field", K.patch, "Mistletoe Green", 4, (K.VINE_Z, "Pumpkin Orange"), "the vines green, the pumpkins orange"),
-                _p("Scarecrow", K.scarecrow, "Brown", 1, (K.CROW_Z, "Sunflower Yellow"), "the coat brown, the sack head and straw hat yellow"),
+                _p("Scarecrow", K.scarecrow, "Dark Blue", 1, (K.CROW_Z, "Desert Tan"), "the coat dark blue, the sack head and straw hat tan"),
                 _p("Hay-wagon-deck", K.wagon_bed, "Mistletoe Green", 1, (K.WAGON_Z, "Desert Tan"), "the deck green, the bales tan"),
                 _p("Hay-wagon-gear", K.wagon_gear, "Mistletoe Green", 1),
                 _p("Farm-stand", K.farm_stand, "Caramel", 1),
@@ -109,4 +110,32 @@ PACKS = dict([
                K.SCENES["pumpkins"], K.STANDINS,
                assembly=["Hay wagon: turn the running gear over onto its wheels and glue the deck across the two bolsters.",
                          "Farm stand: glue the roof flat on top of the walls, then the sign to the front board."]),
+    scene_pack("backyard", "Backyard", 1,
+               "Behind the house on a washing day. Two clothes lines hang full between their iron posts, sheets and towels, a "
+               "work shirt, overalls, long johns and a dress, each line with a colour of its own, and the bench stands ready "
+               "with its two tubs, wringer and scrubbing board. A privy with a crescent moon in its door has a shake roof; the "
+               "dog lies half out of a clapboard dog house beside its dish. The kitchen garden has two beds of cabbages, "
+               "lettuces, onions and carrots and one of runner beans on tepees with staked tomatoes. Two stacks of split stove "
+               "wood, a rain barrel on its stand with the watering can under the tap, a sandbox with a castle, a brick "
+               "barbecue with the steaks on, four slatted garden chairs and a two-storey martin house on its post fill the yard.",
+               [{**_p("Wash-line-A", Y.wash_line_a, "White", 1, (Y.WASH_Z, "Marine Blue"), "the posts and sheets white, the clothes blue"), "show": "stand"},
+                {**_p("Wash-line-B", Y.wash_line_b, "White", 1, (Y.WASH_Z, "Red"), "the posts and sheets white, the clothes red"), "show": "stand"},
+                _p("Washing-bench", Y.wash_bench, "Gray", 1),
+                _p("Privy", Y.privy, "Gray", 1),
+                _p("Privy-roof", Y.privy_roof, "Dark Brown", 1),
+                _p("Dog-house", Y.dog_house, "Ivory White", 1, (Y.EAVE_Z, "Red"), "the walls and the dog white, the roof red"),
+                _p("Garden-bed-greens", Y.bed_greens, "Cocoa Brown", 2, (Y.SOIL_Z, "Mistletoe Green"), "the soil brown, the plants green"),
+                _p("Garden-bed-beans", Y.bed_beans, "Cocoa Brown", 1, (Y.SOIL_Z, "Mistletoe Green"), "the soil brown, the plants green"),
+                _p("Wood-pile", Y.wood_pile, "Caramel", 2),
+                _p("Rain-barrel", Y.rain_barrel, "Dark Brown", 1),
+                _p("Sandbox", Y.sand_box, "Desert Tan", 1, (Y.SAND_Z, "Red"), "the sand and boards tan, the seats and pail red"),
+                _p("Brick-barbecue", Y.barbecue, "Brown", 1),
+                _p("Garden-chair", Y.yard_chair, "Mistletoe Green", 4),
+                _p("Martin-house", Y.martin_house, "Ivory White", 1)],
+               "32.99", "HO Scale Backyard Set 19 pc | Clothes Lines Outhouse Dog House Garden Barbecue Wood Pile | Printed in Color | 1:87",
+               ["ho scale clothesline", "ho scale outhouse", "miniature garden", "dog house miniature", "ho scale backyard", "mini vegetable patch",
+                "wood pile miniature", "train layout scenery", "bird house miniature"] + TAIL,
+               dict(ebay="HO Scale Backyard 19 pc Clothes Lines Outhouse Dog House Garden Barbecue 1:87", era="1900s to 1960s"),
+               Y.SCENES["backyard"], Y.STANDINS,
+               assembly=["Privy: glue the roof flat on the sloping tops of the walls, the vent pipe at the back."]),
 ])
