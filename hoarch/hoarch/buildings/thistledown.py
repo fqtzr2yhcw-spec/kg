@@ -35,17 +35,18 @@ from hoarch.shell import Block, Opening
 
 NAME = "The Thistledown"
 COLORS = {"Plaster": "#E6DFCB", "Timber": "#4F3F24", "Shingle": "#6F5034", "Shutters": "#950051", "Stone": "#8C8D8F", "Caps": "#AE835B",
-          "Ivy": "#057748", "Water": "#0078BF", "Lawn": "#3F8E43", "Earth": "#7D6556", "Path": "#D1D3D5", "Thistle": "#AE96D4", "Pots": "#9D432C",
+          "Ivy": "#057748", "Water": "#0078BF", "Lawn": "#3F8E43", "Earth": "#7D6556", "Path": "#A6A9AA", "Thistle": "#AE96D4", "Pots": "#9D432C",
           "Windows_Timber": "#4F3F24", "Windows_Doors": "#950051"}
 RENDER_MAT = {"Plaster": "plaster", "Timber": "timber", "Shingle": "shingle", "Shutters": "shutters", "Stone": "fieldstone", "Caps": "caps", "Ivy": "ivy",
               "Water": "water", "Lawn": "lawngreen", "Earth": "earth", "Path": "path", "Thistle": "thistle", "Pots": "pots", "Windows_Timber": "timber",
               "Windows_Doors": "shutters", "Glass": "glass"}
 PALETTE = {"plaster": ["#E6DFCB", 0.92, 0.0], "timber": ["#4F3F24", 0.8, 0.0], "shingle": ["#6F5034", 0.75, 0.0], "shutters": ["#950051", 0.8, 0.0],
            "fieldstone": ["#8C8D8F", 0.9, 0.0], "caps": ["#AE835B", 0.75, 0.0], "ivy": ["#057748", 0.8, 0.0], "water": ["#0078BF", 0.25, 0.0],
-           "lawngreen": ["#3F8E43", 0.9, 0.0], "earth": ["#7D6556", 0.95, 0.0], "path": ["#D1D3D5", 0.9, 0.0], "thistle": ["#AE96D4", 0.8, 0.0],
+           "lawngreen": ["#3F8E43", 0.9, 0.0], "earth": ["#7D6556", 0.95, 0.0], "path": ["#A6A9AA", 0.9, 0.0], "thistle": ["#AE96D4", 0.8, 0.0],
            "pots": ["#9D432C", 0.8, 0.0]}
 VIEWS = {"hero": [-34, 15, 70, 0.80, [0, -6, -14]], "front": [0, 7, 85, 0.80, [0, 0, -12]], "rear": [152, 20, 70, 0.82, [0, 0, -14]],
          "door": [-14, 10, 85, None, [112, 56, 40], 330], "aerial": [-28, 42, 60, 0.86, [0, 0, -10]], "right": [48, 16, 70, 0.80, [0, 0, -14]],
+         "bridge": [-24, 20, 85, None, [122, 34, 20], 260], "table": [20, 24, 85, None, [196, 66, 22], 300], "back": [168, 16, 85, None, [150, 160, 40], 420],
          "gable": [-22, 8, 85, None, [72, 56, 92], 330], "west": [-70, 14, 85, None, [42, 90, 40], 420]}
 
 # ------------------------------------------------------------------ the plan and the heights
@@ -171,8 +172,8 @@ def _pegs(pts, z, w=1.5, L=3.6, h=1.4):
 
 def _split(sol, z, up=True):
     """(below, above) a level."""
-    hi = sol.trim_by_plane([0.0, 0.0, 1.0], z)
-    return sol - hi, hi
+    hi, lo = sol.split_by_plane([0.0, 0.0, 1.0], z)
+    return lo, hi
 
 
 def _cyl(r, z0, z1):
@@ -591,10 +592,10 @@ def _garden(kit, h):
 
     # the table under the gable end: toadstools round a toadstool
     tb = circle((206, 60), 14.5, 48)
-    seats = [S.toadstool_seat((206, 60), 4.3, 7.4, G + 0.6, 1)] + [S.toadstool_seat((206 + 8.6 * math.cos(a), 60 + 8.6 * math.sin(a)), 2.5, 4.6, G + 0.6, 2 + k) for k, a in enumerate((0.5, 2.2, 3.7, 5.3))]
+    seats = [S.toadstool_seat((206, 60), 4.6, 7.6, G + 0.6, 1, flat=True)] + [S.toadstool_seat((206 + 8.6 * math.cos(a), 60 + 8.6 * math.sin(a)), 2.7, 5.6, G + 0.6, 2 + k) for k, a in enumerate((0.5, 2.2, 3.7, 5.3))]
     plate = S.flags(circle((206, 60), 11.8, 48), G + 0.0, G + 1.0, 8, size=5.4)
     table = plate + union(seats)
-    two("TOADSTOOL-table", "Path", "Caps", table, 2.6)
+    two("TOADSTOOL-table", "Path", "Caps", table, 3.0)
     items[0] = (items[0][0], items[0][1], items[0][2] - slab(circle((206, 60), 12.0, 48), G - 0.01, G + 9), *items[0][3:])
 
     # beds and shrubs

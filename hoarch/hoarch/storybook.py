@@ -1245,18 +1245,25 @@ def shore(cs, side, z0, z1, seed=0, w=4.4):
     rng = np.random.default_rng(seed)
     band = (cs.offset(-0.12, RND, 2.0, 24) - cs.offset(-w, RND, 2.0, 24)) ^ side
     line = cs.offset(-w * 0.5, RND, 2.0, 24)
-    out = [slab(band.offset(-0.6, RND, 2.0, 16).offset(0.6, RND, 2.0, 16), z0, z0 + 2.2)]
+    out = [slab(band.offset(-0.6, RND, 2.0, 16).offset(0.6, RND, 2.0, 16), z0, z0 + 0.8)]
     for p in line.to_polygons():
         p = np.vstack([p, p[:1]])
         s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
         t = 0.0
         while t < s[-1]:
-            r = rng.uniform(2.3, 3.5)
-            q = (np.interp(t + r, s, p[:, 0]), np.interp(t + r, s, p[:, 1]))
+            r = rng.choice([1.9, 2.6, 3.3, 4.2, 5.0]) * rng.uniform(0.9, 1.1)
+            q = np.array((np.interp(t + r, s, p[:, 0]), np.interp(t + r, s, p[:, 1])))
+            e = np.array((np.interp(t + r + 1, s, p[:, 0]), np.interp(t + r + 1, s, p[:, 1]))) - q
+            e = e / max(np.linalg.norm(e), 1e-6)
             if (circle(q, 0.8, 8) ^ side).area() > 1.0:
-                e = (np.interp(t + r + 1, s, p[:, 0]) - q[0], np.interp(t + r + 1, s, p[:, 1]) - q[1])
-                out.append(dome(q, r * 1.12, w * 0.56, rng.uniform(z1 - z0 - 1.0, z1 - z0 + 1.0), z0, int(rng.integers(900)), rough=0.16, turn=math.degrees(math.atan2(e[1], e[0])), power=0.36, nu=26, nv=8))
-            t += 2 * r * 0.93
+                h = z1 - z0 + (rng.uniform(-0.6, 0.9) if r > 2.4 else rng.uniform(-2.4, -0.8))
+                a = math.degrees(math.atan2(e[1], e[0])) + rng.uniform(-12, 12)
+                k = q + np.array((-e[1], e[0])) * rng.uniform(-0.7, 0.7)
+                out.append(dome(k, r * 1.10, w * rng.uniform(0.54, 0.68), h, z0, int(rng.integers(900)), rough=0.24, turn=a, power=0.34, nu=36, nv=12))
+                if r < 2.4:                                  # a small one on the water's side of it, or behind
+                    k = q + np.array((-e[1], e[0])) * rng.choice([-1, 1]) * 1.2
+                    out.append(dome(k, 1.7, 1.4, h * rng.uniform(0.5, 0.8), z0, int(rng.integers(900)), rough=0.2, turn=a, power=0.3, nu=20, nv=7))
+            t += 2 * r * 0.95
     m = union(out) ^ slab(cs.offset(-0.12, RND, 2.0, 24) ^ side, z0, z0 + 30)
     return max(m.decompose(), key=lambda q: q.volume())
 
@@ -1322,15 +1329,41 @@ def flower_bed(cs, z0, seed=0, hc=4.4, kind="thistle", density=0.055):
     return max(m.decompose(), key=lambda q: q.volume())
 
 
-def bush(c, r, h, z0, seed=0):
-    """A clipped-by-nobody shrub: three or four leafy heaps grown together."""
+def bush(c, r, h, z0, seed=0, n=4):
+    """A shrub: heaps grown together, covered in clumps of leaves (each clump's lower lip hangs a hair, like a shingle)."""
     rng = np.random.default_rng(seed)
-    out = [dome(c, r, r * 0.92, h, z0, seed, rough=0.12, bumps=0.8, bump=1.5, nu=60, nv=22)]
-    for k in range(3):
-        a = 2.1 * k + rng.uniform(-0.3, 0.3)
-        q = (c[0] + r * 0.62 * math.cos(a), c[1] + r * 0.62 * math.sin(a))
-        out.append(dome(q, r * 0.62, r * 0.58, h * rng.uniform(0.55, 0.8), z0, seed + k + 1, rough=0.14, bumps=0.8, bump=1.4, nu=46, nv=16))
-    return union(out)
+
+    def heap(q, rx, ry, hh, sd):
+        nu, nv = int(26 * rx ** 0.5 * 2.2), int(13 * hh ** 0.5 * 1.1)
+        ph = np.linspace(0, 2 * math.pi, nu, endpoint=False)
+        el = np.linspace(-0.12, 0.985, nv) * math.pi / 2
+        PH, E = np.meshgrid(ph, el, indexing="ij")
+        nz = Noise(900 + sd)
+        k = 1 + 0.10 * nz(7 + 1.3 * np.cos(PH), 7 + 1.3 * np.sin(PH) + E)
+        d = np.dstack([np.cos(E) * np.cos(PH), np.cos(E) * np.sin(PH), np.sin(E)])
+        P = d * np.array([rx, ry, hh]) * k[..., None]
+        # clumps: points spread over the heap, the nearest one to every vertex
+        m = int(2.2 * (rx * ry + (rx + ry) * hh) / 2.3)
+        i = np.arange(m) + 0.5
+        ee = np.arcsin(np.clip(-0.12 + 1.12 * i / m, -1, 1))
+        pp = math.pi * (1 + 5 ** 0.5) * i + rng.uniform(-0.25, 0.25, m)
+        C = np.c_[np.cos(ee) * np.cos(pp), np.cos(ee) * np.sin(pp), np.sin(ee)] * [rx, ry, hh]
+        D = np.linalg.norm(P[:, :, None, :] - C[None, None], axis=3)
+        j = np.argmin(D, axis=2)
+        d1 = np.take_along_axis(D, j[..., None], 2)[..., 0]
+        cell = 1.25
+        dz = P[..., 2] - C[j][..., 2]
+        b = 0.95 * np.sqrt(np.clip(1 - (d1 / (cell * 1.35)) ** 2, 0, 1)) - 0.16 * dz + 0.22 * nz(PH * rx * 1.1, P[..., 2] * 1.3)
+        P = P + d * (b * np.clip((E + 0.2) * 4, 0.3, 1))[..., None]
+        top = P + np.array([q[0], q[1], z0])
+        low = P * 0.6 + np.array([q[0], q[1], z0])
+        return sheet(top, low, wrap=True) + M.hull_points((P[::2, ::2].reshape(-1, 3) * 0.86) + np.array([q[0], q[1], z0]))
+    out = [heap(c, r * 0.94, r * 0.88, h, seed)]
+    for k in range(n - 1):
+        a = 2 * math.pi * k / (n - 1) + rng.uniform(-0.3, 0.3)
+        out.append(heap((c[0] + r * 0.56 * math.cos(a), c[1] + r * 0.56 * math.sin(a)), r * 0.62, r * 0.6, h * rng.uniform(0.5, 0.82), seed + k + 1))
+    m = union(out).trim_by_plane([0, 0, 1.0], z0)
+    return max(m.decompose(), key=lambda q: q.volume())
 
 
 def twig_rail(curve, y0, y1, h=9.0, seed=0, deep=3.6):
@@ -1376,16 +1409,25 @@ def lantern_pier(seed=0, w=6.4, hs=9.0):
     return m + lamp
 
 
-def toadstool_seat(c, r, h, z0, seed=0):
-    """A toadstool to sit at, printed as it stands: a stout stem, gills at 45 degrees, a low cap."""
-    s = r * 0.52
-    prof = [(s * 1.35, 0.0), (s, h * 0.35), (s, h - 0.62 * r - 0.9), (r, h - 0.9 - 0.08 * r), (r, h - 0.7), (r * 0.86, h - 0.25), (r * 0.5, h)]
-    a = np.linspace(0, 2 * math.pi, 30, endpoint=False)
+def toadstool_seat(c, r, h, z0, seed=0, flat=False):
+    """A toadstool to sit at, printed as it stands: a stout stem, gills at 45 degrees from 2.4 up, a domed cap (``flat``: a table)."""
+    s = r * 0.5
+    g = 2.4 + (r - s)                                    # the gills' rim
+    prof = [(s * 1.4, 0.0), (s * 1.02, 1.2), (s, 2.4), (r, g), (r * 1.01, g + 0.5)]
+    H = h - g - 0.5
+    prof += [(r * 0.94, h - 0.5), (r * 0.7, h)] if flat else [(r * math.cos(t), g + 0.5 + H * math.sin(t)) for t in (0.45, 0.85, 1.2, 1.45)]
+    a = np.linspace(0, 2 * math.pi, 36, endpoint=False)
     n = Noise(850 + seed)
     k = 1 + 0.07 * n(5 + np.cos(a), 5 + np.sin(a))
     out = []
     for (r0, z_0), (r1, z_1) in zip(prof[:-1], prof[1:]):
-        out.append(M.hull_points(np.r_[np.c_[c[0] + r0 * k * np.cos(a), c[1] + r0 * k * np.sin(a), np.full(30, z0 + z_0)], np.c_[c[0] + r1 * k * np.cos(a), c[1] + r1 * k * np.sin(a), np.full(30, z0 + z_1)]]))
+        out.append(M.hull_points(np.r_[np.c_[c[0] + r0 * k * np.cos(a), c[1] + r0 * k * np.sin(a), np.full(36, z0 + z_0)], np.c_[c[0] + r1 * k * np.cos(a), c[1] + r1 * k * np.sin(a), np.full(36, z0 + z_1)]]))
+    rng = np.random.default_rng(seed)
+    for i in range(7):                                    # the cap's spots
+        t, p = rng.uniform(0.15, 0.85), i * 2.4
+        rr = r * (0.75 * t if flat else math.cos(0.45 + 0.9 * (1 - t)))
+        zz = h - 0.25 if flat else g + 0.5 + H * math.sin(0.45 + 0.9 * (1 - t))
+        out.append(M.sphere(0.5, 12).scale([1, 1, 0.6]).translate([c[0] + rr * math.cos(p), c[1] + rr * math.sin(p), z0 + zz]))
     return union(out)
 
 
