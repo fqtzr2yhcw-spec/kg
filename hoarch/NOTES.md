@@ -137,6 +137,9 @@ and the sash (or the door leaves) that slides into the wall opening, and the sur
 - Use a brim on thin standing parts: dormer bodies and hoods, cresting, steps, finial,
   chimney.
 - Long bridges over flat door heads in the wall shell are acceptable in PLA.
+- **The P1S's bed corner.** The P1S keeps the front-left 18 x 28 mm of its bed clear for the filament cutter; the P2S and H2C
+  do not. A one-piece base over about 240 x 230 mm fits those two only. `hoarch/bedcorner.py` finds such plates, and the
+  guide and print notes say so by themselves. Keep a base below that, or in pieces, if it should print on any printer.
 
 ## FDM detail standard (after the Beaumont Rev B test prints)
 

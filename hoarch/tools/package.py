@@ -16,6 +16,7 @@ import zipfile
 
 from _common import OUT
 from hoarch import assembly as AS
+from hoarch.bedcorner import NOTE as WIDE_NOTE, too_wide
 from hoarch.packs import photo
 from hoarch.versions import version
 
@@ -52,6 +53,8 @@ def plate_rows(man):
         if c:
             at = round(c["at_mm"], 1)
             rows.append(f"{'':40s}-> {c['to']} from {at} mm (add the change on the {at + 0.2:.1f} mm layer at 0.20)")
+        if pl.get("wide"):
+            rows.append(f"{'':40s}-> {WIDE_NOTE}")
     return rows
 
 
@@ -105,6 +108,9 @@ def package(key):
     shutil.rmtree(stage, ignore_errors=True)
     os.makedirs(dest)
     man = copy_plates(kit, os.path.join(dest, f"{cap}_Kit"))
+    wide = too_wide(kit, man)
+    for pl in man["plates"]:
+        pl["wide"] = pl["file"] in wide
     guide = sorted(glob.glob(os.path.join(OUT, key, "*_Build_Guide.pdf")))
     text, nparts, bad = notes(key, man, guide[0] if guide else None)
     if guide:

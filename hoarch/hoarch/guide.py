@@ -26,6 +26,7 @@ from reportlab.platypus import (CondPageBreak, Image, PageBreak, Paragraph, Simp
                                 TableStyle)
 
 from . import assembly as AS
+from .bedcorner import NOTE as WIDE_NOTE, too_wide
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, "..", "out"))
@@ -285,6 +286,7 @@ def filament_table(G):
 
 
 def plates_table(G):
+    wide = too_wide(os.path.join(OUT, G["key"], "kit"), G["man"])
     rows = [[Paragraph(f"<b>{h}</b>", ST["small"]) for h in ("Plate", "Colour", "Qty", "Time", "PLA", "Notes")]]
     for p in G["man"]["plates"]:
         sl = p.get("slice") or {}
@@ -297,6 +299,8 @@ def plates_table(G):
             notes.append("supports ON (tree, build plate only)")
         if p["max_height_mm"] > 25 and G["key"] not in AS.NO_BRIM:
             notes.append("brim on")
+        if p["file"] in wide:
+            notes.append(WIDE_NOTE)
         rows.append([Paragraph(esc(os.path.basename(p["file"])[:-4]), ST["small"]),
                      Paragraph(esc(p["colour"].replace("_", " ")), ST["small"]), Paragraph(str(p["objects"]), ST["small"]),
                      Paragraph(esc(sl.get("time", "?")), ST["small"]), Paragraph(f"{sl.get('grams') or 0:.0f} g", ST["small"]),
