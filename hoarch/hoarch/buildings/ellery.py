@@ -37,8 +37,8 @@ RENDER_MAT = {"Granite": "millgranite", "Clapboard": "millyellow", "Trim": "mill
               "Yard": "millyard", "Wood": "millwood", "Windows_White": "milltrim", "Windows_Green": "millgreen", "Glass": "glass"}
 _R = {"Granite": 0.9, "Clapboard": 0.8, "Trim": 0.75, "Green": 0.6, "Roof": 0.7, "Copper": 0.45, "Water": 0.3, "Yard": 0.95, "Wood": 0.85}
 PALETTE = {RENDER_MAT[k]: [COLORS[k], r, 0.35 if k == "Copper" else 0.0] for k, r in _R.items()}
-VIEWS = {"hero": [-27, 17, 70, 0.72, [0, 0, -10]], "front": [0, 8, 85, 0.70, [0, 0, 0]], "rear": [152, 20, 70, 0.72, [0, 0, -8]], "left": [-80, 10, 85, 0.7, [0, 0, 0]],
-         "steps": [-27, 26, 70, 0.80, [0, 0, -14]], "water": [-13, 25, 85, None, [122, 56, 20], 310], "tower": [-27, 9, 85, None, [186, 30, 152], 430],
+VIEWS = {"hero": [-27, 17, 70, 0.75, [0, 0, -20]], "front": [0, 8, 85, 0.74, [0, 0, -11]], "rear": [152, 20, 70, 0.75, [0, 0, -17]], "left": [-80, 10, 85, 0.7, [0, 0, 0]],
+         "steps": [-27, 26, 70, 0.83, [0, 0, -20]], "water": [-13, 25, 85, None, [122, 56, 20], 310], "tower": [-27, 9, 85, None, [186, 30, 152], 430],
          "office": [-24, 9, 85, None, [190, 16, 50], 330], "yard": [-30, 14, 85, None, [46, 30, 50], 380]}
 
 # ------------------------------------------------------------------ the plan and the heights
@@ -868,10 +868,11 @@ class Mills:
         nose = M.hull_points([(x, z_, w_) for x, z_, w_ in ((117.2, 1.8, 11.9), (122.8, 1.8, 11.9), (120, 1.8, 14.9), (117.2, 5.4, 11.9), (122.8, 5.4, 11.9), (120, 5.4, 14.9), (120, 8.0, 11.9))])
         m = ext(body, 0, 12.0) - ext(gr, 11.65, 13) - ext(gr, -1, 0.4) + nose
         sl = rect(84.45, zd - 1.2, 155.55, zd + 9)
-        m = m - ext(sl, 0.6, 2.2) - ext(sl, 9.6, 11.2)
+        for w0 in (0.6, 9.2):                                  # the panels' slots, the upper side stepped back so that it prints clean
+            m = m - ext(sl, w0, w0 + 1.6) - ext(sl.translate((0, 0.4)), w0 + 1.59, w0 + 1.8) - ext(sl.translate((0, 0.8)), w0 + 1.79, w0 + 2.0)
         self.add("FOOTBRIDGE", "Granite", _main(m).transform(A), A=A, group="river")
         pl, rl = self.panel(84.6, 155.4, zd - 1.2, zd + 7.8)
-        for i, w0 in enumerate((0.7, 9.7)):
+        for i, w0 in enumerate((0.7, 9.3)):
             self.flat(f"BRIDGE-PANEL-{i + 1}", _at(A, 0, 0, w0), ext(pl, 0, 1.4) + ext(rl, 1.39, 2.0), group="river")
         self.say("river")
 
