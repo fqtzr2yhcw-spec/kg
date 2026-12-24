@@ -1,6 +1,6 @@
 # HO City and Factory Batch (Buildings 115-126): Pricing and Listings
 
-_So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Foundry (117), the Calloway Machine Works (118), the Aurelia Theatre (120), the Halfway Station and Cafe (121), the Donnelly Tenements (122) and the Thistledown (124). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house, the theatre about one and a half times); they have not been checked against sold listings._
+_So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Foundry (117), the Calloway Machine Works (118), the Aurelia Theatre (120), the Halfway Station and Cafe (121), the Donnelly Tenements (122), the Dockett Terminal Stores (123) and the Thistledown (124). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house, the theatre about one and a half times); they have not been checked against sold listings._
 
 ## The short version
 
@@ -13,6 +13,7 @@ _So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Fou
 | 120 | The Aurelia Theatre | Streamline movie house on a corner, with eight shops | $129 | $289 | $89 | $223 | 24 h 10 m | 142 |
 | 121 | The Halfway Station and Cafe | Desert roadside station, shop and cafe | $99 | $219 | $72 | $171 | 15 h 36 m | 144 |
 | 122 | The Donnelly Tenements (the pair; one house: kit $79, built $179) | Two city walk-ups over shops, 1889 and 1891 | $139 | $309 | $102 | $244 | 26 h 25 m | 173 |
+| 123 | The Dockett Terminal Stores | Railroad warehouse your track runs through, with four battlemented towers | $129 | $289 | $89 | $222 | 29 h 44 m | 141 |
 | 124 | The Thistledown | Storybook cottage with moat, bridge and garden | $99 | $219 | $69 | $168 | 21 h 45 m | 119 |
 
 ## What each building costs you
@@ -26,6 +27,7 @@ _So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Fou
 | The Aurelia Theatre | 865 g, $17.30 | 24 h 10 m | 142 | 29 | $20.60 / $24.60 | 9.9 x 9.8 x 9.6 in |
 | The Halfway Station and Cafe | 445 g, $8.90 | 15 h 36 m | 144 | 22 | $12.20 / $16.20 | 9.8 x 7.8 x 7.5 in |
 | The Donnelly Tenements (the pair) | 656 g, $13.11 | 26 h 25 m | 173 | 28 | $16.41 / $20.41 | 6.9 x 7.6 x 7.3 in |
+| The Dockett Terminal Stores | 874 g, $17.48 | 29 h 44 m | 141 | 26 | $20.78 / $24.78 | 9.3 x 8.8 x 7.5 in |
 | The Thistledown | 565 g, $11.29 | 21 h 45 m | 119 | 22 | $14.59 / $18.59 | 9.2 x 8.1 x 5.9 in |
 
 ---
@@ -166,7 +168,7 @@ Not a toy: small parts, for ages 14+. Ships in a padded box.
 
 **Suggested price:** kit $129, built & painted $289.
 
-**Track clearance, to state in every listing:** the way through the great doors is 54 mm (2.1 in) wide and 75 mm (2.95 in) high above the layout's surface, with no floor or sill, and stays open for 190 mm (7.5 in) inside.
+**Track clearance, to state in every listing:** the way through the great doors is 54 mm (2.1 in) wide and 75 mm (2.95 in) high above the layout's surface, with no floor or sill, and stays open for 190 mm (7.5 in) inside. By scale size, cars and engines up to about 17 ft tall pass on ordinary track and cork roadbed; modern double-stack container cars are too tall.
 
 ### eBay titles
 
@@ -485,6 +487,68 @@ MATERIAL
 - PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as brick and tin.
 
 Perfect for HO model railroads and dioramas.
+Not a toy: small parts, for ages 14+. Ships in a padded box.
+```
+
+---
+
+## The Dockett Terminal Stores: Railroad warehouse your track runs through, with four battlemented towers (building 123)
+
+**Suggested price:** kit $129, built & painted $289.
+
+### eBay titles
+
+- **Kit** (79/80): `HO Scale Warehouse Building Kit 1:87 Railroad Terminal Freight House Train Arch`
+- **Built & painted** (80/80): `HO Scale Warehouse Built 1:87 Railroad Terminal Freight House Track Through Arch`
+
+### Etsy titles
+
+- **Kit** (129/140): `HO Scale Warehouse Building Kit, 1:87 Railroad Terminal with Your Track Running Through, Brick Towers, Loading Dock, Train Layout`
+- **Built & painted** (122/140): `HO Scale Warehouse, Built and Painted, 1:87 Railroad Terminal with Track Through, Brick Towers, Loading Dock, Train Layout`
+
+### Etsy tags (13)
+
+`ho scale building, ho scale warehouse, railroad warehouse, freight house, train tunnel, model railroad, train layout, 1:87 scale, loading dock, brick warehouse, diorama building, ho structure kit, model train gift`
+
+### Description (paste, then keep the Kit or Built paragraph)
+
+```
+THE DOCKETT TERMINAL STORES - HO SCALE (1:87) RAILROAD WAREHOUSE OF 1891, WITH YOUR TRACK RUNNING THROUGH IT
+
+Your train goes in at the front and comes out at the back. A great moulded brick arch, with a winged wheel for its keystone, opens between two battlemented towers; the line runs the whole length of the ground floor between platforms stacked with freight, and leaves by a matching arch behind. Around it stands a warehouse of hard red brick, three storeys high and closed up with iron shutters, wearing its trade in painted signs: DOCKETT TERMINAL STORES in letters a storey tall, a steaming coffee pot, a rocking chair, a pair of shears. After the great railroad terminal warehouses of New York.
+
+An original design, drawn and 3D printed by us. The name is made up, so it fits any railroad.
+
+TRACK CLEARANCE
+- The way through is 54 mm (2.1 in) wide and 75 mm (2.95 in) high above the layout's surface, from end to end, with no floor or sill in the way. Lay straight track, and check your tallest and widest cars on your own track and roadbed first.
+- By scale size, cars and engines up to about 17 ft tall pass on ordinary track and cork roadbed. Modern double-stack container cars are too tall.
+
+FEATURES
+- Two moulded brick arches with carved keystones, and four barred iron gates folded back against the towers
+- Four battlemented towers on stone corbels, each with its own top: a time ball, a signal lamp, a cargo hook and a rooster for weathervanes
+- Seven big painted signs in raised letters and pictures
+- Iron shutters in cut-stone frames, some standing ajar, one lettered TEA; tower lights under crossed cargo hooks, round lights made like barrel heads
+- Stepped fire walls over the roof with glazed skylights between them, two hoist houses and roof hatches
+- A loading dock along one side with numbered doors, iron canopies, hoist beams and a loaded sling
+- Barrels, crates, bales, sacks and a hand truck on the platforms and the dock
+- Finished on every side
+
+KIT VERSION
+- 141 parts, each printed in its own colours: it looks finished without painting.
+- Windows and doors push into the wall openings, frame and glass in one piece.
+- Supports removed, parts bagged by assembly step, with an illustrated build guide.
+- Parts locate on lips, slots or flat glue faces, so everything lines up square. Assemble with CA (super) glue.
+
+BUILT & PAINTED VERSION
+- Fully assembled and glued, details hand-painted. Ready to set on your layout.
+
+SIZE
+- Footprint 9.3 x 8.8 in (237 x 224 mm); 7.5 in (190 mm) tall.
+
+MATERIAL
+- PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they disappear into the brick.
+
+Track is not included. Perfect for HO model railroads, industrial scenes and dioramas.
 Not a toy: small parts, for ages 14+. Ships in a padded box.
 ```
 

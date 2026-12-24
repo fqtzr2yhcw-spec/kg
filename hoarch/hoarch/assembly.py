@@ -25,7 +25,7 @@ back of the leaves, inside the house.
 
 # Buildings designed so that nothing relies on a brim (the owner's brims don't stick): their notes say so
 # in place of COMMON_TOP's brim sentence, and their Bambu projects have the brim off.
-NO_BRIM = {"aurelia", "calloway", "donnelly", "ellery", "halfway", "harkness", "tannenbrook", "thistledown"}
+NO_BRIM = {"aurelia", "calloway", "dockett", "donnelly", "ellery", "halfway", "harkness", "tannenbrook", "thistledown"}
 _BRIM = """Brim ON (Bambu 'Auto' is fine) for the tall or thin parts: wall shells, roof, the porch tops
 (they print upside down on the roof's flat top, the posts and railings standing up), chimneys,
 finials, and the flat gable ornaments and lace. Windows and doors"""
@@ -39,7 +39,7 @@ _TWO_SUPPORTS = """every plate except the Windows_Doors and Windows_Leaves plate
   SUPPORTS ON for those two plates only:"""
 # Buildings with no Windows_Doors plate, but framed inserts in several colours, a Windows_ plate of each.
 FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise"), "harkness": ("Windows_White", "Windows_Blue"),
-          "calloway": ("Windows_Green", "Windows_Rust"),
+          "calloway": ("Windows_Green", "Windows_Rust"), "dockett": ("Windows_Stone", "Windows_Leaves"),
           "ellery": ("Windows_White", "Windows_Green"),
           "donnelly": ("Windows_Donnelly", "Windows_Donnelly_Shops", "Windows_Brandt", "Windows_Brandt_Shops")}
 # Several complete models in one set of files: the name each one's plates and parts start with (the guide lists them apart).
@@ -2105,6 +2105,33 @@ One change of filament each: WALLS-1 dark brown to caramel at 6 mm (the plinth);
 caramel to dark brown for the dressed stone; the portal, friezes, signs, stars and verges iron to gold;
 the great doors and yard doors blue to iron; the crane, hoist and skids walnut to iron, one skid to gold.
 """),
+    "dockett": ("THE DOCKETT TERMINAL STORES - RAILROAD WAREHOUSE WITH YOUR TRACK RUNNING THROUGH IT", """  Your track runs in at the great arch and out at the one behind. The way through is 54 mm wide and 75 mm high above the layout's surface, from end to end, with no floor or sill in it. Lay the track straight, and check your tallest and widest cars on your own track and roadbed first. Modern double-stack container cars are too tall for it. The building goes up in two halves, west (the loading dock, on your left as you face DOCKETT TERMINAL STORES) and east; the arches and the TIE make them one.
+  1. PAVING-west and PAVING-east side by side on a flat board, their straight inner edges 54 mm apart. Don't fix them to the layout yet.
+  2. WALLS-1-west and WALLS-1-east (the first floor) down over the lips of the pavings. Dry: slide ARCH-front and ARCH-rear down the grooves in the towers' inner flanks to set the halves the right distance apart and square, then glue the walls to their pavings and lift the arches out again.
+  3. The first floor's openings, pushed in from outside: DOOR-office with its little SIGN-office over it; the three DOOR-yard; DOOR-dock-1 to -4, numbered, along the dock side; the four SHUTTER-low on the street side.
+  4. Between the walls, while it is open from above: PLATFORM-west and PLATFORM-east against the walls; on them FREIGHT-1 to -6, and the HANDTRUCK flat against the east wall.
+  5. On each half BAND-rope, BAND-straps and BAND-weathering, in that order, over the lips. Then WALLS-2-west and WALLS-2-east (the second floor).
+  6. The second floor's openings: the four SHUTTER-pair and the four round WINDOW-cask on the ends, DOOR-load-1 and -2 over the dock, SHUTTER-one-5 to -8 on the street side.
+  7. ARCH-front and ARCH-rear down their grooves for good, winged wheels outwards. Check that both halves stand square.
+  8. The TIE, plain side up, down over the lips of both halves; press it home all round and let it dry. BAND-hooks on it.
+  9. WALLS-3 (the whole third floor) over the lips, the long blank panel on the street side. Its openings: eight WINDOW-store and four WINDOW-tower on the ends, DOOR-loft-1 and -2 and SHUTTER-one-1 to -4 on the dock side.
+  10. The ROOF down inside, onto the lips. GABLE-front and GABLE-rear on the wall tops between the towers, brick inwards. SIGN-front and SIGN-rear flat against wall and gable, standing on the ledge over the arches.
+  11. EAVE-sacks, EAVE-chain and PARAPET, west and east, one on the other on the wall tops.
+  12. On the roof: the three FIREWALLs in their grooves, their ends on the parapets, and a COPING on each, its lip over one face; a SKYLIGHT over each opening, two PANEs dropped into each, bars outwards; the two HOISTHOUSEs, a HOISTHOUSE-roof on each; the four VENTs.
+  13. The four TOWER heads on the towers. A DECK inside each, down onto its ledge, the one with the matching ring: TIMEBALL and LAMP (with LAMP-cap) on the two front towers, a VANE-base on each of the rear ones, VANE-1 (the hook) and VANE-2 (the rooster) in their slots.
+  14. SIGN-long in the blank panel on the street side; SIGN-CHAIRS and SIGN-CLOTH below it; SIGN-COFFEE and SIGN-TEA over the dock.
+  15. The gates stand open for good: each GATE flat on the front of its tower, hinge edge to the arch, yellow hooks outwards.
+  16. The DOCK against the west wall, steps to the front; FREIGHT-7 to -9 on it. The two CANOPYs over doors 1 and 9. HOIST-loaded and HOIST-hook, tails into the square holes over the loading doors, and the SLINGLOAD under the first.
+""", """Walls, bands, eaves, parapets, roof, tower heads, skylights, hoist houses, docks, freight and pavings
+print upright; the TIE and the canopies upside down; the arches, gates, signs, gables, fire
+walls, skylight panes, vanes, hoists and hand truck flat, face up; the copings on their edges. The windows, doors and
+shutters print face up, on the two Windows_ plates, with supports under their frames only. The TIMEBALL has a
+thin foot, one layer at the edge, to snap off.
+One change of filament each: WALLS-1 tan to brick at 6 mm (the stone foot); the arches brick to tan at 5.6 mm; the
+tower heads at 17 mm and the parapets at 4.8 mm, brick to tan; the dock and platforms brick to tan at 10 mm (their
+decks); the shutters tan to black at 3 mm; the panes gray to black at 1 mm (the glass); the gates, lamp, time ball
+and most signs black to yellow; SIGN-rear black to tan, SIGN-TEA and SIGN-CLOTH tan to black.
+"""),
     "thistledown": ("THE THISTLEDOWN - STORYBOOK COTTAGE", """  1. WATER on the layout; GROUND-garden behind it and GROUND-lane in front, up against its edges; SHORE-house and SHORE-lane
      (the boulders) on the water along the two banks.
   2. PLINTH into its seat in the garden; WALLS-1 over the plinth's lip (it fits one way: the climbing corner stones enter
@@ -2277,6 +2304,7 @@ JOINERY = dict(
     halfway="each canopy in one piece with its two thick tapered piers, the feet in sockets under glazed collars, the other end on the belt and glued to the parapet and the tower; the tower's lifts on square lips with long sign panels let in across the joint; pegs on the wall tops and the belt; friezes, pilasters and signs in shallow beds; built-in feet to peel off instead of a brim; everything on the forecourt in a pocket",
     ashgrove="the passage a vaulted liner of its own, printed upside down, the ground storey lowered over it; the stone arch faces flush on its ends; the jettied upper storey on the joist cornice; the bargeboards glued by their whole backs; ridge and hip rolls printed with the tiles",
     tannenbrook="two modules that glue together on a flat face; four storey shells and three belts in the brewhouse, the great arched window tying two of them; each tower on a curb on the roof deck, its slated mansard on the walls' lip, the dormers in flat seats, the vanes in slots; the stepped gable's tongue in a slot in the deck; the stack in five lengths, tenon into socket; the dock, its canopy with the brackets, and the cask stacks one piece each",
+    dockett="two halves, one either side of the track, each on its own paving with lips; the moulded arch panels slide down grooves in the towers' inner flanks, front and rear, and set the halves apart and square; the tie, one deck over the track, drops over the lips of both; the third floor one part over the whole; the roof deck on a ledge of toothed lips, fire walls let into grooves in it and resting on the parapets, stone copings with a lip along one side",
     calloway="works, office foot and tower foot one part, standing over lips on the base; the red course a single ring over lips on the wall tops, the next bands and the upper floor stacked over lips inside; the saw-tooth roof on two flat end walls and a cross wall, the glass of each tooth dropped into a leaning slot in its gutter, each back resting on the end walls and the gutter behind, a flat cap over both; the office eave and the tower stage lowered over the finished roof; the roof sign on a solid ribbed back with a wide seat let into the office roof",
     harkness="aisles, arcades, office foot and cupola-house foot one part, with the upper walls standing on lips inside it; the aisle roofs dropped onto a ledge along the nave before the clerestory closes over them; the nave roof on five flat trusses in guides; the two gables stone facings glued flat over every joint of the nave's ends; the great arch one iron piece with a groove for each door's hinge edge and a slot in the base for its foot; no floor on the track's way in",
     aurelia="the ground floor one part and everything over it one part, the coloured bands between them threaded on tall lips; the marquee three curved layers that sit on the entry's walls and carry the drum; the shop fronts pushed in like windows with their entries glued behind; the sign tower's shaft one length from the pavement to the crown, in a slot through every stage, the fins glued flat to its flanks; the canopies on tongues in grooves; brick panels and signs in pockets",
@@ -2288,7 +2316,7 @@ ZIPNAME = {"villa": "Ashby_Villa", "beaumont": "Beaumont_Queen_Anne", "harcourt"
            "thorne": "Thorne_Livery", "mxtower": "MX_Tower", "tank12": "Water_Tank_No12", "greenfield": "Greenfield_Bandstand",
            "blackwater": "Blackwater_Coaling_Tower", "stonehaven": "Stonehaven_Tunnel_Portals",
            "sandhouse": "Blackwater_Sand_House", "enginehouse": "Blackwater_Engine_House", "yardoffice": "Blackwater_Yard_Office", "section4": "Section_House_No4", "shanty": "Crossing_Shanty_Oil_House", "kilnridge": "Kiln_Ridge_Tunnel_Portals", "millcreek": "Mill_Creek_Bridge", "beaverrun": "Beaver_Run_Trestle",
-           "bethel": "Bethel_Grove_Cottages", "tannenbrook": "Tannenbrook_Brewery", "aurelia": "Aurelia_Theatre", "harkness": "Harkness_Foundry", "calloway": "Calloway_Machine_Works"}
+           "bethel": "Bethel_Grove_Cottages", "tannenbrook": "Tannenbrook_Brewery", "aurelia": "Aurelia_Theatre", "harkness": "Harkness_Foundry", "calloway": "Calloway_Machine_Works", "dockett": "Dockett_Terminal_Stores"}
 
 # the scenery and detail packs (hoarch.packs)
 ZIPNAME.update({"pallets": "Loaded_Pallets_Pack", "drums": "Oil_Drums_and_Barrels_Pack", "walls": "Retaining_Walls_Pack",

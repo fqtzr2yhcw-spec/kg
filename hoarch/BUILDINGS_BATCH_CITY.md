@@ -6,9 +6,9 @@ houses also". Status, 24 December 2026:
 | Building | State |
 |---|---|
 | Tannenbrook (116) | released, v1.1 |
-| Ellery (115), Harkness (117), Calloway (118), Aurelia (120), Halfway (121), Donnelly (122), Thistledown (124) | released, v1.0 |
-| Dockett (123) | being detailed |
-| Lockridge, Halloran, Windward | massing only |
+| Ellery (115), Harkness (117), Calloway (118), Aurelia (120), Halfway (121), Donnelly (122), Dockett (123), Thistledown (124) | released, v1.0 |
+| Lockridge (119) | being detailed |
+| Halloran (125), Windward (126) | massing only |
 
 None has been test printed. The owner, on the brewery and the cottage: "They look amazing".
 Released models may differ from the massing below: Halfway has its own crown, colours and a smaller,
