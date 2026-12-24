@@ -649,8 +649,8 @@ class House:
             B[:, 1] = (0, 0, 1)
             self.add(f"ROCKER-{i}", ("Second", "Third", "First")[k - 1], t, A=B, group="street", key=f"ROCKER-{k}")
         for i, (k, x) in enumerate(((1, 148.75), (2, 84.3), (2, 170.0), (3, 127.25))):
-            m = X.flowerbox(14.4, i).translate([x, 32.0 - 1.15, F[k - 1] + 3.0])
-            self.rise(f"FLOWERS-{i + 1}", _main(m), F[k - 1] + 6.8, "Green", "Second", group="street")
+            m = X.flowerbox(14.4, i).translate([x, 32.0 - 0.71, F[k - 1] + 2.6])
+            self.rise(f"FLOWERS-{i + 1}", _main(m), F[k - 1] + 6.4, "Green", "Second", group="street")
         m = X.rug().translate([148.0, 32.0, F[2] + 10.4])
         self.add("RUG", "Second", m, A=np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]]), group="street")
         for i, (x, y, z) in enumerate(((88.0, 40.5, F[0]), (52.0, 180.0, F[2]))):
