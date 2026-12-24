@@ -21,6 +21,7 @@ from .scenes2e import rail_fence  # noqa: F401  (the pumpkin patch's fence, for 
 WASH_Z = 1.0                 # clothes lines: posts, line and sheets below, the coloured clothes above
 SOIL_Z = 0.9                 # garden beds: soil below, plants above
 EAVE_Z = 7.4                 # the dog house: walls below, roof above
+PATIO_Z = 0.7                # the patio: flagstones below, chairs and table above
 SAND_Z = 2.6                 # the sandbox: sand below, seats and pail above
 
 
@@ -93,11 +94,11 @@ def wash_line_b():
 def wash_bench():
     """The washing bench: two tubs, the wringer clamped between them, a scrubbing board and a bar of soap."""
     m = [box([-8.6, -3.0, 5.6], [8.6, 3.0, 6.6])]
-    f = cs_union([bar((-2.6, 0), (-2.0, 5.8), 1.1), bar((2.6, 0), (2.0, 5.8), 1.1), bar((-2.6, 2.2), (2.6, 2.2), 0.9)]) ^ CS.square((12, 9)).translate((-6, 0))
+    f = poly([(-3.1, 0), (3.1, 0), (2.5, 5.8), (-2.5, 5.8)]) - circle((0, 0.4), 1.0, 24)                           # plank ends, arched at the foot
     for x in (-7.2, 0.0, 7.2):
-        m.append(along_x(f, x - 0.6, x + 0.6))
-        m.append(M.hull(box([x - 0.6, -2.4, 3.6], [x + 0.6, 2.4, 3.7]) + box([x - 2.6, -2.4, 5.6], [x + 2.6, 2.4, 5.7])))
-    m.append(box([-7.8, -2.9, 0], [7.8, -2.3, 0.7]) + box([-7.8, 2.3, 0], [7.8, 2.9, 0.7]))
+        m.append(along_x(f, x - 0.8, x + 0.8))
+        m.append(M.hull(box([x - 0.8, -2.4, 3.6], [x + 0.8, 2.4, 3.7]) + box([x - 2.6, -2.4, 5.6], [x + 2.6, 2.4, 5.7])))
+    m += [box([-9.0, -4.0 + 1.62 * k, 0], [9.0, -2.52 + 1.62 * k, 0.7]) for k in range(5)] + [box([x - 0.7, -4.0, 0], [x + 0.7, 3.9, 0.5]) for x in (-7.2, 0, 7.2)]     # duckboards under it
     for x, r in ((-4.9, 3.3), (4.9, 3.3)):                                       # galvanised tubs, water in one, suds in the other
         m.append(rev_z([(0, 6.5), (r - 0.65, 6.5), (r - 0.35, 8.2), (r - 0.1, 8.3), (r - 0.1, 8.7), (r - 0.25, 8.8), (r - 0.05, 10.0), (r + 0.15, 10.2), (r + 0.15, 10.7), (r - 0.45, 10.7), (r - 0.65, 10.0), (0, 10.0)], 48).translate([x, 0, 0]))
         m += [M.hull(box([x - 0.7, s * (r - 0.4) - 0.3, 8.9], [x + 0.7, s * (r - 0.4) + 0.3, 9.0]) + box([x - 0.8, s * (r + 0.35) - 0.3, 9.7], [x + 0.8, s * (r + 0.35) + 0.3, 10.2])) for s in (-1, 1)]
@@ -347,7 +348,6 @@ def sand_box():
     return union(m + [pail, sh])
 
 
-@solid
 def yard_chair():
     """A slatted garden chair with a fan back and wide arms."""
     side = cs_union([bar((-3.6, 0), (-3.6, 5.3), 1.1), poly([(-4.1, 3.9), (-3.0, 3.9), (4.7, 0.5), (4.7, 0), (3.0, 0), (-4.1, 3.0)])])
@@ -360,6 +360,33 @@ def yard_chair():
     for s in (-1, 1):                                                            # the arms, held from below at 45 degrees
         m.append(M.hull(box([s * 3.1 - 0.95, -4.7, 5.6], [s * 3.1 + 0.95, 4.2, 6.2]) + box([s * 3.1 - 0.5, -4.2, 5.1], [s * 3.1 + 0.5, 3.7, 5.2])))
         m.append(along_x(poly([(3.7, 5.3), (-3.6, 5.3), (-3.6, 4.6), (0.2, 1.4), (1.5, 1.4)]), s * 2.85 - 0.45, s * 2.85 + 0.45) - along_x(circle((-0.4, 4.0), 0.75, 20), -9, 9))
+    return union(m)
+
+
+@solid
+def patio():
+    """Two slatted chairs and a round table with a pitcher and glasses, on a patch of flagstones."""
+    rng = np.random.default_rng(19)
+    W, D = 13.4, 7.2
+    pad = ext_z(cs_union([rrect(-W, -D, W, D, 1.2), rrect(-9.5, -D - 0.9, 7.0, D + 0.7, 1.5)]), 0, PATIO_Z)
+    pts = [(x + rng.uniform(-0.9, 0.9), y + rng.uniform(-0.8, 0.8)) for x in np.arange(-16, 17, 4.2) for y in np.arange(-10, 11, 3.9)]
+    joints = []                                                                  # crazy paving: the lines midway between neighbouring stones
+    for p in pts:
+        cell = CS.square((60, 60)).translate((-30, -30))
+        for q in pts:
+            d = math.hypot(q[0] - p[0], q[1] - p[1])
+            if 0 < d < 11:
+                n, mid = ((q[0] - p[0]) / d, (q[1] - p[1]) / d), ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+                t = (-n[1], n[0])
+                cell = cell ^ poly([(mid[0] + 40 * t[0], mid[1] + 40 * t[1]), (mid[0] - 40 * t[0], mid[1] - 40 * t[1]), (mid[0] - 40 * t[0] - 40 * n[0], mid[1] - 40 * t[1] - 40 * n[1]), (mid[0] + 40 * t[0] - 40 * n[0], mid[1] + 40 * t[1] - 40 * n[1])])
+        joints.append(cell.offset(-0.13, JoinType.Miter))
+    m = [pad - ext_z(CS.square((60, 60)).translate((-30, -30)) - cs_union(joints), PATIO_Z - 0.3, 9)]
+    c = yard_chair()
+    m += [c.rotate([0, 0, a]).translate([x, 0.6, PATIO_Z - 0.02]) for x, a in ((-8.3, 16), (8.3, -16))]
+    z = PATIO_Z - 0.02
+    m.append(rev_z([(0, z), (1.9, z), (1.7, z + 0.6), (1.1, z + 1.2), (1.05, z + 2.6), (2.7, z + 4.4), (2.7, z + 5.1), (0, z + 5.1)], 40))
+    m.append(rev_z([(0, z + 5.0), (0.75, z + 5.0), (0.95, z + 5.8), (0.6, z + 6.8), (0.8, z + 7.4), (0, z + 7.4)], 20).translate([-0.4, 0.8, 0]) + M.hull(box([0.3, 0.55, z + 5.7], [0.5, 1.05, z + 7.0]) + box([1.0, 0.55, z + 6.3], [1.15, 1.05, z + 6.8])))
+    m += [rev_z([(0, z + 5.0), (0.45, z + 5.0), (0.55, z + 6.2), (0, z + 6.2)], 14).translate([x, y, 0]) for x, y in ((-1.3, -1.1), (1.2, -1.0))]
     return union(m)
 
 
@@ -395,10 +422,10 @@ def barbecue():
 @solid
 def martin_house():
     """A martin house on its post: two storeys of round doors, a gallery round each, a hipped roof with a ball on it."""
-    m = [M.hull(box([-3.8, -3.8, 0], [3.8, 3.8, 0.5]) + box([-3.2, -3.2, 0.9], [3.2, 3.2, 1.0])), sq([(0, 0.8), (1.25, 0.8), (1.25, 27.0), (0, 27.0)])]
-    m += [M.hull(box([-0.55, 1.0, 0.8], [0.55, 2.9, 0.9]) + box([-0.55, 1.0, 4.4], [0.55, 1.3, 4.5])).rotate([0, 0, 90 * k]) for k in range(4)]
-    z0 = 26.8
-    m.append(sq([(0, z0 - 3.4), (1.2, z0 - 3.4), (4.6, z0), (4.6, z0 + 0.7), (0, z0 + 0.7)]))                     # first gallery on its cove
+    m = [M.hull(box([-5.0, -5.0, 0], [5.0, 5.0, 0.6]) + box([-4.4, -4.4, 1.1], [4.4, 4.4, 1.2])), sq([(0, 0.8), (1.75, 0.8), (1.55, 25.0), (0, 25.0)])]
+    m += [M.hull(box([-0.7, 1.0, 1.0], [0.7, 4.3, 1.1]) + box([-0.7, 1.0, 6.6], [0.7, 1.7, 6.7])).rotate([0, 0, 90 * k]) for k in range(4)]
+    z0 = 24.8
+    m.append(sq([(0, z0 - 3.1), (1.5, z0 - 3.1), (4.6, z0), (4.6, z0 + 0.7), (0, z0 + 0.7)]))                     # first gallery on its cove
     m.append(sq([(0, z0 + 0.6), (3.4, z0 + 0.6), (3.4, z0 + 3.9), (4.5, z0 + 5.0), (4.5, z0 + 5.6), (0, z0 + 5.6)]))
     m.append(sq([(0, z0 + 5.5), (3.4, z0 + 5.5), (3.4, z0 + 8.7), (4.7, z0 + 10.0), (4.7, z0 + 10.6), (0.7, z0 + 14.6), (0, z0 + 14.6)]))
     m.append(rev_z([(0, z0 + 14.3), (0.6, z0 + 14.3), (0.6, z0 + 14.9), (0.95, z0 + 15.5), (0.6, z0 + 16.2), (0.25, z0 + 17.4), (0, z0 + 17.4)], 18))
@@ -431,8 +458,8 @@ def scene_backyard():
     show_at(s, rain_barrel(), "Dark Brown", None, 80, 26, 0, 0)
     show_at(s, sand_box(), "Desert Tan", (SAND_Z, "Red"), 8, -36, 0, 12)
     show_at(s, barbecue(), "Brown", None, -72, -14, 0, 14)
-    for x, y, a in ((-62, -36, 160), (-80, -36, 200), (40, -34, 25), (56, -38, -20)):
-        show_at(s, yard_chair(), "Mistletoe Green", None, x, y, 0, a)
+    for x, y, a in ((-70, -38, 176), (48, -36, 8)):
+        show_at(s, patio(), "Gray", (PATIO_Z, "Mistletoe Green"), x, y, 0, a)
     show_at(s, martin_house(), "Ivory White", None, -22, 14, 0, 10)
     return s
 

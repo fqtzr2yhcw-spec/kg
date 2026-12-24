@@ -192,15 +192,15 @@ def picnic_table():
     for y in (-8.2, -6.35, 6.35, 8.2):
         m.append(box([-L / 2, y - 0.82, zs - 0.7], [L / 2, y + 0.82, zs]))
     for x in (-L / 2 + 1.7, -L / 6 + 0.2, L / 6 - 0.2, L / 2 - 1.7):              # four frames, braced at 45 degrees both ways
-        f = cs_union([bar((-8.3, -1.1), (-2.6, zt - 0.6), 1.2), bar((8.3, -1.1), (2.6, zt - 0.6), 1.2), CS.square((18.0, 1.2)).translate((-9.0, zs - 1.9)), CS.square((9.6, 1.0)).translate((-4.8, zt - 1.6)),
+        f = cs_union([bar((-8.3, -1.1), (-2.6, zt - 0.6), 1.7), bar((8.3, -1.1), (2.6, zt - 0.6), 1.7), CS.square((1.8, zt - 0.6)).translate((-0.9, 0)), CS.square((18.0, 1.2)).translate((-9.0, zs - 1.9)), CS.square((9.6, 1.0)).translate((-4.8, zt - 1.6)),
                       poly([(-9.0, zs - 1.9), (-7.6, zs - 1.9), (-6.2, 1.8), (-6.8, 1.6)]), poly([(9.0, zs - 1.9), (7.6, zs - 1.9), (6.2, 1.8), (6.8, 1.6)])])
-        m.append(along_x(f ^ poly([(-9.1, 0), (9.1, 0), (9.1, zt), (-9.1, zt)]), x - 0.65, x + 0.65))
+        m.append(along_x(f ^ poly([(-9.1, 0), (9.1, 0), (9.1, zt), (-9.1, zt)]), x - 0.9, x + 0.9))
         for y in (-3.9, -1.95, 0.0, 1.95, 3.9):
             m.append(M.hull(box([x - 1.65, y - 0.6, zt - 0.72], [x + 1.65, y + 0.6, zt - 0.7]) + box([x - 0.6, y - 0.6, zt - 1.6], [x + 0.6, y + 0.6, zt - 1.55])))
         for y in (-8.2, -6.35, 6.35, 8.2):
             m.append(M.hull(box([x - 1.65, y - 0.6, zs - 0.72], [x + 1.65, y + 0.6, zs - 0.7]) + box([x - 0.6, y - 0.6, zs - 1.75], [x + 0.6, y + 0.6, zs - 1.7])))
     m.append(box([-L / 2 + 1.7, -0.5, zs - 1.9], [L / 2 - 1.7, 0.5, zs - 0.9]))
-    m += [box([-L / 2 + 0.6, y - 0.85, 0], [L / 2 - 0.6, y + 0.85, 0.9]) for y in (-7.45, 7.45)]                  # skids under the feet
+    m += [box([-L / 2 + 0.6, y - 0.85, 0], [L / 2 - 0.6, y + 0.85, 0.9]) for y in (-7.45, 0.0, 7.45)]             # skids under the feet
     m += [box([x - 0.55, -3.3, zt - 0.75], [x + 0.55, 3.3, zt]) for x in (-L / 2 + 1.7, L / 2 - 1.7)]             # battens under the top
     cloth = box([-8.6, -4.76, zt - 0.01], [8.6, 4.76, zt + 0.4])
     chk = union([box([-8.6 + 0.86 * (i + 0.5) - 0.24, -4.76 + 0.865 * (j + 0.5) - 0.24, zt + 0.2], [-8.6 + 0.86 * (i + 0.5) + 0.24, -4.76 + 0.865 * (j + 0.5) + 0.24, zt + 1]) for i in range(20) for j in range(11) if (i + j) % 2])

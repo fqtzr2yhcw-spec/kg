@@ -232,7 +232,8 @@ def lion():
         L.append(M.hull(union([M.sphere(1.75, 24).scale([1.15, 0.62, 1]).translate([-5.2, s * 1.65, 1.75]), M.sphere(0.9, 16).translate([-3.2, s * 2.0, 0.85])])))    # haunches
         L.append(chain([(-3.6, s * 2.1, 0.62, 0.72), (-1.2, s * 2.25, 0.5, 0.6), (-0.5, s * 2.25, 0.5, 0.66)], 16))            # hind paws
         L.append(chain([(2.6, s * 1.35, 2.6, 1.25), (2.9, s * 1.5, 0.9, 0.95), (6.6, s * 1.4, 0.58, 0.7), (7.6, s * 1.4, 0.6, 0.86)], 18))                             # forelegs
-        L += [box([7.75, s * 1.4 + d - 0.09, 0], [9, s * 1.4 + d + 0.09, 2]).scale([1, 1, 0]) if False else M.sphere(0.34, 10).translate([8.15, s * 1.4 + d, 0.42]) for d in (-0.45, 0.0, 0.45)]
+        L += [box([7.75, s * 1.4 + d - 0.09, 0], [9, s * 1.4 + d + 0.09, 2]).scale([1, 1, 0]) if False else M.sphere(0.36, 10).translate([8.1, s * 1.4 + d, 0.36]) for d in (-0.45, 0.0, 0.45)]
+    L.append(chain([(3.3, 0, 0.7, 1.0), (4.7, 0, 0.7, 1.05), (5.0, 0, 2.4, 1.2), (5.3, 0, 4.0, 1.05)], 20))                    # chest
     rng = np.random.default_rng(4)
     L.append(chain([(3.2, 0, 3.0, 2.1), (3.9, 0, 5.0, 2.35), (4.1, 0, 6.6, 1.9)], 32))                                         # mane, in locks
     for j, (zc, r, x) in enumerate(((2.2, 1.9, 3.7), (3.3, 2.15, 3.75), (4.4, 2.35, 3.8), (5.5, 2.3, 3.8), (6.6, 1.95, 3.8), (7.6, 1.35, 3.7))):
@@ -287,8 +288,8 @@ def _blooms(kind, r, z, seed):
 
 def _urn():
     """A cast garden urn on its foot and plinth, gadrooned below, its rim at POT_Z."""
-    m = [sq([(0, 0), (2.75, 0), (2.75, 0.7), (2.45, 1.0), (2.45, 1.3), (0, 1.3)]),
-         _gadroon(smooth([(2.2, 1.2), (1.75, 1.7), (0.98, 2.5), (1.05, 2.9), (1.7, 3.4), (2.45, 4.1), (2.75, 4.8), (2.6, 5.5), (2.75, 6.2), (3.35, 6.8), (3.55, 7.1)], 5), 14, 0.42, 3.0, 4.9, 168)]
+    m = [sq([(0, 0), (3.2, 0), (3.2, 0.7), (2.8, 1.0), (2.8, 1.3), (0, 1.3)]),
+         _gadroon(smooth([(2.55, 1.2), (2.1, 1.7), (1.6, 2.5), (1.62, 2.9), (1.95, 3.4), (2.45, 4.1), (2.75, 4.8), (2.6, 5.5), (2.75, 6.2), (3.35, 6.8), (3.55, 7.1)], 5), 14, 0.42, 3.0, 4.9, 168)]
     m.append(rev_z([(0, 7.0), (3.5, 7.0), (3.75, 7.2), (3.75, 7.45), (3.55, POT_Z), (0, POT_Z)], 96))
     m += [cr for cr in [rev_z([(2.5, 4.95), (2.95, 5.15), (2.95, 5.3), (2.5, 5.5)], 96)]]
     for s in (-1, 1):                                                            # handles
@@ -311,7 +312,7 @@ def urn_fern():
 def _tub():
     """A panelled orangery tub with a cap at each corner post."""
     m = [box([-3.1, -3.1, 0.0], [3.1, 3.1, 1.0]) - box([-2.1, -9, -1], [2.1, 9, 0.6]) - box([-9, -2.1, -1], [9, 2.1, 0.6]), box([-3.0, -3.0, 0.98], [3.0, 3.0, POT_Z - 0.6])]
-    m[0] = m[0] + box([-2.6, -2.6, 0], [2.6, 2.6, 1.0])
+    m[0] = m[0] + box([-3.6, -3.6, 0], [3.6, 3.6, 0.5])                          # the paver it stands on
     for sx in (-1, 1):
         for sy in (-1, 1):
             m.append(sq([(0, 0), (0.62, 0), (0.62, 6.5), (0.8, 6.7), (0.8, 6.9), (0.3, 7.4), (0.0, POT_Z)]).translate([sx * 2.85, sy * 2.85, 0]))
@@ -348,7 +349,7 @@ def topiary_spiral():
     """A box spiral in a panelled tub."""
     z0 = POT_Z
     n = 60
-    prof = [(0.9, z0 - 0.05), (2.9, z0 + 2.2), (2.75, z0 + 3.4), (0.5, z0 + 17.2), (0.12, z0 + 17.8)]
+    prof = [(1.3, z0 - 0.05), (2.9, z0 + 1.7), (2.75, z0 + 3.4), (0.5, z0 + 17.2), (0.12, z0 + 17.8)]
     body = _clipped(prof, 2)
     turns, H = 4.0, 15.6
     cut = []
@@ -371,8 +372,8 @@ def topiary_balls():
     z0 = POT_Z
     ball = lambda zc, r: [(r * math.cos(t), zc + r * math.sin(t)) for t in np.linspace(-math.pi / 4, math.pi / 2 - 0.05, 12)]
     r1, r2 = 3.3, 2.3
-    p1 = [(0.75, z0 - 0.05), (0.75, z0 + 3.0 - 1.6)] + ball(z0 + 4.55, r1)
-    p2 = [(0.9, z0 + 7.0), (0.9, z0 + 8.6)] + ball(z0 + 10.9, r2)
+    p1 = [(1.3, z0 - 0.05), (1.3, z0 + 3.0 - 1.6)] + ball(z0 + 4.55, r1)
+    p2 = [(1.25, z0 + 7.0), (1.25, z0 + 8.6)] + ball(z0 + 10.9, r2)
     return _tub() + _clipped(p1, 5) + _clipped(p2, 6)
 
 
@@ -420,32 +421,32 @@ def bench():
 @solid
 def arbor():
     """A lattice arbor on a stone threshold, a rambler rose in full bloom over its top."""
-    W, D, zr, z1 = 8.0, 5.2, ARBOR_Z, 17.0                                        # half width, half depth, where the roses start, the springing
+    W, D, zr, z1 = 8.3, 5.2, ARBOR_Z, 17.0                                        # half width, half depth, where the roses start, the springing
     joints = [box([x - 0.12, -9, 0.55], [x + 0.12, 9, 2]) for x in (-3.7, 0.0, 3.7)] + [box([-W + 0.6, -0.12, 0.55], [W - 0.6, 0.12, 2])]
     parts = [box([-W - 0.9, -D - 0.9, 0], [W + 0.9, D + 0.9, 0.8]) - union(joints)]
-    a = W - 1.15                                                                 # the arch inside: round to 45 degrees, then straight, a short flat crown
+    a = W - 1.45                                                                 # the arch inside: round to 45 degrees, then straight, a short flat crown
     r = 0.95 * a
     half = [(a - r + r * math.cos(t), z1 + r * math.sin(t)) for t in np.linspace(0, math.pi / 4, 9)]
     x45, z45 = half[-1]
     half += [(1.7, z45 + x45 - 1.7), (0.85, z45 + x45 - 1.3), (0.0, z45 + x45 - 1.15)]
     inner = poly([(-a, z1 - 30), (a, z1 - 30)] + half + [(-x, z) for x, z in half[::-1][1:]])
-    outer = inner.offset(1.15, JoinType.Round, circular_segments=48)
+    outer = inner.offset(1.45, JoinType.Round, circular_segments=48)
     for s in (-1, 1):
-        x0, x1 = sorted((s * W, s * (W - 1.1)))
+        x0, x1 = sorted((s * W, s * (W - 1.4)))
         xm = (x0 + x1) / 2
         for y in (-D, 0, D):
-            parts.append(box([x0, y - 0.6, 0.7], [x1, y + 0.6, z1 + 0.4]))
-            parts.append(sq([(0, 0.7), (0.95, 0.7), (0.95, 1.7), (0.62, 2.1), (0, 2.1)]).translate([xm, y, 0]))
+            parts.append(box([x0, y - 0.8, 0.7], [x1, y + 0.8, z1 + 0.4]))
+            parts.append(sq([(0, 0.7), (1.1, 0.7), (1.1, 1.7), (0.8, 2.1), (0, 2.1)]).translate([xm, y, 0]))
         lat = []
         for q in np.arange(-3 * D, 24, 1.9):
             lat += [bar((-D, q), (D, q + 2 * D), 0.55), bar((D, q), (-D, q + 2 * D), 0.55)]
-        parts.append(along_x(cs_union(lat) ^ CS.square((2 * D, z1 - 1.9)).translate((-D, 1.9)), xm - 0.32, xm + 0.32))
-        parts += [along_x(CS.square((2 * D, 0.7)).translate((-D, z)), xm - 0.45, xm + 0.45) for z in (1.9, 9.4)]
+        parts.append(along_x(cs_union(lat) ^ CS.square((2 * D, z1 - 1.9)).translate((-D, 1.9)), xm - 0.42, xm + 0.42))
+        parts += [along_x(CS.square((2 * D, 0.7)).translate((-D, z)), xm - 0.55, xm + 0.55) for z in (1.9, 9.4)]
         lower = [(y, zr + 0.9 + 0.55 * math.sin(1.9 * y + s) + 0.3 * math.sin(4.3 * y)) for y in np.linspace(-D, D, 40)]
         parts.append(along_x(poly(lower + [(D, z1 + 0.4), (-D, z1 + 0.4)]), xm - 0.35, xm + 0.35))       # leaves behind the climbing roses
     parts.append(along_y((outer - inner) ^ above(z1 - 0.01), -D - 0.55, D + 0.55))
     rng = np.random.default_rng(12)
-    path = [(W - 0.4, z) for z in np.arange(zr + 1.2, z1, 0.5)] + [(x + 1.15 * (x / a if abs(x) > 2 else x / a), z + 1.1 * min(1.0, (z - z1) / 5.0)) for x, z in half]
+    path = [(W - 0.45, z) for z in np.arange(zr + 1.2, z1, 0.5)] + [(x + 1.15 * (x / a if abs(x) > 2 else x / a), z + 1.1 * min(1.0, (z - z1) / 5.0)) for x, z in half]
     path = np.array(path + [(-x, z) for x, z in path[::-1][1:]])
     cum = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))])
 
@@ -486,7 +487,7 @@ def arbor():
 def _box_hedge(outline, h, seed):
     """A clipped box hedge: a block of small leaves on its trunk line."""
     rng = np.random.default_rng(seed)
-    core = [ext_z(outline.offset(-0.32, JoinType.Round), 0, h - 0.3)]
+    core = [ext_z(outline.offset(-0.32, JoinType.Round), 0, h - 0.3), ext_z(outline.offset(0.1, JoinType.Round), 0, 0.3)]      # leaves over a flat foot
     for ring in outline.offset(-0.36, JoinType.Round).to_polygons():
         p = np.vstack([ring, ring[:1]])
         for a, b in zip(p, p[1:]):
@@ -535,8 +536,8 @@ def sundial():
 def birdbath():
     """A shell-lobed bird bath with two birds on its rim."""
     m = [sq([(0, 0), (3.7, 0), (3.7, 0.6), (2.7, 0.6), (2.7, 1.0), (2.4, 1.3), (0, 1.3)], n=8),
-         _gadroon(smooth([(2.2, 1.1), (1.6, 1.7), (1.05, 3.0), (0.95, 5.4), (1.15, 6.4), (1.3, 6.7)], 6), 8, 0.28, 1.8, 6.2, 128),
-         _gadroon(smooth([(1.2, 6.6), (2.3, 7.4), (3.7, 8.7), (4.2, 9.3)], 6), 12, 0.4, 7.0, 9.5, 144)]
+         _gadroon(smooth([(2.6, 1.1), (2.2, 1.7), (1.9, 3.0), (1.75, 5.2), (1.8, 6.2), (1.9, 6.7)], 6), 8, 0.28, 1.8, 6.2, 128),
+         _gadroon(smooth([(1.8, 6.6), (2.5, 7.3), (3.7, 8.7), (4.2, 9.3)], 6), 12, 0.4, 7.0, 9.5, 144)]
     body = union(m) + rev_z([(0, 9.0), (4.0, 9.0), (4.25, 9.3), (4.15, 9.7), (3.8, 9.8), (0, 9.8)], 72)
     body = body - rev_z([(0, 9.25), (2.2, 9.35), (3.3, 9.6), (3.5, 9.81), (3.5, 12), (0, 12)], 64)
     for a, t in ((35, 200), (170, 20)):

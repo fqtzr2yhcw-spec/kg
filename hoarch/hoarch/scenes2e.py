@@ -23,7 +23,8 @@ VINE_Z = 0.6                 # the patch: vines below, pumpkins above
 BIN_Z = 5.6                  # bins and baskets: wood below, pumpkins above
 WAGON_Z = 1.6                # the hay wagon's deck: boards below, bales above
 CROW_Z = 21.0                # the scarecrow: coat below, sack head and straw hat above
-MUM_Z = 4.4                  # pots of mums: clay below, flowers above
+MUM_Z = 4.0                  # boxes of mums: wood below, flowers above
+BALE_Z = 4.3                 # jack-o'-lanterns: the straw bale below, the pumpkin above
 BOARD_Z = 1.0                # signs: board below, letters above
 
 
@@ -107,15 +108,14 @@ def bin_():
 @solid
 def basket():
     """A bushel basket of little pumpkins and gourds."""
-    m = [rev_z([(0, 0), (3.2, 0), (3.9, BIN_Z - 1.2), (4.0, BIN_Z - 1.1), (4.0, BIN_Z), (0, BIN_Z)], 48)]
-    m += [M.hull(union([box([3.0, -0.42, 0], [3.38, 0.42, 0.05]), box([3.6, -0.5, BIN_Z - 1.1], [4.06, 0.5, BIN_Z - 1.05])])).rotate([0, 0, 360.0 * k / 20]) for k in range(20)]
-    m.append(rev_z([(3.3, 2.0), (3.75, 2.2), (3.8, 2.9), (3.4, 3.1)], 48))
+    m = [rev_z([(0, 0), (3.5, 0), (3.95, BIN_Z - 1.2), (4.0, BIN_Z - 1.1), (4.0, BIN_Z), (0, BIN_Z)], 48)]
+    m += [M.hull(union([box([3.2, -0.42, 0], [3.68, 0.42, 0.05]), box([3.6, -0.5, BIN_Z - 1.1], [4.06, 0.5, BIN_Z - 1.05])])).rotate([0, 0, 360.0 * k / 20]) for k in range(20)]
+    m.append(rev_z([(3.4, 2.0), (3.9, 2.2), (3.95, 2.9), (3.5, 3.1)], 48))
     m += [chain([(s * 3.9, -1.1, BIN_Z - 1.0, 0.3), (s * 4.55, -0.6, BIN_Z - 0.45, 0.3), (s * 4.55, 0.6, BIN_Z - 0.45, 0.3), (s * 3.9, 1.1, BIN_Z - 1.0, 0.3)], 10) ^ box([-9, -9, 0], [9, 9, BIN_Z]) for s in (-1, 1)]
     s = [(*polar(2.35, 60 * k + 10), 1.3 + 0.12 * (k % 3), 0, 0) for k in range(6)] + [(0.0, 0.0, 1.45, 1.0, 0.9), (1.5, 1.2, 1.1, 1.75, 0.9), (-1.5, 0.9, 1.2, 1.7, 0.9), (0.1, -1.7, 1.15, 1.7, 0.9)]
     return union(m + _heap(s, BIN_Z - 0.01, 90) + [M.cylinder(1.4, 3.4, 1.2, 24).translate([0, 0, BIN_Z - 0.01])])
 
 
-@solid
 def jack(face=0, r=4.4):
     """A carved jack-o'-lantern, its lid cut round the stem."""
     m = pumpkin(r, 7 + face, ribs=11)
@@ -178,6 +178,8 @@ def scarecrow():
             a = rng.uniform(-35, 50)
             m.append(rod((s * 9.2, rng.uniform(-0.5, 0.5), 20.1), (s * (9.2 + 2.0 * math.cos(math.radians(a * 0.5))), rng.uniform(-1.0, 1.0), 20.4 + 2.1 * rng.uniform(0.75, 1.0)), 0.24, 0.16, 6))
     m += [along_y(rrect(x - 0.65, z - 0.65, x + 0.65, z + 0.65, 0.1), -2.35, -1.0) for x, z in ((1.25, 8.4),)]       # a patch, buttons, a rope belt
+    m += [chain([(s * 1.2, 0, 0.8, 1.3), (s * 1.15, 0, 3.2, 1.05), (s * 0.95, 0, 6.8, 1.2)], 16) for s in (-1, 1)]     # stuffed trousers, tied at the ankle
+    m += [rod((s * 1.2 + 0.8 * math.cos(math.radians(a)), 0.8 * math.sin(math.radians(a)), 0.9), (s * 1.2 + 1.35 * math.cos(math.radians(a)), 1.35 * math.sin(math.radians(a)), 2.1), 0.26, 0.18, 6) for s in (-1, 1) for a in range(0, 360, 40)]
     m += [M.sphere(0.26, 8).translate([0, -1.62 + 0.05 * k, 13.4 + 1.6 * k]) for k in range(3)]
     m.append(loft([(11.4, ring(2.1, 1.7, 0.0)), (11.75, ring(2.3, 1.9, 0.0)), (12.2, ring(2.3, 1.9, 0.0)), (12.5, ring(2.0, 1.6, 0.0))]))
     zc = CROW_Z                                                                  # the sack head, its stitched grin
@@ -327,9 +329,18 @@ def field_sign():
 
 @solid
 def mums():
-    """A pot of chrysanthemums."""
-    m = rev_z([(0, 0), (1.9, 0), (2.45, 3.1), (2.75, 3.3), (2.75, MUM_Z), (0, MUM_Z)], 40)
-    return m + _blooms("bloom", 2.9, MUM_Z - 0.01, 14)
+    """A slatted box of chrysanthemums, three plants in a row."""
+    a, b = 6.6, 2.7
+    m = [box([-a + 0.35, -b + 0.35, 0], [a - 0.35, b - 0.35, MUM_Z])]
+    m += [box([-a, -b, 0.2 + 1.27 * k], [a, b, 1.25 + 1.27 * k]) for k in range(3)] + [box([-a, -b, 0], [a, b, 0.6])]
+    m += [box([sx * (a - 0.45) - 0.65, sy * (b - 0.35) - 0.55, 0], [sx * (a - 0.45) + 0.65, sy * (b - 0.35) + 0.55, MUM_Z]) for sx in (-1, 1) for sy in (-1, 1)]
+    return union(m + [_blooms("bloom", 2.55, MUM_Z - 0.01, 14 + k).translate([4.05 * (k - 1), 0, 0]) for k in range(3)])
+
+
+@solid
+def jack_bale(face=0, r=4.0):
+    """A jack-o'-lantern set up on a straw bale."""
+    return _bale(seed=40 + face) + jack(face, r).rotate([0, 0, (4, -6, 3)[face]]).translate([(0.6, -0.8, 0.3)[face], 0, BALE_Z - 0.1])
 
 
 @solid
@@ -376,11 +387,11 @@ def scene_pumpkins():
         show_at(s, b, "Caramel", (BIN_Z, "Pumpkin Orange"), x, y, 0, a)
     for x, y in ((45, 6), (56, 5), (64, 9)):
         show_at(s, k, "Caramel", (BIN_Z, "Pumpkin Orange"), x, y, 0, 13 * x)
-    for q, (x, y) in enumerate(((22, -8), (31.5, -11), (12, -11))):
-        show_at(s, jack(q, (4.4, 3.6, 3.9)[q]), "Pumpkin Orange", None, x, y, 0.1, -14 + 10 * q)
+    for q, (x, y) in enumerate(((20, -9), (33, -11), (7, -11))):
+        show_at(s, jack_bale(q, (4.0, 3.4, 3.7)[q]), "Desert Tan", (BALE_Z, "Pumpkin Orange"), x, y, 0.1, -14 + 10 * q)
     m = mums()
-    for x, y in ((36.5, 21), (71.5, 17), (67, 2), (39, 0)):
-        show_at(s, m, "Brown", (MUM_Z, "Lemon Yellow"), x, y, 0)
+    for x, y in ((47, -3), (62, -2), (76, -6), (30, 24)):
+        show_at(s, m, "Cocoa Brown", (MUM_Z, "Lemon Yellow"), x, y, 0, 7 * x)
     g = wagon_gear()
     zt = g.bounding_box()[5]
     F._put(s, "Mistletoe Green", g.rotate([180, 0, 0]).rotate([0, 0, 186]).translate([-38, -28, zt + 0.1]))

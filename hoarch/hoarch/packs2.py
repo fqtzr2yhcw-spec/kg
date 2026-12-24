@@ -82,7 +82,7 @@ PACKS = dict([
                "vines, a scarecrow in a ragged coat with straw at its cuffs, and a hay wagon dressed for rides, bales round "
                "its deck and spoked wheels under it. The farm stand has its board counter, shelves of jugs and jars, a "
                "striped canvas roof with a scalloped edge and a PUMPKINS sign; round it stand three slatted bins and three "
-               "bushel baskets heaped full, four pots of mums and three carved jack-o'-lanterns, each with its own face. Four "
+               "bushel baskets heaped full, four boxes of mums and three carved jack-o'-lanterns on straw bales, each with its own face. Four "
                "corn shocks, two stepped stacks of bales, six single bales, four lengths of split-rail fence and a HAYRIDES "
                "sign finish the set.",
                [_p("Pumpkin-field", K.patch, "Mistletoe Green", 4, (K.VINE_Z, "Pumpkin Orange"), "the vines green, the pumpkins orange"),
@@ -94,10 +94,10 @@ PACKS = dict([
                 {**_p("Farm-stand-sign", K.stand_sign, "Ivory White", 1, (K.BOARD_Z, "Pumpkin Orange"), "the board white, the lettering orange"), "show": "stand"},
                 _p("Pumpkin-bin", K.bin_, "Caramel", 3, (K.BIN_Z, "Pumpkin Orange"), "the bin caramel, the pumpkins orange"),
                 _p("Bushel-basket", K.basket, "Caramel", 3, (K.BIN_Z, "Pumpkin Orange"), "the basket caramel, the pumpkins orange"),
-                _p("Jack-o-lantern-grin", lambda: K.jack(0, 4.4), "Pumpkin Orange", 1),
-                _p("Jack-o-lantern-howl", lambda: K.jack(1, 3.6), "Pumpkin Orange", 1),
-                _p("Jack-o-lantern-scowl", lambda: K.jack(2, 3.9), "Pumpkin Orange", 1),
-                _p("Pot-of-mums", K.mums, "Brown", 4, (K.MUM_Z, "Lemon Yellow"), "the pot brown, the flowers yellow"),
+                _p("Jack-o-lantern-grin", lambda: K.jack_bale(0, 4.0), "Desert Tan", 1, (K.BALE_Z, "Pumpkin Orange"), "the straw bale tan, the pumpkin orange"),
+                _p("Jack-o-lantern-howl", lambda: K.jack_bale(1, 3.4), "Desert Tan", 1, (K.BALE_Z, "Pumpkin Orange"), "the straw bale tan, the pumpkin orange"),
+                _p("Jack-o-lantern-scowl", lambda: K.jack_bale(2, 3.7), "Desert Tan", 1, (K.BALE_Z, "Pumpkin Orange"), "the straw bale tan, the pumpkin orange"),
+                _p("Box-of-mums", K.mums, "Cocoa Brown", 4, (K.MUM_Z, "Lemon Yellow"), "the box brown, the flowers yellow"),
                 _p("Corn-shock", K.shock, "Desert Tan", 4),
                 _p("Bale-stack", K.bale_stack, "Desert Tan", 2),
                 _p("Straw-bale", K.bale, "Desert Tan", 6),
@@ -117,7 +117,7 @@ PACKS = dict([
                "dog lies half out of a clapboard dog house beside its dish. The kitchen garden has two beds of cabbages, "
                "lettuces, onions and carrots and one of runner beans on tepees with staked tomatoes. Two stacks of split stove "
                "wood, a rain barrel on its stand with the watering can under the tap, a sandbox with a castle, a brick "
-               "barbecue with the steaks on, four slatted garden chairs and a two-storey martin house on its post fill the yard.",
+               "barbecue with the steaks on, two flagstone patios, each with a pair of slatted chairs and a table, and a two-storey martin house on its post fill the yard.",
                [{**_p("Wash-line-A", Y.wash_line_a, "White", 1, (Y.WASH_Z, "Marine Blue"), "the posts and sheets white, the clothes blue"), "show": "stand"},
                 {**_p("Wash-line-B", Y.wash_line_b, "White", 1, (Y.WASH_Z, "Red"), "the posts and sheets white, the clothes red"), "show": "stand"},
                 _p("Washing-bench", Y.wash_bench, "Gray", 1),
@@ -130,12 +130,12 @@ PACKS = dict([
                 _p("Rain-barrel", Y.rain_barrel, "Dark Brown", 1),
                 _p("Sandbox", Y.sand_box, "Desert Tan", 1, (Y.SAND_Z, "Red"), "the sand and boards tan, the seats and pail red"),
                 _p("Brick-barbecue", Y.barbecue, "Brown", 1),
-                _p("Garden-chair", Y.yard_chair, "Mistletoe Green", 4),
+                _p("Patio-chairs-and-table", Y.patio, "Gray", 2, (Y.PATIO_Z, "Mistletoe Green"), "the flagstones gray, the furniture green"),
                 _p("Martin-house", Y.martin_house, "Ivory White", 1)],
-               "32.99", "HO Scale Backyard Set 19 pc | Clothes Lines Outhouse Dog House Garden Barbecue Wood Pile | Printed in Color | 1:87",
+               "32.99", "HO Scale Backyard Set 17 pc | Clothes Lines Outhouse Dog House Garden Barbecue Wood Pile | Printed in Color | 1:87",
                ["ho scale clothesline", "ho scale outhouse", "miniature garden", "dog house miniature", "ho scale backyard", "mini vegetable patch",
                 "wood pile miniature", "train layout scenery", "bird house miniature"] + TAIL,
-               dict(ebay="HO Scale Backyard 19 pc Clothes Lines Outhouse Dog House Garden Barbecue 1:87", era="1900s to 1960s"),
+               dict(ebay="HO Scale Backyard 17 pc Clothes Lines Outhouse Dog House Garden Barbecue 1:87", era="1900s to 1960s"),
                Y.SCENES["backyard"], Y.STANDINS,
                assembly=["Privy: glue the roof flat on the sloping tops of the walls, the vent pipe at the back."]),
 ])
