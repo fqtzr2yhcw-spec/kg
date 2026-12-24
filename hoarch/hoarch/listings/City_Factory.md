@@ -1,11 +1,12 @@
 # HO City and Factory Batch (Buildings 115-126): Pricing and Listings
 
-_So far: the Tannenbrook Brewery (116), the Harkness Foundry (117), the Aurelia Theatre (120), the Halfway Station and Cafe (121), the Donnelly Tenements (122) and the Thistledown (124). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house, the theatre about one and a half times); they have not been checked against sold listings._
+_So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Foundry (117), the Aurelia Theatre (120), the Halfway Station and Cafe (121), the Donnelly Tenements (122) and the Thistledown (124). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house, the theatre about one and a half times); they have not been checked against sold listings._
 
 ## The short version
 
 | # | Building | Style | Kit | Built & painted | Your net, kit (eBay) | Your net, built (eBay) | Print time | Parts |
 |---|---|---|---|---|---|---|---|---|
+| 115 | The Ellery Mills | New England textile mill across a river, with weir, wheel and bell tower | $139 | $309 | $102 | $244 | 23 h 45 m | 177 |
 | 116 | The Tannenbrook Brewery | Tower brewery with stock house and rail dock | $149 | $329 | $102 | $253 | 40 h 19 m | 173 |
 | 117 | The Harkness Foundry | Sandstone iron foundry your track runs into, with yard and jib crane | $129 | $289 | $91 | $225 | 25 h 8 m | 155 |
 | 120 | The Aurelia Theatre | Streamline movie house on a corner, with eight shops | $129 | $289 | $89 | $223 | 24 h 10 m | 142 |
@@ -17,6 +18,7 @@ _So far: the Tannenbrook Brewery (116), the Harkness Foundry (117), the Aurelia 
 
 | Building | Filament (with ~12% waste) | Print time | Parts | Plates | Materials, kit / built | Size (W x D x H) |
 |---|---|---|---|---|---|---|
+| The Ellery Mills | 654 g, $13.08 | 23 h 45 m | 177 | 16 | $16.38 / $20.38 | 9.4 x 7.2 x 8.3 in |
 | The Tannenbrook Brewery | 1100 g, $22.00 | 40 h 19 m | 173 | 26 | $25.30 / $29.30 | 9.9 x 8.1 x 12.7 in |
 | The Harkness Foundry | 768 g, $15.37 | 25 h 8 m | 155 | 19 | $18.67 / $22.67 | 9.3 x 9.6 x 6.2 in |
 | The Aurelia Theatre | 865 g, $17.30 | 24 h 10 m | 142 | 29 | $20.60 / $24.60 | 9.9 x 9.8 x 9.6 in |
@@ -408,6 +410,79 @@ SIZE
 
 MATERIAL
 - PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as shingles, stone and rough plaster.
+
+Perfect for HO model railroads and dioramas.
+Not a toy: small parts, for ages 14+. Ships in a padded box.
+```
+
+---
+
+## The Ellery Mills: New England textile mill across a river (building 115)
+
+**Suggested price:** kit $139, built & painted $309. Print time 23 h 45 m, 584 g of filament without waste, 177 parts on 16 plates. Your net on eBay: $102 kit, $244 built.
+
+Photo tip: shoot from the front left, a little above, so the weir, the wheel and the sign ELLERY MILLS all show. Take a second one close to the water.
+
+### eBay titles
+
+- **Kit** (80/80): `HO Scale Textile Mill Kit 1:87 Water Wheel River Dam Bell Tower New England Mill`
+- **Built & painted** (79/80): `HO Scale Textile Mill Built Painted 1:87 Water Wheel River Dam Bell Clock Tower`
+
+### Etsy titles
+
+- **Kit** (133/140): `HO Scale New England Textile Mill Kit, 1:87 Water Powered Factory with River, Weir, Water Wheel, Bell and Clock Tower, Model Railroad`
+- **Built & painted** (136/140): `HO Scale New England Textile Mill, Built and Painted, 1:87 Water Powered Factory with River, Water Wheel and Clock Tower, Model Railroad`
+
+### Etsy tags (13)
+
+`ho scale building, ho scale mill, textile mill model, water wheel model, model railroad, train layout, 1:87 scale, new england mill, river diorama, clock tower model, ho scale factory, miniature building, ho scale kit`
+
+### Description (paste, then keep the Kit or Built paragraph)
+
+```
+THE ELLERY MILLS - HO SCALE (1:87) TEXTILE MILL ACROSS A RIVER
+
+In 1836 the Ellerys bought both banks of the river, and then could not agree which one to build on. So they built on both, and put a third mill over the water between them. The river still does the work: through the arches, over the weir, and round the big wheel on its way out. Cotton goes up on the hoist, blankets dry in the yard, and a copper ram on the tower turns to see what the weather is doing.
+
+An original design, drawn and 3D printed by us. The name is made up, so the mill fits any river, any town, any road name.
+
+THE WATER
+- The river runs through the model from back to front: a still pond behind, three granite arches, a stepped weir with falling water, white foam below it
+- A breast wheel in an open pit, with its own race and a rack-and-pinion gate
+- A low granite footbridge with iron sides, reached by stone steps from both banks
+- Ducks on the pond
+
+THE MILLS
+- Two gabled mills with a row of lights along each ridge, and a third bridging the river between them
+- Random granite rubble below, yellow clapboards above, laid so their joints run on the slant like the lines in twill cloth
+- Ornament taken from the work itself: shuttles, bobbins, cotton bolls, twisted skeins and a ram's horns over the windows, a different design for every floor of every mill
+- Cornices with old coverlet patterns, pine trees on one mill and roses on the other, and slate roofs laid in patterns to match
+- Loading doors on three floors under a hoist with a bale on it
+
+THE TOWER
+- An office door under a ram's head, three clock faces, an open belfry with its bell, and a ram walking on a shuttle for a weathervane
+
+THE YARDS
+- Bales, barrels, a box of bobbins, two woven blankets on drying frames, and a ginger cat
+- Every side is finished
+- Vehicles and figures in photos, if any, are not included
+
+KIT VERSION
+- 177 parts, each printed in its own colours: it looks finished without painting.
+- Windows and doors are one piece each: the frame and glass push into the wall opening.
+- Supports removed, parts bagged by assembly step, with an illustrated build guide.
+- Walls stack on pins; signs, strips and everything in the yards sit in grooves or pockets. Assemble with CA (super) glue.
+
+BUILT & PAINTED VERSION
+- Fully assembled and glued, details hand-painted. Ready to set on your layout.
+
+SIZE
+- 9.4 x 7.2 in (240 x 184 mm), 8.3 in (210 mm) tall to the weathervane, with its river and yards.
+- Hollow rooms with space for LED lighting (not included).
+- [Only after an LED test: The printed window glass glows softly when lit from inside.]
+
+MATERIAL
+- PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as board and stone.
 
 Perfect for HO model railroads and dioramas.
 Not a toy: small parts, for ages 14+. Ships in a padded box.
