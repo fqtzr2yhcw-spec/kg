@@ -8,7 +8,7 @@ Everything lies in the plane (u to the right, v up), w toward the street. No str
 import math
 
 import numpy as np
-from manifold3d import CrossSection as CS, JoinType, Manifold as M
+from manifold3d import CrossSection as CS, JoinType, Manifold as M, Mesh
 
 from .core import box, circle, cs_union, poly, rect, revolve, slab, union
 from .desertdeco import CLR, GL, PL, _spline, line, main_, open_
@@ -688,7 +688,8 @@ def crown():
     n = 18
     L = 2 * math.pi * Rb
     ov = cs_union([oval(3.6, 1.6, (L * (k + 0.5) / n, 3.7)) - oval(2.4, 0.75, (L * (k + 0.5) / n, 3.7)) + oval(1.3, 0.45, (L * (k + 0.5) / n, 3.7)).offset(0.1) for k in range(n)] + [circle((L * (k + 0.03) / n + 0.0, 3.7), 0.95, 16) for k in range(n)])
-    d = d + union([wrap(soft(ov ^ rect(L * i / 3, 0, L * (i + 1) / 3, 8), 0.0, 0.8), (0, 0), Rb) for i in range(3)])
+    ov = soft(ov + ov.translate((L, 0)) + ov.translate((-L, 0)), 0.0, 0.8)
+    d = d + union([wrap(ov ^ box([L * i / 3, -9, -9], [L * (i + 1) / 3 + 0.02, 40, 9]), (0, 0), Rb) for i in range(3)])
     # the leaves: great lobed ones, a blade with a berry between, all of one ring; they lean out as they rise
     R0, m = 26.0, 12
     L = 2 * math.pi * R0
@@ -696,12 +697,14 @@ def crown():
     lobes = [blade((0, 3.0), 90, 15.6, 4.6), blade((1.2, 3.0), 68, 13.0, 3.4, -10), blade((1.9, 2.4), 49, 8.6, 2.7, -8)]
     one = lobes[0] + both(lobes[1]) + both(lobes[2]) + rect(-2.4, 0, 2.4, 6.0) + circle((0, 3.4), 2.2, 24)
     two = blade((0, 0.5), 90, 10.6, 2.6) + circle((0, 11.6), 1.7, 24)
-    foot = rect(0, 0, L, 2.8)
     g = cs_union([one.offset(0.3, RND, 2.0, 12).translate((q * k, 0)) for k in range(m + 1)] + [two.translate((q * (k + 0.5), 0)) for k in range(m)] + [rect(0, 0, L, 3.6)]) ^ rect(0, 0, L, 30)
     vein = cs_union([lobes[0].offset(-0.45, RND, 2.0, 12), both(lobes[1].offset(-0.45, RND, 2.0, 12) - lobes[0].offset(0.45, RND, 2.0, 12)), both(lobes[2].offset(-0.4, RND, 2.0, 12) - lobes[1].offset(0.45, RND, 2.0, 12)), circle((0, 3.4), 1.7, 24)])
     r = cs_union([vein.translate((q * k, 0)) for k in range(m + 1)] + [circle((q * (k + 0.5), 11.6), 1.5, 20) for k in range(m)] + [(rect(0, 2.8, L, 3.6) - cs_union([circle((q * k, 3.4), 2.4, 24) for k in range(m + 1)])), rect(0, 0, L, 0.8)]) ^ rect(0, 0, L, 30)
     r = open_(r, 0.34)
-    lv = union([wrap(ext(foot ^ rect(L * i / 3, 0, L * (i + 1) / 3 + 0.02, 30), -1.0, 2.2) + ext(g ^ rect(L * i / 3, 0, L * (i + 1) / 3 + 0.02, 30), 0, 1.8) + soft(r ^ g ^ rect(L * i / 3, 0, L * (i + 1) / 3 + 0.02, 30), 1.8, 2.6), (0, 0), R0, 0.0) for i in range(3)])
+    far = rect(-9, 0, L + 9, 30)                                # drawn past both ends, so that no seam shows where they meet
+    g, r = ((c + c.translate((L, 0)) + c.translate((-L, 0))) ^ far for c in (g, r))
+    flat = ext(rect(-9, 0, L + 9, 2.8), -1.0, 2.2) + ext(g, 0, 1.8) + soft(r ^ g, 1.8, 2.6)
+    lv = union([wrap(flat ^ box([L * i / 3, -1, -9], [L * (i + 1) / 3 + 0.02, 40, 9]), (0, 0), R0, 0.0) for i in range(3)])
 
     def lean(v):
         v = np.asarray(v)
@@ -712,24 +715,28 @@ def crown():
     # the bud: three rings of pointed petals, each closing over the next
     P = np.array([(17.6, 0.0), (19.4, 4.0), (19.8, 8.0), (18.4, 13.0), (15.2, 19.0), (10.8, 25.0), (6.2, 30.4), (3.2, 34.0)])
     S = _spline(P, 8)
-    out = _lathe([(0, 0)] + [tuple(p) for p in S] + [(0, 34.0)], 288)
     inn = _lathe([(0, -0.1), (15.2, -0.1)] + [(max(r - 2.0, 0.0), z) for r, z in S if z < 30.4] + [(2.2, 32.0), (0, 33.2)], 90)
     H, N = 34.0, 7
 
-    def petals(v):
-        v = np.asarray(v)
-        r, th, z = np.hypot(v[:, 0], v[:, 1]), np.arctan2(v[:, 1], v[:, 0]), v[:, 2]
-        add = np.zeros(len(v))
-        foot = np.clip(z / 2.0, 0.0, 1.0)
-        for ph, zt, dz, s_, b in ((0.0, 99.0, 0.0, 0.0, 1.0), (0.5, 28.0, 8.5, 0.9, 0.9), (0.0, 19.5, 8.5, 1.0, 1.0)):
-            t = np.abs(np.mod(N * th / (2 * math.pi) + ph, 1.0) - 0.5) * 2
-            h = zt - dz * t ** 0.85
-            on = np.clip((h - z) / 0.5, 0.0, 1.0)
-            env = np.clip((H - z) / 12.0, 0.0, 1.0)
-            add += on * (s_ + b * (1 - t ** 2) * env) * foot + (on * 0.5 * np.clip((z - h + 4.0) / 4.0, 0, 1) if dz else 0.0)
-        k = np.where((r > 2.0) & (z > 0.01) & (z < H - 0.01), (r + add) / np.maximum(r, 1e-6), 1.0)
-        return np.c_[v[:, 0] * k, v[:, 1] * k, z]
-    bud = out.refine_to_length(0.8).warp_batch(petals) - inn + M.cylinder(3.0, 1.6, 1.4, 24).translate([0, 0, 33.9])
+    A, Z = np.linspace(0, 2 * math.pi, 481)[:-1], np.linspace(0, H, 116)
+    th, z = np.meshgrid(A, Z)
+    r = np.interp(z, S[:, 1], S[:, 0])
+    foot, env = np.clip(z / 2.0, 0.0, 1.0), np.clip((H - z) / 12.0, 0.0, 1.0)
+    for ph, zt, dz, s_, b in ((0.0, 99.0, 0.0, 0.0, 1.0), (0.5, 28.0, 8.5, 0.9, 0.9), (0.0, 19.5, 8.5, 1.0, 1.0)):
+        t = np.abs(np.mod(N * th / (2 * math.pi) + ph, 1.0) - 0.5) * 2
+        h = zt - dz * t ** 0.85
+        on = np.clip((h - z) / 0.9, 0.0, 1.0)
+        on = on * on * (3 - 2 * on)
+        r = r + on * (s_ + b * (1 - t ** 2) * env) * foot + (on * 0.5 * np.clip((z - h + 4.0) / 4.0, 0, 1) if dz else 0.0)
+    n, k = len(A), len(Z)
+    V = np.vstack([np.c_[(r * np.cos(th)).ravel(), (r * np.sin(th)).ravel(), z.ravel()], [[0, 0, 0], [0, 0, H]]])
+    a = np.arange(n)
+    q = (a + 1) % n
+    F = [np.c_[i * n + a, i * n + q, (i + 1) * n + q] for i in range(k - 1)] + [np.c_[i * n + a, (i + 1) * n + q, (i + 1) * n + a] for i in range(k - 1)]
+    F += [np.c_[q, a, np.full(n, n * k)], np.c_[(k - 1) * n + a, (k - 1) * n + q, np.full(n, n * k + 1)]]
+    out = M(Mesh(vert_properties=V.astype(np.float32), tri_verts=np.vstack(F).astype(np.uint32)))
+    assert out.volume() > 1000, out.status()
+    bud = out - inn + M.cylinder(3.0, 1.6, 1.4, 24).translate([0, 0, 33.9])
     ms = _lathe([(0, 0), (3.6, 0), (4.0, 0.8), (2.9, 1.8), (2.6, 2.6), (3.1, 3.6), (3.1, 4.2), (2.4, 5.4), (1.9, 6.0), (1.0, 8.2), (0.5, 8.6), (0, 8.6)], 40)
     ms = ms + union([M.sphere(1.15, 16).translate([2.5 * math.cos(a), 2.5 * math.sin(a), 3.9]) for a in np.linspace(0, 2 * math.pi, 9)[:-1]]) - M.cylinder(3.2, 1.8, 1.6, 24).translate([0, 0, -0.01])
     return d, main_(lv), main_(bud), main_(ms).translate([0, 0, 34.0])
@@ -853,26 +860,11 @@ def freight():
         b = M.cylinder(h, r - 0.4, r - 0.4, 40) + M.cylinder(1.4, r, r, 40).translate([0, 0, h - 1.4]) + M.cylinder(0.41, r - 0.4, r, 40).translate([0, 0, h - 1.8])
         hb = hb + (b + (box([-0.6, -r - 0.2, 0], [0.6, r + 0.2, h]) ^ M.cylinder(h, r + 0.2, r + 0.2, 40))).translate([x, y, z])
     hb = hb + box([3.0, -1.0, 0], [6.0, 2.0, 3.0])
-    pf = [(0, 3.0), (2.9, 3.0), (2.9, 7.0), (1.9, 9.8), (2.9, 12.6), (2.7, 14.4), (1.3, 15.6), (1.1, 16.6), (1.6, 17.6), (0, 18.4)]
-    fm = crate(12, 10, 6.0) + _lathe(pf, 40).scale((1.1, 0.9, 1))
+    fm = crate(12, 10, 6.0) + union([M.cylinder(z, 1.9, 1.9, 28).translate([x, y, 0]) for x, y, z in ((-3.4, 2.1, 10.6), (0.3, 2.3, 12.4), (3.7, 2.0, 9.4), (-1.8, -2.0, 9.0), (2.3, -2.1, 11.2))])
     ca = union([M.cylinder(24, 2.5, 2.5, 32).rotate([0, 90, 0]).translate([0, y, z]) for y, z in ((-2.4, 2.1), (2.4, 2.1), (0, 6.2))]) + box([0, -2.4, 0], [24, 2.4, 3.0])
     ca = ca + union([box([x - 0.6, -5.2, 0], [x + 0.6, 5.2, 9.2]) ^ (union([M.cylinder(30, 2.9, 2.9, 32).rotate([0, 90, 0]).translate([-1, y, z]) for y, z in ((-2.4, 2.1), (2.4, 2.1), (0, 6.2))])) for x in (5.0, 19.0)])
     ca = (ca ^ box([-1, -9, 0], [30, 9, 20])).translate([-12, 0, 0])
-    return [("CRATES", cr, 51.4, 7.0, 4, "Bronze", None), ("HAT-BOXES", hb, 14.0, 8.0, 10, "Plum", None), ("DRESS-FORM", fm, 88.0, 12.5, -10, "Bronze", (6.0, "Plum")), ("CARPETS", ca, 30.0, 30.0, 6, "Plum", None)]
-
-
-def parasol():
-    """A tea table under its parasol, all one piece."""
-    f = _lathe([(0, 0), (4.2, 0), (4.2, 0.8), (2.4, 1.6), (1.9, 2.4), (3.2, 3.8), (3.2, 4.6), (1.9, 4.6), (1.9, 6.0), (0, 6.0)], 48)
-    c = _lathe([(0, 6.0), (1.9, 6.0), (5.0, 8.8), (5.0, 9.3), (1.0, 11.4), (1.2, 12.0), (0.6, 12.6), (0, 12.6)], 96)
-
-    def gores(v):
-        v = np.asarray(v)
-        r, th = np.hypot(v[:, 0], v[:, 1]), np.arctan2(v[:, 1], v[:, 0])
-        k = 1 - 0.10 * (1 - np.abs(np.cos(4 * th))) * np.clip((r - 2.0) / 2.0, 0, 1)
-        return np.c_[v[:, 0] * k, v[:, 1] * k, v[:, 2]]
-    c = c.refine_to_length(0.8).warp_batch(gores)
-    return f + union([M.cylinder(1.0, 0.8, 0.7, 16).translate([2.5 * math.cos(a), 2.5 * math.sin(a), 4.5]) for a in (0.4, 2.5, 4.6)]) + c
+    return [("CRATES", cr, 51.4, 7.0, 4, "Bronze", None), ("HAT-BOXES", hb, 14.0, 8.0, 10, "Plum", None), ("CRATE-OF-CLOTH", fm, 88.0, 12.5, -10, "Bronze", (6.0, "Plum")), ("CARPETS", ca, 30.0, 30.0, 6, "Plum", None)]
 
 
 def hoist(w=17.0, d=13.0):

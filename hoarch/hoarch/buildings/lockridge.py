@@ -33,7 +33,7 @@ RENDER_MAT = {"Tile": "lvtile", "Iron": "lviron", "Bronze": "lvbronze", "Plum": 
 _R = {"Tile": (0.42, 0.0), "Iron": (0.5, 0.35), "Bronze": (0.42, 0.45), "Plum": (0.6, 0.0), "Walk": (0.95, 0.0)}
 PALETTE = {RENDER_MAT[k]: [COLORS[k], r, m] for k, (r, m) in _R.items()}
 VIEWS = {"hero": [-42, 15, 70, 0.62, [0, 0, -4]], "front": [0, 8, 85, 0.74, [0, 0, 0]], "rear": [146, 26, 70, 0.64, [0, 0, -8]], "left": [-90, 8, 85, 0.74, [0, 0, 0]],
-         "steps": [-42, 26, 70, 0.84, [0, 0, -14]], "corner": [-45, 9, 85, None, [22, 22, 58], 400], "shows": [-14, 6, 85, None, [112, 0, 36], 330], "crown": [-45, 14, 85, None, [31, 31, 160], 330],
+         "steps": [-42, 26, 70, 0.84, [0, 0, -14]], "corner": [-45, 9, 85, None, [22, 22, 58], 400], "shows": [-14, 6, 85, None, [112, 0, 36], 330], "crown": [-38, 17, 85, None, [50, 31, 166], 330],
          "soffit": [-45, -14, 85, None, [31, 31, 128], 330], "roof": [-30, 42, 70, 0.62, [0, 0, 40]], "upper": [-20, 6, 85, None, [120, 0, 116], 330], "yard": [160, 18, 85, None, [120, 160, 30], 400]}
 
 # ------------------------------------------------------------------ the plan and the heights
@@ -489,7 +489,7 @@ class Store:
     def roofs(self):
         z = Z9
         p = UP
-        dr = circle(C, 33.3, 160)
+        dr = circle(C, 33.3, 160) + rect(-20, -20, U0 - 2.6, U0 - 2.6)      # none on the drum: its crown stands there
         par = (p.offset(0.2, MIT, 4.0) - p.offset(-2.4, MIT, 4.0)) - dr
         m = slab(par, z, ZP)
         for o, a in ((0.5, 1.8), (0.8, 1.4), (1.0, 1.0)):
@@ -499,7 +499,7 @@ class Store:
             for u in U:
                 b = ext(rect(u - 2.6, 0, u + 2.6, ZP + 1.2 - z), -2.6, 1.0) + ext(rect(u - 2.2, 0.8, u + 2.2, ZP - 2.4 - z), 0.9, 1.4)
                 pr += [b.transform(_at(F.A, 0, z)), M.sphere(1.9, 24).scale((1, 1, 0.9)).transform(np.c_[F.A[:, 0], F.A[:, 2], [0, 0, 1.0], F.p0.tolist() + [ZP + 1.6] + F.A[:, 0] * u - F.A[:, 2] * 0.8])]
-        m = m + ((union(pr) ^ box([-20, -20, z], [W + 20, D + 20, 300])) - slab(dr, z - 1, z + 30))
+        m = m + ((union(pr) ^ box([-20, -20, z], [W + 20, D + 20, 300])) - slab(circle(C, 33.3, 160), z - 1, z + 30))
         cs = [c for c in m.decompose() if c.volume() > 50]
         assert len(cs) == 1, ("parapet", len(cs))
         self.add("PARAPET", "Tile", cs[0], group="roof")
@@ -548,10 +548,9 @@ class Store:
             B[:, 3] += (x0, y0, z)
             self.flat("TEA-ROOM-" + n, B, m, h=1.0, c0="Iron", c1="Bronze", group="roof")
 
-        for i, (x, y) in enumerate(((92.0, 22.0), (80.0, 31.0), (92.0, 42.0))):
-            m = X.parasol().translate([x, y, z - 0.6])
-            self.rise(f"PARASOL-{i + 1}", m, z - 0.6 + 6.0, "Bronze", "Plum", group="roof")
-            self.pock.append(slab(circle((x, y), 4.35, 48), z - 0.6, z + 5))
+        for i, (x, y) in enumerate(((94.0, 26.0), (94.0, 52.0), (108.0, 64.0), (132.0, 64.0), (156.0, 64.0))):
+            self.rise(f"PLANTER-{i + 5}", X.planter().translate([x, y, z - 0.6]), z - 0.6 + 6.0, "Bronze", "Plum", group="roof")
+            self.pock.append(slab(circle((x, y), 3.85, 48), z - 0.6, z + 5))
 
     def stairhead(self):
         z = Z9 + 1.4
