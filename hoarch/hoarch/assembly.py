@@ -25,7 +25,7 @@ back of the leaves, inside the house.
 
 # Buildings designed so that nothing relies on a brim (the owner's brims don't stick): their notes say so
 # in place of COMMON_TOP's brim sentence, and their Bambu projects have the brim off.
-NO_BRIM = {"aurelia", "calloway", "dockett", "donnelly", "ellery", "halfway", "harkness", "tannenbrook", "thistledown"}
+NO_BRIM = {"aurelia", "calloway", "dockett", "donnelly", "ellery", "halfway", "harkness", "tannenbrook", "thistledown", "windward"}
 _BRIM = """Brim ON (Bambu 'Auto' is fine) for the tall or thin parts: wall shells, roof, the porch tops
 (they print upside down on the roof's flat top, the posts and railings standing up), chimneys,
 finials, and the flat gable ornaments and lace. Windows and doors"""
@@ -39,7 +39,7 @@ _TWO_SUPPORTS = """every plate except the Windows_Doors and Windows_Leaves plate
   SUPPORTS ON for those two plates only:"""
 # Buildings with no Windows_Doors plate, but framed inserts in several colours, a Windows_ plate of each.
 FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise"), "harkness": ("Windows_White", "Windows_Blue"),
-          "calloway": ("Windows_Green", "Windows_Rust"), "dockett": ("Windows_Stone", "Windows_Leaves"),
+          "calloway": ("Windows_Green", "Windows_Rust"), "dockett": ("Windows_Stone", "Windows_Leaves"), "windward": ("Windows_Silver", "Windows_Wood"),
           "ellery": ("Windows_White", "Windows_Green"),
           "donnelly": ("Windows_Donnelly", "Windows_Donnelly_Shops", "Windows_Brandt", "Windows_Brandt_Shops")}
 # Several complete models in one set of files: the name each one's plates and parts start with (the guide lists them apart).
@@ -2132,6 +2132,36 @@ tower heads at 17 mm and the parapets at 4.8 mm, brick to tan; the dock and plat
 decks); the shutters tan to black at 3 mm; the panes gray to black at 1 mm (the glass); the gates, lamp, time ball
 and most signs black to yellow; SIGN-rear black to tan, SIGN-TEA and SIGN-CLOTH tan to black.
 """),
+    "windward": ("THE WINDWARD - STREAMLINE HOUSE LIKE AN OCEAN LINER", """  Put the windows, rails and life rings into each ring or storey on the bench, before it goes on the house: afterwards the storey above is in the way. The stair tower goes in last of the big pieces, from the corner.
+  1. GROUND on a flat board. WATERLINE, the red ring, down into its groove, lip up.
+  2. On the bench: the two BOWER anchors and NAME-left and NAME-right into their seats on the HULL (left and right as you look at the front door). The HULL into its groove round the waterline, bow to the left. DECK-0 on it, planks up.
+  3. RAIL-terrace into the slot in GUNWALE-0, its LIFERING on it; the gunwale onto the deck's edge; CAPRAIL-0 on the bulwark. The STEPS against the hull at the gap in the rail.
+  4. WALLS-1: on the bench the twelve WINDOW-sea round the curve and along the front, the two WINDOW-galley and DOOR-galley behind, six PORTHOLEs and the two DOOR-boat; NAMEBOARD over the front portholes and the SEAHORSE in its seat behind. Then the walls straight down over the lip of the waterline.
+  5. DOOR-front into the PANEL (the dolphins), the CANOPY's tongue into the slot over it, curved edge out. The panel stands on the terrace with its whole back against the front wall.
+  6. On the boat house: BAND-fish, then BAND-fish-back down inside it, so that the ivory shows through the blue; GUNWALE-boat with its two RAILs and LIFERING; DECK-boat; CAPRAIL-boat.
+  7. The same on the main house: BAND-waves and its back, GUNWALE-1 with its RAILs and LIFERINGs, DECK-1, CAPRAIL-1.
+  8. WALLS-2 with its ten WINDOW-sun (the two kinds take turns) and five WINDOW-cabin, into the outline left open in the deck. BAND-gulls and its back, GUNWALE-2 with its RAILs, DECK-2, CAPRAIL-2.
+  9. WALLS-3 with its ten WINDOW-card and DOOR-sun; BAND-flags and its back; ROOF-sun.
+  10. The funnel on the roof, FUNNEL-1, -2 and -3, each on the lip of the one below, raked towards the stern. Two COWLs beside the front of it and two on the boat house, a red COWL-mouth in each.
+  11. TOWER: on the bench the STAIRLIGHT into its sunk place, STAIRLIGHT-frame over its edge, FIN-left and FIN-right in their grooves. Slide the tower into its corner from the front right, just clear of the lip in the ground, and let it down. The LADDER in its groove behind, over the boat deck.
+  12. On the tower: BAND-propellers and its back; BRIDGE-floor; the BRIDGE with its five windows (the round clear-view screen second from the left); BRIDGE-roof; COMPASS-dodger in its ring; COMPASS-deck inside it; the MAST in the slot, flags to the front, and the BINNACLE before it.
+  13. BOAT-chocks on the boat deck, the BOAT in them, BOAT-cover on the boat.
+  14. Behind: PORCH-floor against the wall under the galley door; PORCH-top from behind, its post into the hole and its screen into the slot; the GANGWAY with the GANGWAY-rail on its outer face, its top step on the main deck.
+  15. The bow deck: the CAPSTAN in its round seat and the two BITTS.
+  16. The garden: the POOL into its hole, POOL-coping round it, the DIVINGBOARD at its left end; for each parasol a PARASOL-pole, then the red gores and the ivory ones over them; six DECKCHAIRs, three in the garden and three on the decks; five AGAVEs; the ANCHOR in its stone; the MOORING posts and chain in their groove along the front right edge.
+""", """Walls, tower, bands, gunwales, decks, bridge, hull, ground, funnel, cowls, boat and tubs print
+upright, the porch roof and the ship's boat upside down. The mast, the rails, the gangway and its rail,
+the name boards, the ladder, the fins, the door panel, the sea horse, the stair's light and its frame, the
+anchors, the diving board and the deck chairs print flat. The mooring posts and their chain are one
+piece, printed as they stand. The windows, portholes and doors print face up on the two Windows_ plates, with supports under
+their frames only.
+One change of filament each: WALLS-1 and TOWER black to ivory at 6.4 mm (the riveted foot); HULL red to
+black at 2.8 mm; the four decks black to wood at 1.4 mm and PORCH-floor at 10.6 mm (the planks, the
+black showing in the seams); PANEL and SEAHORSE ivory to blue at 2.8 mm; the name boards, bow anchors and
+LADDER black to ivory at 1.2 mm; STAIRLIGHT silver to sky at 1.2 mm (the glass blocks); the MAST silver to
+red at 1.6 mm; the POOL blue to ivory at 1.2 mm; the GROUND gray to sand at 2.4 mm; the AGAVEs red to green
+at 6.6 mm.
+"""),
     "thistledown": ("THE THISTLEDOWN - STORYBOOK COTTAGE", """  1. WATER on the layout; GROUND-garden behind it and GROUND-lane in front, up against its edges; SHORE-house and SHORE-lane
      (the boulders) on the water along the two banks.
   2. PLINTH into its seat in the garden; WALLS-1 over the plinth's lip (it fits one way: the climbing corner stones enter
@@ -2304,6 +2334,7 @@ JOINERY = dict(
     halfway="each canopy in one piece with its two thick tapered piers, the feet in sockets under glazed collars, the other end on the belt and glued to the parapet and the tower; the tower's lifts on square lips with long sign panels let in across the joint; pegs on the wall tops and the belt; friezes, pilasters and signs in shallow beds; built-in feet to peel off instead of a brim; everything on the forecourt in a pocket",
     ashgrove="the passage a vaulted liner of its own, printed upside down, the ground storey lowered over it; the stone arch faces flush on its ends; the jettied upper storey on the joist cornice; the bargeboards glued by their whole backs; ridge and hip rolls printed with the tiles",
     tannenbrook="two modules that glue together on a flat face; four storey shells and three belts in the brewhouse, the great arched window tying two of them; each tower on a curb on the roof deck, its slated mansard on the walls' lip, the dormers in flat seats, the vanes in slots; the stepped gable's tongue in a slot in the deck; the stack in five lengths, tenon into socket; the dock, its canopy with the brackets, and the cask stacks one piece each",
+    windward="the red waterline in a groove in the ground carries the walls on its lip; the black hull stands round it and holds the planked terrace; each curved storey one part on a lip, its frieze two rings, a blue one cut through and an ivory one behind it; bulwark and deck edge one ring, the silver rails printed flat and standing in slots along their whole length; the round stair tower one part, slid in from the corner last and dropped over its lip",
     dockett="two halves, one either side of the track, each on its own paving with lips; the moulded arch panels slide down grooves in the towers' inner flanks, front and rear, and set the halves apart and square; the tie, one deck over the track, drops over the lips of both; the third floor one part over the whole; the roof deck on a ledge of toothed lips, fire walls let into grooves in it and resting on the parapets, stone copings with a lip along one side",
     calloway="works, office foot and tower foot one part, standing over lips on the base; the red course a single ring over lips on the wall tops, the next bands and the upper floor stacked over lips inside; the saw-tooth roof on two flat end walls and a cross wall, the glass of each tooth dropped into a leaning slot in its gutter, each back resting on the end walls and the gutter behind, a flat cap over both; the office eave and the tower stage lowered over the finished roof; the roof sign on a solid ribbed back with a wide seat let into the office roof",
     harkness="aisles, arcades, office foot and cupola-house foot one part, with the upper walls standing on lips inside it; the aisle roofs dropped onto a ledge along the nave before the clerestory closes over them; the nave roof on five flat trusses in guides; the two gables stone facings glued flat over every joint of the nave's ends; the great arch one iron piece with a groove for each door's hinge edge and a slot in the base for its foot; no floor on the track's way in",

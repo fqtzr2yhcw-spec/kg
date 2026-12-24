@@ -39,7 +39,7 @@ RENDER_MAT = {"Ivory": "ivory", "Black": "hull", "Red": "red", "Wood": "wood", "
               "Windows_Silver": "silver", "Windows_Wood": "wood", "Glass": "glass"}
 PALETTE = {"ivory": ["#F6F3EA", 0.7, 0.0], "hull": ["#15171A", 0.5, 0.0], "red": ["#BB3D43", 0.6, 0.0], "wood": ["#AE835B", 0.7, 0.0], "silver": ["#C8C8C8", 0.32, 0.55], "blue": ["#0078BF", 0.55, 0.0],
            "sand": ["#E8DBB7", 0.9, 0.0], "paving": ["#C9CBCD", 0.9, 0.0], "block": ["#8FDDF2", 0.18, 0.0], "green": ["#3F8E43", 0.8, 0.0], "glass": ["#0C1218", 0.12, 0.0]}
-VIEWS = {"hero": [-36, 20, 70, 0.62, [0, 0, -8]], "steps": [-36, 28, 70, 0.84, [0, 0, -30]], "front": [0, 8, 85, 0.68, [0, 0, -10]], "rear": [146, 22, 70, 0.62, [0, 0, -8]],
+VIEWS = {"hero": [-36, 20, 70, 0.55, [0, 0, -4]], "steps": [-36, 28, 70, 0.84, [0, 0, -30]], "front": [0, 8, 85, 0.62, [0, 0, -4]], "rear": [146, 22, 70, 0.55, [0, 0, -4]],
          "door": [-24, 17, 85, None, [116, 62, 32], 330], "bow": [-68, 22, 85, None, [60, 100, 50], 560], "bridge": [-30, 14, 85, None, [160, 82, 140], 400], "top": [-30, 50, 80, 0.62, [0, 0, -10]]}
 
 # ================================================================== the plan and the heights
@@ -308,8 +308,8 @@ def walls(kit, keep):
     z0, z1 = 19.2, 120.8
     beyond = lambda e: slab(rect(-40, flat + e, 40, 40), 0, 300).transform(A).slice(1.0)
     # beside the storeys its skin is left smooth, so that their walls run straight into it
-    bare = many([slab(off(H1, 3.4), 0, ZD0 + 9.0), slab(off(L1, 3.4), 0, ZG1), slab(off(L1, 4.6), ZG1, ZD1 + 9.0), slab(off(L2, 3.4), ZD1, ZG2), slab(off(L2, 4.6), ZG2, ZD2 + 9.0), slab(off(L3, 3.4), ZD2, ZT3), slab(off(L3, 9.0), ZT3, ZTS + 1),
-                 slab(off(GAR, 3.4), 0, ZGG), slab(off(GAR, 4.6), ZGG, ZDG + 9.0)] + [slab(rect(RS - 3, -2.0, 40, 2.0).rotate(AZ + q * FAZ).translate(ST), 0, 300) for q in (-1, 1)])
+    bare = many([slab(off(H1, 3.4), 0, ZD0 + 11.5), slab(off(L1, 3.4), 0, ZG1), slab(off(L1, 4.6), ZG1, ZD1 + 11.5), slab(off(L2, 3.4), ZD1, ZG2), slab(off(L2, 4.6), ZG2, ZD2 + 11.5), slab(off(L3, 3.4), ZD2, ZT3), slab(off(L3, 9.0), ZT3, ZTS + 1),
+                 slab(off(GAR, 3.4), 0, ZGG), slab(off(GAR, 4.6), ZGG, ZDG + 11.5)] + [slab(rect(RS - 3, -2.0, 40, 2.0).rotate(AZ + q * FAZ).translate(ST), 0, 300) for q in (-1, 1)])
     m = m + (W.plating(STAIR, RUNT, ZF + FOOT, ZTS, CLT) + W.plating(STAIR, RUNT, ZF, ZF + FOOT, CLT, rows=True, out=FOOT - 0.2) - bare)
     pl, blk_, crown, fr = W.glass_block()
     G = _light_frame()
@@ -893,12 +893,12 @@ def base(kit, keep):
     A = np.array([[1.0, 0, 0, 43.0], [0, 0, -1.0, 54.8], [0, 1.0, 0, ZS]])
     kit.add("DIVINGBOARD", "Ivory", W.diving_tower().transform(A), P=inv34(A), group="garden")
     lo, hi, pole, hp = W.parasol()
-    for k, (x, y, zz) in enumerate(((31.5, 42.0, ZS), (222.0, 60.0, ZS))):
+    for k, (x, y, zz) in enumerate(((57.0, 31.5, ZS), (222.0, 60.0, ZS))):
         kit.add(f"PARASOL-pole-{k + 1}", "Silver", pole.translate([x, y, zz]), key="PARASOL-pole", group="garden")
         kit.add(f"PARASOL-red-{k + 1}", "Red", lo.rotate([0, 0, 12]).translate([x, y, zz + hp]), key="PARASOL-red", group="garden")
         kit.add(f"PARASOL-ivory-{k + 1}", "Ivory", hi.rotate([0, 0, 12]).translate([x, y, zz + hp]), key="PARASOL-ivory", group="garden")
     ch = W.deck_chair()
-    for k, (x, y, zz, a) in enumerate(((50.0, 38.0, ZS, 200), (56.0, 29.5, ZS, 215), (209.0, 46.0, ZS, 235), (54.0, 106.0, ZD1, 165), (54.0, 133.0, ZD1, 190), (84.0, 114.0, ZD2, 170))):
+    for k, (x, y, zz, a) in enumerate(((31.0, 47.0, ZS, 205), (39.0, 34.5, ZS, 225), (209.0, 46.0, ZS, 235), (54.0, 106.0, ZD1, 165), (54.0, 133.0, ZD1, 190), (84.0, 114.0, ZD2, 170))):
         c_, s_ = math.cos(math.radians(a)), math.sin(math.radians(a))
         F = np.array([[c_, 0, s_, x], [s_, 0, -c_, y], [0, 1.0, 0, zz]])
         F[2, 3] += 0.03
