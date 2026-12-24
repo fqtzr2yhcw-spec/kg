@@ -86,8 +86,9 @@ GLYPHS = {
     "Y": [[(0, 1), (0.5, 0.48), (1, 1)], [(0.5, 0.48), (0.5, 0)]],
     "1": [[(0.15, 0.78), (0.55, 1), (0.55, 0)]],
     "7": [[(0, 1), (1, 1), (0.42, 0)]],
-    "8": [_OCT, [(0, 0.5), (1, 0.5)]],
-    "9": [[(1, 0.5), (_c, 0.5), (0, 0.5 + _k), (0, 1 - _k), (_c, 1), (1 - _c, 1), (1, 1 - _k), (1, _k), (1 - _c, 0), (_c, 0), (0, _k)]],
+    "8": [[(0.26, 0), (0.74, 0), (1, 0.16), (1, 0.36), (0.74, 0.52), (0.26, 0.52), (0, 0.36), (0, 0.16), (0.26, 0)],
+          [(0.26, 0.52), (0.05, 0.66), (0.05, 0.86), (0.28, 1), (0.72, 1), (0.95, 0.86), (0.95, 0.66), (0.74, 0.52)]],
+    "9": [[(1, 0.44), (_c, 0.44), (0, 0.44 + _k), (0, 1 - _k), (_c, 1), (1 - _c, 1), (1, 1 - _k), (1, _k), (1 - _c, 0), (_c, 0), (0, _k)]],
 }
 
 
@@ -407,7 +408,7 @@ def _crucible(w, h, n=31):
     return poly([(-r, 0.0), (r, 0.0)] + [(r * x, h - (w * 0.95) * abs(x) ** 2.0) for x in np.linspace(1, -1, n)])
 
 
-def window_cupola(w=7.4, h=22.0, lick=0.6):
+def window_cupola(w=7.0, h=22.0, lick=0.6):
     """The cupola house: tall lights whose heads run up like a flame, tongues of fire licking off the frame
     all round the head; a sill in three weathered steps."""
     r = w / 2
@@ -427,16 +428,19 @@ def window_cupola(w=7.4, h=22.0, lick=0.6):
     return _insert(op, op, [(grid, -0.6)], [(fr - op, 0.6), (cs_union(tongues) - op, 1.2)] + steps, top=h + 5.4, bottom=-3.2)
 
 
-def window_wheel(r=5.4, n=4, lobes=12):
-    """A light cast like a flywheel: its spokes bent in an S, bolts round the rim."""
+def window_wheel(r=5.4, n=8, lobes=12, rw=1.7, br=1.05, sweep=0.62):
+    """A light cast like a flywheel: eight spokes, each one smooth curve from the hub, bolts round the rim."""
     op = circle((0, 0), r, 64)
-    out = [circle((0, 0), r * 0.2 + 0.3, 24)]
+    rh = 0.31 * r - 0.1
+    out = [circle((0, 0), rh, 32)]
     for k in range(n):
         a = 2 * math.pi * k / n + math.pi / 2
-        out.append(curve(lambda t: (r * t * math.cos(a + 0.55 * math.sin(2 * math.pi * t)), r * t * math.sin(a + 0.55 * math.sin(2 * math.pi * t))), 0.1, 1.0, 0.45 + 0.05 * r, 14))
-    rim = op.offset(1.7, RND)
-    b = [circle(((r + 1.7) * math.cos(a), (r + 1.7) * math.sin(a)), 1.05, 14) for a in np.arange(lobes) * 2 * math.pi / lobes]
-    spec = _insert(op, op, [(cs_union(out), -0.4)], [(rim - op, 0.6), (cs_union(b) - op, 1.2), ((op.offset(0.7, RND) - op), 1.2)], top=r + 2.8, bottom=-r - 2.8)
+        out.append(curve(lambda t: ((rh * 0.7 + (r + 0.3 - rh * 0.7) * t) * math.cos(a + sweep * t), (rh * 0.7 + (r + 0.3 - rh * 0.7) * t) * math.sin(a + sweep * t)), 0.0, 1.0, 0.36 + 0.045 * r, 16))
+    rim = op.offset(rw, RND)
+    b = [circle(((r + rw) * math.cos(a), (r + rw) * math.sin(a)), br, 14) for a in np.arange(lobes) * 2 * math.pi / lobes]
+    g = off(op, -0.75)
+    panes = (g - cs_union(out)).offset(-0.84, RND, 2.0, 32).offset(0.82, RND, 2.0, 32)       # filleted, none under 1.6 mm
+    spec = _insert(op, panes, [(op - panes, -0.4)], [(rim - op, 0.6), (cs_union(b) - op, 1.2), ((op.offset(0.7, RND) - op), 1.2)], top=r + rw + br, bottom=-r - rw - br)
     return spec
 
 
@@ -756,10 +760,10 @@ def scales_iron():
         at = (sg * 26.6, -14.6)
         cs = cs + arm + brace + curl + l.translate(at)
         gold = gold + h.translate(at) + circle((sg * 27.6, 2.8), 1.0, 14)
-    plate_ = rect(-13.6, 18.6, 13.6, 27.0) - cs_union([circle((sg * 13.6, v), 1.7, 20) for sg in (-1, 1) for v in (18.6, 27.0)])
-    plate_ = plate_ + rect(-5.0, 15.0, 5.0, 19.0) + star((0.0, 29.6), 4.4, 0.5).offset(0.4, RND)
+    plate_ = rect(-16.4, 18.4, 16.4, 29.4) - cs_union([circle((sg * 16.4, v), 1.7, 20) for sg in (-1, 1) for v in (18.4, 29.4)])
+    plate_ = plate_ + rect(-5.0, 15.0, 5.0, 19.0) + star((0.0, 32.0), 4.4, 0.5).offset(0.4, RND)
     cs = cs + plate_ - circle((0, 0), r0, 72)
-    gold = gold + text("1879", 5.2, 0.72, 1.0, 1.3).translate((0.0, 20.2)) + star((0.0, 29.6), 3.6, 0.5)
+    gold = gold + text("1879", 7.4, 0.8, 0.9, 1.4).translate((0.0, 20.2)) + star((0.0, 32.0), 3.6, 0.5)
     return cs, gold
 
 

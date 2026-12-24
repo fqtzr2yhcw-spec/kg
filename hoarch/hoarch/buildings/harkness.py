@@ -46,7 +46,7 @@ RENDER_MAT = {"Stone": "stone", "Brown": "brown", "Iron": "iron", "Gray": "gray"
               "Windows_White": "white", "Windows_Blue": "blue", "Glass": "glass"}
 PALETTE = {"stone": ["#AE835B", 0.85, 0.0], "brown": ["#7D6556", 0.85, 0.0], "iron": ["#43403D", 0.45, 0.5], "gray": ["#8C8D8F", 0.8, 0.0], "blue": ["#042F56", 0.6, 0.0],
            "gold": ["#E4BD68", 0.4, 0.3], "walnut": ["#4F3F24", 0.8, 0.0], "black": ["#1A1A1A", 0.7, 0.0], "orange": ["#F99963", 0.5, 0.0], "white": ["#FFFFFF", 0.6, 0.0]}
-VIEWS = {"hero": [-36, 14, 70, 0.62, [0, 0, 0]], "steps": [-36, 24, 70, 0.76, [0, 0, -20]], "front": [0, 6, 85, 0.62, [0, 0, 0]], "rear": [146, 18, 70, 0.62, [0, 0, 0]],
+VIEWS = {"hero": [-36, 14, 70, 0.6, [0, 0, -16]], "steps": [-36, 24, 70, 0.76, [0, 0, -20]], "front": [0, 6, 85, 0.6, [0, 0, -18]], "rear": [146, 18, 70, 0.6, [0, 0, -14]],
          "arch": [-14, 4, 85, None, [128, 36, 66], 470], "yard": [-128, 20, 85, None, [34, 160, 30], 560], "fan": [-10, 4, 85, None, [128, 36, 92], 330], "cupola": [48, 12, 85, None, [204, 130, 84], 600]}
 
 
@@ -172,10 +172,10 @@ def _ops():
     for k, (n, p) in enumerate([((0, -1), (x, CY0)) for x in (192.6, 219.4)] + [((1, 0), (CX1, y)) for y in CUPY] + [((-1, 0), (CX0, y)) for y in CUPY] + [((0, 1), (192.6, CY1))]):
         add(CUPOLA, n, p, 71.2, wu, f"WINDOW-cupola-up-{k + 1}", "WINDOW-cupola-up", W, "C2")
     add(CUPOLA, (0, 1), (XHOIST, CY1), 70.0, F.door_charging(), "DOOR-charging", "DOOR-charging", B, "C2", "door")
-    add(NAVE, (0, 1), (XC, FY1), ZF + WHEELV, F.window_wheel(9.5, 6, 16), "WINDOW-flywheel", "WINDOW-flywheel", W, "F")
+    add(NAVE, (0, 1), (XC, FY1), ZF + WHEELV, F.window_wheel(9.5, 8, 16), "WINDOW-flywheel", "WINDOW-flywheel", W, "F")
     for k, s in enumerate((-1, 1)):
         add(NAVE, (0, 1), (XC + s * SIDEU, FY1), ZF + SIDEV, wl, f"WINDOW-cupola-low-{k + 4}", "WINDOW-cupola-low", W, "F")
-    wh = F.window_wheel(4.2, 4, 10)
+    wh = F.window_wheel(5.0, 8, 12, 1.2, 0.8, 0.42)
     for k, (n, y) in enumerate(((-1, OY0), (1, OY1))):
         add(OFFGAB, (0, n), (30.0, y), ZOE + GV, wh, f"WINDOW-gable-{k + 1}", "WINDOW-gable", W, "G")
     return out
@@ -463,7 +463,7 @@ def _yz(y, s):
 
 def gables(kit, keep):
     ve = ZNE - ZF
-    t = F.window_wheel(9.5, 6, 16)
+    t = F.window_wheel(9.5, 8, 16)
     low = F.window_cupola(h=22.0)
     for tag, y, s, (m, a, b) in (("front", FY0, -1, F.gable_front(ve, PN)), ("rear", FY1, 1, F.gable_rear(ve, PN, WHEELV, t["cut"], low, SIDEU, SIDEV))):
         A = _yz(y, s)
@@ -571,9 +571,9 @@ def signs(kit, keep):
         b = _P(w, h)
         for sg in (-1, 1):
             b = b - circle((sg * w / 2, h), 1.3, 20) - circle((sg * w / 2, 0), 1.3, 20)
-        cap = h - 2.6
+        cap = h - 2.2
         tx = F.text(word, cap, k=0.74, s=0.8, gap=0.9)
-        _sign(kit, name, "Iron", "Gold", b, (tx.translate((0.0, 1.3))) + (b - off(b, -0.5)), A)
+        _sign(kit, name, "Iron", "Gold", b, (tx.translate((0.0, 1.1))) + (b - off(b, -0.5)), A)
 
 
 # ================================================================== the yard
