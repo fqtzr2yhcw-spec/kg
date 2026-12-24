@@ -45,7 +45,7 @@ PALETTE = {"plaster": ["#E6DFCB", 0.92, 0.0], "timber": ["#4F3F24", 0.8, 0.0], "
            "fieldstone": ["#8C8D8F", 0.9, 0.0], "caps": ["#AE835B", 0.75, 0.0], "ivy": ["#057748", 0.8, 0.0], "water": ["#0078BF", 0.25, 0.0],
            "lawngreen": ["#3F8E43", 0.9, 0.0], "earth": ["#7D6556", 0.95, 0.0], "path": ["#A6A9AA", 0.9, 0.0], "thistle": ["#AE96D4", 0.8, 0.0],
            "pots": ["#9D432C", 0.8, 0.0]}
-VIEWS = {"hero": [-34, 15, 70, 0.80, [0, -6, -14]], "front": [0, 7, 85, 0.80, [0, 0, -12]], "rear": [152, 20, 70, 0.82, [0, 0, -14]],
+VIEWS = {"hero": [-34, 15, 70, 0.66, [0, -6, -10]], "front": [0, 7, 85, 0.66, [0, 0, -8]], "rear": [152, 20, 70, 0.68, [0, 0, -10]],
          "door": [-14, 10, 85, None, [112, 56, 40], 330], "aerial": [-28, 42, 60, 0.86, [0, 0, -10]], "right": [48, 16, 70, 0.80, [0, 0, -14]],
          "bridge": [-24, 20, 85, None, [122, 34, 20], 260], "table": [20, 24, 85, None, [196, 66, 22], 300], "back": [168, 16, 85, None, [150, 160, 40], 420],
          "gable": [-22, 8, 85, None, [72, 56, 92], 330], "west": [-70, 14, 85, None, [42, 90, 40], 420]}
@@ -148,7 +148,7 @@ OPENINGS = _openings()
 
 CHIM = [(G - 1.0, 195.6, 91.0, 21.6, 13.2), (38.0, 195.4, 91.0, 21.0, 13.0), (48.0, 193.2, 91.2, 15.2, 12.8), (62.0, 192.6, 91.4, 14.0, 12.4),
         (92.0, 189.6, 91.6, 12.4, 11.8), (120.0, 194.2, 91.2, 11.6, 11.2), (137.0, 192.4, 91.4, 12.2, 11.8)]
-CHCUT = (47.0, 79.0, 110.0)                         # the chimney's joints
+CHCUT = (40.0, 62.0, 87.0, 112.0)                    # the chimney's joints; at 62 the roof's overhang comes down between two lengths
 
 
 def _above(rf, zs0, zs1, gap=0.18):
@@ -214,13 +214,14 @@ class House:
             M.hull_points([(x, y, z) for y in (83.3, 98.6) for x, z in ((MX1 + 0.1, 61.9), (MX1 + 0.1, 62.4), (MX1 + 17.2, 79.5), (MX1 + 17.2, 61.9))])
         f_lo, f_hi = _split(f - RF.inside(), CUTF)
         m_lo, m_hi = _split(m - RM.inside(), CUTM)
-        drum = _cyl(TR + 0.35, 0, ZT + 0.2)
+        drum = _cyl(TR + 0.7, 0, ZT + 0.2)
 
         def tie(rf, a0, a1, z, h=1.4):                           # a flat strip across the hollow, on the bed: it holds the two slopes and stops
             r = box([a0, 0, z], [a1, 300, z + h]) if rf.axis == "x" else box([0, a0, z], [300, a1, z + h])       # against the gable's wall
             return r ^ rf.inside(-0.5)
-        top_f = _main(f_hi) + tie(RF, FY0 + 3.2, FY0 + 9.2, CUTF) + tie(RF, FY1 - 9.2, FY1 - 3.2, CUTF) + tie(RF, 88.0, 94.0, CUTF)
-        top_m = (m_hi + tie(RM, MX1 - 9.2, MX1 - 3.2, CUTM) + tie(RM, 146.0, 152.0, CUTM)) - env_f - drum - chim
+        # the ties clear the ribs behind the gables and butt against their backs: that stops the roof end to end; the gables fill its hollow
+        top_f = _main(f_hi) + tie(RF, FY0 + 11.4, FY0 + 17.4, CUTF) + tie(RF, FY1 - 17.4, FY1 - 11.4, CUTF) + tie(RF, 90.0, 96.0, CUTF)
+        top_m = (m_hi + tie(RM, MX1 - 16.4, MX1 - 10.4, CUTM) + tie(RM, 146.0, 152.0, CUTM)) - env_f - drum - chim
         self.dormers = []
         top_m = self.add_dormers(_main(top_m))
         self.top_f, self.top_m = _main(top_f), _main(top_m)
@@ -339,9 +340,9 @@ class House:
         gs = [S.plaster_face(FS, -4.0, 66.0, ZJ, 146.0, inF, T, 21),
               S.plaster_face(FN, -4.0, 66.0, ZJ, 146.0, inF ^ box([0, 0, 0], [MX0 + T, 300, 300]), T, 22),
               S.plaster_face(ME, -4.0, 88.0, ZJ, 126.0, inM, T, 23),
-              S.plaster_face(MW, -4.0, 41.0, ZJ, 126.0, inM ^ box([0, FY1 - 3.0, 0], [300, 300, 300]), T, 24)]
-        rf_shell = (RF._core(-0.9) - RF.inside(-0.2)) ^ box([0, FY1 + 0.02, 0], [300, FY1 + 6.2, 200])
-        gs[3] = gs[3] - rf_shell
+              S.plaster_face(MW, -4.0, 41.0, ZJ, 126.0, inM ^ (box([0, FY1, 0], [300, 300, 300]) + (inF ^ box([0, FY1 - 3.0, 0], [300, FY1 + 0.5, 300]))), T, 24)]
+        # the front roof's rake runs on inside the long house: its end wall gives way to it (nothing of the wall is above it there)
+        gs[3] = gs[3] - (box([0, FY1 + 0.02, 0], [300, FY1 + 6.2, 200]) - RF.inside(-0.2))
         # ribs up the gables' backs, so each stands on more than its own thickness
         ribs = []
         for fc, u, reg in ((FS, 14.0, inF), (FS, 42.0, inF), (FN, 56.0, inF), (ME, 24.0, inM), (ME, 48.0, inM)):
@@ -354,6 +355,8 @@ class House:
         pg6, so6 = _pegs([(150.0, MY0 + 1.5, True), (176.0, MY0 + 1.5, True)], SM)
         w2 = w2 + pg6
         self.eaves["south"] = self.eaves["south"] - so6
+        for nm, q in (("front top", self.top_f), ("long top", self.top_m), ("wing", self.eaves["wing"])):
+            print("  upper walls trimmed for", nm, round((w2 ^ q).volume(), 1), [round(v, 1) for v in (w2 ^ q).bounding_box()])
         w2 = w2 - self.eaves["wing"] - self.eaves["wing"].translate([-0.15, 0, 0]) - self.top_f - self.top_m - (RK._core(-1.05) ^ box([MX1 + 0.02, 0, 0], [300, 300, 200])) - box([MX1 + 0.02, 83.6, 0], [MX1 + 8.0, 98.4, 62.0])
         self.w1, self.w2 = w1, w2
         self.say("walls")
@@ -519,11 +522,12 @@ class House:
             if lo_hi == "n":
                 w = _main(w - RM._core(-1.1))
             kit.add(nm, "Timber", w, P=inv34(f.A), group="roof")
-        # the chimney: four short lengths, tenoned
+        # the chimney: five short lengths, tenoned
         st, pots, zp = S.chimney(CHIM, seed=8)
-        st = st - (box([0, 0, 0], [MX1 + 0.12, 300, 58.0]) + box([0, WY0 - 0.12, 0], [300, 300, 46.0]) + self.top_m + self.eaves["south"] + self.eaves["wing"])
+        st = st - (box([0, 0, 0], [MX1 + 0.12, 300, 58.0]) + box([0, WY0 - 0.12, 0], [300, 300, 46.0]) + self.top_m + self.eaves["south"] + self.eaves["wing"] +
+                   (RM._core(-1.0) ^ box([MX1, 0, CHCUT[1] + 0.01], [300, 300, 200])))      # (nothing of it reaches in under the overhang)
         zs = [CHIM[0][0], *CHCUT, 400.0]
-        for j in range(4):
+        for j in range(5):
             pc = st ^ box([150, 0, zs[j]], [250, 300, zs[j + 1]])
             for q, z in enumerate(CHCUT):
                 cx, cy = (np.interp(z, [c[0] for c in CHIM], [c[k] for c in CHIM]) for k in (1, 2))
@@ -532,11 +536,11 @@ class House:
                 if q == j - 1:
                     pc = pc - box([cx - 2.8, cy - 2.2, z - 0.5], [cx + 2.8, cy + 2.2, z + 3.3])
             pc = _main(pc)
-            if j < 3:
+            if j < 4:
                 p = kit.add(f"CHIMNEY-{j + 1}", "Stone", pc, group="roof")
             else:
-                h = round((zp - zs[3]) / 0.2) * 0.2
-                p = kit.add("CHIMNEY-4", "Stone", _main(pc + pots), group="roof", change=(h, "Pots"), render=[("Stone", pc), ("Pots", pots - pc)])
+                h = round((zp - zs[4]) / 0.2) * 0.2
+                p = kit.add("CHIMNEY-5", "Stone", _main(pc + pots), group="roof", change=(h, "Pots"), render=[("Stone", pc), ("Pots", pots - pc)])
             p.foot = S.peel_foot
         self.say("roofs, chimney")
 

@@ -1985,12 +1985,13 @@ from timber to stone (the vine).
      TIMBER-kitchen, each into its own seat.
   3. The cornices, into the bands cut for them: each EAVE beam, then its toadstools over it; the JOINT snails and log across
      the front gable; the TURRET snails, then the log.
-  4. The eaves, over the pegs on the wall tops: ROOF-front-west-eave, ROOF-front-east-eave, ROOF-long-north-slope.
-  5. WALLS-2 (the upper floor with its gables and the stair turret) onto WALLS-1's pegs; its STONES, windows and TIMBER
-     frames; ROOF-long-south-eave over its pegs; the TURRET wreath, then the toadstools, down over the drum.
-  6. ROOF-front-top, then ROOF-long-top with its four dormer windows, then ROOF-hat over the drum's lip; ROOF-wing; the BARGE
-     boards on the rake ends, glued by their whole backs.
-  7. CHIMNEY-1 to -4, each on the tenon of the one below.
+  4. WALLS-2 (the upper floor with its gables and the stair turret) onto WALLS-1's pegs; its windows and TIMBER frames; the
+     TURRET wreath, then the toadstools, down over the drum.
+  5. The eaves, straight down over the pegs on the wall tops: ROOF-front-west-eave, ROOF-front-east-eave, ROOF-long-south-eave,
+     ROOF-long-north-slope, ROOF-wing; CHIMNEY-1 and CHIMNEY-2 against the end wall.
+  6. ROOF-front-top, then ROOF-long-top with its four dormer windows, then ROOF-hat over the drum's lip; the BARGE boards on
+     the rake ends, glued by their whole backs.
+  7. CHIMNEY-3, -4 and -5, each on the tenon of the one below.
   8. The garden: steps, paths, beds, shrubs, table, skeps, cabbages and lanterns into their pockets; BRIDGE-deck into its two
      seats and a BRIDGE-rail along each edge.
 """, """Peel off the thin feet first (the tall roofs, the chimney, the beams): bend the sheet down along its scored line. Roof
@@ -2060,7 +2061,7 @@ JOINERY = dict(
     sebago="four buildings on four footings in a row, each roof stopping against the wall it meets; the ell porch's columns, entablature and roof in one piece pegged into the planks; the barn's doors and the woodshed's arch casings glued flat by their whole backs; the cupola in a pocket on the ridge",
     prow="four storey shells and three belts stacked on a wedge plan, the turret one with them; the stone dormers seated in pockets in the slate; the cresting glued by its whole feet along the flat top; the spire on the turret's lip",
     laurel="the site one part with a seat cut for everything standing on it, the water cast to drop into the creek; the wheel in two halves on an axle carried by a pier and a bearing; the flume on its bents; the footbridge one piece",
-    thistledown="the roofs cut where their slopes flatten: hollow tops onto flat-soffited eaves that drop over pegs on the wall tops; every window, shutter, timber and cornice in its own crooked seat, so it fits one way; the chimney in four short tenoned lengths; built-in feet to peel off instead of a brim; every garden piece in a pocket in the ground",
+    thistledown="the roofs cut where their slopes flatten: hollow tops onto flat-soffited eaves that drop over pegs on the wall tops; every window, shutter, timber and cornice in its own crooked seat, so it fits one way; the chimney in five short tenoned lengths; built-in feet to peel off instead of a brim; every garden piece in a pocket in the ground",
     ashgrove="the passage a vaulted liner of its own, printed upside down, the ground storey lowered over it; the stone arch faces flush on its ends; the jettied upper storey on the joist cornice; the bargeboards glued by their whole backs; ridge and hip rolls printed with the tiles",
 )
 
