@@ -47,6 +47,11 @@ FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise"), "ha
 # Buildings whose windows are printed dark, glass and sashes together, and change to the frame's colour: no painting of glass.
 DARK_GLASS = {"lockridge": """The windows are printed in two colours:
 glass and sashes dark iron, the frame cream, one change at 2.2 mm. Nothing on them needs painting.
+""", "halloran": """The windows are cream with
+dark glass: the first 0.4 mm (two layers) of each is its glass, so start that plate in black or dark
+grey and change filament once to cream on the first layer above 0.4 mm (the slider's 0.6 mm layer at
+0.20 mm layers: Bambu Studio swaps before the layer you pick). The doors start in dark blue, their
+leaves, and change once to cream, their frames, at 2.2 mm. Nothing on them needs painting.
 """}
 # Several complete models in one set of files: the name each one's plates and parts start with (the guide lists them apart).
 SETS = {"donnelly": ("Donnelly", "Brandt")}
