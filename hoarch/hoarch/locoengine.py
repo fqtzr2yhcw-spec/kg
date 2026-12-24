@@ -371,7 +371,7 @@ def turbo_print():
     0.5 mm wide, so it snaps off along the pedestal. It holds the plate with five times the pedestal's area whatever the
     slicer does about brims (the owner's never formed)."""
     m = turbo()
-    ped = CS([max(m.slice(0.6).to_polygons(), key=lambda c: CS([c]).area())])                 # its outline, no sockets
+    ped = m.slice(0.6) + cs_union([circle((x, 0.0), SOCK_R + 0.05, 24) for x in (-6.0, -1.6)])      # its outline, sockets filled
     foot = ped.offset(FOOT, JoinType.Round, 2.0, 48)
     score = ped.offset(0.5, JoinType.Round, 2.0, 48) - ped
     foot = foot.extrude(FOOT_T + 0.01).translate([0, 0, -0.01]) - score.extrude(1.0).translate([0, 0, FOOT_JOIN])
