@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, "..", "out"))
 
 LATER = {"roof", "cupola", "top", "dormers", "extras", "street", "addins", "pavilion", "garden"}
-OPEN = {"porch": "porch", "portico": "portico", "balcony": "balcony", "escape": "fire escapes", "gallery": "gallery", "stoop": "steps",
+OPEN = {"porch": "porch", "porches": "porches and the back stair", "portico": "portico", "balcony": "balcony", "escape": "fire escapes", "gallery": "gallery", "stoop": "steps",
         "boardwalk": "boardwalk", "dock": "dock and its canopy", "walkway": "walkway and chutes",
         "signtower": "sign tower", "river": "weir, race, wheel and footbridge"}
 EARLY = {"harkness": ("ROOF-aisle",), "calloway": ("RAINHEAD", "ROOF-office", "SIGN-roof"), "lockridge": ("COURT-ROOF",)}      # roofs that go on before the upper walls: shown with the storeys

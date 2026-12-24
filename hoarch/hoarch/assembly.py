@@ -25,7 +25,7 @@ back of the leaves, inside the house.
 
 # Buildings designed so that nothing relies on a brim (the owner's brims don't stick): their notes say so
 # in place of COMMON_TOP's brim sentence, and their Bambu projects have the brim off.
-NO_BRIM = {"aurelia", "calloway", "dockett", "donnelly", "ellery", "halfway", "harkness", "lockridge", "tannenbrook", "thistledown"}
+NO_BRIM = {"aurelia", "calloway", "dockett", "donnelly", "ellery", "halfway", "halloran", "harkness", "lockridge", "tannenbrook", "thistledown"}
 _BRIM = """Brim ON (Bambu 'Auto' is fine) for the tall or thin parts: wall shells, roof, the porch tops
 (they print upside down on the roof's flat top, the posts and railings standing up), chimneys,
 finials, and the flat gable ornaments and lace. Windows and doors"""
@@ -41,6 +41,7 @@ _TWO_SUPPORTS = """every plate except the Windows_Doors and Windows_Leaves plate
 FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise"), "harkness": ("Windows_White", "Windows_Blue"),
           "calloway": ("Windows_Green", "Windows_Rust"), "dockett": ("Windows_Stone", "Windows_Leaves"),
           "ellery": ("Windows_White", "Windows_Green"),
+          "halloran": ("Windows_Cream", "Windows_Blue"),
           "lockridge": ("Windows_Iron",),
           "donnelly": ("Windows_Donnelly", "Windows_Donnelly_Shops", "Windows_Brandt", "Windows_Brandt_Shops")}
 # Buildings whose windows are printed dark, glass and sashes together, and change to the frame's colour: no painting of glass.
@@ -2162,6 +2163,34 @@ and doors (Windows_Leaves: the plum leaves, then the timber) print face up with 
 frames only. One change each: beams timber to green, toadstools caps to white, beds green to
 lilac, the ground earth to lawn, the water blue to lily pads, the top of the chimney to its pots.
 """),
+    "halloran": ("THE HALLORAN - A NEW ENGLAND THREE-DECKER", """  1. LOT on the layout, FOUNDATION into its seat. The three WALKs into their beds. PORCH-FLOOR round the front corner and
+     BACK-FLOOR behind, skirts on the ground and tight against the granite; FRONT-STEPS and BACK-STEPS.
+  2. At the bench: press every window and door into its wall ring from outside: on each floor seven single ones, a triple one
+     in the bay and one on the porch, the stair light, two doors (the number in the name is the floor). Glue four CARVINGs into the round front of
+     each floor: shamrock, harp, shamrock, harp in BOW-1; gourd, horse, gourd, horse in BOW-2; maple leaf,
+     ship, snowshoes, maple leaf in BOW-3 (from left to right as you face it).
+  3. WALLS-1 over the pins of the foundation. BOW-GLASS-1, the dark curved pane, against the round corner, then BOW-1 over it.
+     FRIEZE-1 (the plait) down over the pins on the walls: its corner boards hang outside the corners. SHELF-1 on top.
+  4. The same again with the second floor (FRIEZE-2, the knitting, and SHELF-2) and the third (EAVE, the arrows and brackets).
+  5. The front porches, from below: PORCH-1, -2 and -3, each straight down, its pegs into the sockets of the floor below. Set out
+     the ROCKERs and the cat before the next tier closes over them. Then the back ones: BACK-1, STAIR-1 from the yard side, BACK-2,
+     STAIR-2, BACK-3, and BACK-ROOF on top. The two flights meet at the big newel on the middle landing.
+  6. ROOF over the pins of the EAVE. GABLE (the name) on the front, WIN-dormer over the side bay. TURRET-GLASS inside TURRET, both
+     into the round seat; CAP on the drum, FINIAL over the peg on its top.
+  7. ROOF-DECK on the slates, ROOF-RAIL into the groove round it. The two CHIMNEYs, LOFT with its LOFT-ROOF, SKYLIGHT and
+     TOMATOES into their pockets.
+  8. Lived in: the WASHING lines into the notches across the back posts, each on its whole length; FLOWERS boxes and the RUG on
+     the railings; ICE-BOX by the back door, the second cat on the top floor.
+  9. The lot: ARBOR over the walk with GRAPEVINE on top; WORKSHOP with its FRONT and ROOF; HEN-HOUSE and HEN-ROOF; GARDEN,
+     WOODPILE under the stair, WASH-BENCH and WASH-TUB, BIRDBATH, CELLAR-HATCH, COAL-BIN, ASH-CANS and BUSHes into their pockets.
+""", """Nothing needs a brim. The porch tiers print upside down: the floor boards on the bed, posts and railings
+standing up from them; so do the friezes with their corner boards, the shelves, EAVE and ARBOR. Walls, bow fronts, curved glass, roof, turret, cap, chimneys and the
+garden print upright; the stairs on their outer face; carvings, gable, washing, woodpile and the workshop's front on their
+backs; the rug on its edge. Windows (Windows_Cream) and doors (Windows_Blue: blue leaves, cream frames) print face up with supports ON, which stand
+under their frames only. One change each: porch floors wood to cream, bow fronts the floor's colour to cream, roof and
+cap cream to slate, carvings and gable to cream, washing cream to a colour, flower boxes green to red, the lot
+stone to grass, garden bed and tomato tubs wood to green.
+"""),
     "halfway": ("THE HALFWAY STATION AND CAFE - DESERT ROADSIDE STATION", """  1. GROUND-west and GROUND-east edge to edge on the layout (the joint follows the paving), then the two BEDs into their
      pockets.
   2. BASE-tile into its seat in the paving: it ties the two halves together, so let the glue set with everything flat.
@@ -2336,6 +2365,7 @@ JOINERY = dict(
     laurel="the site one part with a seat cut for everything standing on it, the water cast to drop into the creek; the wheel in two halves on an axle carried by a pier and a bearing; the flume on its bents; the footbridge one piece",
     thistledown="the roofs cut where their slopes flatten: hollow tops onto flat-soffited eaves that drop over pegs on the wall tops; every window, shutter, timber and cornice in its own crooked seat, so it fits one way; the chimney in five short tenoned lengths; built-in feet to peel off instead of a brim; every garden piece in a pocket in the ground",
     ellery="wall rings stacked on corner pins through every string course; the mill over the water held between the other two; the coverlet strips under a shelf and up round its brackets; the wheel on a six-sided axle that lies in a notch on the pit wall and a hole in the mill; monitor strips between the gables; the bell cast in one with its frame, in two pockets; the footbridge's panels and everything in the yards in a groove or a pocket",
+    halloran="wall rings stacked on square pins through every cornice; each frieze one ring with the corner boards of the floor below hanging from it; the round corner a carved screen a floor high over a curved dark pane; six porch tiers, each one piece from its posts and railings to the floor above, on square pegs; two stair flights each one flat piece with treads, strings and railings, meeting at one newel; washing lines in notches across the posts; the roof in one piece of slate courses with its gable and dormer; chimneys, loft and garden in pockets",
     lockridge="wall rings stacked on square pins through every course; each street's ironwork one flat plate a floor, glued by its whole back; the show windows flat pictures glued inside; the round corner's bronze in two curved shells over curved glass; the canopy in one piece in a groove; the skylight's ribs a star of walls that drops into slots in the glass; tea room, stair head and planters in pockets in the roof; built-in feet to peel off instead of a brim",
     donnelly="each fire escape landing one piece with its rails and the flight above it, on two brackets of the string course, three tongues locked under the wall of the next floor; wall rings stacked on pins through every string course; each crest in a slot in the crown with a buttressed back; frieze, wall signs and shopfronts in shallow beds; fences, stoops and everything in the yards and on the roofs in a groove or a pocket; two hidden keys under the pavement to join the pair",
     halfway="each canopy in one piece with its two thick tapered piers, the feet in sockets under glazed collars, the other end on the belt and glued to the parapet and the tower; the tower's lifts on square lips with long sign panels let in across the joint; pegs on the wall tops and the belt; friezes, pilasters and signs in shallow beds; built-in feet to peel off instead of a brim; everything on the forecourt in a pocket",
@@ -2368,6 +2398,7 @@ ZIPNAME.update({"windtower": "Wind_Tower_Section_Load", "nacelle": "Wind_Nacelle
 ZIPNAME["halfway"] = "Halfway_Station_and_Cafe"
 ZIPNAME["ellery"] = "Ellery_Mills"
 ZIPNAME["lockridge"] = "Lockridge_and_Vane"
+ZIPNAME["halloran"] = "Halloran_Three_Decker"
 ZIPNAME["donnelly"] = "Donnelly_Tenements"
 from .loadnames import ZIPNAMES as _LOADS2       # the second series (hoarch.flatloads2)
 ZIPNAME.update(_LOADS2)
