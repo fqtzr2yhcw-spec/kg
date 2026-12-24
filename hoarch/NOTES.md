@@ -784,6 +784,10 @@ print for it. It is made for the **0.2 mm nozzle at 0.10 mm layers**: detail dow
   ledge is filled to the wall (a pocket under it sealed into a void).
 - First print (the owner, November 2026): "the motors turned out really good". The 0.2 mm detail
   holds up; build the next showpiece loads to this standard.
+- A small part that stands on a small base should carry its own foot, not rely on the slicer's brim (v1.5: the owner's
+  brims never attached, at any setting). `turbo_print`: a 0.2 mm sheet reaching 4.5 mm out all round, part of the solid,
+  scored 0.5 mm wide along the base so one 0.10 mm layer holds it: it snaps off. Mark the piece `foot=True` so the Bambu
+  project turns the brim off. The scene shows the piece without it.
 - Things that went wrong on the way: the turbo's ducts to the aftercoolers floated when the turbo
   printed alone (they are now saddles on the engine, cut to the compressor's shape); timber grain
   grooves under the cross members sealed into voids; the closed-up bed sheet left scalloped edges

@@ -350,17 +350,33 @@ def _turbo_assembled():
         parts.append(M.cylinder(ZT - 1.6 - z0 - 1.19, 0.42, 0.42, 16).translate([-4.4, sgn * 2.2, z0 + 1.19]))
     dimples = [M.cylinder(0.4, 0.22, 0.22, 12).translate([x, y, 26.9]) for x, y in
                ((-3.0, -1.5), (-3.0, 1.5), (-1.0, -1.5), (-1.0, 1.5), (-2.0, -1.6), (-2.0, 1.6))]   # 0.5 mm from the edges
-    dimples += [M.cylinder(0.3, 0.22, 0.22, 12).translate([x, y, z0 + 1.0]) for x in (-7.0, -4.6, -2.2, -0.7)
-                for y in (-2.65, 2.65) if x > -6.5 or abs(y) < 2.9]           # the pedestal's bolts, sunk too
     return union(parts) - union(dimples)          # raised 0.4 mm heads printed as islands that strung
 
 
 @solid
 def turbo():
+    """The turbocharger as it goes onto the engine."""
     m = _turbo_assembled()
     socks = [M.cylinder(SOCK_D, SOCK_R, SOCK_R, 20).translate([x, 0.0, Z_PLAT - 0.01]) for x in (-6.0, -1.6)]
     m = m - union(socks)
     return m.translate([0, 0, -Z_PLAT])
+
+
+FOOT, FOOT_T, FOOT_JOIN = 4.5, 0.2, 0.1       # the peel-off foot: its reach, its thickness, and its join (one layer)
+
+
+@solid
+def turbo_print():
+    """The turbocharger as it prints: on a thin foot that is part of the piece, joined to the pedestal by one layer
+    0.5 mm wide, so it snaps off along the pedestal. It holds the plate with five times the pedestal's area whatever the
+    slicer does about brims (the owner's never formed)."""
+    m = turbo()
+    ped = m.slice(0.6) + cs_union([circle((x, 0.0), SOCK_R + 0.05, 24) for x in (-6.0, -1.6)])      # its outline, sockets filled
+    foot = ped.offset(FOOT, JoinType.Round, 2.0, 48)
+    score = ped.offset(0.5, JoinType.Round, 2.0, 48) - ped
+    foot = foot.extrude(FOOT_T + 0.01).translate([0, 0, -0.01]) - score.extrude(1.0).translate([0, 0, FOOT_JOIN])
+    socks = union([M.cylinder(SOCK_D, SOCK_R, SOCK_R, 20).translate([x, 0.0, -0.01]) for x in (-6.0, -1.6)])
+    return (m + foot) - socks
 
 
 # ================================================================== main generator

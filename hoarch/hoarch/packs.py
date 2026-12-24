@@ -224,17 +224,20 @@ PACKS = {
                      tags=["ho scale signs", "railroad signs", "whistle post", "milepost", "railroad details",
                            "trackside details", "1:87 scale", "yard limit sign", "train layout", "station sign",
                            "3d printed", "model train gift", "transition era"])),
-    "poles": dict(
+    "telpoles": dict(
         title="Telephone Poles", zipname="Telephone_Poles_Pack", per_run=2,
+        assembly=["Drop a crossarm over the spigot on top of each pole.",
+                  "Glue a transformer's hollowed back against the pole, below the crossarm, on two of the poles."],
         blurb="Six 30 ft creosoted poles with pole steps, printed upright so they stay round, and crossarms that drop over "
               "the pole-top spigot: four-pin and six-pin, the glass insulators printed in aqua. Two pole-top transformers "
               "with saddles shaped to the pole.",
-        pieces=[_piece("Pole", P.telephone_pole, "Black Walnut", 6, note="print with a brim"),
+        pieces=[dict(_piece("Pole", P.telephone_pole_print, "Black Walnut", 6, note="stands on a wide paper-thin foot that is part of the piece: snap or trim it off along the scored line"), foot=True,
+                     trimmed=[106.4, 6.2, 6.2]),
                 _piece("Crossarm-4pin", P.crossarm, "Cocoa Brown", 4, (P.ARM_TOP, "Turquoise")),
                 _piece("Crossarm-6pin", lambda: P.crossarm(6), "Cocoa Brown", 2, (P.ARM_TOP, "Turquoise")),
                 _piece("Transformer", P.transformer, "Gray", 2)],
         listing=dict(price="13.99", title="HO Scale Telephone Poles 6 pc with Crossarms, Glass Insulators, Transformers | 1:87",
-                     tags=["ho scale telephone poles", "utility poles", "railroad details", "1:87 scale", "power lines",
+                     tags=["ho telephone poles", "utility poles", "railroad details", "1:87 scale", "power lines",
                            "telegraph poles", "train layout", "ho scale details", "railroad scenery", "crossarm",
                            "3d printed", "model train gift", "trackside"])),
     "lamps": dict(
@@ -360,27 +363,36 @@ PACKS = {
                            "ho train load", "1:87 scale", "gift for railfan"])),
 }
 
+
+def _add(more):
+    """Add a series to PACKS. A key already in use would silently replace an earlier pack: the utility pole load did
+    that to the Telephone Poles pack, which was missing from every sheet and master zip until December 2026."""
+    clash = sorted(set(more) & set(PACKS))
+    assert not clash, f"pack keys used twice: {clash}"
+    PACKS.update(more)
+
+
 from .loads2 import PACKS2 as _PACKS2      # the second series of flatcar loads (hoarch.flatloads2)
-PACKS.update(_PACKS2)
+_add(_PACKS2)
 from .loads3 import PACKS3 as _PACKS3      # the third series: fine-nozzle loads (hoarch.flatloads3)
-PACKS.update(_PACKS3)
+_add(_PACKS3)
 from .loads4 import PACKS4 as _PACKS4      # the rocketry series: fine-nozzle loads (hoarch.flatloads4)
-PACKS.update(_PACKS4)
+_add(_PACKS4)
 from .loads5 import PACKS5 as _PACKS5      # the railroad shop series: fine-nozzle loads (hoarch.flatloads5, 5b, 5c)
-PACKS.update(_PACKS5)
+_add(_PACKS5)
 from .loads6 import PACKS6 as _PACKS6      # the works series: machine shop, aviation, shipyard (hoarch.flatloads6, 6b, 6c, 6d)
 assert not set(_PACKS6) & set(PACKS)
-PACKS.update(_PACKS6)
+_add(_PACKS6)
 from .loads7 import PACKS7 as _PACKS7      # the trades series: brewery and distillery, Main Street, mining (hoarch.flatloads7, 7b, 7c, 7d)
 assert not set(_PACKS7) & set(PACKS)
-PACKS.update(_PACKS7)
+_add(_PACKS7)
 from .loads8 import PACKS8 as _PACKS8      # the showpiece series: carnival, harbor, sawmill, science (hoarch.flatloads8, 8b, 8c, 8d)
 assert not set(_PACKS8) & set(PACKS)
-PACKS.update(_PACKS8)
+_add(_PACKS8)
 from . import packs2 as _s2, packs2b as _s2b, packs2c as _s2c      # scenery packs, second batch (SCENERY_BATCH2.md): fine nozzle
 for _m in (_s2, _s2b, _s2c):
     assert not set(_m.PACKS) & set(PACKS)
-    PACKS.update(_m.PACKS)
+    _add(_m.PACKS)
 
 
 def zipnames():
@@ -443,13 +455,13 @@ def scene(key):
         m = pc["fn"]()
         for _ in range(pc["qty"]):
             items.append((pc, m))
-    if key == "poles":
+    if key == "telpoles":
         poles = [it for it in items if it[0]["name"] == "Pole"]
         arms = [it for it in items if it[0]["name"].startswith("Crossarm")]
         xf = [it for it in items if it[0]["name"] == "Transformer"]
         for i, (pc, m) in enumerate(poles):
             x = i * 26.0
-            for c, s in coloured(pc, m):
+            for c, s in coloured(pc, P.telephone_pole()):
                 put(c, s.translate([x, 0, 0]))
             h = m.bounding_box()[5] - 1.4
             if i < len(arms):

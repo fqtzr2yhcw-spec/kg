@@ -17,7 +17,7 @@ from .scenes2c import beam, climb, rod
 
 S2 = math.sqrt(2.0)
 
-WF_TOP = 10.5                # fish boxes, barrels, the cleaning table: wood below, fish and ice above
+WF_TOP = 10.4                # fish boxes, barrels, the cleaning table: wood below, fish and ice above
 WF_BD = 1.2                  # buoy boards, the life ring, the lobster trays: board below, colour above
 WF_PILE = 27.0               # pilings: timber below, gulls and tin caps above
 WF_NET = 5.0                 # net heaps: twine below, floats above
@@ -202,7 +202,8 @@ def dory_nested():
     st = [box([-15.0, -2.6, z], [-14.0, 2.6, z + 0.9]), box([-5.0, -3.6, z], [-4.0, 3.6, z + 0.9]), box([4.0, -3.6, z], [5.0, 3.6, z + 0.9]), box([13.0, -2.6, z], [14.0, 2.6, z + 0.9])]
     z += 0.85
     st += [_oar(15.2, -16.0, -2.0, -0.95, z), _oar(15.2, -16.0, 1.9, 0.95, z), _oar(-15.2, 16.0, 0.0, 0.0, z)]
-    return m + union(st)
+    ck = [M.hull_points([(x + dx, s * y, z) for dx in (-1.1, 1.1) for y, z in ((3.6, 0.0), (8.4, 0.0), (8.4, 0.9), (3.6, 3.2), (6.4, 3.2))]) for x in (-10.0, 9.0) for s in (-1, 1)]
+    return m + union(st) + (union(ck) - _dory_solid(0.3))
 
 
 @solid
@@ -242,8 +243,8 @@ def _trap(door=True):
     prof = lambda r, z0=0.0: cs_union([CS.square((2 * r, S + z0)).translate((-r, -z0)), circle((0, S), r, 40)]) ^ CS.square((20, 20)).translate((-10, 0))
     out, inn = prof(W - 0.35), prof(W - 1.0)
     m = []
-    for x in (-L + 0.4, 0.0, L - 0.4):
-        m.append(along_x(out - inn, x - 0.42, x + 0.42))
+    for x in (-L + 0.53, 0.0, L - 0.53):
+        m.append(along_x(out - inn, x - 0.55, x + 0.55))
         m.append(box([x - 0.42, -W + 0.35, 0], [x + 0.42, W - 0.35, 0.7]))
     m += [box([-L, s * (W - 0.45) - 0.45, 0], [L, s * (W - 0.45) + 0.45, 0.8]) for s in (-1, 1)]
     m += [box([-L, y - 0.3, 0.1], [L, y + 0.3, 0.6]) for y in (-1.95, -0.98, 0.0, 0.98, 1.95)]
@@ -254,7 +255,7 @@ def _trap(door=True):
     lat = cs_union([bar((u, 0), (u + 9, 9), 0.4) for u in np.arange(-14, 8, 1.45)] + [bar((u, 0), (u - 9, 9), 0.4) for u in np.arange(-7, 15, 1.45)]) ^ out
     head = cs_union([lat, circle((0, 2.7), 1.25, 20)]) - circle((0, 2.7), 0.8, 16)
     m += [along_x(head, x - 0.2, x + 0.2) for x in (-L + 0.4, L - 0.4)]
-    m.append(box([-1.2, -0.7, 0.4], [1.2, 0.7, 1.5]))                            # the bricks that sink it
+    m.append(box([-1.9, -1.1, 0.4], [1.9, 1.1, 2.4]))                            # the bricks that sink it
     if door:
         m += [box([x - 0.3, W - 0.6, 0.0], [x + 0.3, W + 0.22, 2.9]) for x in (-2.6, 2.6)]
     return union(m)
@@ -405,14 +406,15 @@ def cleaning_table():
     """The fish-cleaning table: a plank top on trestle ends with a shelf, a splashback, cutting boards, fish and fillets,
     the knife, a gut bucket."""
     X, Y, H = 14.0, 4.4, WF_TOP
-    m = []
+    m = [box([-X, y - 0.85, 0], [X, y + 0.85, 0.6]) for y in np.linspace(-Y + 0.85, Y - 0.85, 4)]
     fr = np.linspace(-X + 1.0, X - 1.0, 5)
     for x in fr:
-        m += [box([x - 0.7, -Y, 0], [x + 0.7, Y, 0.9]), box([x - 0.55, -Y + 0.3, 0.8], [x + 0.55, -Y + 1.6, H - 1.2]), box([x - 0.55, Y - 1.6, 0.8], [x + 0.55, Y - 0.3, H - 1.2])]
+        m += [box([x - 0.7, -Y, 0], [x + 0.7, Y, 0.9]), box([x - 0.7, -Y + 0.2, 0.8], [x + 0.7, -Y + 1.7, H - 1.2]), box([x - 0.7, Y - 1.7, 0.8], [x + 0.7, Y - 0.2, H - 1.2])]
         m.append(M.hull_points([(x + dx, y, z) for dx in (-0.55, 0.55) for y, z in ((-Y + 0.8, H - 4.6), (-Y + 0.8, H - 1.0), (Y - 0.8, H - 4.6), (Y - 0.8, H - 1.0))]) - M.hull_points([(x + dx, y, z) for dx in (-9, 9) for y, z in ((-Y + 1.6, H - 4.7), (Y - 1.6, H - 4.7), (-0.6, H - 2.0), (0.6, H - 2.0))]))
     m += [box([-X, y - 0.8, 2.6], [X, y + 0.8, 3.4]) for y in (-Y + 1.2, -0.9, 0.9, Y - 1.2)]
     m += [box([x - 0.55, -Y + 1.0, 0.8], [x + 0.55, Y - 1.0, 2.7]) for x in fr]
     m.append(box([-X, -Y, H - 1.2], [X, Y, H]) - union([box([-99, y - 0.1, H - 0.25], [99, y + 0.1, H + 1]) for y in (-2.2, 0.0, 2.2)]))
+    m.append(box([-X + 0.6, Y - 1.3, 0.3], [X - 0.6, Y - 0.4, H - 1.1]) - union([box([-99, Y - 0.6, z - 0.1], [99, 99, z + 0.1]) for z in (3.0, 5.2, 7.4)]))        # boarded back
     # things on the shelf: a tub and folded oilskins
     m += [rev_z([(0, 3.3), (1.9, 3.3), (2.3, 6.4), (1.9, 6.4), (1.6, 4.6), (0, 4.6)], 30).translate([-9.6, 0, 0]), box([2.2, -2.2, 3.3], [6.0, 2.2, 5.4])]
     top = [box([-X, Y - 0.9, H - 0.01], [X, Y, H + 2.4]) - union([box([-99, -99, H + 1.2], [99, Y - 0.75, H + 1.4])]), box([-10.6, -3.0, H - 0.01], [-4.6, 1.6, H + 0.6]), box([-2.6, -3.0, H - 0.01], [3.4, 1.6, H + 0.6])]
@@ -454,14 +456,15 @@ def lobster_tray():
 def lobster_crate():
     """A lobster crate, the kind that floats alongside: spaced laths on frames, rope beckets, a hinged lid."""
     X, Y, H = 7.6, 5.4, 6.4
-    m = [box([x - 0.45, -Y + 0.35, 0], [x + 0.45, Y - 0.35, H - 0.4]) - box([x - 1, -Y + 1.4, 1.0], [x + 1, Y - 1.4, H - 1.3]) for x in (-X + 0.45, -2.5, 2.5, X - 0.45)]
+    fx = (-X + 0.75, -3.5, 0.0, 3.5, X - 0.75)
+    m = [box([x - 0.7, -Y + 0.35, 0], [x + 0.7, Y - 0.35, H - 0.4]) - box([x - 1, -Y + 2.1, 1.0], [x + 1, Y - 2.1, H - 1.3]) for x in fx]
     zs = np.arange(0.5, H - 0.6, 1.02)
     for z in zs:
         m += [box([-X, min(s * (Y - 0.6), s * Y), z - 0.31], [X, max(s * (Y - 0.6), s * Y), z + 0.31]) for s in (-1, 1)]
         m += [box([min(s * (X - 0.7), s * X), -Y + 0.3, z - 0.31], [max(s * (X - 0.7), s * X), Y - 0.3, z + 0.31]) for s in (-1, 1)]
     m.append(box([-X + 0.3, -Y + 0.3, 0], [X - 0.3, Y - 0.3, 0.8]))
-    m += [M.hull_points([(x + dx, y, z) for dx in (-0.4, 0.4) for y, z in ((-Y + 1.3, H - 3.2), (-Y + 0.4, H - 3.2), (-Y + 0.4, H - 0.4), (-0.1, H - 0.4), (-0.1, H - 1.0))]) for x in (-X + 0.45, -2.5, 2.5, X - 0.45)]
-    m += [M.hull_points([(x + dx, y, z) for dx in (-0.4, 0.4) for y, z in ((Y - 1.3, H - 3.2), (Y - 0.4, H - 3.2), (Y - 0.4, H - 0.4), (0.1, H - 0.4), (0.1, H - 1.0))]) for x in (-X + 0.45, -2.5, 2.5, X - 0.45)]
+    m += [M.hull_points([(x + dx, y, z) for dx in (-0.4, 0.4) for y, z in ((-Y + 1.3, H - 3.2), (-Y + 0.4, H - 3.2), (-Y + 0.4, H - 0.4), (-0.1, H - 0.4), (-0.1, H - 1.0))]) for x in fx]
+    m += [M.hull_points([(x + dx, y, z) for dx in (-0.4, 0.4) for y, z in ((Y - 1.3, H - 3.2), (Y - 0.4, H - 3.2), (Y - 0.4, H - 0.4), (0.1, H - 0.4), (0.1, H - 1.0))]) for x in fx]
     m += [box([-X, y - 0.72, H - 0.8], [X, y + 0.72, H]) for y in np.linspace(-Y + 0.72, Y - 0.72, 6)]
     m += [box([x - 0.5, -Y + 0.6, H - 0.1], [x + 0.5, -Y + 2.6, H + 0.25]) for x in (-4.6, 4.6)]
     for s in (-1, 1):                                                            # beckets
@@ -779,7 +782,7 @@ def scene_wharf():
     F._put(s, "stones", union(st))
     w = wharf_section()
     for x in (-WD_X, WD_X):
-        show_at(s, w, "Gray", None, x, 0, WF_H, 0, tilt=180)
+        show_at(s, w, "Gray", None, x, 0, WF_H, 180, tilt=180)
     P = WF_H
     put = lambda m, c, ch, x, y, rz=0.0, z=P, **k: show_at(s, m, c, ch, x, y, z, rz, **k)
     put(trap_stack(), "Caramel", None, -72, 12, 90)

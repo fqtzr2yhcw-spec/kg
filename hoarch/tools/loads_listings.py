@@ -71,11 +71,11 @@ def hm(minutes):
 
 def per_sale(pk, man):
     """What one sale holds: [(piece name, how many, size L x W x H mm sorted, note)] from the pack's pieces (qty is
-    per pack, per sale), with each piece's size from the export."""
+    per pack, per sale), with each piece's size from the export, or its ``trimmed`` size when a peel-off foot comes off."""
     size = {}
     for p in man["parts"]:
         size.setdefault(re.sub(r"-\d+$", "", p["instances"][0].split("__")[-1]), sorted(p["size_mm"], reverse=True))
-    return [(pc["name"].replace("-", " "), pc["qty"], size.get(pc["name"], [0, 0, 0]), pc.get("note") or "") for pc in pk["pieces"]]
+    return [(pc["name"].replace("-", " "), pc["qty"], pc.get("trimmed") or size.get(pc["name"], [0, 0, 0]), pc.get("note") or "") for pc in pk["pieces"]]
 
 
 def sale_lines(sale):
@@ -102,9 +102,10 @@ def data(key):
     net_e = price - FEE * (price + ex["ship"]) - ORDER - mat
     net_y = price - ETSY[0] * (price + ex["ship"]) - ETSY[1] - mat
     sizes = []
+    trimmed = {pc["name"]: pc["trimmed"] for pc in pk["pieces"] if pc.get("trimmed")}      # without the peel-off foot
     for p in man["parts"]:
-        d = sorted(p["size_mm"], reverse=True)
-        sizes.append((re.sub(r"-\d+$", "", p["instances"][0].split("__")[-1]), p["qty"], d))
+        name = re.sub(r"-\d+$", "", p["instances"][0].split("__")[-1])
+        sizes.append((name, p["qty"], trimmed.get(name) or sorted(p["size_mm"], reverse=True)))
     sale = per_sale(pk, man)
     return dict(pk=pk, ex=ex, grams=grams, mins=mins, fil=fil, mat=mat, price=price, net_e=net_e, net_y=net_y,
                 sizes=sizes, sale=sale, npieces=sum(q for _, q, _, _ in sale), nplates=len(man["plates"]))

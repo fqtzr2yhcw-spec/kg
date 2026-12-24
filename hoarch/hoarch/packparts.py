@@ -587,6 +587,14 @@ def telephone_pole(h=ft(30.0), r0=inch(5.2), r1=inch(4.0), steps=True):
     return union(parts)
 
 
+def telephone_pole_print(reach=9.0, t=0.4, join=0.2):
+    """The pole as it prints: on a thin round foot that is part of the piece, scored round the pole's own disc so one
+    layer holds it (NOTES.md, the turbocharger's foot). The pole is 105 mm tall and 3 mm thick."""
+    r = inch(5.2) + 1.6
+    foot = M.cylinder(t, reach, reach, 64) - (M.cylinder(1.0, r + 0.8, r + 0.8, 48) - M.cylinder(3.0, r, r, 28, True)).translate([0, 0, join])
+    return telephone_pole() + foot
+
+
 def crossarm(n=4, L=ft(8.0)):
     """A crossarm printed on its underside: the arm to ARM_TOP with a socket for the pole's spigot,
     then pins and glass insulators above it in the insulator colour."""

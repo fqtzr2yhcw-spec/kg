@@ -30,6 +30,7 @@ EBAY = {
     "cemetery": "HO Scale Cemetery Set Headstones Mausoleum Iron Fence Dead Trees Halloween",
     "treelot": "HO Scale Christmas Tree Lot 9 Trees Sales Shack Fence Sign Christmas Village",
     "signs": "HO Scale Railroad Signs 20 pc Whistle Posts Mileposts Speed Boards Yard Limit",
+    "telpoles": "HO Scale Telephone Poles 6 pc Crossarms Glass Insulators Transformers 1:87",
     "lamps": "HO Scale Victorian Street Lamps 6 pc Acorn Boulevard Platform Cast Iron Look",
     "ironfence": "HO Scale Wrought Iron Fence with Gate Stone Curb Spear Bars Victorian 1:87",
 }
@@ -49,9 +50,10 @@ def data(key):
     net_e = price - FEE * (price + SHIP) - ORDER - mat
     net_y = price - ETSY[0] * (price + SHIP) - ETSY[1] - mat
     sizes = []
+    trimmed = {pc["name"]: pc["trimmed"] for pc in pk["pieces"] if pc.get("trimmed")}      # without the peel-off foot
     for p in man["parts"]:
-        d = sorted(p["size_mm"], reverse=True)
-        sizes.append((re.sub(r"-\d+$", "", p["instances"][0].split("__")[-1]), p["qty"], d))
+        name = re.sub(r"-\d+$", "", p["instances"][0].split("__")[-1])
+        sizes.append((name, p["qty"], trimmed.get(name) or sorted(p["size_mm"], reverse=True)))
     colours = []
     for pc in pk["pieces"]:
         for c in (pc["colour"], (pc["change"] or (0, None))[1]):
@@ -102,6 +104,7 @@ def sheet(scenes=False):
              "and camp in spring.",
              "- **Bundle them:** the pallets, drums, clutter and track crew stock go together on any industrial layout; "
              "offer a discount on two or more and set combined shipping."]),
+          "- **Pieces per sale** is what one buyer gets, and one run of the plates makes one sale." if scenes else
           "- **Pieces per sale** is what one buyer gets. One run of a pack's plates makes several sales' worth (the last "
           "column of the costs table below), so keep the extras in stock.", "",
           "## What each pack costs you", "",
