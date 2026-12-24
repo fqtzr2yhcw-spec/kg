@@ -291,7 +291,7 @@ class Mills:
             m = m - slab(cs_union([rect(x - 1.38, y - 1.38, x + 1.38, y + 1.38) for x, y in P]), z - 1, z + h + 1)
         if less is not None:
             m = m - less
-        self.upside(name, _main(m), zt, "Trim", c1)
+        self.upside(name, _main(m), zt, "Trim", c1, "roof" if name == "TOWER-CORNICE-3" else "cornice")   # it goes on over the belfry
 
     def eave(self, name, p, F, rows, prof, void, sign=None):
         """Under the main roofs: a core with bracket after bracket under a broad shelf (white), and the coverlet strip between."""
