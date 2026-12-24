@@ -411,6 +411,9 @@ PLAIN = {
                 "chimney tops go", "at the foot of the walls and down the roofs, moss green on the stones along the water, and gloss varnish on the "
                 "river and the wet lower half of the wheel go")],
     "lockridge": [("windows, doors and shutters", "windows"),
+                  ("Either print the Windows_ plates with their first 0.4 mm in black or dark grey (one filament change) for dark glass behind "
+                   "coloured sashes, or paint the glazing gloss black, or leave it and add clear film behind each window from inside.",
+                   "The glass is printed dark, in one with the sashes, so it needs no paint."),
                   ("into brick and stone joints, wiped off the faces; a light dry-brush of the trim colour over cornices and brackets",
                    "into the joints of the tile, wiped off the faces; a light dry-brush of gold over the leaves of the ironwork and the crown"),
                   ("; the door leaves in a darker shade of their colour or a wood tone", ""),

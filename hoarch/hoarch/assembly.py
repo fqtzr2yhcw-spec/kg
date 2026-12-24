@@ -43,6 +43,10 @@ FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise"), "ha
           "ellery": ("Windows_White", "Windows_Green"),
           "lockridge": ("Windows_Iron",),
           "donnelly": ("Windows_Donnelly", "Windows_Donnelly_Shops", "Windows_Brandt", "Windows_Brandt_Shops")}
+# Buildings whose windows are printed dark, glass and sashes together, and change to the frame's colour: no painting of glass.
+DARK_GLASS = {"lockridge": """The windows are printed in two colours:
+glass and sashes dark iron, the frame cream, one change at 2.2 mm. Nothing on them needs painting.
+"""}
 # Several complete models in one set of files: the name each one's plates and parts start with (the guide lists them apart).
 SETS = {"donnelly": ("Donnelly", "Brandt")}
 assert _BRIM in COMMON_TOP and _SUPPORTS in COMMON_TOP
@@ -57,10 +61,12 @@ def common_top(key):
         t = t.replace(_SUPPORTS, _TWO_SUPPORTS)
     if key in FRAMES:
         f = FRAMES[key]
-        names = ", ".join(f[:-1]) + " and " + f[-1]
-        t = t.replace(_SUPPORTS, f"every plate except the {names} plates.\n  SUPPORTS ON for those plates only:")
+        names = ", ".join(f[:-1]) + " and " + f[-1] if len(f) > 1 else f[0]
+        t = t.replace(_SUPPORTS, f"every plate except the {names} plate{'s' * (len(f) > 1)}.\n  SUPPORTS ON for {'those plates' if len(f) > 1 else 'that plate'} only:")
         t = t.replace("on the Windows_Doors plate the first", "on the Windows_ plates the first").replace("Start that plate in", "Start each in")
         t = t.replace("back of the leaves, inside the house.", "back of the leaves, inside the building.")
+    if key in DARK_GLASS:
+        t = t[:t.index("Windows and doors are one colour")] + DARK_GLASS[key]
     return t
 
 
