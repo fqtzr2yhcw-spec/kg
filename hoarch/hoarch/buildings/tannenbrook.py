@@ -40,8 +40,8 @@ RENDER_MAT = {"Brick": "brick", "Stone": "stone", "Green": "green", "Iron": "iro
               "Windows_Doors": "stone", "Windows_Leaves": "green", "Sash": "stone", "Glass": "glass"}
 PALETTE = {"brick": ["#BB3D43", 0.85, 0.0], "stone": ["#E8DBB7", 0.8, 0.0], "green": ["#3F8E43", 0.6, 0.0], "iron": ["#43403D", 0.45, 0.35],
            "gold": ["#E4BD68", 0.4, 0.35], "granite": ["#8C8D8F", 0.85, 0.0], "wood": ["#4F3F24", 0.75, 0.0]}
-VIEWS = {"hero": [-32, 13, 70, 0.86, [0, 0, -8]], "front": [0, 5, 85, 0.86, [0, 0, 0]], "rear": [148, 17, 70, 0.86, [0, 0, -8]],
-         "track": [52, 12, 70, 0.86, [0, 0, -10]], "closeup": [-13, 3, 85, None, [83, 13, 92], 330],
+VIEWS = {"hero": [-32, 11, 70, 0.66, [6, 0, -4]], "front": [0, 5, 85, 0.62, [0, 0, 0]], "rear": [150, 16, 70, 0.72, [0, 0, -4]],
+         "track": [50, 11, 70, 0.70, [0, 0, -6]], "closeup": [-13, 3, 85, None, [83, 13, 92], 330],
          "towers": [-26, 14, 85, None, [83, 30, 238], 400], "dock": [40, 9, 85, None, [238, 96, 40], 380], "yard": [160, 26, 85, None, [120, 160, 50], 420]}
 
 J3_ = JoinType.Miter
@@ -205,7 +205,7 @@ def _ops():
     add("stock", STOCK, (SX0, BAYS[4]), 20.0, cell14, "CELLAR14:W")
     # the towers
     tw, tw3, loft = T.window_tbtower(), T.window_tbtower(n=3, pitch=13.4), T.window_tbloft()
-    zt = ZD + 5.2
+    zt = ZD + 4.0
     for tag, b, side in (("L", TWL, -1), ("R", TWR, 1)):
         xc, yc = (b.pts[0][0] + b.pts[1][0]) / 2, (b.pts[1][1] + b.pts[2][1]) / 2
         xs = b.pts[0][0] if side < 0 else b.pts[1][0]
@@ -216,7 +216,7 @@ def _ops():
     add("malt", MALT, (XM, TB), zt, tw3, "TOWER3:B")
     ym = (TY + TB) / 2
     for tag, pt in (("F", (XM, TY)), ("B", (XM, TB)), ("W", (T0, ym)), ("E", (T1, ym))):
-        add("malt", MALT, pt, ZMU + 5.0, loft, f"LOFT:{tag}")
+        add("malt", MALT, pt, ZMU + 4.0, loft, f"LOFT:{tag}")
     return out
 
 
@@ -252,7 +252,11 @@ def _brick_storeys(reg, L, zones, foot, piers, seed=0):
         for a, b, e0, e1 in ends:
             out.append(T.pier_tb(a, b, base, v1, datum=base, e0=e0, e1=e1))
             if base > v0:                             # the pier's own stone foot
-                out.append(chamfer_box(a - (1.4 if e0 else 0.0), v0, b + (1.4 if e1 else 0.6) + (0.6 if e0 else 0.0), ZS, -0.05, 1.45, c=0.5, square=("v0",)))
+                ua, ub = a - (1.4 if e0 else 0.0), b + (1.4 if e1 else 0.6) + (0.6 if e0 else 0.0)
+                vm = (v0 + ZS) / 2
+                out.append(box([ua, v0, -0.05], [ub, ZS, 0.95]))
+                out.append(chamfer_box(ua, v0, ub, vm - 0.25, -0.05, 1.45, c=0.5, square=("v0", "u0", "u1")))
+                out.append(chamfer_box(ua, vm + 0.25, ub, ZS, -0.05, 1.45, c=0.5, square=("u0", "u1")))
             r = r - rect(a - 9 if e0 else a, -9, b + 9 if e1 else b, 999)
         out.append(T.brick_tb(r, datum=base))
     return union(out)
@@ -373,7 +377,8 @@ def _mansard(kit, tag, blk, z, prof, luc, scale, faces):
     da, db = float(pf(za)), float(pf(zb))
     H = math.hypot(zb - za, da - db)
     lean = (da - db) / (zb - za)
-    body, fp = T.lucarne_tb(lean=lean / scale if False else lean, back=0.6)
+    body, fp, eye = T.lucarne_tb(lean=lean, back=0.6)
+    slats = cs_union([rect(-9.0, v, 9.0, v + 0.8) for v in np.arange(2.0, 9.0, 1.5)]) ^ eye.offset(-0.3)
     fcs = blk.facades()
     lum = []
     for i in faces:
@@ -388,7 +393,7 @@ def _mansard(kit, tag, blk, z, prof, luc, scale, faces):
         g = fp
         s = s + (ext(g.offset(0.4, J3_, 4.0), -5.0, -0.6).transform(A) ^ slab(cs.offset(6.0), z, ztop))
         cutr = ext(g, -0.6, 30.0).transform(A)
-        s, t = s - cutr, t - cutr
+        s, t = s - cutr + ext(slats, -0.8, 0.2).transform(A), t - cutr
         lum.append((i, body.transform(A), A))
     kit.add(f"ROOF-{tag}", "Iron", s + t - lip_keep(cs, Tw, z), group="towers")
     for i, m, A in lum:
@@ -401,6 +406,14 @@ def _mansard(kit, tag, blk, z, prof, luc, scale, faces):
 def _outline(blocks):
     cs = cs_union([b.cs for b in blocks])
     return max(cs.to_polygons(), key=lambda q: abs(poly(q).area())), cs
+
+
+def _ease(kit, name, e=0.15):
+    """Where a corner's brackets reach over the ring under them, the ring gives way."""
+    lo, up = (next(p for p in kit.parts if p.name == name + t) for t in ("-lower", "-upper"))
+    fat = union([up.solid.translate([x, y, z]) for x in (-e, e) for y in (-e, e) for z in (-e, 0.0)])
+    if (lo.solid ^ up.solid).volume() > 0.05:
+        lo.solid = lo.solid - fat
 
 
 def brewhouse(kit, keep):
@@ -429,11 +442,12 @@ def brewhouse(kit, keep):
     kit.add("WALLS-4", "Brick", st["shells"][3] + _lip_top(ocs, ZW) + CO.ledge(opts, ZE, LEDGE, t=Tw), group="walls")
     for i, (z, spec) in enumerate(((Z1, J1), (S2, J2), (S3, J3))):
         ring = st["rings"][i] - (glue if i < 2 else M())
-        kit.add(f"BELT-{i + 1}", "Brick", ring - ghole if i == 1 else ring, group="walls")
+        kit.add(f"BELT-{i + 1}", "Brick", ring - ghole - gland if i == 1 else ring - roofenv if i == 0 else ring, group="walls")
         rr, _ = CO.level(st["outlines"][i], z + LEDGE + 0.4, spec, cut=foot + ringcut + (gland if i == 1 else M()))
         CO.add_level(kit, rr, f"CORNICE-J{i + 1}", "cornice")
     er, _ = CO.level(opts, ZE, EAVE, t=Tw, cut=foot)
     CO.add_level(kit, er, "CORNICE-E", "cornice")
+    _ease(kit, "CORNICE-E")
     _place_inserts(kit, OPS["brew"] + OPS["boil"], keep, "inserts")
     # the roof tray: the parapet runs round behind the towers
     ph, yp = 6.4, Y0 + 47.0
@@ -514,7 +528,7 @@ def _top(kit, tag, b, z, dt):
         rib = union([M.hull_points([(xc + sx * (LW / 2 + e) + dx, yc + sy * (LD / 2 + e) + dy, zi + v) for dx in (-0.4, 0.4) for dy in (-0.4, 0.4) for e, v in (s0, s1)])
                      for sx in (-1, 1) for sy in (-1, 1) for s0, s1 in zip(sec[1:-1], sec[2:])])
         boss = M.cylinder(2.0, 3.4, 2.4, 24).translate([xc, yc, zi + 10.9])
-        lr = cap + roof + rib + boss - T.slot_tb(1.8, 1.8, 5.7).translate([xc, yc, zi + 12.9 - 5.7])
+        lr = cap + roof + rib + boss - T.slot_tb(2.0, 2.0, 5.7).translate([xc, yc, zi + 12.9 - 5.7])
         kit.add("LANTERN-roof", "Stone", lr, group="towers", change=(2.4, "Iron"),
                 render=[("Stone", lr.trim_by_plane([0, 0, -1.0], -zi)), ("Iron", lr.trim_by_plane([0, 0, 1.0], zi))])
         v = T.vane_tbmalt()
@@ -542,6 +556,7 @@ def stockhouse(kit, keep):
     kit.add("STOCK-walls-1", "Stone", w1, group="stock", change=(ZS, "Brick"),
             render=[("Stone", w1.trim_by_plane([0, 0, -1.0], -(ZF + ZS))), ("Brick", w1.trim_by_plane([0, 0, 1.0], ZF + ZS))])
     kit.add("STOCK-walls-2", "Brick", st["shells"][1] + _lip_top(cs, SW) + CO.ledge(STOCK.pts, SE, LEDGE, t=Tw) - glue - corner, group="stock")
+    kit.parts[-1].solid -= box([SX0 - 1, SY0 - 1, SW], [SX1 + 1, SY0 + 6.0, SW + 9])      # no lip under the gable's slot
     kit.add("STOCK-belt", "Brick", st["rings"][0] - glue - corner, group="stock")
     rr, _ = CO.level(STOCK.pts, Z1 + LEDGE + 0.4, STOCKJOINT, cut=foot + glue + corner)
     CO.add_level(kit, rr, "STOCK-cornice-J", "stock")
@@ -551,15 +566,15 @@ def stockhouse(kit, keep):
     # the roof tray, its parapet, the stepped gable to the street
     ph = 8.0
     gx0 = SX0 + 4.4
-    par = _parapet([((SX1, SY0 + Tw + 0.2), (SX1, SY1)), ((SX1, SY1), (SX0, SY1)), ((SX0, SY1), (SX0, YC + 1.0))], SD - 0.01, ph)
+    par = _parapet([((SX1, SY0 + Tw + 0.8), (SX1, SY1)), ((SX1, SY1), (SX0, SY1)), ((SX0, SY1), (SX0, YC + 1.0))], SD - 0.01, ph)
     cx0, cx1, cy0, cy1 = SX0 + 18.0, SX1 - 18.0, SY0 + 54.0, SY1 - 22.0
     cool = rect(cx0, cy0, cx1, cy1)
     slot = box([gx0 - 0.15, SY0 - 0.12, SD - 1.4], [SX1 + 0.12, SY0 + Tw + 0.12, SD + 1.0])
-    tray = _tray(cs, SW, 5.6, cut=lip_keep(cs, Tw, SW, h=1.3) - box([0, 0, 0], [400, SY0 + 6.0, 400]), seats=[cool], parapet=par)
-    tray = tray - box([SX0 - 30, 0.0, 0.0], [SX0 + 0.1, YC, 400.0]) - slot
+    tray = _tray(cs, SW, 5.6, cut=lip_keep(cs, Tw, SW, h=1.3) - box([0, 0, 0], [400, SY0 + 5.8, 400]), seats=[cool], parapet=par)
+    tray = tray - box([SX0 - 30, 0.0, 0.0], [SX0 + 0.1, YC, 400.0]) - corner - slot
     kit.add("STOCK-roof-deck", "Iron", tray, group="stock", change=(DECK, "Brick"),
             render=[("Iron", tray.trim_by_plane([0, 0, -1.0], -SD)), ("Brick", tray.trim_by_plane([0, 0, 1.0], SD))])
-    k = rect(SX0 - 1.0, YC + 0.4, SX1 + 1.0, SY1 + 1.0) + rect(SX1 - Tw - 0.8, SY0 + Tw + 0.35, SX1 + 1.0, SY1 + 1.0)
+    k = rect(SX0 - 1.0, YC + 0.4, SX1 + 1.0, SY1 + 1.0) + rect(SX1 - Tw - 0.8, SY0 + Tw + 0.95, SX1 + 1.0, SY1 + 1.0)
     k = k - rect(SX0 + Tw + 0.8, YC - 50, SX1 - Tw - 0.8, SY1 - Tw - 0.8) - rect(0, 0, SX1 - Tw - 0.8, YC + 0.4)
     kit.add("STOCK-coping", "Stone", _coping(k, SD + ph), group="stock")
     L = SX1 - gx0
@@ -577,16 +592,16 @@ def stockhouse(kit, keep):
     # the name: on the gable, and along the parapet over the track
     bd = cs_union([rect(xm - 25.0, 3.0, xm + 25.0, 14.6), circle((xm - 25.0, 8.8), 3.6, 24), circle((xm + 25.0, 8.8), 3.6, 24), circle((xm, 15.6), 7.4, 40)]) ^ gab.offset(-1.5, J3_, 4.0)
     rim = bd - bd.offset(-0.7, J3_, 4.0)
-    words = text_cs("TANNENBROOK", 4.0, "sans", grow=0.06, track=0.25).translate((xm, 9.2)) + text_cs("BREWERY", 3.4, "sans", grow=0.06, track=0.5).translate((xm, 4.5))
+    words = text_cs("TANNENBROOK", 4.0, "sans", grow=0.06, track=0.25).translate((xm, 9.3)) + text_cs("BREWERY", 3.8, "sans", grow=0.09, track=0.6).translate((xm, 4.3))
     logo = T.fir((xm, 15.0), 6.2, 5.0)
     _sign(kit, "STOCK-gable-sign", bd, rim + words + logo, fA, 0.55)
     fE = np.array([[0, 0, 1.0, SX1 + 0.0], [1.0, 0, 0, SY0], [0, 1.0, 0, SD]])
     Ls = SY1 - SY0
-    bd = rect(Ls / 2 - 52.0, 0.5, Ls / 2 + 52.0, ph - 0.3)
-    words = text_cs("TANNENBROOK BREWERY", 4.6, "sans", grow=0.08, track=0.45).translate((Ls / 2, 1.7))
+    bd = rect(Ls / 2 - 67.0, 0.5, Ls / 2 + 67.0, ph - 0.3)
+    words = text_cs("TANNENBROOK BREWERY", 4.7, "sans", grow=0.08, track=0.6).translate((Ls / 2, 1.65))
     ears = []
     for sg in (-1, 1):
-        s_, gr = T.barley((Ls / 2 + sg * 42.0, ph / 2 + 0.1), 8.4, ang=0.0 if sg > 0 else math.pi, wd=3.4)
+        s_, gr = T.barley((Ls / 2 + sg * 55.5, ph / 2 + 0.1), 9.4, ang=0.0 if sg > 0 else math.pi, wd=3.4)
         ears.append(gr + (s_ - gr.offset(0.25)))
     _sign(kit, "STOCK-track-sign", bd, (bd - bd.offset(-0.6, J3_, 4.0)) + words + cs_union(ears), fE, 0.75)
     # the cooling house
@@ -642,12 +657,12 @@ def grounds(kit, keep):
     fl = ext(cs_union([rect(-4.0, 0.0, 4.0, 6.2), circle((0, 6.2), 4.0, 32)]), 0.0, 13.0)
     rings = ext(cs_union([rect(-4.5, 0.0, 4.5, 6.2), circle((0, 6.2), 4.5, 32)]), 0.0, 1.6)
     fl = fl + rings.translate([0, 0, 5.4])
-    x0 = BX1 + 0.55
+    x0 = BX1 + 1.55
     fl = fl.transform(np.array([[0, 0, 1.0, x0], [1.0, 0, 0, ys], [0, 1.0, 0, zy]]))
-    fl = fl ^ box([0, 0, 0], [xs - 11.5 - 0.95, 400, 50])
-    kit.add("STACK-flue", "Brick", fl, P=np.array([[0, 1.0, 0, 0], [0, 0, 1.0, 0], [1.0, 0, 0, 0]]), group="stack")
+    fl = (fl ^ box([0, 0, 0], [xs - 11.5 - 1.15, 400, 50])) - box([0, 0, 0], [BX1 + 2.3, 400, ZF + 0.3]) - box([0, 0, 0], [900, 400, zy + 0.02])
+    kit.add("STACK-flue", "Brick", fl, P=np.array([[0, 1.0, 0, 0], [0, 0, -1.0, 0], [-1.0, 0, 0, 0]]), group="stack")
     # the dock along the track, its steps, the canopy, the casks
-    Ld, y0 = 160.0, 41.0
+    Ld, y0 = 158.2, 41.0
     xd = SX1 + 1.0
     d = T.dock_tb(Ld, 12.4, DOCK_Z).translate([xd, y0, 0.0]) - slab(STOCK.cs.offset(1.8, J3_, 4.0), -1, ZF + 0.2) - house
     kit.add("DOCK", "Walnut", d, P=print_flip(), group="dock")
@@ -657,7 +672,7 @@ def grounds(kit, keep):
     can = T.canopy_tb(Ld, 13.6, ys=ys_, h=12.6, hb=4.0)
     Pc = np.array([[0, 1.0, 0, 0], [0, 0, 1.0, 0], [1.0, 0, 0, 0]])
     kit.add("CANOPY", "Iron", can.translate([SX1 + 0.55, y0, Z1 - 0.2]) - house, P=Pc, group="dock")
-    A = np.array([[0, 1.0, 0, SX1 + 1.4], [-1.0, 0, 0, BAYS[2]], [0, 0, 1.0, DOCK_Z]])
+    A = np.array([[0, 1.0, 0, SX1 + 2.6], [-1.0, 0, 0, BAYS[2]], [0, 0, 1.0, DOCK_Z]])
     Pk = np.array([[1.0, 0, 0, 0], [0, 0, 1.0, 0], [0, -1.0, 0, 0]])
     ks = T.keg_stack_tb((4, 3, 2))
     B = lambda A_: (np.vstack([Pk, [0, 0, 0, 1]]) @ np.linalg.inv(np.vstack([A_, [0, 0, 0, 1]])))[:3]

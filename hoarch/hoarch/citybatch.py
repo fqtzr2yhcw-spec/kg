@@ -1179,39 +1179,45 @@ def vane_tbfir(h=17.0, t=1.8, stem=(1.8, 5.5)):
     return ext(cs, -t / 2, t / 2)
 
 
-def vane_tbmalt(h=19.0, t=1.8, stem=(1.8, 5.5)):
-    """The malt tower's vane: an arrow with an ear of barley for its feathers, over a ball, a hop
-    leaf on the staff's head."""
-    s, g = barley((-1.0, 8.2), 9.0, ang=math.pi, k=4, wd=4.0)
-    cs = cs_union([rect(-stem[0] / 2, -stem[1], stem[0] / 2, h - 3.0), circle((0, 2.0), 1.8, 24), circle((0, 4.6), 1.1, 18), rect(-7.0, 7.5, 6.6, 8.9),
-                   poly([(5.8, 5.7), (9.6, 8.2), (5.8, 10.7), (6.6, 8.2)]), s.offset(0.12, RND), hopleaf((0.0, h - 4.2), 2.6).offset(0.15, RND), circle((0, 8.2), 1.5, 18)])
-    return ext(cs, -t / 2, t / 2) + ext(g.offset(-0.05, MIT, 4.0), t / 2 - 0.01, t / 2 + 0.4)
+def vane_tbmalt(t=2.0, stem=(2.0, 5.5)):
+    """The malt tower's weathervane: a long arrow swinging low over a ball, an ear of barley for
+    its feathers, braced to the staff by two scrolls, and lying on the staff a cask, wider than
+    it is tall, so that it can't be taken for a cross. Flat, ``t`` thick, 36 long and 18 high."""
+    v = 8.0                                                        # the arrow's axis
+    s, g = barley((-7.0, v), 11.5, ang=math.pi, k=4, wd=5.2)
+    y0, xs = v + 6.6, np.linspace(-5.4, 5.4, 25)                   # the cask's axis
+    hw = lambda x, k=1.0: k * (2.5 + 1.0 * math.cos(math.pi / 2 * x / 5.4))
+    cask = poly([(x, y0 - hw(x)) for x in xs] + [(x, y0 + hw(x)) for x in xs[::-1]])
+    hoop = cs_union([poly([(a, y0 - hw(a) - 0.3), (a + 1.0, y0 - hw(a + 1.0) - 0.3), (a + 1.0, y0 + hw(a + 1.0) + 0.3), (a, y0 + hw(a) + 0.3)]) for a in (-5.2, -2.9, 1.9, 4.2)])
+    seam = cs_union([stroke([(x, y0 + hw(x, k)) for x in xs], 0.5) for k in (-0.42, 0.42)])
+    sc = []
+    for sg in (-1, 1):
+        sc.append(stroke([(sg * (0.4 + 6.4 * math.sin(k)), v - 5.6 + 5.4 * (1 - math.cos(k))) for k in np.linspace(0, math.pi / 2, 13)], 1.3))
+        sc.append(circle((sg * 3.0, v - 1.5), 1.25, 18))
+    cs = cs_union([rect(-stem[0] / 2, -stem[1], stem[0] / 2, v + 3.0), circle((0, 1.9), 1.9, 24), rect(-8.0, v - 0.8, 12.0, v + 0.8),
+                   poly([(11.0, v - 3.0), (17.0, v), (11.0, v + 3.0), (12.4, v)]), rect(11.0, v - 0.8, 14.0, v + 0.8), s.offset(0.12, RND),
+                   cask, hoop, rect(-1.7, v + 2.4, 1.7, v + 3.6)] + sc)
+    return ext(cs, -t / 2, t / 2) + ext(((g.offset(-0.05, MIT, 4.0) + (cask.offset(-0.1) - seam)) ^ cs), t / 2 - 0.01, t / 2 + 0.4) + ext(hoop, t / 2 - 0.01, t / 2 + 0.8)
 
 
-def lucarne_tb(w=9.0, h=11.5, lean=0.36, back=0.6):
-    """A louvred eye on a mansard: a flat-backed piece glued by its whole back. Local frame:
-    u across, v up the slope, w = 0 on the slates' bed, the face leaning out so that it stands
-    plumb. A round eye with slats between two scrolls, under a hood of three swept leaves."""
-    ro, ri = 3.6, 2.5
-    c = (0.0, 4.9)
-    out = cs_union([circle(c, ro, 36), poly([(-w / 2, 0.0), (w / 2, 0.0), (w / 2 - 0.2, 1.4), (ro * 0.9, 4.6), (-ro * 0.9, 4.6), (-w / 2 + 0.2, 1.4)])] +
-                   [circle((sg * (w / 2 - 1.0), 1.5), 1.45, 18) for sg in (-1, 1)])
-    hood = stroke([(x, 9.0 - 0.17 * x * x) for x in np.linspace(-w / 2 + 0.1, w / 2 - 0.1, 17)], 1.3)
-    tip = hopleaf((0.0, 8.6), 1.9).offset(0.1, RND)
-    al = out + hood + tip + rect(-1.0, 7.5, 1.0, 9.2)
-    top = 1.4 + lean * h
+def lucarne_tb(lean=0.5, back=0.6):
+    """A mansard dormer: a flat-backed piece glued by its whole back. Local frame: u across, v up
+    the slope, w = 0 on the slates' bed, the face leaning out so that it stands plumb. A
+    round-headed opening 4.6 wide right through it, dark on the iron louvres of the roof
+    behind, between plain jambs on a sill, under a simple pitched hood. Returns the piece, its
+    outline, and the opening (for the louvres)."""
+    ro, vs = 2.3, 6.0                                              # the opening's radius and springing
+    eye = rect(-ro, 1.6, ro, vs) + circle((0.0, vs), ro, 36)
+    hood = stroke([(-5.0, 7.0), (0.0, 11.6), (5.0, 7.0)], 1.5) ^ rect(-5.1, 0, 5.1, 20)
+    al = cs_union([rect(-3.8, 0.0, 3.8, 8.6), poly([(-4.6, 7.4), (4.6, 7.4), (0.0, 11.4)]), hood, rect(-4.7, 0.0, 4.7, 1.6)])
 
-    def face(cs, dz):                                # a prism cut by the leaning face
-        m = ext(cs, -back, top + dz + 2.0)
+    def face(cs, dz):                                              # a prism cut by the leaning face
+        m = ext(cs, -back, 1.4 + lean * 13.0 + dz + 2.0)
         lo = [(u, v, -back - 1.0) for u in (-20, 20) for v in (-5, 20)]
-        hi = [(u, v, 1.4 + lean * v + dz) for u in (-20, 20) for v in (-5, 20)]
-        return m ^ M.hull_points(lo + hi)
-    body = face(al, 0.0) + face(hood + tip, 0.8) + face(circle(c, ro, 36) - circle(c, ro - 0.7, 36), 0.5)
-    body = body + union([face(circle((sg * (w / 2 - 1.0), 1.5), 0.7, 14), 0.4) for sg in (-1, 1)])
-    eye = circle(c, ri, 32)
-    body = body - (ext(eye, -back, 99.0) - face(eye.offset(1.0), -1.0))
-    sl = cs_union([rect(-ri, v, ri, v + 0.6) for v in np.arange(c[1] - ri + 0.1, c[1] + ri, 1.2)]) ^ eye.offset(0.05)
-    return body + face(sl, -0.2), al.offset(0.2, MIT, 4.0)
+        return m ^ M.hull_points(lo + [(u, v, 1.4 + lean * v + dz) for u in (-20, 20) for v in (-5, 20)])
+    trim = (eye.offset(0.9, RND) - eye) ^ rect(-9, 1.6, 9, 99)
+    body = face(al, 0.0) + face(hood, 1.4) + face(rect(-4.7, 0.0, 4.7, 1.6), 0.9) + face(trim, 0.5)
+    return body - ext(eye, -9.0, 99.0), al.offset(0.2, MIT, 4.0), eye
 
 
 def lantern_tb(w=15.0, d=17.0, h=13.0):
@@ -1397,7 +1403,7 @@ def dock_tb(L, W=13.0, H=9.4, plank=1.8):
         for (p, q) in (((a, 0.9), (b, H - t - 1.4)), ((a, H - t - 1.4), (b, 0.9))):
             br = ext(stroke([p, q], 1.1), -0.6, 0.6)
             out.append(br.transform(np.array([[0, 0, 1.0, x + 0.3], [1.0, 0, 0, 0], [0, 1.0, 0, 0]])))
-    return union(out)
+    return union(out) ^ box([-9, 0, -1], [W + 9, L, H + 9])
 
 
 def dock_steps_tb(w=10.0, H=9.4, n=5, tread=2.6):
