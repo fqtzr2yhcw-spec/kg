@@ -50,7 +50,7 @@ RENDER_MAT = {"Brick": "thinbrick", "Tile": "tileblue", "Sun": "sunorange", "Tri
 PALETTE = {"thinbrick": ["#D3B7A7", 0.88, 0.0], "tileblue": ["#0A2989", 0.35, 0.0], "sunorange": ["#F99963", 0.6, 0.0], "bonetrim": ["#E6DFCB", 0.8, 0.0],
            "roofgray": ["#8C8D8F", 0.9, 0.0], "pavement": ["#D1D3D5", 0.92, 0.0], "sand": ["#AE835B", 0.95, 0.0], "cactus": ["#3F8E43", 0.8, 0.0],
            "agave": ["#61C680", 0.8, 0.0], "blackiron": ["#1A1A1A", 0.7, 0.0], "vanegold": ["#E4BD68", 0.45, 0.0], "russet": ["#9D432C", 0.75, 0.0]}
-VIEWS = {"hero": [-40, 15, 70, 0.80, [0, 0, -12]], "front": [0, 7, 85, 0.80, [0, 0, -10]], "rear": [150, 20, 70, 0.80, [0, 0, -10]],
+VIEWS = {"hero": [-40, 15, 70, 0.80, [0, 0, -22]], "front": [0, 7, 85, 0.72, [0, 0, -8]], "rear": [150, 20, 70, 0.80, [0, 0, -20]],
          "left": [-90, 10, 85, 0.80, [0, 0, -10]], "right": [62, 14, 70, 0.80, [0, 0, -10]], "aerial": [-32, 42, 60, 0.92, [0, 0, -10]],
          "tower": [-40, 6, 85, None, [95, 117, 128], 360], "cafe": [-22, 9, 85, None, [205, 85, 34], 330], "pumps": [-24, 12, 85, None, [98, 62, 24], 330],
          "garden": [-36, 20, 85, None, [36, 30, 16], 300], "crown": [-34, 10, 85, None, [95, 117, 165], 210], "back": [172, 14, 85, None, [120, 186, 26], 430]}
@@ -113,21 +113,21 @@ def _windows():
         ("st_w", "station-side", 40.6, 17.6, wm(13.0, 15.0), "window"),
         ("st_n", "bay-1", 15.2, ZF, D.bay_door(), "door"),
         ("st_n", "bay-2", 44.8, ZF, D.bay_door(), "door"),
-        ("sh_s", "shop-left", 8.7, 16.4, wa(8.0, 16.6, False), "window"),
+        ("sh_s", "shop-left", 8.6, 16.4, wa(7.2, 16.6, False), "window"),
         ("sh_s", "shop-door", 24.0, ZF, D.door_shop(), "door"),
-        ("sh_s", "shop-right", 39.3, 16.4, wa(8.0, 16.6, False), "window"),
+        ("sh_s", "shop-right", 39.4, 16.4, wa(7.2, 16.6, False), "window"),
         ("sh_n", "store-1", 10.0, 17.6, wq(), "window"),
         ("sh_n", "store-door", 24.0, ZF, D.door_back(badge="slats"), "door"),
         ("sh_n", "store-2", 38.0, 17.6, wq(), "window"),
-        ("cf_w", "cafe-west", 12.0, 16.2, wd(13.0, 16.4), "window"),
+        ("cf_w", "cafe-west", 12.0, 16.2, wd(10.8, 16.4), "window"),
         ("cf_c", "cafe-door", FA["cf_c"].L / 2, ZF, D.door_sun(), "door"),
-        ("cf_s", "cafe-front", 16.0, 16.2, wd(15.6, 16.4, 2, -1), "window"),
+        ("cf_s", "cafe-front", 16.0, 16.2, wd(10.8, 16.4, 2, -1), "window"),
         ("cf_n", "kitchen-1", 10.0, 17.6, wq(), "window"),
         ("cf_n", "kitchen-door", 25.0, ZF, D.door_back(9.2, 22.0, "slats"), "door"),
         ("cf_n", "kitchen-2", 40.0, 17.6, wq(), "window"),
     ]
-    for k in range(4):
-        out.append(("cf_e", f"cafe-east-{k + 1}", L / 2 + (k - 1.5) * 25.6, 16.2, wd(14.6, 16.4, 2, 1 if k % 2 else -1), "window"))
+    for k in range(3):
+        out.append(("cf_e", f"cafe-east-{k + 1}", L / 2 + (k - 1) * 32.0, 16.2, wd(12.8, 16.4, 2, 1 if k % 2 else -1), "window"))
     return out
 
 
@@ -149,8 +149,8 @@ def _openings():
 
 
 OPENINGS = _openings()
-PIL = [("cf_e", FA["cf_e"].L / 2 + (k - 2) * 25.6, "stalk") for k in range(5)] + \
-      [("cf_s", 3.4, "stalk"), ("cf_s", 28.6, "stalk"), ("st_s", 29.0, "bolt"), ("st_s", 3.2, "bolt"), ("cf_n", 2.8, "stalk"), ("cf_n", 49.0, "stalk"), 
+PIL = [("cf_e", FA["cf_e"].L / 2 + (k - 1.5) * 32.0, "stalk") for k in range(4)] + \
+      [("cf_s", 4.4, "stalk"), ("cf_s", 27.6, "stalk"), ("st_s", 29.0, "bolt"), ("st_s", 3.2, "bolt"), ("cf_n", 2.8, "stalk"), ("cf_n", 49.0, "stalk"), 
        ("sh_n", 2.7, "bolt"), ("sh_n", 45.3, "bolt"), ("st_e", 6.0, "bolt"), ("st_w", 51.9, "bolt")]
 
 

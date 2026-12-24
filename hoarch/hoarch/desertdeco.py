@@ -349,8 +349,10 @@ def win_agave(w, h, mull=True):
     ins = _inside(op)
     base = op.offset(1.0, RND, 2.0, 24) ^ rect(-50, 0, 50, 99)
     lv, vein = [], []
+    slim = w < 10
+    lean = 0.28 if slim else 1.0                                # beside a narrow light the leaves keep close
     for s in (-1, 1):
-        x = s * (w / 2 + 1.1)
+        x = s * (w / 2 + (0.85 if slim else 1.1))
         ctr = [(x + s * 0.5, -0.6), (x + s * 0.5, h * 0.30), (x - s * 0.15, h * 0.72), (x - s * w * 0.12, h - 0.4), (s * w * 0.06, h + 1.9), (-s * w * 0.18, h + 3.4)]
         P = _spline(ctr, 8)
         g = np.gradient(P, axis=0)
@@ -361,11 +363,12 @@ def win_agave(w, h, mull=True):
         lv.append(poly(np.vstack([P + N * hw[:, None], (P - N * hw[:, None])[::-1]])))
         k = slice(2, int(len(P) * 0.80))
         vein.append(poly(np.vstack([P[k] + N[k] * 0.25, (P[k] - N[k] * 0.25)[::-1]])))
-        lv.append(leaf((x + s * 0.3, -0.4), 90 - s * 28, h * 0.30, 1.3, bend=-s * 0.12))
-        lv.append(leaf((x + s * 0.2, h * 0.34), 90 - s * 24, h * 0.26, 1.1, bend=-s * 0.12))
+        lv.append(leaf((x + s * 0.3, -0.4), 90 - s * 28 * lean, h * 0.30, 1.3, bend=-s * 0.12 * lean))
+        lv.append(leaf((x + s * 0.2, h * 0.34), 90 - s * 24 * lean, h * 0.26, 1.1, bend=-s * 0.12 * lean))
     fan = agave((0, h + 1.2), 4.4, 5, w=1.2, a0=38, a1=142)
-    sill = rect(-w / 2 - 2.4, -1.7, w / 2 + 2.4, 0.3) + rect(-w / 2 - 1.4, -2.5, w / 2 + 1.4, -1.6)
-    allv = cs_union(lv)
+    sl = 2.3 if slim else 2.4
+    sill = rect(-w / 2 - sl, -1.7, w / 2 + sl, 0.3) + rect(-w / 2 - 1.4, -2.5, w / 2 + 1.4, -1.6)
+    allv = cs_union(lv) ^ (rect(-w / 2 - 2.3, -3, w / 2 + 2.3, h + 9) if slim else rect(-50, -50, 50, 99))
     seat = cs_union([base, allv, fan, sill, op])
     fr = [(base - ins, 0.0, 0.8), (allv - ins, 0.0, 1.2), (allv.offset(-0.3, RND, 2.0, 16) - ins - cs_union(vein), 1.19, 1.8), (fan - ins, 0.0, 1.0),
           (sill - ins, 0.0, 1.2), (rect(-w / 2 - 2.0, -1.2, w / 2 + 2.0, 0.1) - ins, 1.19, 2.0)]
