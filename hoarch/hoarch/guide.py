@@ -22,7 +22,7 @@ from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
-from reportlab.platypus import (Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table,
+from reportlab.platypus import (CondPageBreak, Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table,
                                 TableStyle)
 
 from . import assembly as AS
@@ -261,7 +261,8 @@ def filament_table(G):
     for q in man["parts"]:
         use[q["colour"]].add({"signtower": "sign tower"}.get(q["group"], q["group"]) or "parts")
     swatches = []
-    for c in sorted(grams, key=lambda c_: -grams[c_]):
+    sets = AS.SETS.get(G["key"], ())                         # several models in one set of files: each one's colours together
+    for c in sorted(grams, key=lambda c_: (next((i for i, n in enumerate(sets) if n in c_), 0), -grams[c_])):
         what = ", ".join(sorted(use.get(c, set()))) or "; ".join(sorted(set(notes[c])))
         if c == "Windows_Doors":
             what = ("windows (printed with supports)" if "Windows_Leaves" in grams else
@@ -273,9 +274,10 @@ def filament_table(G):
         rows.append([Paragraph(esc(c.replace("_", " ")), ST["small"]), "", Paragraph(esc(what), ST["small"]),
                      Paragraph(f"{grams[c]:.0f} g", ST["small"])])
         swatches.append(colors.HexColor(hexes[c]))
-    t = Table(rows, colWidths=[1.35 * inch, 0.35 * inch, 3.9 * inch, 0.8 * inch])
+    t = Table(rows, colWidths=[1.6 * inch, 0.35 * inch, 3.65 * inch, 0.8 * inch])
+    pad = 2.5 if len(rows) <= 19 else 1.7
     sty = [("LINEBELOW", (0, 0), (-1, -1), 0.3, RULE), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-           ("TOPPADDING", (0, 0), (-1, -1), 2.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5)]
+           ("TOPPADDING", (0, 0), (-1, -1), pad), ("BOTTOMPADDING", (0, 0), (-1, -1), pad)]
     for i, sw in enumerate(swatches, start=1):
         sty += [("BACKGROUND", (1, i), (1, i), sw), ("BOX", (1, i), (1, i), 0.4, colors.HexColor("#77736A"))]
     t.setStyle(TableStyle(sty))
@@ -299,11 +301,26 @@ def plates_table(G):
                      Paragraph(esc(p["colour"].replace("_", " ")), ST["small"]), Paragraph(str(p["objects"]), ST["small"]),
                      Paragraph(esc(sl.get("time", "?")), ST["small"]), Paragraph(f"{sl.get('grams') or 0:.0f} g", ST["small"]),
                      Paragraph(esc("; ".join(notes)), ST["small"])])
-    t = Table(rows, colWidths=[1.95 * inch, 0.85 * inch, 0.42 * inch, 0.8 * inch, 0.45 * inch, 2.03 * inch], repeatRows=1)
+    cw = (1.84, 1.0, 0.4, 0.77, 0.46, 2.03) if G["key"] in AS.SETS else (1.95, 0.85, 0.42, 0.8, 0.45, 2.03)
+    t = Table(rows, colWidths=[v * inch for v in cw], repeatRows=1)
     t.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), 0.3, RULE), ("VALIGN", (0, 0), (-1, -1), "TOP"),
                            ("BACKGROUND", (0, 0), (-1, 0), PAPER), ("TOPPADDING", (0, 0), (-1, -1), 2),
                            ("BOTTOMPADDING", (0, 0), (-1, -1), 2)]))
     return t
+
+
+def sets_note(G):
+    """Which plates belong to which model, where a set of files holds several (AS.SETS)."""
+    out = []
+    for n in AS.SETS.get(G["key"], ()):
+        pl = [(i, p) for i, p in enumerate(G["man"]["plates"], 1) if n in os.path.basename(p["file"])]
+        t = sum(int(v) * {"d": 1440, "h": 60, "m": 1, "s": 1 / 60}[u] for _, p in pl
+                for v, u in re.findall(r"(\d+)([dhms])", (p.get("slice") or {}).get("time", "")))
+        g = sum((p.get("slice") or {}).get("grams") or 0 for _, p in pl)
+        q = sum(1 for p in G["man"]["parts"] for x in p["instances"] if x.startswith(n + "-"))
+        assert [i for i, _ in pl] == list(range(pl[0][0], pl[-1][0] + 1)), (n, "its plates are not together")
+        out.append(f"<b>{n}:</b> plates {pl[0][0]:02d} to {pl[-1][0]:02d}, {q} parts, about {int(t // 60)} h {int(t % 60):02d} m and {g:.0f} g.")
+    return [Paragraph("Each house has its own plates; none is shared. " + " ".join(out), ST["body"])] if out else []
 
 
 def preview_grid(G, cols=4, width=6.5 * inch):
@@ -369,6 +386,12 @@ PLAIN = [("windows, doors and shutters", "windows, doors and shop fronts"),
           "chimney tops go", "down the roofs and round the ventilators, streaks under the bands and a darker wash in the paving's joints go")]
 
 
+# a brick building without shutters or porch (AS.SETS)
+PLAIN_BRICK = [("windows, doors and shutters", "windows, doors and shop fronts"),
+               ("a darker wash in the porch floor's plank joints", "a darker wash in the paving's joints"),
+               ("down the roof slopes", "down the roofs")]
+
+
 def build_story(G):
     s = []
     man = G["man"]
@@ -419,10 +442,12 @@ def build_story(G):
     s.append(PageBreak())
     # --- plates
     s.append(Paragraph("Print plates", ST["h1"]))
+    s += sets_note(G)
     s.append(plates_table(G))
     grid = preview_grid(G)
     if grid is not None:
         s.append(Spacer(1, 8))
+        s.append(CondPageBreak(2.2 * inch))
         s.append(Paragraph("Plate layouts", ST["h2"]))
         s.append(grid)
     s.append(Paragraph("Parts by colour", ST["h2"]))
@@ -466,7 +491,7 @@ def build_story(G):
     for h, t_ in FINISH:
         if G["key"] in AS.FRAMES:
             t_ = t_.replace("print the Windows_Doors plate with its", "print the Windows_ plates with their")
-            for a, b in PLAIN:
+            for a, b in (PLAIN_BRICK if G["key"] in AS.SETS else PLAIN):
                 t_ = t_.replace(a, b)
         s.append(Paragraph(f"<b>{h}.</b> {esc(t_)}", ST["body"]))
     rest = [(n, p) for n, p in G["renders"].items() if n not in ("hero",)]

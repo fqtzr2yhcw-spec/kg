@@ -274,7 +274,7 @@ with its house's name, Donnelly (maroon) or Brandt (caramel).
 
 | House | Print time | Filament, no waste | Parts | Plates | Size | Your net, kit / built (eBay) |
 |---|---|---|---|---|---|---|
-| The Donnelly (deli and barber) | 13 h 36 m | 295 g | 88 | 14 | 3.7 x 7.6 in (94 x 192 mm), 7.2 in (182 mm) tall | $57 / $138 |
+| The Donnelly (deli and barber) | 13 h 36 m | 295 g | 88 | 14 | 3.5 x 7.6 in (88 x 192 mm), 7.2 in (182 mm) tall | $57 / $138 |
 | The Brandt (tailor and laundry) | 12 h 48 m | 290 g | 85 | 14 | 3.5 x 7.6 in (88 x 192 mm), 7.3 in (184 mm) tall | $57 / $138 |
 | The pair | 26 h 25 m | 585 g | 173 | 28 | 6.9 x 7.6 in (176 x 192 mm) | $102 / $244 |
 
@@ -335,7 +335,7 @@ BUILT & PAINTED VERSION
 - Fully assembled and glued, details hand-painted. Ready to set on your layout.
 
 SIZE
-- The Donnelly: 3.7 x 7.6 in (94 x 192 mm), 7.2 in (182 mm) tall, with its pavement and yard.
+- The Donnelly: 3.5 x 7.6 in (88 x 192 mm), 7.2 in (182 mm) tall, with its pavement and yard.
 - The Brandt: 3.5 x 7.6 in (88 x 192 mm), 7.3 in (184 mm) tall, with its pavement and yard.
 - The pair side by side: 6.9 x 7.6 in (176 x 192 mm).
 - Hollow rooms, open underneath, with room for LED lighting (not included).

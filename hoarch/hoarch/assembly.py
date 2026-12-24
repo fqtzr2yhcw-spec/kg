@@ -40,6 +40,8 @@ _TWO_SUPPORTS = """every plate except the Windows_Doors and Windows_Leaves plate
 # Buildings with no Windows_Doors plate, but framed inserts in several colours, a Windows_ plate of each.
 FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise"),
           "donnelly": ("Windows_Donnelly", "Windows_Donnelly_Shops", "Windows_Brandt", "Windows_Brandt_Shops")}
+# Several complete models in one set of files: the name each one's plates and parts start with (the guide lists them apart).
+SETS = {"donnelly": ("Donnelly", "Brandt")}
 assert _BRIM in COMMON_TOP and _SUPPORTS in COMMON_TOP
 
 
@@ -2124,7 +2126,9 @@ sand to their bone kerbs, barrel cactus green to its flower.
      the lowest landings' rails; LADDER-roof from the top rear landing to the coping.
   8. FENCE into its groove round the yard, then everything else into the pocket of its own shape.
   9. For the pair: lay the houses side by side, turn them over, and glue the two KEYs into the pockets under the joint.
-""", """Print one house at a time: its plates all start with its name. No part has a loose rod: each landing prints flat with
+""", """Print one house at a time: every plate carries its house's name and the two share none. Peel off the thin feet first
+(chimneys, ash cans, crates, barrel, water tap, flower boxes): bend the sheet down along its scored line. No part has a
+loose rod: each landing prints flat with
 its rails and flight standing up on it. Walls, parapet, roof, chimneys and the roof and yard pieces print upright; the string
 courses, the crown and the door hood upside down; crests, friezes, signs and ladders on their backs; the awnings face down,
 stripes first. Windows (the four Windows_ plates) print face up with supports ON, which stand under their frames only. One
