@@ -8,7 +8,7 @@ import math
 import numpy as np
 from manifold3d import CrossSection, JoinType, Manifold as M
 
-from hoarch.core import box, circle, cs_union, poly, rect, slab
+from hoarch.core import frame, box, circle, cs_union, poly, rect, slab
 from hoarch.foundry import band, bar, curve, line, many
 from hoarch.openings import _one_piece
 from hoarch.ornament import ext
@@ -153,7 +153,7 @@ def fit(t, h, W, **kw):
 
 
 # ================================================================== the walls
-def brick(region, datum=0.0, d=0.3, w=4.2, h=1.2, u0=0.0):
+def brick(region, datum=0.0, d=0.3, w=4.8, h=1.2, u0=0.0):
     """Hard red brick: two courses of long stretchers, then a course of headers on edge, every other header a
     layer proud."""
     b = region.bounds()
@@ -522,9 +522,11 @@ def door_yard(w=11.6, h=23.0):
     s = s + cask + poly([(-1.7, h), (1.7, h), (2.5, h + 5.0), (-2.5, h + 5.0)])
     j = (_vous(op, vs + 0.4, 1.35, 10, r, (0, vs)) - poly([(-2.0, h), (2.0, h), (2.9, h + 5.2), (-2.9, h + 5.2)])) + cs_union([rect(-99, v, 99, v + 0.45) for v in (3.2, 7.4)]) + (cs_union([rect(-99, vs - 2.4 + q - 0.22, 99, vs - 2.4 + q + 0.22) for q in (-1.4, 1.4)]) ^ cask)
     spy = rect(-2.6, vs - 1.2, 2.6, vs + 2.2)
-    stud = cs_union([circle((u, v), 0.5, 8) for u in np.linspace(-r + 1.6, r - 1.6, 4) for v in np.arange(2.0, vs - 5.0, 3.0)])
+    stud = cs_union([circle((u, v), 0.5, 8) for u in np.linspace(-r + 1.6, r - 1.6, 4) for v in np.arange(2.0, vs - 6.0, 3.0)])
+    pull = hook_cs(6.0, 1.1).translate((r - 2.9, vs - 13.6))
+    stud = stud - off(pull, 1.0) - rect(r - 4.6, vs - 14.2, r, vs - 6.8)
     st = cs_union([strap(-(r - 0.1), r - 2.4, v) for v in (vs - 3.6, )]) + band(spy, 0.0, 0.8)
-    x = [(cs_union([rect(u - 0.4, vs - 1.3, u + 0.4, vs + 2.3) for u in (-1.5, 0.0, 1.5)]), PLT + 1.4), (hook_cs(6.0, 1.0).translate((r - 2.9, vs - 12.0)), PLT + 1.8)]
+    x = [(cs_union([rect(u - 0.4, vs - 1.3, u + 0.4, vs + 2.3) for u in (-1.5, 0.0, 1.5)]), PLT + 1.4), (pull, PLT + 1.8)]
     return _iron(op, s, j, [(-r - 0.4, r + 0.4, 0.0)], st, stud, x, None, top=h + 5.0)
 
 
@@ -673,7 +675,7 @@ def sign_front():
     for sg in (-1, 1):
         for x, y, r in ((36, 42.6, 2.6), (13.6, 52.4, 1.8)):
             b = b - circle((sg * x, y), r, 24)
-    t = fit("DOCKETT", 13.0, 64.0).translate((0, 27.6)) + fit("TERMINAL", 9.6, 64.0).translate((0, 15.4)) + fit("STORES", 9.6, 51.0).translate((0, 3.2))
+    t = fit("DOCKETT", 12.8, 62.0).translate((0, 27.6)) + fit("TERMINAL", 9.6, 64.0).translate((0, 15.4)) + fit("STORES", 9.6, 51.0).translate((0, 3.2))
     t = t + cs_union([poly([(sg * 28.6, 8.0), (sg * 30.6, 6.0), (sg * 32.6, 8.0), (sg * 30.6, 10.0)]) for sg in (-1, 1)])
     return b, border(b) + t + text("1891", 5.6, 0.66, 1.2, 0.9, 1.1).translate((0, 44.6))
 
@@ -710,7 +712,7 @@ def sign_coffee():
     ear = se((x + 5.6, v + 6.0), 3.8, 3.9, 2.4, 32) - se((x + 5.4, v + 6.0), 2.4, 2.5, 2.4, 28) - poly([(x - 5.4, v), (x + 5.4, v), (x + 3.5, v + 10.6), (x - 3.5, v + 10.6)])
     pot = body - rect(-20, v + 1.6, 20, v + 2.4) - rect(-20, v + 8.4, 20, v + 9.2) + lid + spout + ear
     cx = 10.4
-    cup = (se((cx, v + 5.6), 3.6, 4.4, 2.6, 32) ^ rect(-99, v + 1.4, 99, v + 5.6)) + rect(cx - 5.0, v, cx + 5.0, v + 0.9) + (circle((cx + 3.9, v + 4.0), 1.7, 18) - circle((cx + 3.9, v + 4.0), 0.85, 14) - rect(cx - 3, v, cx + 3.4, v + 9))
+    cup = (se((cx, v + 5.6), 3.6, 4.4, 2.6, 32) ^ rect(-99, v + 1.4, 99, v + 5.6)) + rect(cx - 5.0, v - 0.5, cx + 5.0, v + 0.5) + (circle((cx + 3.9, v + 4.0), 1.7, 18) - circle((cx + 3.9, v + 4.0), 0.85, 14) - rect(cx - 3, v, cx + 3.4, v + 9))
     st = cs_union([curve(lambda t, u=u: (u + 0.8 * math.sin(t * 6.2), v + 7.2 + 6.0 * t), 0, 1, 0.85, 14) for u in (cx - 1.7, cx + 1.7)])
     return b, border(b) + (pot + cup + st).translate((0, -v)).scale((1.06, 1.06)).translate((0, 12.0)) + fit("COFFEE", 7.4, 31.2).translate((0, 2.7))
 
@@ -729,7 +731,7 @@ def sign_tea():
             q = math.radians(a)
             d = (sg * math.cos(q), math.sin(q))
             lf.append(ell((p[0] + d[0] * 1.9, p[1] + d[1] * 1.9), 2.1, 0.95, math.degrees(math.atan2(d[1], d[0])), 16))
-    return b, border(b) + bowl + pes + cs_union(lf) + fit("TEA AND", 6.6, 31.0).translate((0, 10.8)) + fit("SPICE", 6.6, 27.0).translate((0, 2.7))
+    return b, border(b) + bowl + pes + _fillet(cs_union(lf), 0.45) + fit("TEA AND", 6.6, 31.4, T=0.98).translate((0, 10.8)) + fit("SPICE", 6.6, 27.0).translate((0, 2.7))
 
 
 def sign_cloth():
@@ -756,8 +758,8 @@ def sign_chairs():
     ch = rk + bar((-4.6, 1.8), (-4.0, 8.4), 1.5) + bar((4.8, 1.4), (4.2, 8.4), 1.5) + rect(-5.6, 7.4, 5.6, 9.2)
     for q in (-4.9, -1.6):
         ch = ch + curve(lambda t, q=q: (q - 2.6 * t - 0.9 * math.sin(3.1 * t), 8.2 + 10.4 * t), 0, 1, 1.3, 14)
-    ch = ch + bar((-7.9, 18.4), (-3.9, 18.4), 1.9) + bar((-3.0, 13.2), (4.6, 13.2), 1.4) + bar((4.3, 8.6), (4.7, 13.0), 1.4) + bar((-6.4, 12.6), (-3.0, 12.6), 1.0) + bar((-6.8, 15.4), (-3.8, 15.4), 1.0)
-    return b, border(b) + ch.translate((0.6, 11.8)) + fit("CHAIRS", 7.4, 31.2).translate((0, 2.7))
+    ch = ch + bar((-7.9, 18.4), (-3.9, 18.4), 1.9) + bar((-3.0, 13.4), (4.6, 13.4), 1.3) + bar((4.3, 8.6), (4.7, 13.0), 1.4) + bar((-6.6, 14.0), (-3.4, 14.0), 1.1)
+    return b, border(b) + ch.translate((0.6, 11.8)) + fit("CHAIRS", 7.4, 31.2, T=1.2).translate((0, 2.7))
 
 
 def sign_mark():
@@ -774,7 +776,7 @@ def sign_mark():
     case = (cs - off(cs, -1.6)) + bar((-a + 1, v0 + 1), (a - 1, v1 - 1), 1.7) + bar((-a + 1, v1 - 1), (a - 1, v0 + 1), 1.7)
     case = case + rect(-a - 0.7, v1 - 1.3, a + 0.7, v1 + 0.2) + rect(-a - 0.7, v0 - 0.2, a + 0.7, v0 + 1.3)
     st = cs_union([poly([(0, -1.6), (1.6, 0), (0, 1.6), (-1.6, 0)]).translate((sg * 11.4, 36.0)) for sg in (-1, 1)])
-    return b, rg + ((blk + hk + sl + case + st) ^ circle(c, 17.0, 80)) + fit("STORAGE", 9.2, 61.0).translate((0, 2.4)) + (border(b) ^ (rect(-40, 0, 40, 13.2) + poly([(-31, 13.1), (31, 13.1), (22.5, 20.6), (-22.5, 20.6)])) - circle(c, 20.6, 80))
+    return b, rg + ((blk + hk + sl + case + st) ^ circle(c, 17.0, 80)) + fit("STORAGE", 8.7, 60.0).translate((0, 2.9)) + (border(b) ^ (rect(-40, 0, 40, 13.2) + poly([(-31, 13.1), (31, 13.1), (22.5, 20.6), (-22.5, 20.6)])) - circle(c, 20.6, 80))
 
 
 # ================================================================== iron and timber outside
@@ -906,23 +908,55 @@ def coping(L=208.4, xs=(38.0, 78.0), hs=(11.0, 15.4, 19.8), th=1.4, W=4.8, t=2.8
     return ext(lip, 0.0, e - 0.1) + ext(strip, 0.0, W)
 
 
-def skylight(L=50.0, W=24.0, h=12.4):
-    """A ridge skylight on its curb, iron all over: panes sunk between the bars, a row of scuttles down the ridge."""
-    curb = box([-L / 2, -W / 2, 0], [L / 2, W / 2, 3.0]) + box([-L / 2 - 0.6, -W / 2 - 0.6, 2.4], [L / 2 + 0.6, W / 2 + 0.6, 3.2]) - box([-L / 2 + 2.0, -W / 2 + 2.0, -1], [L / 2 - 2.0, W / 2 - 2.0, 2.0])
-    ez, rz, ry = 3.2, h, 1.6
-    hip = 5.0
-    body = M.hull_points([(sx * (L / 2 - 0.2), sy * (W / 2 - 0.2), ez) for sx in (-1, 1) for sy in (-1, 1)] + [(sx * (L / 2 - hip), sy * ry, rz) for sx in (-1, 1) for sy in (-1, 1)])
-    shr = M.hull_points([(sx * (L / 2 - 1.0), sy * (W / 2 - 1.0), ez - 0.01) for sx in (-1, 1) for sy in (-1, 1)] + [(sx * (L / 2 - hip - 0.6), sy * 1.0, rz - 0.7) for sx in (-1, 1) for sy in (-1, 1)])
-    n = 10
-    bars_ = [box([x - 0.5, -W, 0], [x + 0.5, W, 99]) for x in np.linspace(-L / 2 + 0.5, L / 2 - 0.5, n + 1)] + [box([-L, y - 0.5, 0], [L, y + 0.5, 99]) for y in (-W / 4 - 0.6, W / 4 + 0.6)]
-    edge = body - M.hull_points([(sx * (L / 2 - 1.4), sy * 99, z) for sx in (-1, 1) for sy in (-1, 1) for z in (-1, 99)]) + (body - M.hull_points([(sx * 99, sy * (W / 2 - 1.3), z) for sx in (-1, 1) for sy in (-1, 1) for z in (-1, 99)]))
-    m = many([curb, shr, body ^ many(bars_), edge, body.trim_by_plane([0, 0, 1.0], rz - 1.4)])
-    cav = M.hull_points([(sx * (L / 2 - 3.4), sy * (W / 2 - 3.4), 1.9) for sx in (-1, 1) for sy in (-1, 1)] + [(sx * (L / 2 - 8.5), sy * 0.4, rz - 3.6) for sx in (-1, 1) for sy in (-1, 1)])
-    m = m - cav
-    return m + many([box([x - 1.6, -2.4, rz - 0.01], [x + 1.6, 2.4, rz + 1.2]) + M.hull_points([(x + sx * a, sy * b, z) for sx in (-1, 1) for sy in (-1, 1) for a, b, z in ((1.9, 2.7, rz + 1.2), (1.9, 2.7, rz + 1.6), (0.8, 0.6, rz + 2.6))]) for x in (-14.0, 0.0, 14.0)])
+def skylight(L=50.0, W=24.0, h=11.4):
+    """A ridge skylight: an iron frame on its curb (two gable ends and a wall down the ridge with scuttles on it), and
+    two flat panes, glass below and glazing bars over it, that drop into the frame.
+    Returns (frame, [(pane, its frame in the skylight), ...])."""
+    a, b, t = L / 2, W / 2, 1.8                                              # half length and width; the panes' thickness
+    e0, e1 = np.array((b - 0.2, 3.4)), np.array((2.2, h - 1.4))              # the slope of the glass's top, from the eave to the ridge wall
+    d = (e1 - e0) / np.linalg.norm(e1 - e0)                                  # up the slope
+    n = np.array((-d[1], d[0])) * (1 if d[0] > 0 else -1)
+    n = n if n[1] > 0 else -n
+    o = e0 - n * t                                                           # the pane's lower corner, underneath
+    S = float(np.linalg.norm(e1 - e0))
+    q = lambda P: [tuple(p) for p in P]
+    run = lambda cs, x0, x1: M.extrude(cs, x1 - x0).transform(np.array([[0, 0, 1.0, x0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]]))
+    sym = lambda cs: cs + cs.mirror((1.0, 0.0))
+    up = o + d * S                                                           # the pane's upper corner, underneath
+    apex = float((e0 + n * 0.6 + d * ((e0 + n * 0.6)[0] / -d[0]))[1])
+    gable = sym(poly([(0, 0), (b, 0), (b, 3.4), tuple(e0 + n * 0.6 + (0.2, 0)), (0.0, apex)]))
+    curb = slab(rect(-a, -b, a, b) - rect(-a + 1.8, -b + 1.8, a - 1.8, b - 1.8), 0, 3.4) + slab(rect(-a - 0.6, -b - 0.6, a + 0.6, b + 0.6) - rect(-a + 1.8, -b + 1.8, a - 1.8, b - 1.8), 1.8, 2.6)
+    curb = curb + slab(off(rect(-a, -b, a, b), 0.3) - rect(-a + 1.8, -b + 1.8, a - 1.8, b - 1.8), 1.6, 1.81)
+    ends = run(gable, -a, -a + 2.0) + run(gable, a - 2.0, a)
+    # the wall under the ridge, a shoulder either side for the panes growing out at 45 degrees
+    over = poly(q([o - d * 9, up + d * 9, up + d * 9 + n * 30, o - d * 9 + n * 30]))               # everything over a pane's underside
+    sh = sym(poly([(0, 0), (1.0, 0), (1.0, float(up[1]) - 3.6), (3.4, float(up[1]) - 1.2), (3.4, 20), (0, 20)]) - over)
+    under = run(sh, -a + 1.0, a - 1.0) + run(rect(-1.0, 0, 1.0, h - 0.8), -a + 1.0, a - 1.0)
+    st = sym(poly([(b - 3.4, 0.0), (b, 0.0), (b, 9.0), (b - 3.4, 9.0)]) - over)
+    curb = many([curb, run(st ^ rect(-b, 0.3, b, 9), -a + 1.0, a - 1.0) - run(sym(poly([(b - 9, -1), (b - 1.8, -1), (b - 1.8, 0.4), (b - 3.4, 2.0), (b - 9, 2.0)])), -a, a)])
+    top = many([box([x - 1.8, -2.0, h - 0.81], [x + 1.8, 2.0, h + 1.0]) + M.hull_points([(x + sx * u, sy * v, z) for sx in (-1, 1) for sy in (-1, 1) for u, v, z in ((2.1, 2.3, h + 0.99), (2.1, 2.3, h + 1.4), (0.8, 0.6, h + 2.4))]) for x in (-14.0, 0.0, 14.0)])
+    top = top + many([M.hull_points([(x + sx * 1.8, sy * v, z) for sx in (-1, 1) for sy in (-1, 1) for v, z in ((1.0, h - 1.9), (2.0, h - 0.8))]) for x in (-14.0, 0.0, 14.0)])
+    lid = box([-a, -1.4, h - 0.81], [a, 1.4, h])
+    fr = many([curb, ends, under, top, lid])
+    w = L - 4.0 - 0.3
+    s0, s1 = 0.0, S - 0.3
+    P = rect(-w / 2, s0, w / 2, s1)
+    nb = 9
+    bars_ = cs_union([rect(x - 0.5, 0, x + 0.5, S) for x in np.linspace(-w / 2 + 0.5, w / 2 - 0.5, nb + 1)]) + rect(-w, 0, w, 1.2) + rect(-w, s1 - 1.6, w, s1) + rect(-w, S * 0.52 - 0.45, w, S * 0.52 + 0.45)
+    pane = ext(P, 0.0, 1.0) + ext(P ^ bars_, 0.99, t)
+    out = []
+    for sg in (-1, 1):
+        u = np.array((-sg * 1.0, 0.0, 0.0)) * -1.0
+        v = np.array((0.0, sg * d[0], d[1]))
+        k = np.array((0.0, sg * n[0], n[1]))
+        u = np.cross(v, k)
+        out.append((pane, frame([0.0, sg * o[0], o[1]], u, v, k)))
+    clr = many([M.extrude(P.offset(0.12, MIT, 4.0), 9.0).translate([0, 0, 0.0]).transform(A) for _, A in out])
+    fr = fr - (clr - run(rect(-1.0, 0, 1.0, 99), -a, a) - top - lid)
+    return fr, out
 
 
-def tower_head(w=26.0, z=(0.0, 17.0, 24.0, 28.0, 33.0), T=2.6, dy=26.0):
+def tower_head(w=26.0, z=(0.0, 17.0, 24.0, 28.0, 33.0), T=2.2, dy=26.0):
     """A tower's head: a brick shaft with a lozenge on each face and a slit, a table of stone corbels, a parapet
     corbelled out over it and the battlements. Plan from (0, 0); prints standing. (solid, its stone)."""
     P = rect(0, 0, w, dy)
