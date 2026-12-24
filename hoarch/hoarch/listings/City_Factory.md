@@ -1,6 +1,6 @@
 # HO City and Factory Batch (Buildings 115-126): Pricing and Listings
 
-_So far: the Tannenbrook Brewery (116), the Harkness Foundry (117), the Aurelia Theatre (120), the Halfway Station and Cafe (121) and the Thistledown (124). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house, the theatre about one and a half times); they have not been checked against sold listings._
+_So far: the Tannenbrook Brewery (116), the Harkness Foundry (117), the Aurelia Theatre (120), the Halfway Station and Cafe (121), the Donnelly Tenements (122) and the Thistledown (124). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house, the theatre about one and a half times); they have not been checked against sold listings._
 
 ## The short version
 
@@ -10,6 +10,7 @@ _So far: the Tannenbrook Brewery (116), the Harkness Foundry (117), the Aurelia 
 | 117 | The Harkness Foundry | Sandstone iron foundry your track runs into, with yard and jib crane | $129 | $289 | $91 | $225 | 25 h 8 m | 155 |
 | 120 | The Aurelia Theatre | Streamline movie house on a corner, with eight shops | $129 | $289 | $89 | $223 | 24 h 10 m | 142 |
 | 121 | The Halfway Station and Cafe | Desert roadside station, shop and cafe | $99 | $219 | $72 | $171 | 15 h 36 m | 144 |
+| 122 | The Donnelly Tenements (the pair; one house: kit $79, built $179) | Two city walk-ups over shops, 1889 and 1891 | $139 | $309 | $102 | $244 | 26 h 25 m | 173 |
 | 124 | The Thistledown | Storybook cottage with moat, bridge and garden | $99 | $219 | $69 | $168 | 21 h 45 m | 119 |
 
 ## What each building costs you
@@ -20,6 +21,7 @@ _So far: the Tannenbrook Brewery (116), the Harkness Foundry (117), the Aurelia 
 | The Harkness Foundry | 768 g, $15.37 | 25 h 8 m | 155 | 19 | $18.67 / $22.67 | 9.3 x 9.6 x 6.2 in |
 | The Aurelia Theatre | 865 g, $17.30 | 24 h 10 m | 142 | 29 | $20.60 / $24.60 | 9.9 x 9.8 x 9.6 in |
 | The Halfway Station and Cafe | 445 g, $8.90 | 15 h 36 m | 144 | 22 | $12.20 / $16.20 | 9.8 x 7.8 x 7.5 in |
+| The Donnelly Tenements (the pair) | 656 g, $13.11 | 26 h 25 m | 173 | 28 | $16.41 / $20.41 | 6.9 x 7.6 x 7.3 in |
 | The Thistledown | 565 g, $11.29 | 21 h 45 m | 119 | 22 | $14.59 / $18.59 | 9.2 x 8.1 x 5.9 in |
 
 ---
@@ -261,6 +263,91 @@ SIZE
 
 MATERIAL
 - PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as brick and tile.
+
+Perfect for HO model railroads and dioramas.
+Not a toy: small parts, for ages 14+. Ships in a padded box.
+```
+
+---
+
+## The Donnelly Tenements: Pair of city walk-ups over shops (building 122)
+
+Two complete buildings in one set of files. Sell them as a pair, or one at a time: every plate and every part file starts
+with its house's name, Donnelly (maroon) or Brandt (caramel).
+
+**Suggested price, the pair:** kit $139, built & painted $309. **One house:** kit $79, built & painted $179.
+
+| House | Print time | Filament, no waste | Parts | Plates | Size | Your net, kit / built (eBay) |
+|---|---|---|---|---|---|---|
+| The Donnelly (deli and barber) | 13 h 36 m | 295 g | 88 | 14 | 3.5 x 7.6 in (88 x 192 mm), 7.2 in (182 mm) tall | $57 / $138 |
+| The Brandt (tailor and laundry) | 12 h 48 m | 290 g | 85 | 14 | 3.5 x 7.6 in (88 x 192 mm), 7.3 in (184 mm) tall | $57 / $138 |
+| The pair | 26 h 25 m | 585 g | 173 | 28 | 6.9 x 7.6 in (176 x 192 mm) | $102 / $244 |
+
+### eBay titles
+
+- **Kit** (79/80): `HO Scale City Apartment Building Pair Kit 1:87 Tenement Shops Fire Escapes 1890`
+- **Built & painted** (77/80): `HO Scale City Apartment Building Pair Built Painted 1:87 Tenement Shops 1890s`
+- **The Donnelly alone, kit** (79/80): `HO Scale City Apartment Building Kit 1:87 Tenement Deli Barber Shop Fire Escape`
+- **The Donnelly alone, built** (77/80): `HO Scale City Apartment Building Built Painted 1:87 Tenement Deli Barber Shop`
+- **The Brandt alone, kit** (77/80): `HO Scale City Apartment Building Kit 1:87 Tenement Tailor Laundry Pigeon Loft`
+- **The Brandt alone, built** (75/80): `HO Scale City Apartment Building Built Painted 1:87 Tenement Tailor Laundry`
+
+### Etsy titles
+
+- **Kit** (134/140): `HO Scale City Tenement Kit, Pair of 1:87 Walk-Up Apartment Buildings with Shops, Fire Escapes and Water Tank, Model Railroad Buildings`
+- **Built & painted** (125/140): `HO Scale City Tenements, Built and Painted Pair, 1:87 Walk-Up Apartment Buildings with Shops and Fire Escapes, Model Railroad`
+
+### Etsy tags (13)
+
+`ho scale building, ho city building, tenement building, apartment building, fire escape model, model railroad, train layout, 1:87 scale, city diorama, water tower model, barber shop, miniature building, ho scale kit`
+
+### Description (paste, then keep the Kit or Built paragraph; for one house, keep its own paragraph and size line)
+
+```
+THE DONNELLY TENEMENTS - HO SCALE (1:87) CITY WALK-UPS OVER SHOPS
+
+Two builders, two lots, two years apart, and neither would be outdone. In 1889 Donnelly put up four floors of maroon brick, tied a bow over every window and set three lions in the cornice. In 1891 Brandt built next door in caramel brick, with peacock feathers over every light and the bird itself on the roof line, tail spread, facing the street. They have shared a wall and a grudge ever since.
+
+An original design, drawn and 3D printed by us. The names are made up and the shop signs are plain trades, so the houses fit any city, any street, any road name.
+
+THE DONNELLY, 1889 (maroon)
+- Deli and barber shop, with sausages in one window and bottles in the other, a striped green awning and a wide stoop under a tin hood
+- A tin cornice of three lions with a ribbon drawn through their rings, under a crest with a great bow
+- Different windows on every floor: bows, curled ribbon, drapery
+- On the roof, a wooden water tank on brick piers, stair bulkhead, skylight and chimney pots; a painted DAILY BREAD sign on the side wall
+- In the yard, a board fence, privy, coal bin and ash cans
+
+THE BRANDT, 1891 (caramel)
+- Tailor and laundry, with a dress form and a coat in one window and shirts on a line in the other, a striped red awning and an iron-railed stoop
+- A dark blue tin cornice of peacock-feather fans under a peacock with its tail spread
+- Feather-headed windows, single and paired, with basket-weave brick between them
+- On the roof, a pigeon loft with its birds, a wash line, tomatoes in troughs, bulkhead and skylight; a painted INDIA TEA sign on the side wall
+- In the yard, a plank fence, wash tubs, a water tap and ash cans
+
+BOTH HOUSES
+- Fire escapes front and rear: each landing is one solid piece with its rails and stairs, locked under the wall, no loose rods
+- An open light shaft on both sides, with windows in it, so every side is finished and each house can stand alone
+- Brick laid course by course round every corner, a different string course at every floor, flower boxes at the windows
+- Vehicles and figures in photos, if any, are not included
+
+KIT VERSION
+- The pair: 173 parts (88 for the Donnelly, 85 for the Brandt), each printed in its own colours: it looks finished without painting.
+- Windows, doors and shopfronts are one piece each: the frame and glass push into the wall opening.
+- Supports removed, parts bagged by house and by assembly step, with an illustrated build guide.
+- Walls stack on pins; signs and friezes sit in shallow beds; everything on the roofs and in the yards has a pocket. Assemble with CA (super) glue.
+
+BUILT & PAINTED VERSION
+- Fully assembled and glued, details hand-painted. Ready to set on your layout.
+
+SIZE
+- The Donnelly: 3.5 x 7.6 in (88 x 192 mm), 7.2 in (182 mm) tall, with its pavement and yard.
+- The Brandt: 3.5 x 7.6 in (88 x 192 mm), 7.3 in (184 mm) tall, with its pavement and yard.
+- The pair side by side: 6.9 x 7.6 in (176 x 192 mm).
+- Hollow rooms, open underneath, with room for LED lighting (not included).
+- [Only after an LED test: The printed window glass glows softly when lit from inside.]
+
+MATERIAL
+- PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as brick and tin.
 
 Perfect for HO model railroads and dioramas.
 Not a toy: small parts, for ages 14+. Ships in a padded box.

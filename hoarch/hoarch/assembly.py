@@ -25,7 +25,7 @@ back of the leaves, inside the house.
 
 # Buildings designed so that nothing relies on a brim (the owner's brims don't stick): their notes say so
 # in place of COMMON_TOP's brim sentence, and their Bambu projects have the brim off.
-NO_BRIM = {"aurelia", "halfway", "harkness", "tannenbrook", "thistledown"}
+NO_BRIM = {"aurelia", "donnelly", "halfway", "harkness", "tannenbrook", "thistledown"}
 _BRIM = """Brim ON (Bambu 'Auto' is fine) for the tall or thin parts: wall shells, roof, the porch tops
 (they print upside down on the roof's flat top, the posts and railings standing up), chimneys,
 finials, and the flat gable ornaments and lace. Windows and doors"""
@@ -38,7 +38,10 @@ _SUPPORTS = """every plate except the Windows_Doors plate.
 _TWO_SUPPORTS = """every plate except the Windows_Doors and Windows_Leaves plates.
   SUPPORTS ON for those two plates only:"""
 # Buildings with no Windows_Doors plate, but framed inserts in several colours, a Windows_ plate of each.
-FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise"), "harkness": ("Windows_White", "Windows_Blue")}
+FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise"), "harkness": ("Windows_White", "Windows_Blue"),
+          "donnelly": ("Windows_Donnelly", "Windows_Donnelly_Shops", "Windows_Brandt", "Windows_Brandt_Shops")}
+# Several complete models in one set of files: the name each one's plates and parts start with (the guide lists them apart).
+SETS = {"donnelly": ("Donnelly", "Brandt")}
 assert _BRIM in COMMON_TOP and _SUPPORTS in COMMON_TOP
 
 
@@ -2126,6 +2129,34 @@ which stand under their frames only. One change each: tile to orange (friezes, p
 tile to bone (the signs), canopies bone to brick, pumps orange to their bone globes, beds
 sand to their bone kerbs, barrel cactus green to its flower.
 """),
+    "donnelly": ("THE DONNELLY TENEMENTS - TWO CITY WALK-UPS OVER SHOPS", """  Two complete houses. Every plate and part is named for its house: Donnelly (maroon) or Brandt (caramel). Build one, or
+  build both; the steps are the same for each.
+  1. At the bench: press every window and door into its wall ring from outside, and the two shop windows into the notches in
+     the front of WALLS-1. The WALL-SIGN boards go into their beds on the blind flank (picture below, words above).
+  2. WALLS-1 into the groove in GROUND. CORNICE-shops down over the pins on its corner posts.
+  3. ESCAPE-front-2 onto the shop cornice and ESCAPE-rear-2 at the back, their tongues in toward the wall line, the flight of
+     steps standing up. Then WALLS-2 down over the pins: its notches close over the tongues and lock both landings.
+  4. The same again: COURSE-2, the two ESCAPE-3 landings, WALLS-3; COURSE-3, the two ESCAPE-4 landings, WALLS-4; COURSE-4.
+     Touch the top of each flight to the landing above it with a drop of glue.
+  5. ROOF onto the ledge and pins inside COURSE-4; PARAPET round it. FRIEZE into its bed; CROWN on the front parapet, its
+     brackets down over the frieze; CREST into the slot in the crown, then CREST-BACK behind it, flat to both.
+  6. The roof pieces into their sockets. Donnelly: chimneys, BULKHEAD and its lid, SKYLIGHT, the two TANK-piers, TANK-beams,
+     TANK-floor, TANK, TANK-roof. Brandt: chimneys, BULKHEAD and its two roof sheets (l, then r), SKYLIGHT, LOFT and its
+     roof, WASH-LINE, TOMATOES.
+  7. The street: SIGN boards over the shops, the AWNING under its sign, STOOP (Brandt: then the two STOOP-RAILs into their
+     slots; Donnelly: DOOR-HOOD over the door), the FLOWERS boxes on the ledges. LADDER-front and LADDER-rear flat against
+     the lowest landings' rails; LADDER-roof from the top rear landing to the coping.
+  8. FENCE into its groove round the yard, then everything else into the pocket of its own shape.
+  9. For the pair: lay the houses side by side, turn them over, and glue the two KEYs into the pockets under the joint.
+""", """Print one house at a time: every plate carries its house's name and the two share none. Peel off the thin feet first
+(chimneys, ash cans, crates, barrel, water tap, flower boxes): bend the sheet down along its scored line. No part has a
+loose rod: each landing prints flat with
+its rails and flight standing up on it. Walls, parapet, roof, chimneys and the roof and yard pieces print upright; the string
+courses, the crown and the door hood upside down; crests, friezes, signs and ladders on their backs; the awnings face down,
+stripes first. Windows (the four Windows_ plates) print face up with supports ON, which stand under their frames only. One
+change each: parapets brick to trim, friezes, crests and signs tin to trim, awnings trim to
+green or red, flower boxes and tomatoes green to their blooms.
+"""),
     "section4": ("SECTION HOUSE No. 4 - TOOL HOUSE AND SPEEDER SHED", """  1. TOOL-FOUNDATION on the layout, the door side toward the track; TOOL-WALLS onto it; the door and windows; TOOL-CORNICE-frieze, then TOOL-CORNICE-crown; TOOL-ROOF; STOVEPIPE down into the hole in the back slope.
   2. SPEEDER-FOUNDATION with its gable end to the speeder's spur; SPEEDER-WALLS onto it; the doors and window; SPEEDER-CORNICE-course, then SPEEDER-CORNICE-crown; SPEEDER-ROOF.
 """, """Walls and roofs print upright. Windows and doors print face up with supports under their frames only.
@@ -2188,6 +2219,7 @@ JOINERY = dict(
     prow="four storey shells and three belts stacked on a wedge plan, the turret one with them; the stone dormers seated in pockets in the slate; the cresting glued by its whole feet along the flat top; the spire on the turret's lip",
     laurel="the site one part with a seat cut for everything standing on it, the water cast to drop into the creek; the wheel in two halves on an axle carried by a pier and a bearing; the flume on its bents; the footbridge one piece",
     thistledown="the roofs cut where their slopes flatten: hollow tops onto flat-soffited eaves that drop over pegs on the wall tops; every window, shutter, timber and cornice in its own crooked seat, so it fits one way; the chimney in five short tenoned lengths; built-in feet to peel off instead of a brim; every garden piece in a pocket in the ground",
+    donnelly="each fire escape landing one piece with its rails and the flight above it, on two brackets of the string course, three tongues locked under the wall of the next floor; wall rings stacked on pins through every string course; each crest in a slot in the crown with a buttressed back; frieze, wall signs and shopfronts in shallow beds; fences, stoops and everything in the yards and on the roofs in a groove or a pocket; two hidden keys under the pavement to join the pair",
     halfway="each canopy in one piece with its two thick tapered piers, the feet in sockets under glazed collars, the other end on the belt and glued to the parapet and the tower; the tower's lifts on square lips with long sign panels let in across the joint; pegs on the wall tops and the belt; friezes, pilasters and signs in shallow beds; built-in feet to peel off instead of a brim; everything on the forecourt in a pocket",
     ashgrove="the passage a vaulted liner of its own, printed upside down, the ground storey lowered over it; the stone arch faces flush on its ends; the jettied upper storey on the joist cornice; the bargeboards glued by their whole backs; ridge and hip rolls printed with the tiles",
     tannenbrook="two modules that glue together on a flat face; four storey shells and three belts in the brewhouse, the great arched window tying two of them; each tower on a curb on the roof deck, its slated mansard on the walls' lip, the dormers in flat seats, the vanes in slots; the stepped gable's tongue in a slot in the deck; the stack in five lengths, tenon into socket; the dock, its canopy with the brackets, and the cask stacks one piece each",
@@ -2214,6 +2246,7 @@ ZIPNAME.update({"windtower": "Wind_Tower_Section_Load", "nacelle": "Wind_Nacelle
                 "linepipe": "Coated_Line_Pipe_Load", "tarps": "Tarped_Flatcar_Loads", "steel": "Steel_Mill_Loads",
                 "vessel": "Pressure_Vessel_Load", "propeller": "Ship_Propeller_Load"})
 ZIPNAME["halfway"] = "Halfway_Station_and_Cafe"
+ZIPNAME["donnelly"] = "Donnelly_Tenements"
 from .loadnames import ZIPNAMES as _LOADS2       # the second series (hoarch.flatloads2)
 ZIPNAME.update(_LOADS2)
 
