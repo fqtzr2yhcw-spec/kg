@@ -28,13 +28,13 @@ from hoarch.storybook import peel_foot
 
 MIT, RND = JoinType.Miter, JoinType.Round
 NAME = "Lockridge & Vane"
-COLORS = {"Tile": "#FCECD6", "Iron": "#43403D", "Bronze": "#847D48", "Plum": "#950051", "Walk": "#A6A9AA", "Windows_Iron": "#43403D", "Windows_Tile": "#FCECD6"}
+COLORS = {"Tile": "#FCECD6", "Iron": "#43403D", "Bronze": "#B39B84", "Plum": "#482960", "Walk": "#A6A9AA", "Windows_Iron": "#43403D", "Windows_Tile": "#FCECD6"}
 RENDER_MAT = {"Tile": "lvtile", "Iron": "lviron", "Bronze": "lvbronze", "Plum": "lvplum", "Walk": "lvwalk", "Windows_Iron": "lviron", "Windows_Tile": "lvtile", "Glass": "glass"}
 _R = {"Tile": (0.42, 0.0), "Iron": (0.5, 0.35), "Bronze": (0.42, 0.45), "Plum": (0.6, 0.0), "Walk": (0.95, 0.0)}
 PALETTE = {RENDER_MAT[k]: [COLORS[k], r, m] for k, (r, m) in _R.items()}
-VIEWS = {"hero": [-42, 15, 70, 0.74, [0, 0, -8]], "front": [0, 8, 85, 0.74, [0, 0, 0]], "rear": [150, 24, 70, 0.76, [0, 0, -10]], "left": [-90, 8, 85, 0.74, [0, 0, 0]],
+VIEWS = {"hero": [-42, 15, 70, 0.62, [0, 0, -4]], "front": [0, 8, 85, 0.74, [0, 0, 0]], "rear": [146, 26, 70, 0.64, [0, 0, -8]], "left": [-90, 8, 85, 0.74, [0, 0, 0]],
          "steps": [-42, 26, 70, 0.84, [0, 0, -14]], "corner": [-45, 9, 85, None, [22, 22, 58], 400], "shows": [-14, 6, 85, None, [112, 0, 36], 330], "crown": [-45, 14, 85, None, [31, 31, 160], 330],
-         "soffit": [-45, -14, 85, None, [31, 31, 128], 330], "roof": [-30, 42, 70, 0.62, [0, 0, 40]], "yard": [160, 18, 85, None, [120, 160, 30], 400]}
+         "soffit": [-45, -14, 85, None, [31, 31, 128], 330], "roof": [-30, 42, 70, 0.62, [0, 0, 40]], "upper": [-20, 6, 85, None, [120, 0, 116], 330], "yard": [160, 18, 85, None, [120, 160, 30], 400]}
 
 # ------------------------------------------------------------------ the plan and the heights
 C, R = (31.0, 31.0), 35.0                          # the drum
@@ -75,8 +75,8 @@ def _windows():
         for k in range(n):
             u = U0 + X.BAY * (k + 0.5)
             u = u if w == "front" else D - u
-            out += [(w, f"{w}-3-{k + 1}", u, Z4 + 6.4, t, "window"), (w, f"{w}-4-{k + 1}", u, Z6 + 5.6, f, "window")]
-    out += [("rear", f"rear-2-{i + 1}", u, Z2 + 6.0, a, "window") for i, u in enumerate((26.0, 98.0))] + [("rear", "rear-1", 98.0, 14.0, a, "window")]
+            out += [(w, f"{w}-3-{k + 1}", u, Z4 + 5.7, t, "window"), (w, f"{w}-4-{k + 1}", u, Z6 + 5.6, f, "window")]
+    out += [("rear", f"rear-2-{i + 1}", u, Z2 + 6.0, a, "window") for i, u in enumerate((112.0,))] + [("rear", "rear-1", 112.0, 14.0, a, "window")]
     for z, q, g in ((Z4 + 6.0, a, 3), (Z6 + 6.0, b, 4)):
         out += [("cn", f"court-n-{g}-{i + 1}", u, z, q, "window") for i, u in enumerate((16.0, 46.6, 77.2))]
         out += [("cw", f"court-w-{g}-{i + 1}", u, z, q, "window") for i, u in enumerate((22.0, 54.0))]
@@ -223,7 +223,6 @@ class Store:
                 m = m - slab(circle(C, 40, 120) - circle(C, 33.3, 160), ZF + 37.0, ZF + 39.5) - self.cone(33.3, 35.2, ZF + 39.49)
             else:
                 m = m - slab(_sq(POST1, 1.38), z0 - 1, z0 + 1.8)
-                m = m - WR(ext(cs_union([X.leaf_light(ARC(24.5) * k, 5.0, 7.0, 14.0) for k in range(-2, 3)]), -6, 4)).translate([0, 0, z0])      # behind the drum's second-floor glass
             m = m + slab(_sq(POST1, 1.2), z1 - 0.05, z1 + ((Z2 - Z1) + 1.6 if name == "WALLS-1" else 6.0))
             self.add(name, "Tile", _main(m), group="walls")
         self.say("lower")
@@ -266,7 +265,7 @@ class Store:
 
     def drum(self):
         """The drum's iron: three arched doorways below, five tall bowed lights above."""
-        a = ARC(68.0)
+        a = ARC(71.0)
         H = 37.0
         g = rect(-a, 0, a, H)
         b = ARC(26.0)
@@ -281,8 +280,8 @@ class Store:
         for x in (-b, 0, b):
             rel.append(X.oval(1.5, 2.1, (x, 32.2)) + X.both(X.blade((1.4, 32.0), 14, 5.4, 1.9, -30)).translate((x, 0)))
         rel = X.open_(cs_union(rel) ^ (g - ops), 0.34)
-        m = ext(g - ops, 0, 1.6) + X.soft(rel, 1.6, 2.4)
-        self.rise("DRUM-1", _main(WR(m)).translate([0, 0, ZF]), ZF + 22.0, "Iron", "Bronze", group="walls")
+        m = ext(g - ops, 0.06, 1.6) + X.soft(rel, 1.6, 2.4)
+        self.add("DRUM-1", "Bronze", _main(WR(m)).translate([0, 0, ZF]), group="walls")
         for i, q in enumerate((-26, 0, 26)):
             self.flat(f"DOOR-{i + 1}", _at(self.tangent(q, 32.2), 0, ZF), X.entry_door(i == 1), h=1.6, c0="Iron", c1="Bronze", group="inserts")
         # the second floor: panes, bars and ground in one bent plate
@@ -297,9 +296,15 @@ class Store:
             if abs(x) < a - 1:
                 rel.append((X._pier(2.6, 14.0, 2) + X.burst((0, 17.0), 9.4, 5, 40, 140, 2.0, 2.6, 1.3)).translate((x, 0)))
         rel = X.open_(cs_union(rel) ^ (g - o), 0.34)
-        bars = cs_union([rect(x - 0.45, 0, x + 0.45, H) + rect(x - 6, 10.0, x + 6, 10.8) for x in (p * k for k in range(-2, 3))])
-        m = ext(g - o, 0, 1.6) + X.soft(rel, 1.6, 2.4) + ext(o.offset(0.1, MIT, 4.0), 0, 0.8) + X.soft(bars ^ o, 0.8, 1.4)
-        self.rise("DRUM-2", _main(WR(m)).translate([0, 0, Z2]), Z2 + 18.0, "Iron", "Bronze", group="walls")
+        m = ext(g - o, 0.9, 2.1) + X.soft(rel, 2.1, 2.9)
+        self.add("DRUM-2", "Bronze", _main(WR(m)).translate([0, 0, Z2]), group="walls")
+        pane = ext(g, 0.06, 0.86)
+        tr = cs_union([X.line([(x, 14.4), (x + e * 5.6, 19.4)], 0.8) for x in (p * k for k in range(-2, 3)) for e in (1, -1)])
+        bars = cs_union([rect(x - 0.45, 0, x + 0.45, 14.8) + rect(x - 6, 9.6, x + 6, 10.4) for x in (p * k for k in range(-2, 3))]) + tr
+        rim = o - o.offset(-0.9, MIT, 4.0)
+        m = pane + X.soft((bars + rim) ^ o.offset(-0.16, MIT, 4.0), 0.86, 1.66)
+        m, gl = (WR(q).translate([0, 0, Z2]) for q in (m, pane))
+        self.add("BOW-2", "Iron", _main(m), group="walls", render=[("Glass", gl), ("Iron", m - gl)], foot=True)
         self.canopy()
         self.say("drum")
 
@@ -362,7 +367,7 @@ class Store:
                 o = X.drum_light(x, lo, 8.4, H, hd)
                 op.append(o)
                 rel.append((o.offset(1.0, RND, 2.0, 24) - o))
-                rel.append(X.oval(0.9, 1.3, (x, lo + H + 1.7)) + X.both(X.blade((0.8, lo + H + 1.5), 20 if hd else 34, 4.0, 1.5, -24)).translate((x, 0)))
+                rel.append(X.oval(0.9, 1.3, (x, lo + H + 1.7)) + X.both(X.blade((0.8, lo + H + 1.5), 20, 4.0, 1.5, -24)).translate((x, 0)) if hd else X.burst((x, lo + H + 1.2), 4.0, 5, 6, 174, 1.3, 1.1, 1.0))
                 rel.append(rect(x - 5.4, lo - 1.3, x + 5.4, lo))
             for k in range(-3, 3):
                 x = ARC(q * (k + 0.5))
@@ -423,6 +428,7 @@ class Store:
         m = self.pads(m, POST1, p, Z1, Z2)
         o1 = lambda L, h: X.rep(lambda q: X.oval(0.95, 1.6, (0, h)) + rect(q / 2 - 0.4, 0.9, q / 2 + 0.4, h), L, h, 4.2)
         m = m + self.drops(p, z, z + 2.01, o1, 2.0, 3.4)
+        m = m - self.sector(61.6, z - 1, z + 3.05, R - 0.02, 70)      # the canopy's back stands here
         self.rise("COURSE-1", _main(m), z + 2.0, "Iron", "Bronze", flip=True)
         # the sign belt, in tile
         z = Z3
@@ -483,21 +489,27 @@ class Store:
     def roofs(self):
         z = Z9
         p = UP
-        dr = circle(C, R + 1.4, 160)
+        dr = circle(C, 33.3, 160)
         par = (p.offset(0.2, MIT, 4.0) - p.offset(-2.4, MIT, 4.0)) - dr
-        cap = (p.offset(0.8, MIT, 4.0) - p.offset(-3.0, MIT, 4.0)) - dr
-        m = slab(par, z, ZP - 1.4) + slab(par.offset(0.3, MIT, 4.0), ZP - 1.8, ZP - 1.4) + slab(cap, ZP - 1.4, ZP)
+        m = slab(par, z, ZP)
+        for o, a in ((0.5, 1.8), (0.8, 1.4), (1.0, 1.0)):
+            m = m + slab((p.offset(o, MIT, 4.0) - p.offset(-2.0 - o, MIT, 4.0)) - dr, ZP - a, ZP)
+        pr = []
+        for F, U in ((FRONT, [U0 + X.BAY * k for k in range(4)] + [W - 2.6]), (SIDE, [2.6] + [D - U0 - X.BAY * k for k in range(3)])):
+            for u in U:
+                b = ext(rect(u - 2.6, 0, u + 2.6, ZP + 1.2 - z), -2.6, 1.0) + ext(rect(u - 2.2, 0.8, u + 2.2, ZP - 2.4 - z), 0.9, 1.4)
+                pr += [b.transform(_at(F.A, 0, z)), M.sphere(1.9, 24).scale((1, 1, 0.9)).transform(np.c_[F.A[:, 0], F.A[:, 2], [0, 0, 1.0], F.p0.tolist() + [ZP + 1.6] + F.A[:, 0] * u - F.A[:, 2] * 0.8])]
+        m = m + ((union(pr) ^ box([-20, -20, z], [W + 20, D + 20, 300])) - slab(dr, z - 1, z + 30))
         cs = [c for c in m.decompose() if c.volume() > 50]
-        self.add("PARAPET", "Tile", union(cs) if len(cs) == 1 else max(cs, key=lambda c: c.volume()), group="roof", P=print_flip())
-        roof = p.offset(-2.8, MIT, 4.0) - circle(C, R - 1.0, 160)
-        gh = rect(108, 24, 166, 52)
+        assert len(cs) == 1, ("parapet", len(cs))
+        self.add("PARAPET", "Tile", cs[0], group="roof")
+        roof = p.offset(-2.8, MIT, 4.0) - circle(C, 33.1, 160)
         m = slab(roof, z, z + 1.4)
         m = m - slab(cs_union([rect(x - 0.25, -9, x + 0.25, D + 20) for x in np.arange(56, W, 16.0)]), z + 1.1, z + 2)
         self.roof = m
         # the light court's roof: gravel, its kerb and the parapet to the yard in tile
         x0, y0 = COURT
         q = rect(x0 - 5.6, y0 - 5.6, W - 2.6, D - 2.6)
-        m = slab(q, Z4 - 2.0, Z4 - 0.02)
         kc = (138.0, 113.0)
         kerb = X.oval(27.0, 21.0, kc, 72) - X.oval(24.6, 18.6, kc, 72)
         m = slab(rect(x0, y0, W - 2.6, D - 2.6), Z4 - 2.0, Z4) + slab(q ^ UP, Z4 - 2.0, Z4 - 0.02) + slab(kerb, Z4 - 0.1, Z4 + 2.4)
@@ -505,7 +517,7 @@ class Store:
         pw = (rect(x0 + 0.1, y0 + 0.1, W + 0.2, D + 0.2) - rect(x0 - 1, y0 - 1, W - 2.2, D - 2.2))
         cp = (rect(x0 + 0.1, y0 + 0.1, W + 0.8, D + 0.8) - rect(x0 - 1, y0 - 1, W - 2.8, D - 2.8))
         self.add("COURT-PARAPET", "Tile", _main(slab(pw, Z4, Z4 + 4.6) + slab(cp, Z4 + 3.2, Z4 + 4.6)), P=print_flip(), group="roof")
-        self.add("SKYLIGHT", "Iron", X.skylight(24.2, 18.2, 13.0).translate([kc[0], kc[1], Z4 + 0.1]), group="roof")
+        self.rise("SKYLIGHT", X.skylight(24.2, 18.2, 13.0).translate([kc[0], kc[1], Z4 + 0.1]), Z4 + 0.1 + 9.4, "Iron", "Bronze", group="roof")
         self.crown()
         self.tearoom()
         self.stairhead()
@@ -533,7 +545,12 @@ class Store:
         for n, A, m in pl:
             B = np.array(A, float)
             B[:, 3] += (x0, y0, z)
-            self.flat("TEA-ROOM-" + n, B, m, h=1.0, c0="Tile", c1="Bronze", group="roof")
+            self.flat("TEA-ROOM-" + n, B, m, h=1.0, c0="Iron", c1="Bronze", group="roof")
+
+        for i, (x, y) in enumerate(((92.0, 22.0), (80.0, 31.0), (92.0, 42.0))):
+            m = X.parasol().translate([x, y, z - 0.6])
+            self.rise(f"PARASOL-{i + 1}", m, z - 0.6 + 6.0, "Bronze", "Plum", group="roof")
+            self.pock.append(slab(circle((x, y), 3.35, 48), z - 0.6, z + 5))
 
     def stairhead(self):
         z = Z9 + 1.4
@@ -546,19 +563,23 @@ class Store:
     # -------------------------------------------------------------- signs, dock, street
     def signs(self):
         for F, u, L, n in ((FRONT, (U0 + W) / 2, 132.0, "FRONT"), (SIDE, (D - U0) / 2, 100.0, "SIDE")):
-            self.flat("SIGN-" + n, _at(F.A, u - L / 2, Z3 - 0.4, 1.0), X.sign("LOCKRIDGE & VANE", L, 8.8, 6.5), group="cornice")
+            self.flat("SIGN-" + n, _at(F.A, u - L / 2, Z3 + 0.05, 1.0), X.sign("LOCKRIDGE & VANE", L, 8.5, 6.3, wide=0.98), group="cornice")
         self.flat("SIGN-WALL", _at(PARTY.A, 20.0, 9.0), X.wall_sign(112.0, 58.0), group="walls")
 
     def yard(self):
-        x0, x1, xc = 78.0, 142.0, 114.0                         # the dock, its door
+        x0, x1, xc = 76.0, 142.0, 106.0                         # the dock, its door
         y0 = D + 0.15
         m, _ = X.dock(x1 - x0, 17.0, 9.0)
         self.add("DOCK", "Walk", m.translate([x0, y0, ZF]), group="dock")
         self.flat("BAY-DOOR", _at(REAR.A, W - xc, ZF + 9.05), X.bay_door(24.0, 24.0), h=1.6, c0="Iron", c1="Bronze", group="dock")
-        self.flat("SIGN-GOODS", _at(REAR.A, W - xc - 22.0, Z2 + 3.0), X.sign("GOODS IN", 44.0, 8.0, 5.6), group="dock")
+        self.flat("SIGN-GOODS", _at(REAR.A, W - xc - 23.0, Z2 + 3.0), X.sign("GOODS IN", 46.0, 8.0, 5.6, wide=0.95), group="dock")
         cn = X.dock_canopy(40.0, 13.0).transform(np.array([[1.0, 0, 0, xc], [0, 1.0, 0, D], [0, 0, 1.0, 41.0]]))
         self.add("DOCK-CANOPY", "Iron", cn, P=print_flip(), group="dock")
-        self.flat("BACK-DOOR", _at(REAR.A, W - 64.0, ZF), X.back_door(), h=1.6, c0="Iron", c1="Bronze", group="dock")
+        self.flat("BACK-DOOR", _at(REAR.A, W - 60.4, ZF), X.back_door(), h=1.6, c0="Iron", c1="Bronze", group="dock")
+        # the goods hoist, over its loading door on the second floor
+        self.flat("HATCH", _at(REAR.A, 24.0, Z2 + 4.0), X.hatch(), h=1.6, c0="Iron", c1="Bronze", group="dock")
+        h = X.hoist().transform(np.array([[-1.0, 0, 0, W - 24.0], [0, 1.0, 0, D], [0, 0, 1.0, Z2 + 16.4]]))
+        self.add("HOIST", "Iron", h if h.volume() > 0 else h.mirror((0, 0, 1)), A=REAR.A, group="dock")
         for n, m, x, y, r, col, ch in X.freight():
             m = m.rotate([0, 0, r]).translate([x0 + x, y0 + y, ZF + (9.0 if y < 13 else 0.0)])
             self.kitadd(n, m, col, ch)
