@@ -445,6 +445,9 @@ def brewhouse(kit, keep):
         kit.add(f"BELT-{i + 1}", "Brick", ring - ghole - gland if i == 1 else ring - roofenv if i == 0 else ring, group="walls")
         rr, _ = CO.level(st["outlines"][i], z + LEDGE + 0.4, spec, cut=foot + ringcut + (gland if i == 1 else M()))
         CO.add_level(kit, rr, f"CORNICE-J{i + 1}", "cornice")
+        for p in kit.parts:                       # the short length over the yard is too slender to print on its foot: on its back
+            if p.name == "CORNICE-J1-frieze-1":
+                p.P = np.array([[-1.0, 0, 0, 0], [0, 0, 1.0, 0], [0, 1.0, 0, 0]])
     er, _ = CO.level(opts, ZE, EAVE, t=Tw, cut=foot)
     CO.add_level(kit, er, "CORNICE-E", "cornice")
     _ease(kit, "CORNICE-E")
@@ -585,8 +588,8 @@ def stockhouse(kit, keep):
     g = ext(gab, -Tw, 0.0) + ext(rect(0.0, -1.3, L, 0.01), -Tw, 0.0)
     line = gab - gab.offset(-1.2, J3_, 4.0) - rect(-9, -9, 999, 0.6)
     g = g + T._st(line, 0.0, 0.6) + T.brick_tb(gab - line)
-    kit.add("STOCK-gable", "Brick", g.transform(fA), group="stock")
-    cop = (gab.offset(1.3, J3_, 4.0) - gab.offset(0.05, J3_, 4.0)) ^ rect(-9.0, ph - 0.01, L + 1.0, 99.0)
+    kit.add("STOCK-gable", "Brick", g.transform(fA), P=inv34(fA), group="stock")
+    cop = (gab.offset(1.7, J3_, 4.0) - gab.offset(0.05, J3_, 4.0)) ^ rect(-9.0, ph - 0.01, L + 1.0, 99.0)
     cop = cop - rect(-9, 0, -0.0, 99)
     kit.add("STOCK-gable-coping", "Stone", ext(cop, -Tw - 0.8, 1.1).transform(fA), P=inv34(fA), group="stock")
     # the name: on the gable, and along the parapet over the track
@@ -648,12 +651,22 @@ def grounds(kit, keep):
     # the stack: its pedestal on the yard, the shaft in two lengths, its head; the flue
     xs, ys, zy = 127.0, 147.0, 2.0
     kit.add("STACK-pedestal", "Brick", T.pedestal_tb(23.0, 15.0).translate([xs, ys, zy]) - M.cylinder(3.0, 9.65, 9.65, 64).translate([xs, ys, zy + 13.0]), group="stack")
-    za, h1, h2 = zy + 13.0, 92.0, 92.0
-    s1 = T.stack_tb(h1, 9.5, 8.0, za) + M.cylinder(3.0, 5.2, 5.2, 32).translate([0, 0, za + h1 - 0.01]) - M.cylinder(200, 3.6, 3.6, 32)
-    s1 = s1 + (M.cylinder(4.8, 6.0, 6.0, 32) - M.cylinder(2.81, 6.0, 3.6, 32) - M.cylinder(6.0, 3.6, 3.6, 32)).translate([0, 0, za + h1 - 4.8])
-    kit.add("STACK-lower", "Brick", s1.translate([xs, ys, 0]), group="stack")
-    kit.add("STACK-upper", "Brick", T.stack_tb(h2, 8.0, 7.0, za + h1).translate([xs, ys, 0]) - M.cylinder(3.2, 5.4, 5.4, 32).translate([xs, ys, za + h1 - 0.1]), group="stack")
-    kit.add("STACK-head", "Stone", T.stack_cap_tb(7.0).translate([xs, ys, za + h1 + h2]), P=print_flip(), group="stack")
+    za, H, n = zy + 13.0, 185.6, 4                            # the shaft in four lengths, each no taller than three times its width
+    rad = lambda z: 9.5 - 2.5 * z / H
+    for k in range(n):
+        z0, z1 = H * k / n, H * (k + 1) / n
+        r0, r1 = rad(z0), rad(z1)
+        m = T.stack_tb(H / n, r0, r1, za + z0)
+        if k:                                                 # a socket for the tenon of the length below
+            m = m - M.cylinder(3.2, r0 - 2.6, r0 - 2.6, 48).translate([0, 0, za + z0 - 0.1])
+        if k < n - 1:                                         # a corbelled band round the joint, a tenon in it
+            band = M.cylinder(0.8, r1 - 0.1, r1 + 0.7, 64) + M.cylinder(1.4, r1 + 0.7, r1 + 0.7, 64).translate([0, 0, 0.8])
+            m = m + (band - M.cylinder(9.0, r1 - 2.0, r1 - 2.0, 48, True)).translate([0, 0, za + z1 - 2.2])
+            ten = M.cylinder(4.8, r1 - 2.0, r1 - 2.0, 48) - M.cylinder(2.81, r1 - 2.0, r1 - 4.4, 48)
+            ten = (ten + M.cylinder(3.0, r1 - 2.8, r1 - 2.8, 48).translate([0, 0, 4.79])) - M.cylinder(20.0, r1 - 4.4, r1 - 4.4, 48, True)
+            m = m + ten.translate([0, 0, za + z1 - 4.8])
+        kit.add(f"STACK-{k + 1}", "Brick", m.translate([xs, ys, 0]), group="stack")
+    kit.add("STACK-head", "Stone", T.stack_cap_tb(7.0).translate([xs, ys, za + H]), P=print_flip(), group="stack")
     fl = ext(cs_union([rect(-4.0, 0.0, 4.0, 6.2), circle((0, 6.2), 4.0, 32)]), 0.0, 13.0)
     rings = ext(cs_union([rect(-4.5, 0.0, 4.5, 6.2), circle((0, 6.2), 4.5, 32)]), 0.0, 1.6)
     fl = fl + rings.translate([0, 0, 5.4])
