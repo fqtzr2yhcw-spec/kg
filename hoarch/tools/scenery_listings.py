@@ -88,6 +88,9 @@ def sheet():
           "whole plate shares. Say \"printed in color, no painting\" in every listing.",
           "- **Seasonal packs:** list the Christmas tree lot by late September and the cemetery by late August, when "
           "village and Halloween buyers shop.",
+          "- **The fine-detail scenes** (Victorian Garden to Construction Site: 0.2 mm nozzle, 0.10 mm layers) are priced as "
+          "whole scenes. Say \"0.10 mm layers\" and show a close-up. The pumpkin patch sells from August, the garden and "
+          "camp in spring.",
           "- **Bundle them:** the pallets, drums, clutter and track crew stock go together on any industrial layout; "
           "offer a discount on two or more and set combined shipping.",
           "- **Pieces per sale** is what one buyer gets. One run of a pack's plates makes several sales' worth (the last "
@@ -113,7 +116,7 @@ def sheet():
           "| Type | Scenery / Accessories |",
           "| Material | Plastic (PLA) |",
           "| Features | Printed in color, Detailed |",
-          "| Assembly Required | No |",
+          "| Assembly Required | No (the packs whose description says a few parts glue together: Yes, minor) |",
           "| Handmade | Yes |",
           "| Country/Region of Manufacture | United States |",
           "| Recommended Age | 14+ |",
@@ -152,7 +155,8 @@ def sheet():
               pk["blurb"], "",
               "What's in the pack:", pieces, "",
               "Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. "
-              "No painting, no assembly.", "",
+              + ("No painting. A few parts glue together (super glue): " + " ".join(pk["assembly"]) if pk.get("assembly") else "No painting, no assembly."), "",
+              *([pk["shown"], ""] if pk.get("shown") else []),
               "SIZE", sizes, "",
               "HO scale (1:87). An original design, drawn and 3D printed by us in PLA. Weather it with chalks or washes "
               "if you like.",
