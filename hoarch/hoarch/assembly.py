@@ -25,7 +25,7 @@ back of the leaves, inside the house.
 
 # Buildings designed so that nothing relies on a brim (the owner's brims don't stick): their notes say so
 # in place of COMMON_TOP's brim sentence, and their Bambu projects have the brim off.
-NO_BRIM = {"aurelia", "calloway", "donnelly", "halfway", "harkness", "tannenbrook", "thistledown"}
+NO_BRIM = {"aurelia", "calloway", "donnelly", "ellery", "halfway", "harkness", "tannenbrook", "thistledown"}
 _BRIM = """Brim ON (Bambu 'Auto' is fine) for the tall or thin parts: wall shells, roof, the porch tops
 (they print upside down on the roof's flat top, the posts and railings standing up), chimneys,
 finials, and the flat gable ornaments and lace. Windows and doors"""
@@ -40,6 +40,7 @@ _TWO_SUPPORTS = """every plate except the Windows_Doors and Windows_Leaves plate
 # Buildings with no Windows_Doors plate, but framed inserts in several colours, a Windows_ plate of each.
 FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise"), "harkness": ("Windows_White", "Windows_Blue"),
           "calloway": ("Windows_Green", "Windows_Rust"),
+          "ellery": ("Windows_White", "Windows_Green"),
           "donnelly": ("Windows_Donnelly", "Windows_Donnelly_Shops", "Windows_Brandt", "Windows_Brandt_Shops")}
 # Several complete models in one set of files: the name each one's plates and parts start with (the guide lists them apart).
 SETS = {"donnelly": ("Donnelly", "Brandt")}
@@ -2153,6 +2154,34 @@ which stand under their frames only. One change each: tile to orange (friezes, p
 tile to bone (the signs), canopies bone to brick, pumps orange to their bone globes, beds
 sand to their bone kerbs, barrel cactus green to its flower.
 """),
+    "ellery": ("THE ELLERY MILLS - A TEXTILE MILL ACROSS A RIVER", """  1. The ground: WEST-BANK, DAM and EAST-BANK side by side, the dam's plain front level with the TAIL-WATER's back edge. The
+     TAIL-WATER's four tabs go into the notches under the banks. WEST-YARD and EAST-YARD on the banks, WEST-STEPS and
+     EAST-STEPS into the gaps by the river, POND on the DAM.
+  2. At the bench: press every window and door into its wall ring from outside, OFFICE-SIGN into the lintel of the office
+     door, and a white BOARD into every corner of the painted walls, its deep groove outward.
+  3. RIVER-1 onto the POND, its pointed piers toward the water, then its SIGN. WEST-1, EAST-1 and TOWER-1 into the grooves
+     in the yards.
+  4. COURSE, painted storey, CORNICE over the pins of each building in turn: the river mill first (it is held between the
+     others), then WEST, EAST and TOWER. The coverlet strips go into the cornices under the shelf, notches up over the
+     brackets; the strip with ELLERY MILLS is the west mill's front.
+  5. The river: WEIR against the dam, RACE beside it with RACE-WATER on it, PIT-WALL between them. Glue WHEEL-RIM on the WHEEL, its slots over the
+     floats, and push the AXLE through. Put the axle's long end into the hole in the east mill's wall and lower the other
+     into the notch on the PIT-WALL. RACE-GATE into its two pockets. FOOTBRIDGE between the steps, then its two panels.
+  6. Roofs: GABLE front and rear and the FRAME half way along, on the cornice. MONITOR strips between the gables, bobbins
+     outward; then the two ROOF sheets up against them, the two MONITOR-ROOF sheets and the RIDGE. The river mill: two
+     FRAMEs, two ROOF sheets, RIDGE.
+  7. The tower: TOWER-3 with its three CLOCKs, TOWER-CORNICE-2, the BELL into its two pockets, BELFRY over it,
+     TOWER-CORNICE-3, TOWER-ROOF and the VANE.
+  8. HOIST through the hole over the top loading door, HOIST-BALE on the end of its strap. BLANKETs on the TENTER frames,
+     everything else into the pocket of its own shape.
+""", """Peel off the thin feet first (cat, ducks, barrels, bell and axle): bend the sheet down along its scored line. Walls, arches, banks, steps,
+belfry and tower roof print upright; string courses, cornices, ridges and the bell upside down; roofs, gables, signs, strips,
+dials, the gate and the vane on their backs; the footbridge and the white corner boards on one side; the weir on its back, so
+that its foam lies on top. Windows and doors (the Windows_ plates) print face up with supports ON, which stand under
+their frames only. One change each: water blue to white foam, roofs slate to pale slate, gables yellow to
+white, strips, signs and bridge panels green to white, courses white to green, dials white to green, the office door green
+to white.
+"""),
     "donnelly": ("THE DONNELLY TENEMENTS - TWO CITY WALK-UPS OVER SHOPS", """  Two complete houses. Every plate and part is named for its house: Donnelly (maroon) or Brandt (caramel). Build one, or
   build both; the steps are the same for each.
   1. At the bench: press every window and door into its wall ring from outside, and the two shop windows into the notches in
@@ -2243,6 +2272,7 @@ JOINERY = dict(
     prow="four storey shells and three belts stacked on a wedge plan, the turret one with them; the stone dormers seated in pockets in the slate; the cresting glued by its whole feet along the flat top; the spire on the turret's lip",
     laurel="the site one part with a seat cut for everything standing on it, the water cast to drop into the creek; the wheel in two halves on an axle carried by a pier and a bearing; the flume on its bents; the footbridge one piece",
     thistledown="the roofs cut where their slopes flatten: hollow tops onto flat-soffited eaves that drop over pegs on the wall tops; every window, shutter, timber and cornice in its own crooked seat, so it fits one way; the chimney in five short tenoned lengths; built-in feet to peel off instead of a brim; every garden piece in a pocket in the ground",
+    ellery="wall rings stacked on corner pins through every string course; the mill over the water held between the other two; the coverlet strips under a shelf and up round its brackets; the wheel on a six-sided axle that lies in a notch on the pit wall and a hole in the mill; monitor strips between the gables; the bell cast in one with its frame, in two pockets; the footbridge's panels and everything in the yards in a groove or a pocket",
     donnelly="each fire escape landing one piece with its rails and the flight above it, on two brackets of the string course, three tongues locked under the wall of the next floor; wall rings stacked on pins through every string course; each crest in a slot in the crown with a buttressed back; frieze, wall signs and shopfronts in shallow beds; fences, stoops and everything in the yards and on the roofs in a groove or a pocket; two hidden keys under the pavement to join the pair",
     halfway="each canopy in one piece with its two thick tapered piers, the feet in sockets under glazed collars, the other end on the belt and glued to the parapet and the tower; the tower's lifts on square lips with long sign panels let in across the joint; pegs on the wall tops and the belt; friezes, pilasters and signs in shallow beds; built-in feet to peel off instead of a brim; everything on the forecourt in a pocket",
     ashgrove="the passage a vaulted liner of its own, printed upside down, the ground storey lowered over it; the stone arch faces flush on its ends; the jettied upper storey on the joist cornice; the bargeboards glued by their whole backs; ridge and hip rolls printed with the tiles",
@@ -2271,6 +2301,7 @@ ZIPNAME.update({"windtower": "Wind_Tower_Section_Load", "nacelle": "Wind_Nacelle
                 "linepipe": "Coated_Line_Pipe_Load", "tarps": "Tarped_Flatcar_Loads", "steel": "Steel_Mill_Loads",
                 "vessel": "Pressure_Vessel_Load", "propeller": "Ship_Propeller_Load"})
 ZIPNAME["halfway"] = "Halfway_Station_and_Cafe"
+ZIPNAME["ellery"] = "Ellery_Mills"
 ZIPNAME["donnelly"] = "Donnelly_Tenements"
 from .loadnames import ZIPNAMES as _LOADS2       # the second series (hoarch.flatloads2)
 ZIPNAME.update(_LOADS2)
