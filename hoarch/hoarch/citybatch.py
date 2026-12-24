@@ -1295,8 +1295,7 @@ def ventilator_tb(w, L, h=6.0, slope=0.55):
     for sx in (-1, 1):
         for k in range(n):
             a, b = -L / 2 + 1.0 + (L - 1.0) * k / n, -L / 2 + (L - 1.0) * (k + 1) / n
-            x0, x1 = sorted((sx * w / 2, sx * (w / 2 - 1.2)))
-            cut.append(box([x0 - 0.01, a, 1.2], [x1 + 0.01, b, h - 0.8]))
+            cut.append(M.hull_points([(x, y, z) for y in (a, b) for x, z in ((sx * (w / 2 + 0.01), 1.2), (sx * (w / 2 - 1.2), 1.2), (sx * (w / 2 + 0.01), h - 0.6), (sx * (w / 2 - 1.2), h - 1.8))]))
             for z in np.arange(1.2, h - 1.6, 1.2):
                 sl.append(M.hull_points([(x, y, zz) for y in (a - 0.05, b + 0.05) for x, zz in ((sx * (w / 2 - 1.25), z), (sx * (w / 2 - 1.25), z + 1.1), (sx * (w / 2 - 0.1), z + 1.1), (sx * (w / 2 - 0.1), z + 0.85))]))
     for sy in (-1, 1):
@@ -1432,9 +1431,9 @@ def canopy_tb(L, W=13.5, slope=0.30, h=12.0, ys=(), hb=4.0):
     r = np.linspace(0, 1, 13)
     for y in ys:
         outer = [(1.0 + (W - 3.4) * (s ** 0.72), -h + 0.2 + (h - slope * (W - 2.4) - t * c - 0.2) * (s ** 1.9)) for s in r]
-        web = poly([(0.5, -h + 0.2)] + outer + [(W - 2.4, -slope * (W - 2.4) - 0.6), (0.5, -0.8)])
+        web = poly([(0.0, -h + 0.2)] + outer + [(W - 2.4, -slope * (W - 2.4) - 0.6), (0.0, -0.8)])
         out.append(M.extrude(web, 1.6).transform(np.array([[1.0, 0, 0, 0], [0, 0, 1.0, y - 0.8], [0, 1.0, 0, 0]])))
-        rib = stroke(outer, 1.1) ^ rect(0.4, -h, W, 0.0)
+        rib = (stroke(outer, 1.1) + rect(0.0, -h + 0.2, 1.2, -hb)) ^ rect(0.0, -h, W, 0.0)
         out.append(M.extrude(rib, 2.4).transform(np.array([[1.0, 0, 0, 0], [0, 0, 1.0, y - 1.2], [0, 1.0, 0, 0]])))
     # the fascia: a drop board at the edge, its foot scalloped, backed at 45 degrees
     ze = -slope * W - t * c
@@ -1444,7 +1443,7 @@ def canopy_tb(L, W=13.5, slope=0.30, h=12.0, ys=(), hb=4.0):
     return union(out)
 
 
-def keg_tb(L=7.4, r=2.9):
+def keg_tb(L=7.4, r=2.9, back=True):
     """A cask lying along y (one end at y = 0): staves swelling to the belly, four hoops, a sunk
     head with its cant."""
     s = np.linspace(0, 1, 13)
@@ -1455,7 +1454,7 @@ def keg_tb(L=7.4, r=2.9):
         rr = r * (0.80 + 0.20 * math.sin(math.pi * f)) + 0.22
         hp.append(M.revolve(poly([(0.0, L * f - 0.4), (rr - 0.2, L * f - 0.4), (rr, L * f - 0.2), (rr, L * f + 0.2), (rr - 0.2, L * f + 0.4), (0.0, L * f + 0.4)]), 40))
     k = b + union(hp)
-    for z0, z1 in ((-1.0, 0.45), (L - 0.45, L + 1.0)):
+    for z0, z1 in ((-1.0, 0.45), (L - 0.45, L + 1.0))[:2 if back else 1]:
         k = k - M.cylinder(z1 - z0, r * 0.62, r * 0.62, 32).translate([0, 0, z0])
     for z in (0.44, L - 0.45):
         k = k - box([-0.25, -r, z], [0.25, r, z + 0.01])
@@ -1465,7 +1464,7 @@ def keg_tb(L=7.4, r=2.9):
 def keg_stack_tb(rows=(4, 3, 2), L=7.4, r=2.9):
     """Casks stacked on a timber cradle, their heads out (printed standing on the heads: y up).
     Stands on z = 0, x along the row, y 0..L."""
-    k = keg_tb(L, r).transform(np.array([[1.0, 0, 0, 0], [0, 0, 1.0, 0], [0, 1.0, 0, 0]]))
+    k = keg_tb(L, r, back=False).transform(np.array([[1.0, 0, 0, 0], [0, 0, 1.0, 0], [0, 1.0, 0, 0]]))
     out = []
     p = 2 * r - 0.12
     z = 1.2 + r - 0.15

@@ -41,7 +41,7 @@ RENDER_MAT = {"Brick": "brick", "Stone": "stone", "Green": "green", "Iron": "iro
 PALETTE = {"brick": ["#BB3D43", 0.85, 0.0], "stone": ["#E8DBB7", 0.8, 0.0], "green": ["#3F8E43", 0.6, 0.0], "iron": ["#43403D", 0.45, 0.35],
            "gold": ["#E4BD68", 0.4, 0.35], "granite": ["#8C8D8F", 0.85, 0.0], "wood": ["#4F3F24", 0.75, 0.0]}
 VIEWS = {"hero": [-32, 11, 70, 0.66, [6, 0, -4]], "front": [0, 5, 85, 0.62, [0, 0, 0]], "rear": [150, 16, 70, 0.72, [0, 0, -4]],
-         "track": [50, 11, 70, 0.70, [0, 0, -6]], "closeup": [-13, 3, 85, None, [83, 13, 92], 330],
+         "track": [50, 11, 70, 0.70, [0, 0, -6]], "closeup": [-14, 3, 85, None, [80, 13, 74], 430],
          "towers": [-26, 14, 85, None, [83, 30, 238], 400], "dock": [40, 9, 85, None, [238, 96, 40], 380], "yard": [160, 26, 85, None, [120, 160, 50], 420]}
 
 J3_ = JoinType.Miter
@@ -391,7 +391,7 @@ def _mansard(kit, tag, blk, z, prof, luc, scale, faces):
         S = np.diag([scale, scale, scale, 1.0])
         A = (np.vstack([A, [0, 0, 0, 1]]) @ S)[:3]
         g = fp
-        s = s + (ext(g.offset(0.4, J3_, 4.0), -5.0, -0.6).transform(A) ^ slab(cs.offset(6.0), z, ztop))
+        s = s + (ext(g.offset(0.4, J3_, 4.0), -2.0 / scale, -0.6).transform(A) ^ slab(cs.offset(6.0), z, ztop))
         cutr = ext(g, -0.6, 30.0).transform(A)
         s, t = s - cutr + ext(slats, -0.8, 0.2).transform(A), t - cutr
         lum.append((i, body.transform(A), A))
@@ -527,7 +527,7 @@ def _top(kit, tag, b, z, dt):
                       for s0, s1 in zip(sec[:-1], sec[1:])])
         rib = union([M.hull_points([(xc + sx * (LW / 2 + e) + dx, yc + sy * (LD / 2 + e) + dy, zi + v) for dx in (-0.4, 0.4) for dy in (-0.4, 0.4) for e, v in (s0, s1)])
                      for sx in (-1, 1) for sy in (-1, 1) for s0, s1 in zip(sec[1:-1], sec[2:])])
-        boss = M.cylinder(2.0, 3.4, 2.4, 24).translate([xc, yc, zi + 10.9])
+        boss = (M.cylinder(2.0, 3.4, 2.4, 24).translate([0, 0, 1.6]) + M.cylinder(1.601, 1.8, 3.4, 24)).translate([xc, yc, zi + 9.3])
         lr = cap + roof + rib + boss - T.slot_tb(2.0, 2.0, 5.7).translate([xc, yc, zi + 12.9 - 5.7])
         kit.add("LANTERN-roof", "Stone", lr, group="towers", change=(2.4, "Iron"),
                 render=[("Stone", lr.trim_by_plane([0, 0, -1.0], -zi)), ("Iron", lr.trim_by_plane([0, 0, 1.0], zi))])
@@ -650,7 +650,7 @@ def grounds(kit, keep):
     kit.add("STACK-pedestal", "Brick", T.pedestal_tb(23.0, 15.0).translate([xs, ys, zy]) - M.cylinder(3.0, 9.65, 9.65, 64).translate([xs, ys, zy + 13.0]), group="stack")
     za, h1, h2 = zy + 13.0, 92.0, 92.0
     s1 = T.stack_tb(h1, 9.5, 8.0, za) + M.cylinder(3.0, 5.2, 5.2, 32).translate([0, 0, za + h1 - 0.01]) - M.cylinder(200, 3.6, 3.6, 32)
-    s1 = s1 + (M.cylinder(4.0, 6.0, 5.2, 32) - M.cylinder(5.0, 3.6, 3.6, 32)).translate([0, 0, za + h1 - 4.0])
+    s1 = s1 + (M.cylinder(4.8, 6.0, 6.0, 32) - M.cylinder(2.81, 6.0, 3.6, 32) - M.cylinder(6.0, 3.6, 3.6, 32)).translate([0, 0, za + h1 - 4.8])
     kit.add("STACK-lower", "Brick", s1.translate([xs, ys, 0]), group="stack")
     kit.add("STACK-upper", "Brick", T.stack_tb(h2, 8.0, 7.0, za + h1).translate([xs, ys, 0]) - M.cylinder(3.2, 5.4, 5.4, 32).translate([xs, ys, za + h1 - 0.1]), group="stack")
     kit.add("STACK-head", "Stone", T.stack_cap_tb(7.0).translate([xs, ys, za + h1 + h2]), P=print_flip(), group="stack")
@@ -714,6 +714,8 @@ if __name__ == "__main__":
             if len(n) > 1:
                 print("pieces:", p.name, len(n), [round(v, 1) for v in sorted(n)[:4]])
     kit.render_npz(os.path.join(OUT, "tannenbrook.npz"))
+    if "parts" in sys.argv:                          # the parts, the plates and their list, unsliced
+        kit.export(os.path.join(OUT, "kit"), layer=0.2)
     if "export" in sys.argv:
         from hoarch.kit import slice_check
         kit.export(os.path.join(OUT, "kit"), layer=0.2)
