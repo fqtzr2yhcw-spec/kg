@@ -133,22 +133,23 @@ def soldiers(region, pitch=1.4, gap=0.42, uoff=0.0):
 # ------------------------------------------------------------------ lettering
 def _letter(ch, S, t):
     """(outline in a box 1 high, width): S the heavy stem, t the thin stroke."""
+    e1, e2 = (2.3, 1.7) if t < 0.14 else (1.0, 1.0)            # small letters have no spurs: they would close the gaps
     c = 0.13                                                   # the clipped corner
     w = {"I": S, "L": 0.62, "F": 0.62, "E": 0.64, "T": 0.72, "W": 0.98, "Y": 0.78, "A": 0.74, "H": 0.74, "C": 0.68, "G": 0.72, "S": 0.68, "O": 0.76, "R": 0.74, "V": 0.76,
-         "P": 0.70, "N": 0.76}[ch]
+         "P": 0.70, "N": 0.86}[ch]
     clip = poly([(c, 0), (w - c, 0), (w, c), (w, 1 - c), (w - c, 1), (c, 1), (0, 1 - c), (0, c)])
     stem = rect(0, 0, S, 1)
     if ch == "I":
         return stem, w
     if ch == "L":
-        return stem + rect(0, 0, w, t) + poly([(w - t, 0), (w, 0), (w, 2.3 * t), (w - t, 1.7 * t)]), w
+        return stem + rect(0, 0, w, t) + poly([(w - t, 0), (w, 0), (w, e1 * t), (w - t, e2 * t)]), w
     if ch in "FE":
-        q = stem + rect(0, 1 - t, w, 1) + rect(0, 0.40, w * 0.84, 0.40 + t) + poly([(w - t, 1), (w, 1), (w, 1 - 2.3 * t), (w - t, 1 - 1.7 * t)])
-        return (q + rect(0, 0, w, t) + poly([(w - t, 0), (w, 0), (w, 2.3 * t), (w - t, 1.7 * t)])) if ch == "E" else q, w
+        q = stem + rect(0, 1 - t, w, 1) + rect(0, 0.40, w * 0.84, 0.40 + t) + poly([(w - t, 1), (w, 1), (w, 1 - e1 * t), (w - t, 1 - e2 * t)])
+        return (q + rect(0, 0, w, t) + poly([(w - t, 0), (w, 0), (w, e1 * t), (w - t, e2 * t)])) if ch == "E" else q, w
     if ch == "T":
         m = w / 2
-        return rect(m - S / 2, 0, m + S / 2, 1) + rect(0, 1 - t, w, 1) + poly([(0, 1), (t, 1), (t, 1 - 1.7 * t), (0, 1 - 2.3 * t)]) + \
-            poly([(w - t, 1), (w, 1), (w, 1 - 2.3 * t), (w - t, 1 - 1.7 * t)]), w
+        return rect(m - S / 2, 0, m + S / 2, 1) + rect(0, 1 - t, w, 1) + poly([(0, 1), (t, 1), (t, 1 - e2 * t), (0, 1 - e1 * t)]) + \
+            poly([(w - t, 1), (w, 1), (w, 1 - e1 * t), (w - t, 1 - e2 * t)]), w
     if ch == "H":
         return stem + rect(w - t * 1.15, 0, w, 1) + rect(0, 0.36, w, 0.36 + t), w
     if ch == "A":
@@ -175,13 +176,13 @@ def _letter(ch, S, t):
         lo = clip ^ rect(-1, 0, 2, 0.46 + t)
         lo = lo - rect(-1, t, w - S, 0.46) - rect(-1, 0.30, 0.0, 1)
         up = (clip ^ rect(-1, 0.46, 2, 1)) - rect(S, 0.46 + t, 2, 1 - t)
-        return lo + up + poly([(0, 0), (t, 0), (t, 1.7 * t), (0, 2.3 * t)]) + poly([(w, 1), (w - t, 1), (w - t, 1 - 1.7 * t), (w, 1 - 2.3 * t)]), w
+        return lo + up + poly([(0, 0), (t, 0), (t, e2 * t), (0, e1 * t)]) + poly([(w, 1), (w - t, 1), (w - t, 1 - e2 * t), (w, 1 - e1 * t)]), w
     if ch in "RP":
         bowl = (clip ^ rect(-1, 0.42, 2, 2)) - rect(S, 0.42 + t, w - t * 1.15, 1 - t)
         q = stem + bowl
         return (q + poly([(S * 0.9, 0.46), (S * 0.9 + S, 0.46), (w, 0), (w - S, 0)])) if ch == "R" else q, w
     if ch == "N":
-        return stem + rect(w - t * 1.15, 0, w, 1) + poly([(0, 1), (S, 1), (w, 0), (w - S, 0)]), w
+        return stem + rect(w - t * 1.15, 0, w, 1) + poly([(0, 1), (1.5 * t, 1), (w, 0), (w - 1.5 * t, 0)]), w
     raise KeyError(ch)
 
 

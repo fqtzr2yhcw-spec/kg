@@ -304,7 +304,8 @@ class Range:
         m = slab(ring - lipi, 3.0, ZD - 2.0) + slab(OUT.offset(1.1, MIT, 4.0) - lipi, ZD - 2.01, ZD - 1.6) + slab(OUT.offset(1.5, MIT, 4.0) - lipi, ZD - 1.61, ZD - 0.4) + \
             slab(OUT.offset(1.1, MIT, 4.0) - lipi, ZD - 0.41, ZD) + slab((OUT.offset(-T - 0.15, MIT, 4.0) - lipi) - DIV.offset(0.2, MIT, 4.0), ZD - 0.01, ZD + 1.8)
         gr, bump = [], []
-        for f in FA.values():
+        doors = {fk: [(u + sp["seat"].bounds()[0] - 0.6, u + sp["seat"].bounds()[2] + 0.6) for k_, _, u, _, sp, kind in WINS if k_ == fk and kind == "door"] for fk in FA}
+        for fk, f in FA.items():
             n, q = D._fit(f.L, 3.2)
             z0, z1 = G + 0.2, ZD - 2.0
             r = (z1 - z0) / 2
@@ -312,6 +313,8 @@ class Range:
             keep = []
             for k in range(3, n - 3, 6):                       # every sixth pair of tiles is one square with a half sun in it
                 c = q * (k + 0.5)
+                if any(c + 3.4 > a_ and c - 3.4 < b_ for a_, b_ in doors[fk]):
+                    continue
                 keep.append(rect(c - q * 1.0 + 0.0, z0, c + q * 1.0, z1))
                 d_, r_ = D.halfsun((c, z0 + 0.7), 3.1, 5, core=0.42, w=0.7)
                 bump.append(f.place(ext(d_ + r_, 0.7, 1.3)))
@@ -803,11 +806,12 @@ def _site(h):
     item("TIRES-3", "Iron", D.tires(0, 0, 4), 71.0, 175.0)
     booth, (fy, board) = D.phone_booth()
     item("BOOTH", "Wood", booth, 143.0, 19.0, 0, foot_=True)
-    t, tw = D.text("PHONE", 4.1, thin=0.7, heavy=0.22, wide=0.80, gap=0.5)
-    assert tw < 14.4, tw
-    q = board.offset(-0.15, MIT, 4.0)
+    t, tw = D.text("PHONE", 4.2, thin=0.7, heavy=0.22, wide=0.84, gap=0.8)
+    x_ = np.linspace(-10.1, 10.1, 21)
+    q = poly([(-10.1, 25.8), (10.1, 25.8), *zip(x_[::-1], (33.7 - 1.0 * (x_ / 10.1) ** 2)[::-1])])      # wider than its board: clear air round the word
+    assert tw < 17.6, tw
     A = np.c_[[1.0, 0, 0], [0, 0, 1.0], [0, -1.0, 0], [143.0, 19.0 + fy, G - 0.6]]
-    h.flat("SIGN-phone", A, ext(q, 0, 1.4) + ext((q - q.offset(-0.6, MIT, 4.0)) + t.translate((-tw / 2, 27.2)), 1.35, 2.2), 1.4, "Tile", "Trim", "extras")
+    h.flat("SIGN-phone", A, ext(q, 0, 1.4) + ext((q - q.offset(-0.6, MIT, 4.0)) + t.translate((-tw / 2, 27.15)), 1.35, 2.2), 1.4, "Tile", "Trim", "extras")
     air = slab(rect(-3.4, -2.6, 3.4, 2.6), 0, 1.8) + M.hull(slab(rect(-2.8, -2.1, 2.8, 2.1), 1.7, 1.9) + slab(rect(-2.2, -1.7, 2.2, 1.7), 11.0, 11.2)) + slab(rect(-2.8, -2.1, 2.8, 2.1), 11.1, 12.4) + \
         D._ring_y(0.0, 3.0, -1.6, 1.6, (0, 15.2)) + slab(rect(-2.4, -1.6, 2.4, 1.6), 12.3, 14.0)
     for s in (-1, 1):
@@ -827,10 +831,10 @@ def _site(h):
         A = np.c_[[u[0], u[1], 0], [0, 0, 1.0], [n[0], n[1], 0], [x, y, G + 4.4]]
         kit.add(f"BENCH-{i + 1}", "Wood", _main(seat_).transform(A), P=inv34(A), group="extras")
     drum = M.cylinder(9.6, 3.1, 3.1, 32) + union([M.cylinder(0.6, 3.4, 3.4, 32).translate([0, 0, z]) for z in (0.0, 3.1, 6.1, 9.0)])
-    item("DRUMS", "Wood", union([drum, drum.translate([6.7, 0.6, 0]), drum.translate([3.2, 5.9 - 0.1, 0]), box([0, 0, 0], [6, 5, 9.0]).translate([0.2, 0.4, 0])]), 182.0, 185.6)
+    item("DRUMS", "Wood", union([drum, drum.translate([6.7, 0.6, 0]), drum.translate([3.2, 5.9 - 0.1, 0]), box([0, 0, 0], [6, 5, 9.0]).translate([0.2, 0.4, 0])]), 176.4, 185.6)
     tank = M.cylinder(20.0, 4.0, 4.0, 40).rotate([0, 90, 0]).translate([-10, 0, 6.2]) + union([M.sphere(4.0, 40).scale([0.55, 1, 1]).translate([10.0 * s, 0, 6.2]) for s in (-1, 1)]) + \
         union([box([7.0 * s - 1.2, -3.4, 0], [7.0 * s + 1.2, 3.4, 5.0]) for s in (-1, 1)]) + box([-8.2, -3.4, 0], [8.2, 3.4, 1.2]) + box([-8.0, -1.8, 1.0], [8.0, 1.8, 4.0]) + box([-1.6, -1.6, 8.0], [1.6, 1.6, 11.4])
-    item("TANK", "Trim", _main(tank), 214.0, 187.4)
+    item("TANK", "Trim", _main(tank), 199.2, 187.6)
     can = M.cylinder(7.0, 2.8, 2.8, 24) + M.cylinder(1.0, 3.1, 3.1, 24) + M.cylinder(0.8, 3.0, 3.0, 24).translate([0, 0, 6.9]) + M.cylinder(1.2, 3.0, 1.6, 24).translate([0, 0, 7.6])
     item("CAN-1", "Wood", can, 236.0, 187.0)
     item("CAN-2", "Wood", can, 146.0, 112.0)
