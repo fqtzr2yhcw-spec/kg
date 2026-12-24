@@ -1208,3 +1208,222 @@ def dormer_board(sec, zb, seed=0):
     parts = [ext(board - inside, 0.0, 0.8), ext(edge - op, 0.79, 1.4), ext(ring, 0.79, 1.4), ext(_clean(cs_union(ribs) ^ fill, 0.2), 0.79, 1.3), ext(sill ^ board, 0.79, 1.8)]
     mull = [bough([(xc, v0 - 1), (xc + 0.1, v0 + h + 3)], 0.95, 0.9, 0, wob=0.0)] if hw * 2 > 6.6 else []
     return _window(op, lambda cs, i: lead_crazy(cs, seed + i, ch=2.9, cw=2.6), mull, parts, board)
+
+
+# ------------------------------------------------------------------ the garden
+def dome(c, rx, ry, h, z0=0.0, seed=0, rough=0.10, bumps=0.0, bump=1.5, turn=0.0, power=0.5, nu=44, nv=16):
+    """A flat-bottomed boulder or bush: a rounded heap at plan point ``c`` standing on z0, its outline uneven by ``rough``;
+    ``bumps``: how far leafy knobs of about ``bump`` mm stand off it. Nothing in it leans outward as it rises."""
+    n = [Noise(700 + seed + 13 * k) for k in range(2)]
+    ph = np.linspace(0, 2 * math.pi, nu, endpoint=False)
+    t = np.linspace(0, 1, nv)
+    PH, T = np.meshgrid(ph, t, indexing="ij")
+    k = 1 + rough * 1.5 * n[0](6 + 1.1 * np.cos(PH), 6 + 1.1 * np.sin(PH) + 0.8 * T)
+    r = np.cos(T * math.pi / 2) ** (2 * power * 0.8)
+    x, y = rx * k * r * np.cos(PH), ry * k * r * np.sin(PH)
+    z = h * np.sin(T * math.pi / 2)
+    if bumps:
+        b = np.clip(0.35 + n[1](PH * rx / bump / 1.6 + 0.5 * np.floor(T * 5), z / bump + 3.0 * T), 0, 1)
+        g = bumps * b * np.clip(T * 5, 0, 1)
+        m = np.maximum(np.sqrt(x * x + y * y + (z * rx / h) ** 2), 1e-6)
+        x, y, z = x + g * x / m, y + g * y / m, z + g * z / m
+    a = math.radians(turn)
+    X, Y = c[0] + x * math.cos(a) - y * math.sin(a), c[1] + x * math.sin(a) + y * math.cos(a)
+    top = np.dstack([X, Y, z0 + z])
+    rings = [np.c_[top[:, j, 0], top[:, j, 1], top[:, j, 2]] for j in range(nv)]
+    core = M.hull_points(np.concatenate([(q - [c[0], c[1], z0]) * [0.93, 0.93, 0.93] + [c[0], c[1], z0] for q in rings[::3]]))
+    low = np.dstack([np.repeat((c[0] + (X[:, :1] - c[0]) * 0.6), nv, 1), np.repeat((c[1] + (Y[:, :1] - c[1]) * 0.6), nv, 1), np.full_like(X, z0)])
+    s = 0.55
+    low = np.dstack([c[0] + (X - c[0]) * s, c[1] + (Y - c[1]) * s, z0 + (top[..., 2] - z0) * s])
+    m = core + sheet(top, low, wrap=True)
+    return m.trim_by_plane([0, 0, 1.0], z0)
+
+
+def shore(cs, side, z0, z1, seed=0, w=4.4):
+    """The moat's edge: boulders shoulder to shoulder along the shore, on one strip. ``cs``: the water's outline; ``side``: the
+    plan region this strip belongs to."""
+    rng = np.random.default_rng(seed)
+    band = (cs.offset(-0.12, RND, 2.0, 24) - cs.offset(-w, RND, 2.0, 24)) ^ side
+    line = cs.offset(-w * 0.5, RND, 2.0, 24)
+    out = [slab(band.offset(-0.6, RND, 2.0, 16).offset(0.6, RND, 2.0, 16), z0, z0 + 2.2)]
+    for p in line.to_polygons():
+        p = np.vstack([p, p[:1]])
+        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
+        t = 0.0
+        while t < s[-1]:
+            r = rng.uniform(2.3, 3.5)
+            q = (np.interp(t + r, s, p[:, 0]), np.interp(t + r, s, p[:, 1]))
+            if (circle(q, 0.8, 8) ^ side).area() > 1.0:
+                e = (np.interp(t + r + 1, s, p[:, 0]) - q[0], np.interp(t + r + 1, s, p[:, 1]) - q[1])
+                out.append(dome(q, r * 1.12, w * 0.56, rng.uniform(z1 - z0 - 1.0, z1 - z0 + 1.0), z0, int(rng.integers(900)), rough=0.16, turn=math.degrees(math.atan2(e[1], e[0])), power=0.36, nu=26, nv=8))
+            t += 2 * r * 0.93
+    m = union(out) ^ slab(cs.offset(-0.12, RND, 2.0, 24) ^ side, z0, z0 + 30)
+    return max(m.decompose(), key=lambda q: q.volume())
+
+
+def flags(cs, z0, z1, seed=0, size=6.2, joint=0.7):
+    """Crooked paving: odd flags (a jittered Voronoi pattern) standing out of a bed that joins them; each flag its own height."""
+    from scipy.spatial import Voronoi
+    rng = np.random.default_rng(seed)
+    b = cs.bounds()
+    nx, ny = int((b[2] - b[0]) / size) + 3, int((b[3] - b[1]) / size) + 3
+    pts = np.array([(b[0] + (i - 0.8 + 0.5 * (j % 2) + rng.uniform(-0.3, 0.3)) * size, b[1] + (j - 0.8 + rng.uniform(-0.3, 0.3)) * size) for i in range(nx) for j in range(ny)])
+    far = np.array([(b[0] - 500, b[1] - 500), (b[2] + 500, b[1] - 500), (b[0] - 500, b[3] + 500), (b[2] + 500, b[3] + 500)])
+    v = Voronoi(np.vstack([pts, far]))
+    out = [slab(cs, z0, z1 - 0.4)]
+    for i in range(len(pts)):
+        reg = v.regions[v.point_region[i]]
+        if -1 in reg or not reg:
+            continue
+        c = poly(v.vertices[reg])
+        if c.area() < 1:
+            c = poly(v.vertices[reg][::-1])
+        c = (c ^ cs.offset(-0.25, RND, 2.0, 16)).offset(-joint / 2 - 0.6, RND, 2.0, 12).offset(0.6, RND, 2.0, 12)
+        for q in c.decompose():
+            if q.area() > 2.5:
+                out.append(slab(q, z0, z1 + 0.2 * rng.integers(0, 2)))
+                if q.area() > 9:
+                    out.append(slab(q.offset(-0.7, RND, 2.0, 12), z1, z1 + 0.2 + 0.2 * rng.integers(0, 2)))
+    return union(out)
+
+
+def flower_bed(cs, z0, seed=0, hc=4.4, kind="thistle", density=0.055):
+    """A planted bed: a leafy bank in green to ``hc``, thistles (or foxgloves) standing up through it, their heads in the second
+    colour above ``hc``. Flat-bottomed, one piece."""
+    rng = np.random.default_rng(seed)
+    b = cs.bounds()
+    out = [slab(cs, z0, z0 + 1.2)]
+    spots = []
+    want = int(cs.area() * density)
+    tries = 0
+    while len(spots) < want and tries < 4000:
+        tries += 1
+        p = (rng.uniform(b[0], b[2]), rng.uniform(b[1], b[3]))
+        if (circle(p, 1.5, 10) - cs).area() < 0.05 and all(math.dist(p, q) > 3.3 for q in spots):
+            spots.append(p)
+    t2 = 0
+    leaves = 0
+    while leaves < cs.area() * 0.10 and t2 < 4000:
+        t2 += 1
+        p = (rng.uniform(b[0], b[2]), rng.uniform(b[1], b[3]))
+        r = rng.uniform(1.6, 2.6)
+        if (circle(p, r * 0.8, 10) - cs).area() < 0.4:
+            out.append(dome(p, r, r, rng.uniform(1.8, hc - 0.9), z0, int(rng.integers(900)), rough=0.2, bumps=0.5, bump=1.0, nu=18, nv=7))
+            leaves += 1
+    for i, (x, y) in enumerate(spots):
+        k = rng.uniform(0.0, 1.8)
+        if kind == "thistle" and i % 4 != 3:                      # a globe thistle: stalk, cup, a tuft that spreads
+            prof = [(1.25, 0.5), (0.9, hc - 1.4 + k * 0.4), (1.0, hc - 1.0 + k * 0.5), (1.55, hc - 0.2 + k * 0.5), (1.6, hc + 0.4 + k * 0.5), (1.05, hc + 1.0 + k * 0.5), (1.35, hc + 1.7 + k * 0.5), (0.8, hc + 2.0 + k * 0.5)]
+        else:                                                    # a foxglove: a spire of bells
+            prof = [(1.5, 0.5), (1.2, hc - 0.6), (1.45, hc), (1.0, hc + 0.8), (1.3, hc + 1.3), (0.85, hc + 2.1 + k * 0.4), (1.1, hc + 2.6 + k * 0.5), (0.55, hc + 3.6 + k)]
+        for (r0, a0), (r1, a1) in zip(prof[:-1], prof[1:]):
+            out.append(M.cylinder(a1 - a0 + 0.01, r0, r1, 12).rotate([0, 0, float(rng.uniform(0, 30))]).translate([x, y, z0 + a0]))
+    m = union(out) ^ slab(cs, z0, z0 + 30)
+    return max(m.decompose(), key=lambda q: q.volume())
+
+
+def bush(c, r, h, z0, seed=0):
+    """A clipped-by-nobody shrub: three or four leafy heaps grown together."""
+    rng = np.random.default_rng(seed)
+    out = [dome(c, r, r * 0.92, h, z0, seed, rough=0.12, bumps=0.8, bump=1.5, nu=60, nv=22)]
+    for k in range(3):
+        a = 2.1 * k + rng.uniform(-0.3, 0.3)
+        q = (c[0] + r * 0.62 * math.cos(a), c[1] + r * 0.62 * math.sin(a))
+        out.append(dome(q, r * 0.62, r * 0.58, h * rng.uniform(0.55, 0.8), z0, seed + k + 1, rough=0.14, bumps=0.8, bump=1.4, nu=46, nv=16))
+    return union(out)
+
+
+def twig_rail(curve, y0, y1, h=9.0, seed=0, deep=3.6):
+    """The bridge's parapet in one flat piece (in the plane (y, z)): a bent stringer along the deck's edge, forked twig posts, a
+    peeled-bough handrail and twigs woven between them. ``curve(y)``: the deck's top."""
+    rng = np.random.default_rng(seed)
+    y = np.linspace(y0, y1, 14)
+    z = np.array([curve(q) for q in y])
+    nz = Noise(800 + seed)
+    out = [bough(np.c_[y, z - deep / 2 + 0.5], deep, deep, seed, wob=0.02, n=4),
+           bough(np.c_[np.r_[y0 - 1.6, y, y1 + 1.6], np.r_[z[0] + h * 0.80, z + h + 0.5 * nz(y / 6.0, 2.0), z[-1] + h * 0.82]], 1.9, 1.7, seed + 1, wob=0.10, n=4, knots=3)]
+    p = np.linspace(y0 + 1.5, y1 - 1.5, 5)
+    for i, q in enumerate(p):
+        c = curve(q)
+        lean = rng.uniform(-0.8, 0.8)
+        out.append(bough([(q, c - 1.0), (q + lean * 0.6, c + h * 0.5), (q + lean, c + h + 0.4)], 2.1, 1.6, seed + 5 + i, wob=0.10, n=5, knots=1))
+        if i < 4:
+            q2 = p[i + 1]
+            c2 = curve(q2)
+            a, b = (0.12, 0.86) if (i + seed) % 2 else (0.86, 0.12)
+            out.append(bough([(q, c + h * a + 0.6), ((q + q2) / 2 + rng.uniform(-0.6, 0.6), (c + c2) / 2 + h * 0.5 + rng.uniform(-0.5, 0.8)), (q2, c2 + h * b + 0.6)], 1.25, 1.1, seed + 11 + i, wob=0.10, n=6))
+            m0 = ((q + q2) / 2, (c + c2) / 2 + h * 0.52)
+            out.append(bough([m0, (m0[0] + rng.uniform(-1.5, 1.5), (c + c2) / 2 + (h if i % 2 else 0.0))], 1.1, 1.0, seed + 21 + i, wob=0.08, n=4))
+    cs = cs_union(out)
+    return cs.offset(0.3, RND, 2.0, 16).offset(-0.3, RND, 2.0, 16)
+
+
+def lantern_pier(seed=0, w=6.4, hs=9.0):
+    """A squat field-stone pier with a lantern on it (stands on z = 0): stone to ``hs``, then the lantern in iron and timber
+    brown (``change``): four corner bars round sunk panes, a crooked pointed hood with 45 degree eaves."""
+    sq = rect(-w / 2, -w / 2, w / 2, w / 2).offset(-0.8, MIT, 4.0).offset(0.8, RND, 2.0, 24)
+    m = rubble_ring(sq, 0.0, hs - 1.2, seed=seed, t=1.0, w=3.6, h=2.6, dmax=0.6, batter=0.6) + slab(sq.offset(-0.4, MIT, 4.0), 0.0, hs - 1.2)
+    cap = sq.offset(0.9, RND, 2.0, 24)
+    m = m + M.hull_points(np.r_[[(x, y, hs - 2.2) for x, y in sq.to_polygons()[0]], [(x, y, hs - 1.0) for x, y in cap.to_polygons()[0]]]) + slab(cap, hs - 1.01, hs)
+    a = 2.1
+    lamp = M.hull_points([(sx * k, sy * k, z) for sx in (-1, 1) for sy in (-1, 1) for k, z in ((a + 0.4, hs - 0.1), (a + 0.4, hs + 0.8))])
+    lamp = lamp + M.hull_points([(sx * k, sy * k, z) for sx in (-1, 1) for sy in (-1, 1) for k, z in ((a - 0.2, hs + 0.7), (a + 0.35, hs + 5.0))])
+    for f in range(4):
+        lamp = lamp - M.hull_points([(u, -a - 1.0 + d, z) for u, z in ((-1.15, hs + 1.4), (1.15, hs + 1.4), (1.45, hs + 3.9), (-1.45, hs + 3.9), (0, hs + 4.8)) for d in (0.0, 1.45)]).rotate([0, 0, 90 * f])
+    lamp = lamp + M.hull_points([(sx * k, sy * k, z) for sx in (-1, 1) for sy in (-1, 1) for k, z in ((a + 0.3, hs + 4.7), (a + 1.2, hs + 5.6))])
+    lamp = lamp + M.hull_points([(sx * (a + 1.2), sy * (a + 1.2), hs + 5.59) for sx in (-1, 1) for sy in (-1, 1)] + [(sx * 1.3 + 0.2, sy * 1.3, hs + 7.6) for sx in (-1, 1) for sy in (-1, 1)])
+    lamp = lamp + M.hull_points([(sx * 1.35 + 0.2, sy * 1.35, hs + 7.5) for sx in (-1, 1) for sy in (-1, 1)] + [(sx * 0.5 + 0.7, sy * 0.5, hs + 9.6) for sx in (-1, 1) for sy in (-1, 1)])
+    return m + lamp
+
+
+def toadstool_seat(c, r, h, z0, seed=0):
+    """A toadstool to sit at, printed as it stands: a stout stem, gills at 45 degrees, a low cap."""
+    s = r * 0.52
+    prof = [(s * 1.35, 0.0), (s, h * 0.35), (s, h - 0.62 * r - 0.9), (r, h - 0.9 - 0.08 * r), (r, h - 0.7), (r * 0.86, h - 0.25), (r * 0.5, h)]
+    a = np.linspace(0, 2 * math.pi, 30, endpoint=False)
+    n = Noise(850 + seed)
+    k = 1 + 0.07 * n(5 + np.cos(a), 5 + np.sin(a))
+    out = []
+    for (r0, z_0), (r1, z_1) in zip(prof[:-1], prof[1:]):
+        out.append(M.hull_points(np.r_[np.c_[c[0] + r0 * k * np.cos(a), c[1] + r0 * k * np.sin(a), np.full(30, z0 + z_0)], np.c_[c[0] + r1 * k * np.cos(a), c[1] + r1 * k * np.sin(a), np.full(30, z0 + z_1)]]))
+    return union(out)
+
+
+def skeps(z0=0.0, n=3, L=22.0):
+    """Straw bee skeps on a plank bench (one piece, stands on z0): the bench on two solid trestles in timber, the coiled straw domes
+    above (``change`` at 4.0)."""
+    out = [M.cube([L, 7.4, 1.4]).translate([0, 0, z0 + 2.6]), M.cube([L, 4.4, 2.7]).translate([0, 1.5, z0])]
+    for sg in (0, 1):
+        out.append(M.hull_points([(x, y, z) for x in (0.0, L) for (y, z) in ((1.5, z0 + 1.1), (1.5, z0 + 2.7), (0.0, z0 + 2.65))]) if sg == 0 else
+                   M.hull_points([(x, y, z) for x in (0.0, L) for (y, z) in ((5.8, z0 + 1.1), (5.8, z0 + 2.7), (7.4, z0 + 2.65))]))
+    for i in range(n):
+        x = L * (i + 0.5) / n
+        h, r = (6.6, 3.1) if i % 2 == 0 else (5.6, 2.9)
+        z = 0.0
+        lay = []
+        while z < h:
+            t = z / h
+            rr = r * math.sqrt(max(0.05, 1 - max(0.0, t - 0.22) ** 2 / 0.61))
+            lay.append(M.cylinder(0.42, rr - 0.22, rr, 28).translate([x, 3.7, z0 + 3.98 + z]))
+            lay.append(M.cylinder(0.42, rr, max(rr - 0.3, 0.3), 28).translate([x, 3.7, z0 + 3.98 + z + 0.4]))
+            z += 0.8
+        s = union(lay)
+        s = s - M.cube([1.5, 2.0, 1.2]).translate([x - 0.75, 3.7 - r - 0.6, z0 + 4.4])
+        out.append(s)
+    return union(out)
+
+
+def cabbages(L, W, seed=0, rows=2, pitch=4.3):
+    """A kitchen-garden bed (stands on z = 0): turned earth in a crooked frame of split logs, rows of cabbages above it
+    (``change`` at 1.6)."""
+    rng = np.random.default_rng(seed)
+    o = poly([(rng.uniform(-0.5, 0.5), rng.uniform(-0.5, 0.5)), (L + rng.uniform(-0.6, 0.6), rng.uniform(-0.6, 0.6)), (L + rng.uniform(-0.6, 0.6), W + rng.uniform(-0.5, 0.5)), (rng.uniform(-0.6, 0.6), W + rng.uniform(-0.5, 0.5))])
+    m = slab(o, 0.0, 1.0) + slab(o - o.offset(-1.3, MIT, 4.0), 0.0, 1.6)
+    n = int((L - 4.0) / pitch) + 1
+    for j in range(rows):
+        y = W * (j + 0.5) / rows
+        m = m + M.cube([L - 3.2, 2.2, 0.41]).translate([1.6, y - 1.1, 0.99])
+        for i in range(n):
+            x = 2.6 + (L - 5.2) * i / max(1, n - 1) + rng.uniform(-0.3, 0.3)
+            m = m + dome((x, y + rng.uniform(-0.2, 0.2)), 1.75, 1.7, rng.uniform(1.9, 2.6), 1.38, int(rng.integers(900)), rough=0.2, bumps=0.45, bump=0.9, nu=22, nv=8)
+    return m

@@ -100,7 +100,7 @@ def _windows():
         (1, FS, "front", 29.0, 18.6, cb([(-9.2, 0), (9.0, -0.8), (9.4, 13.4), (-8.6, 14.6)], 1.2, 1), "window"),
         (1, FW, "west-1", 54.0, 17.4, cb([(-6.9, 0), (6.7, 0.5), (6.4, 11.4), (-6.6, 10.7)], 1.0, 2), "window"),
         (1, FW, "west-2", 21.5, 17.6, cb([(-6.6, 0.3), (6.9, -0.4), (6.7, 10.6), (-6.3, 11.4)], 1.0, 3), "window"),
-        (1, MS, "south", 80.5, 18.6, cb([(-8.4, 0), (8.6, 0.6), (8.0, 14.4), (-8.0, 13.3)], 1.2, 4), "window"),
+        (1, MS, "south", 80.5, 17.8, cb([(-8.4, 0), (8.6, 0.6), (8.0, 13.2), (-8.0, 12.2)], 1.2, 4), "window"),
         (1, MW, "yard", 23.0, 17.0, cb([(-5.8, 0.2), (5.8, 0), (5.4, 10.4), (-5.6, 11.0)], 1.0, 5), "window"),
         (1, KS, "kitchen", 32.4, 16.8, cb([(-4.9, 0), (4.9, 0.4), (4.7, 7.8), (-4.7, 7.4)], 0.9, 6), "window"),
         (1, KE, "east", 28.0, 18.0, cb([(-7.2, 0.4), (7.0, 0), (6.5, 12.2), (-6.7, 12.8)], 1.1, 7), "window"),
@@ -109,26 +109,26 @@ def _windows():
         (2, FS, "gable", 28.0, 55.0, ct([(-5.9, 0), (6.0, 0.7), (5.0, 15.4), (-4.9, 14.6)], 1.1, 11), "window"),
         (2, FS, "attic", 28.3, 85.0, ll([(-2.7, 0), (2.6, 0.3), (1.9, 7.2), (-2.0, 7.0)], 1.0, 12), "window"),
         (2, FN, "north", 41.5, 54.0, ct([(-4.4, 0.4), (4.2, 0), (3.8, 11.0), (-4.0, 11.6)], 0.9, 13), "window"),
-        (2, ME, "loft", 36.0, 89.6, ll([(-2.6, 0), (2.6, 0.2), (2.0, 5.6), (-2.1, 5.4)], 0.8, 14), "window"),
+        (2, ME, "loft", 36.0, 88.8, ll([(-2.6, 0), (2.6, 0.2), (2.0, 5.6), (-2.1, 5.4)], 0.8, 14), "window"),
         (2, KE, "kitchen-loft", 28.0, 49.5, ll([(-2.8, 0.2), (2.7, 0), (2.1, 7.0), (-2.2, 7.4)], 1.0, 15), "window"),
-        (2, _drum(-50.0, 16.45), "stair-1", 0.0, 47.8, ll([(-3.2, 0), (3.2, 0.5), (2.7, 7.4), (-2.8, 6.8)], 1.0, 16), "window"),
-        (2, _drum(-128.0, 16.45), "stair-2", 0.0, 49.2, ll([(-3.2, 0.4), (3.2, 0), (2.8, 6.8), (-2.7, 7.4)], 1.0, 17), "window"),
+        (2, _drum(-50.0, 16.45), "stair-1", 0.0, 47.0, ll([(-3.2, 0), (3.2, 0.5), (2.7, 6.6), (-2.8, 6.0)], 1.0, 16), "window"),
+        (2, _drum(-128.0, 16.45), "stair-2", 0.0, 47.5, ll([(-3.2, 0.4), (3.2, 0), (2.8, 5.8), (-2.7, 6.4)], 1.0, 17), "window"),
         (1, FD, "front-door", 0.0, ZF, S.door_storybook(12.4, 22.0, 1), "door"),
         (1, KN, "kitchen-door", 24.0, ZF, S.door_kitchen(9.0, 17.6, 2), "door"),
     ]
 
 
 SHUTTERS = [  # facade, u of the lower left corner, v, width, height, seed, sense (which side hangs)
-    (FS, 12.4, 18.6, 5.2, 14.0, 1, -1), (FS, 40.6, 18.0, 5.2, 13.2, 2, 1),
-    (FW, 40.9, 17.6, 4.6, 10.4, 3, -1), (FW, 62.9, 17.8, 4.6, 10.8, 4, 1), (FW, 8.6, 17.8, 4.6, 10.6, 5, -1), (FW, 30.7, 17.4, 4.6, 10.2, 6, 1),
-    (MS, 65.8, 18.6, 5.0, 12.8, 7, -1), (MS, 91.5, 19.2, 5.0, 13.4, 8, 1),
-    (KE, 14.3, 18.4, 4.8, 11.8, 9, -1), (KE, 37.3, 18.0, 4.8, 11.6, 10, 1)]
+    (FS, 12.0, 18.6, 5.2, 14.0, 1, -1), (FS, 40.9, 18.0, 5.2, 13.2, 2, 1),
+    (FW, 40.7, 17.6, 4.6, 10.4, 3, -1), (FW, 63.2, 17.8, 4.6, 10.8, 4, 1), (FW, 8.3, 17.8, 4.6, 10.6, 5, -1), (FW, 30.9, 17.4, 4.6, 10.2, 6, 1),
+    (MS, 65.4, 17.8, 5.0, 11.8, 7, -1), (MS, 91.8, 18.4, 5.0, 12.4, 8, 1),
+    (KE, 13.9, 18.4, 4.8, 11.8, 9, -1), (KE, 37.6, 18.0, 4.8, 11.6, 10, 1)]
 
 STONES = [  # facade, [(u, v, r), ...], seed: field stones pushed through the plaster
     (FS, [(5.4, 27.0, 2.2), (6.2, 32.0, 1.8)], 1), (FS, [(53.4, 22.0, 2.4), (55.0, 27.4, 2.0), (51.8, 31.8, 1.7)], 2),
-    (FW, [(37.6, 19.0, 1.7)], 3), (FW, [(70.0, 24.6, 1.6)], 4),
+    (FW, [(37.6, 19.4, 1.9), (36.6, 24.6, 1.6)], 3),
     (MW, [(8.2, 21.0, 2.1), (9.4, 26.0, 1.7)], 8), (MN, [(62.0, 18.6, 2.2), (57.0, 21.2, 1.7)], 6), (MN, [(12.0, 19.4, 2.3), (17.0, 17.4, 1.8)], 7),
-    (KE, [(6.4, 19.6, 2.1), (6.0, 25.0, 1.7)], 9), (KE, [(49.4, 22.0, 2.3)], 10), (KN, [(8.2, 19.0, 2.1), (9.6, 24.0, 1.6)], 11),
+    (KE, [(6.6, 21.4, 2.0), (6.0, 26.4, 1.6)], 9), (KE, [(49.4, 22.0, 2.3)], 10), (KN, [(8.2, 19.0, 2.1), (9.6, 24.0, 1.6)], 11),
     (FN, [(33.8, 21.0, 2.4), (29.8, 25.6, 1.8)], 12)]
 
 CHIM = [(G - 1.0, 195.6, 91.0, 21.6, 13.2), (38.0, 195.4, 91.0, 21.0, 13.0), (48.0, 193.2, 91.2, 15.2, 12.8), (62.0, 192.6, 91.4, 14.0, 12.4),
@@ -195,7 +195,7 @@ class House:
         f, m, k = RF.solid(), RM.solid(), RK.solid()
         env_f = RF._core(-0.9)                                   # the front roof's room in the long house's
         env_m = RM._core(-0.9)
-        chim = self.chim_env = box([MX1 + 0.1, 84.0, 0], [MX1 + 24.0, 98.0, 47.0]) + box([MX1 + 0.1, 84.0, 46.0], [MX1 + 17.0, 98.0, 62.0])
+        chim = self.chim_env = box([MX1 + 0.1, 83.3, 0], [MX1 + 24.2, WY0, 47.0]) + box([MX1 + 0.1, 83.3, 46.0], [MX1 + 17.2, 98.6, 62.0])
         f_lo, f_hi = _split(f - RF.inside(), CUTF)
         m_lo, m_hi = _split(m - RM.inside(), CUTM)
         drum = _cyl(TR + 0.35, 0, ZT + 0.2)
@@ -212,7 +212,7 @@ class House:
         sf = f_lo - RF.soffit(0) - RF.soffit(1)
         sf = sf ^ (box([0, 0, SW], [70, 300, 90]) + box([70, 0, SE], [200, 300, 90]))
         west = _main(sf ^ box([0, 0, 0], [70, 300, 90]))
-        east = _main((sf ^ box([85, 0, 0], [200, MY0 - 4.0, 90])) - _cyl(TR + 1.2, 0, 90))
+        east = _main((sf ^ box([85, 0, 0], [200, MY0 - 4.0, 90])) - _cyl(TR + 1.2, 0, 90) - FD.place(ext(rect(-10.0, 0, 10.0, 90), -9.0, 0.2)))
         sm = m_lo - RM.soffit(0) - RM.soffit(1)
         sm = sm ^ (box([0, 0, SM], [300, 115, 90]) + box([0, 115, SR], [300, 300, 90]))
         south = _main((sm ^ box([120, 0, 0], [300, 110, 90])) - _cyl(TR + 1.2, 0, 90) - chim)
@@ -263,7 +263,7 @@ class House:
             sec = d._core(2.9).transform(inv34(f.A)).slice(-0.5) ^ rect(10 - hw - 0.1, zb, 10 + hw + 0.1, 200)
             sec = max(sec.decompose(), key=lambda c: c.area())
             w = S.dormer_board(sec, zb, seed=seed)
-            top = top + (body - f.place(ext(sec.offset(0.12, JoinType.Miter, 4.0), 0.0, 9.0) + ext(w["cut"], -3.0, 1.0)))
+            top = (top + body) - f.place(ext(sec.offset(0.12, JoinType.Miter, 4.0), 0.0, 9.0) + ext(w["cut"], -3.0, 1.0))
             self.dormers.append((f"dormer-{i}", f, w))
         return top
 
@@ -284,8 +284,9 @@ class House:
         w1 = w1 + (FD.place(ext(bay, -8.0, 0.0).translate([0, ZF, 0])) - _cyl(TR - 4.0, 0, 90))
         band_t = _cyl(TR + 6, ZJ - 6.6, ZJ + 1) - _cyl(TB, 0, 90)
         band_t = band_t ^ box([FX1 + 0.02, 0, 0], [150, MY0 - 0.02, 90])
-        w1 = w1 - ab - band_t
+        w1 = w1 - ab - band_t - box([MX1 + 0.02, 83.6, 0], [MX1 + 24.0, WY0 - 0.02, 90])       # (a flat seat for the chimney)
         self.band_t = band_t
+        w1 = w1 - self.eaves["east"] - self.eaves["east"].translate([0, 0, -0.16])
         pg, so = _pegs([(53.0, FY0 + 1.5, True), (92.0, FY0 + 1.5, True), (152.0, MY0 + 1.5, True), (MX1 - 1.5, 142.0, False), (MX0 + 1.5, 142.0, False)], ZJ)
         pg2, so2 = _pegs([(FX0 + 1.5, 70.0, False), (FX0 + 1.5, 114.0, False)], SW)
         pg3, so3 = _pegs([(98.0, MY1 - 1.5, True), (160.0, MY1 - 1.5, True)], SR)
@@ -323,7 +324,7 @@ class House:
         pg6, so6 = _pegs([(150.0, MY0 + 1.5, True), (176.0, MY0 + 1.5, True)], SM)
         w2 = w2 + pg6
         self.eaves["south"] = self.eaves["south"] - so6
-        w2 = w2 - self.top_f - self.top_m
+        w2 = w2 - self.top_f - self.top_m - (RK._core(-0.95) ^ box([MX1 + 0.02, 0, 0], [300, 300, 200])) - box([MX1 + 0.02, 83.6, 0], [MX1 + 8.0, 98.4, 62.0])
         self.w1, self.w2 = w1, w2
         self.say("walls")
 
@@ -352,6 +353,11 @@ class House:
             kit.add("WIN-" + name, "Windows_Timber", sp["insert"].transform(A), P=inv34(A), group="inserts", render=[(c, m.transform(A)) for c, m in zones])
         for i, (f, u, v, w, h, seed, sense) in enumerate(SHUTTERS):
             m, cs = S.shutter(w, h, seed, sense)
+            for q in self.wins:
+                if q[1] is f and q[0] == 1:
+                    c_ = q[5]["seat"].offset(0.2, JoinType.Round, 2.0, 16).translate((q[3] - u, q[4] - v))
+                    m, cs = m - ext(c_, -1.0, 9.0), cs - c_
+            m, cs = _main(m), max(cs.decompose(), key=lambda c: c.area())
             A = f.A.copy()
             A[:, 3] = f.world(u, v, 0.0)
             self.w1 = self.w1 - ext(cs.offset(G_, JoinType.Round, 2.0, 16), 0.0, 5.0).transform(A)
@@ -359,7 +365,10 @@ class House:
         for i, (f, where, seed) in enumerate(STONES):
             m, holes = S.stones(where, seed)
             self.w1 = self.w1 - f.place(holes)
-            kit.add(f"STONES-{i}", "Stone", f.place(m), P=inv34(f.A), group="walls")
+            back = f.place(ext(rect(-20, ZF + 1.6, 200, 60), -9.0, -T - 0.02)) ^ slab(CS1.offset(-T - 0.04, JoinType.Miter, 4.0), 0, 90)
+            m = f.place(m)
+            m = (m ^ f.place(ext(rect(-20, 0, 200, 60), -T - 0.04, 9.0))) + (m ^ back)
+            kit.add(f"STONES-{i}", "Stone", _main(m), P=inv34(f.A), group="walls")
         self.say("openings")
 
     def timbers(self):
@@ -425,7 +434,7 @@ class House:
             kit.add(name + "-toadstools", "Caps", t, P=print_flip(), group="cornice", change=(1.8, "Plaster"), render=[("Caps", hi), ("Plaster", t - hi)])
         run("EAVE-west", FW, 0.4, 73.8, SW, 2.8, 4.0, 0.85, 1, 9.2)
         run("EAVE-east", FE, 0.4, 10.6, SE, 2.4, 3.6, 0.8, 2, 7.0)
-        run("EAVE-south", MS, 36.6, 79.8, SM, 3.0, 5.0, 1.0, 3)
+        run("EAVE-south", MS, 61.0, 103.6, SM, 3.0, 5.0, 1.0, 3)
         run("EAVE-north", MN, 0.4, 103.6, SR, 2.4, 3.4, 0.76, 4, 8.6)
         run("EAVE-wing-s", KS, 22.6, 43.8, SK, 2.4, 3.4, 0.76, 5, 8.0)
         run("EAVE-wing-n1", KN, 0.4, 15.6, SK, 2.4, 3.4, 0.76, 6, 8.0)
@@ -447,7 +456,7 @@ class House:
         door = next(w for w in self.wins if w[2] == "front-door")
         dcut = FD.place(ext(door[5]["seat"].offset(0.25, JoinType.Round, 2.0, 16).translate((0, ZF)), -4.0, 9.0) + ext(rect(-9.8, ZF, 9.8, ZF + 26.0) ^ (door[5]["cut"].offset(3.75, JoinType.Round, 2.0, 48).translate((0, ZF))), -9.0, 9.0))
         for nm, m in (("TURRET-snails", S.turret_snails(TC, ri, ZJ - 6.6, 3.4)), ("TURRET-log", S.turret_log(TC, ri, ZJ - 3.2, 3.15))):
-            m = (m ^ room) - ab - dcut
+            m = (m ^ room) - self.eaves["east"] - self.eaves["east"].translate([0, 0, 0.16]) - self.top_f - dcut
             for j, pc in enumerate(sorted(_bits(m, 12.0), key=lambda q: q.bounding_box()[0])):
                 p = kit.add(f"{nm}-{j}", "Caps" if "snails" in nm else "Timber", pc, group="cornice")
                 p.foot = S.peel_foot
@@ -481,7 +490,7 @@ class House:
             kit.add(nm, "Timber", w, P=inv34(f.A), group="roof")
         # the chimney: four short lengths, tenoned
         st, pots, zp = S.chimney(CHIM, seed=8)
-        st = st - (box([0, 0, 0], [MX1 + 0.12, 300, 58.0]) + self.top_m + self.eaves["south"])
+        st = st - (box([0, 0, 0], [MX1 + 0.12, 300, 58.0]) + box([0, WY0 - 0.12, 0], [300, 300, 46.0]) + self.top_m + self.eaves["south"] + self.eaves["wing"])
         zs = [CHIM[0][0], *CHCUT, 400.0]
         for j in range(4):
             pc = st ^ box([150, 0, zs[j]], [250, 300, zs[j + 1]])
@@ -506,7 +515,7 @@ class House:
         out = CS1 + rect(TC[0] - 10.4, 62.2, TC[0] + 10.4, 75.0)
         ring = S.rubble_ring(out.offset(0.5, JoinType.Miter, 4.0), G - 1.0, ZF, seed=12, t=4.9, batter=0.35)
         lip = slab(CS1.offset(-T - 0.18, JoinType.Miter, 4.0) - CS1.offset(-T - 1.5, JoinType.Miter, 4.0), ZF - 0.5, ZF + 1.4)
-        ring = ring + (lip - _cyl(TR - 3.8, 0, 90) - box([TC[0] - 12, 60, 0], [TC[0] + 12, 80, 90]))
+        ring = ring + (lip - _cyl(TR + 0.3, 0, 90))
         ring = ring - self.chim_env
         # stones climbing the corners
         for f, at, sg, seed, L, h in ((FS, 0.0, 1, 1, 9.0, 8.4), (FW, 74.0, -1, 2, 7.6, 9.6), (FS, 62.0, -1, 3, 8.0, 7.4), (MW, 0.0, 1, 4, 8.6, 6.4), (MN, 104.0, -1, 5, 9.6, 6.8),
@@ -543,8 +552,163 @@ def build(kit=None, garden=True):
     return kit
 
 
+GROUND = [(9, 32), (42, 7.5), (120, 4), (203, 8), (237, 36), (241, 110), (236, 176), (203, 202), (120, 206), (42, 203), (12, 176), (8.5, 100)]
+MOAT = [(-20, 96), (10, 78), (24, 50), (62, 36), (110, 30), (150, 34), (186, 28), (214, 8), (218, -16), (186, -14), (172, 8), (142, 14), (100, 11.5), (56, 15), (20, 28), (0, 48), (-20, 60)]
+WET, BED = 4.0, 8.4                                 # the water; the floor of the pockets the garden's pieces sit in
+BX0, BX1, BY0, BY1 = 114.0, 130.0, 3.6, 41.0         # the bridge
+
+
+def _hump(y):
+    return G + 0.7 + 7.0 * math.sin(math.pi * min(max((y - BY0) / (BY1 - BY0), 0.0), 1.0))
+
+
 def _garden(kit, h):
-    pass
+    """The ground, in the pieces the water divides it into; everything planted or paved sits in its own pocket."""
+    ground = S.blob(GROUND) ^ rect(8.0, 3.0, 242.0, 206.6)
+    wet = S.blob(MOAT) ^ ground
+    lands = sorted((ground - wet).decompose(), key=lambda c: -c.area())
+    island, bank = lands[0], lands[1]
+    items = []                                      # (name, colour, solid, change, render, print pose, foot)
+
+    def put(name, color, m, change=None, render=None, P=None, foot=None):
+        items.append((name, color, m, change, render, P, foot))
+
+    def two(name, c1, c2, m, dz, **kw):
+        lo, hi = _split(m, m.bounding_box()[2] + dz)
+        put(name, c1, m, (dz, c2), [(c1, lo), (c2, hi)], **kw)
+
+    # paving: from the bridge to the door, along the front to the toadstool table, and from the kitchen door to the lane
+    walk = S.blob([(113, 41.6), (131, 41.6), (136, 45), (152, 53.5), (172, 58), (192, 55), (196, 63), (174, 67.5), (150, 63.5), (134, 55.6), (131, 61), (111, 61), (109, 52)]) + circle((206, 60), 14.5, 48)
+    walk = walk ^ island.offset(-1.0, JoinType.Round, 2.0, 24)
+    steps_f = (circle((TC[0], 60.4), 10.4, 48) ^ rect(0, 0, 300, 60.4))
+    put("PATH-front", "Path", S.flags(walk - steps_f.offset(0.2, JoinType.Round, 2.0, 24), BED, G + 0.4, 3))
+    back = S.blob([(197, 161.4), (212, 161.4), (214, 172), (208, 184), (199, 199), (194, 214), (181, 214), (189, 196), (196, 182), (198, 172)]) ^ ground.offset(-0.4, JoinType.Round, 2.0, 24)
+    put("PATH-back", "Path", S.flags(back, BED, G + 0.4, 5))
+    st = slab(steps_f, BED, 11.0) + slab(circle((TC[0], 60.4), 7.2, 48) ^ rect(0, 0, 300, 60.4), BED, ZF)
+    st = st - M.hull_points([(x, y, z) for x in (100, 142) for (y, z) in ((49, 11.6), (49, 10.6), (50.6, 11.6))])
+    put("STEPS-front", "Stone", st)
+    put("STEPS-back", "Stone", slab(S.blob([(197.5, 156.6), (210.5, 156.6), (211.4, 160.4), (204, 161.6), (196.8, 160.4)], 6) ^ rect(0, 156.6, 300, 200), BED, 11.0))
+
+    # the table under the gable end: toadstools round a toadstool
+    tb = circle((206, 60), 14.5, 48)
+    seats = [S.toadstool_seat((206, 60), 4.3, 7.4, G + 0.6, 1)] + [S.toadstool_seat((206 + 8.6 * math.cos(a), 60 + 8.6 * math.sin(a)), 2.5, 4.6, G + 0.6, 2 + k) for k, a in enumerate((0.5, 2.2, 3.7, 5.3))]
+    plate = S.flags(circle((206, 60), 11.8, 48), G + 0.0, G + 1.0, 8, size=5.4)
+    table = plate + union(seats)
+    two("TOADSTOOL-table", "Path", "Caps", table, 2.6)
+    items[0] = (items[0][0], items[0][1], items[0][2] - slab(circle((206, 60), 12.0, 48), G - 0.01, G + 9), *items[0][3:])
+
+    # beds and shrubs
+    pl = next(p for p in kit.parts if p.name == "PLINTH").solid
+    foot_house = (pl.slice(ZF - 2.0) + pl.slice(G + 0.3)).offset(0.3, JoinType.Round, 2.0, 16)
+    free = island.offset(-0.8, JoinType.Round, 2.0, 24) - foot_house - walk.offset(0.5, JoinType.Round, 2.0, 24) - back.offset(0.5, JoinType.Round, 2.0, 24) - \
+        steps_f.offset(0.5, JoinType.Round, 2.0, 16)
+    beds = [("BED-front", [(48, 47.5), (62, 45.4), (80, 46.5), (96, 45.0), (99, 49), (98, 56), (47, 56)], 1), ("BED-west-1", [(34.4, 62), (33.6, 74), (35, 90), (42, 91), (42, 60)], 2),
+            ("BED-west-2", [(35.0, 95), (33.4, 108), (34.6, 124), (42, 126), (42, 94)], 3), ("BED-south", [(146, 73.6), (160, 71.6), (177, 73.4), (180, 78), (180, 86), (143, 86), (142, 79)], 4),
+            ("BED-east", [(228, 106), (235.4, 108), (236.6, 122), (235.0, 140), (228, 144)], 5), ("BED-north", [(86, 171), (92, 178.6), (112, 180), (132, 178), (150, 180), (160, 177), (163, 171)], 6)]
+    for nm, pts, sd in beds:
+        c = S.blob(pts, 8) ^ free
+        c = max(c.offset(-1.2, JoinType.Round, 2.0, 24).offset(1.2, JoinType.Round, 2.0, 24).decompose(), key=lambda q: q.area())
+        two(nm, "Ivy", "Thistle", S.flower_bed(c, BED, sd, hc=4.4), 4.4)
+    for k, (x, y, r, hh) in enumerate(((24, 112, 7.0, 9.5), (19, 134, 8.6, 12.0), (30, 160, 8.4, 11.0), (60, 190, 8.0, 10.5), (226, 172, 9.0, 12.5), (232, 90, 5.6, 8.0), (30, 82, 5.4, 6.5), (228, 48, 6.4, 8.5), (160, 44, 6.4, 7.5), (100, 41.5, 4.2, 5.5),
+                                       (178, 192, 5.4, 7.0))):
+        put(f"SHRUB-{k}", "Ivy", S.bush((x, y), r, hh, BED, 40 + 7 * k))
+    for k, (x, y, L, W, a) in enumerate(((84.0, 184.0, 30.0, 12.0, 2.0), (120.0, 185.6, 34.0, 11.6, -3.0))):
+        two(f"CABBAGES-{k}", "Earth", "Ivy", S.cabbages(L, W, 60 + k).rotate([0, 0, a]).translate([x, y, BED]), 1.6)
+    sk = S.skeps(0.0).rotate([0, 0, 188.0]).translate([72.0, 157.0, BED])
+    two("SKEPS", "Timber", "Caps", sk, 4.0)
+    for k, (x, y) in enumerate(((107.0, 45.4), (137.6, 41.0))):
+        two(f"LANTERN-{k}", "Stone", "Timber", S.lantern_pier(70 + k).rotate([0, 0, 8.0 - 20 * k]).translate([x, y, BED]), 9.0)
+
+    # the bridge: the deck on its side, two twig parapets glued along its edges
+    ys = np.linspace(BY0, BY1, 60)
+    top = np.array([(y, _hump(y)) for y in ys])
+    low = np.array([(y, max(_hump(y) - 3.2, BED)) for y in ys])
+    sec = poly(np.r_[low, top[::-1]])
+    cuts = []
+    for y in np.arange(BY0 + 2.2, BY1 - 1.0, 2.45):
+        z, dz = _hump(y), (_hump(y + 0.1) - _hump(y - 0.1)) / 0.2
+        a = math.atan(dz)
+        cuts.append(rect(-0.25, -0.45, 0.25, 1.0).rotate(math.degrees(a)).translate((y, z)))
+    A = np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]])                 # (y, z, x)
+    deck = ext(sec - cs_union(cuts), BX0 + 1.8, BX1 - 1.8).transform(A)
+    put("BRIDGE-deck", "Timber", deck, P=inv34(A), foot=S.peel_foot)
+    for k, x in enumerate((BX0, BX1 - 1.8)):
+        cs = S.twig_rail(_hump, BY0 + 0.4, BY1 - 0.4, 8.6, 90 + k) - rect(-50, -50, 300, G + 0.02)
+        cs = max(cs.decompose(), key=lambda c: c.area())
+        r = ext(cs, 0.0, 1.4) + ext(cs.offset(-0.35, JoinType.Round, 2.0, 16), 1.39, 1.8)
+        if k == 0:                                                       # its relief faces out
+            Ak = np.array([[0, 0, -1.0, x + 1.8 - 0.02], [1.0, 0, 0, 0], [0, 1.0, 0, 0]])
+            r = r.mirror([1, 0, 0])
+            Ak = np.array([[0, 0, -1.0, x + 1.78], [-1.0, 0, 0, 0], [0, 1.0, 0, 0]])
+        else:
+            Ak = np.array([[0, 0, 1.0, x + 0.02], [1.0, 0, 0, 0], [0, 1.0, 0, 0]])
+        put(f"BRIDGE-rail-{k}", "Timber", r.transform(Ak), P=inv34(Ak))
+
+    # the water, with lily pads; the boulders along both shores stand on its edges
+    rng = np.random.default_rng(4)
+    ripple = []
+    core = wet.offset(-5.6, JoinType.Round, 2.0, 24)
+    for (x, y) in ((40, 30), (84, 22), (150, 22), (186, 14), (18, 66), (122, 21)):
+        for r in (2.2, 4.4, 6.6):
+            ripple.append(circle((x, y), r, 40) - circle((x, y), r - 0.8, 40))
+    water = slab(wet, 0.0, WET) + slab(cs_union(ripple) ^ core, WET - 0.1, WET + 0.4)
+    pads = []
+    for (x, y) in ((58, 24), (62.6, 21.4), (54.5, 27.6), (66.4, 24.8), (100, 19), (104.4, 21.6), (99, 23.6), (160, 19.6), (164.6, 22.4), (166, 17.4), (30, 40), (33.6, 36.4), (28, 45)):
+        r = rng.uniform(1.5, 2.2)
+        a = rng.uniform(0, 360)
+        c = circle((0, 0), r, 24) - poly([(0, 0), (r * 1.4, -0.55), (r * 1.4, 0.55)])
+        pads.append(slab(c.rotate(a).translate((x, y)), WET - 0.1, WET + 0.8))
+    water = water + (union(pads) ^ slab(core, 0, 20))
+    two("WATER", "Water", "Ivy", water, WET + 0.4)
+    for nm, land in (("SHORE-house", island), ("SHORE-lane", bank)):
+        side = land.offset(5.2, JoinType.Round, 2.0, 24)
+        sh = S.shore(S.blob(MOAT), side ^ ground.offset(-0.3, JoinType.Round, 2.0, 16), WET + 0.02, G + 0.6, 11 if land is island else 12)
+        room = ext(poly(np.r_[[(BY0 - 1, 60.0)], low - (0, 0.35), [(BY1 + 1, 60.0)]][:, :]), BX0 - 0.5, BX1 + 0.5).transform(A)
+        put(nm, "Stone", sh - room)
+
+    # the ground itself
+    def terrain(cs, seed):
+        n = S.Noise(seed)
+        b = cs.bounds()
+        x, y = np.arange(b[0] - 1, b[2] + 1.6, 1.2), np.arange(b[1] - 1, b[3] + 1.6, 1.2)
+        X, Y = np.meshgrid(x, y, indexing="ij")
+        Z = G + 0.25 + 0.55 * np.clip(n(X / 17.0, Y / 17.0) + 0.2, -0.3, 1) + 0.14 * n(X / 3.2, Y / 3.2)
+        body = S.sheet(np.dstack([X, Y, Z]), np.dstack([X, Y, np.zeros_like(X)]))
+        tuft = []
+        r_ = np.random.default_rng(seed)
+        for _ in range(int(cs.area() / 75)):
+            p = (r_.uniform(b[0], b[2]), r_.uniform(b[1], b[3]))
+            for _ in range(3):
+                q = (p[0] + r_.uniform(-1.3, 1.3), p[1] + r_.uniform(-1.3, 1.3))
+                tuft.append(M.cylinder(1.6, 0.75, 0.4, 8).translate([q[0], q[1], G - 0.3 + 0.3 * r_.uniform(0, 1)]))
+        m = (body + (union(tuft) ^ slab(cs, 0, 40))) ^ slab(cs, 0.0, 40.0)
+        return m
+    pockets = [slab(foot_house, G - 1.0, 60.0), slab(CS1.offset(-7.0, JoinType.Miter, 4.0), 1.6, 60.0)]
+    ch = next(p for p in kit.parts if p.name == "CHIMNEY-1").solid
+    pockets.append(slab(ch.slice(G - 0.9).offset(0.3, JoinType.Round, 2.0, 16), G - 1.0, 60.0))
+    for (name, color, m, *_r) in items:
+        if name in ("WATER",) or name.startswith("SHORE"):
+            continue
+        z0 = m.bounding_box()[2]
+        if z0 > G + 2.0 or name.startswith("BRIDGE-rail") or name.startswith("TOADSTOOL"):
+            continue
+        cs = m.slice(z0 + 0.15)
+        if name == "BRIDGE-deck":
+            cs = rect(BX0 + 1.8, BY0, BX1 - 1.8, 9.6) + rect(BX0 + 1.8, 33.0, BX1 - 1.8, BY1)
+        pockets.append(slab(cs.offset(0.2, JoinType.Round, 2.0, 16), z0, 60.0))
+    rails = box([BX0 - 1.0, 0, G + 0.01], [BX1 + 1.0, BY1 + 1.6, 40.0])
+    cut = union(pockets) + rails + slab(S.blob(MOAT), -1, 60)
+    solids = [p.solid for p in kit.parts if p.name in ("PLINTH",)]
+    for nm, cs, sd in (("GROUND-garden", island, 31), ("GROUND-lane", bank, 32)):
+        g = _main(terrain(cs, sd) - cut)
+        for s_ in solids:
+            g = g - s_.translate([0, 0, -0.02])
+        lo, hi = _split(g, 6.0)
+        kit.add(nm, "Earth", _main(g), group="base", change=(6.0, "Lawn"), render=[("Earth", lo), ("Lawn", hi)])
+    for (name, color, m, change, render, P, foot) in items:
+        p = kit.add(name, color, _main(m), P=P, group="garden", change=change, render=render)
+        p.foot = foot
+    h.say("garden")
 
 
 if __name__ == "__main__":
