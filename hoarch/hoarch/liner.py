@@ -542,9 +542,11 @@ def rail(L, h=8.4, kind="pipe", foot=3.0, ends=(True, True)):
     return cs_union(a) ^ rect(0, 0, L, h), cs_union(hi)
 
 
-def rail_solid(L, t=1.2, over=0.4, **kw):
+def rail_solid(L, t=1.2, over=0.4, rings=(), **kw):
+    """The rail as a solid; ``rings`` = the middles of the discs that life rings are glued to."""
     a, b = rail(L, **kw)
-    return ext(a, 0, t) + ext(b, 0, t + over)
+    d = cs_union([circle(c, 3.0, 28) for c in rings]) if rings else M().project()
+    return ext(a + d, 0, t) + ext(b + d, 0, t + over)
 
 
 # ================================================================== the bridge on the stair tower

@@ -39,7 +39,7 @@ RENDER_MAT = {"Ivory": "ivory", "Black": "hull", "Red": "red", "Wood": "wood", "
               "Windows_Silver": "silver", "Windows_Wood": "wood", "Glass": "glass"}
 PALETTE = {"ivory": ["#F6F3EA", 0.7, 0.0], "hull": ["#15171A", 0.5, 0.0], "red": ["#BB3D43", 0.6, 0.0], "wood": ["#AE835B", 0.7, 0.0], "silver": ["#C8C8C8", 0.32, 0.55], "blue": ["#0078BF", 0.55, 0.0],
            "sand": ["#E8DBB7", 0.9, 0.0], "paving": ["#C9CBCD", 0.9, 0.0], "block": ["#8FDDF2", 0.18, 0.0], "green": ["#3F8E43", 0.8, 0.0], "glass": ["#0C1218", 0.12, 0.0]}
-VIEWS = {"hero": [-36, 20, 70, 0.55, [0, 0, -4]], "steps": [-36, 28, 70, 0.84, [0, 0, -30]], "front": [0, 8, 85, 0.62, [0, 0, -4]], "rear": [146, 22, 70, 0.55, [0, 0, -4]],
+VIEWS = {"hero": [-36, 20, 70, 0.575, [0, 0, -23]], "steps": [-36, 28, 70, 0.84, [0, 0, -30]], "front": [0, 8, 85, 0.58, [0, 0, -12]], "rear": [146, 22, 70, 0.575, [0, 0, -23]],
          "door": [-24, 17, 85, None, [116, 62, 32], 330], "bow": [-68, 22, 85, None, [60, 100, 50], 560], "bridge": [-30, 14, 85, None, [160, 82, 140], 400], "top": [-30, 50, 80, 0.62, [0, 0, -10]]}
 
 # ================================================================== the plan and the heights
@@ -212,11 +212,12 @@ def _lands(wall, g=0.3, only=None):
     return union([o.facade.place(ext(o.cs_on_facade(o.spec["landing"]).offset(g, JoinType.Miter, 4.0), 0.0, 5.0)) for o in OPENINGS if o.wall == wall and (only is None or only(o))])
 
 
-def _strip(cs, blk, z, h):
-    """What has to go for a ribbon of flat lights to sit on a round wall: the wall outside the flats, its head sloped."""
+def _strip(cs, blk, z, h, x0, x1, both=False):
+    """What has to go for a ribbon of flat lights to sit on a round wall: the wall outside the flats, its head sloped.
+    Round the bow to ``x0``, and along the front (or ``both`` sides) to ``x1``."""
     out = off(cs, 6.0)
     m = [slab(out - blk.cs, z - 1.6, z + h + 1.6)] + [slab(out - off(blk.cs, 0.2 * (k + 1)), z + h + 1.59 + 0.2 * k, z + h + 1.8 + 0.2 * k) for k in range(6)]
-    return many(m)
+    return many(m) ^ (box([0, 0, 0], [x0, 300, 300]) + box([x0 - 0.1, 0, 0], [x1, 300 if both else YC, 300]))
 
 
 def _face(n, x, y, z):
@@ -282,7 +283,7 @@ def walls(kit, keep):
     sk = W.plating(both, rb, ZF, ZF + FOOT, inn, rows=True, out=FOOT - 0.2)
     s1 = W.plating(L1, RUN1, ZF + FOOT, ZT1, CL1) - slab(off(GAR, 0.0) - off(L1, 0.0), 0, ZTG)
     s2 = W.plating(GAR, RUNG, ZF + FOOT, ZTG, CLG, seed=1) - slab(L1, 0, 99)
-    strip = _strip(L1, BA, SILL["A"], 20.0)
+    strip = _strip(L1, BA, SILL["A"], 20.0, C1[0], C1[0] + 3 * WA + 0.1)
     ext_ = box([C1[0], 0, SILL["A"] - 1.6], [C1[0] + 3 * WA + 0.1, YC, SILL["A"] + 21.6]) ^ slab(off(L1, 3.0) - BA.cs, 0, 99)
     foot0 = slab(off(L1, 3.0) - L1, 0, 99) ^ slab(off(H1, 0.75), 0, ZD0 + 0.1)              # (the terrace deck comes up to the bare wall)
     nb = ext(rect(-20.4, -0.4, 20.4, 7.0), 0.0, 3.0).transform(_face(S, 206.5, 94, 32.0))
@@ -296,7 +297,7 @@ def walls(kit, keep):
         q = slab(cs - cel, z0, zt)
         fl = box([x0, 0, sl - 1.6], [x0 + ww + 0.1, YC if k == 0 else 300, sl + h + 1.6]) ^ slab(off(cs, 3.0) - blk.cs, 0, 300)
         q = q + (W.plating(cs, run, z0 + 0.8, zt, cel, seed=k) - fl - _lands(str(k + 2)))
-        q = q - _strip(cs, blk, sl, h) - _cuts(str(k + 2)) + _lip(cel, zt, top - zt) - tw
+        q = q - _strip(cs, blk, sl, h, x0, x0 + ww + 0.1, k == 1) - _cuts(str(k + 2)) + _lip(cel, zt, top - zt) - tw
         kit.add(f"WALLS-{k + 2}", "Ivory", q, group="walls")
     # ---- the stair tower
     a = math.radians(AZ)
@@ -442,7 +443,7 @@ def _rail(kit, name, kind, p0, p1, z, h, group="rails", key=None, buoy=()):
     f = Facade(p0, p1, z)
     A = f.A.copy()
     A[:, 3] = A[:, 3] - A[:, 2] * 0.6
-    kit.add(name, "Silver", W.rail_solid(f.L, h=h, kind=kind).transform(A), P=inv34(A), key=key, group=group)
+    kit.add(name, "Silver", W.rail_solid(f.L, h=h, kind=kind, rings=[(u, h - 2.7) for u in buoy]).transform(A), P=inv34(A), key=key, group=group)
     for k, u in enumerate(buoy):
         o, b = W.ring_buoy((0, 0), 3.1, 1.3)
         B = f.A.copy()
@@ -893,12 +894,12 @@ def base(kit, keep):
     A = np.array([[1.0, 0, 0, 43.0], [0, 0, -1.0, 54.8], [0, 1.0, 0, ZS]])
     kit.add("DIVINGBOARD", "Ivory", W.diving_tower().transform(A), P=inv34(A), group="garden")
     lo, hi, pole, hp = W.parasol()
-    for k, (x, y, zz) in enumerate(((57.0, 31.5, ZS), (222.0, 60.0, ZS))):
+    for k, (x, y, zz) in enumerate(((35.0, 34.5, ZS), (222.0, 60.0, ZS))):
         kit.add(f"PARASOL-pole-{k + 1}", "Silver", pole.translate([x, y, zz]), key="PARASOL-pole", group="garden")
         kit.add(f"PARASOL-red-{k + 1}", "Red", lo.rotate([0, 0, 12]).translate([x, y, zz + hp]), key="PARASOL-red", group="garden")
         kit.add(f"PARASOL-ivory-{k + 1}", "Ivory", hi.rotate([0, 0, 12]).translate([x, y, zz + hp]), key="PARASOL-ivory", group="garden")
     ch = W.deck_chair()
-    for k, (x, y, zz, a) in enumerate(((31.0, 47.0, ZS, 205), (39.0, 34.5, ZS, 225), (209.0, 46.0, ZS, 235), (54.0, 106.0, ZD1, 165), (54.0, 133.0, ZD1, 190), (84.0, 114.0, ZD2, 170))):
+    for k, (x, y, zz, a) in enumerate(((54.0, 38.5, ZS, 200), (59.0, 29.5, ZS, 215), (209.0, 46.0, ZS, 235), (54.0, 106.0, ZD1, 165), (54.0, 133.0, ZD1, 190), (84.0, 114.0, ZD2, 170))):
         c_, s_ = math.cos(math.radians(a)), math.sin(math.radians(a))
         F = np.array([[c_, 0, s_, x], [s_, 0, -c_, y], [0, 1.0, 0, zz]])
         F[2, 3] += 0.03
