@@ -2054,7 +2054,7 @@ ZIPNAME = {"villa": "Ashby_Villa", "beaumont": "Beaumont_Queen_Anne", "harcourt"
 ZIPNAME.update({"pallets": "Loaded_Pallets_Pack", "drums": "Oil_Drums_and_Barrels_Pack", "walls": "Retaining_Walls_Pack",
                 "clutter": "Industrial_Clutter_Pack", "military": "HO_Military_Defences_Pack", "mow": "Track_Crew_Stock_Pack",
                 "modern": "EV_Chargers_and_Solar_Pack", "cemetery": "Old_Cemetery_Pack", "treelot": "Christmas_Tree_Lot_Pack",
-                "signs": "Trackside_Signs_Pack", "poles": "Telephone_Poles_Pack", "lamps": "Victorian_Street_Lamps_Pack",
+                "signs": "Trackside_Signs_Pack", "telpoles": "Telephone_Poles_Pack", "lamps": "Victorian_Street_Lamps_Pack",
                 "ironfence": "Wrought_Iron_Fence_Pack"})
 # the flatcar loads (hoarch.flatloads, packaged by hoarch.packs)
 ZIPNAME.update({"windtower": "Wind_Tower_Section_Load", "nacelle": "Wind_Nacelle_and_Hub_Load", "transformer": "Power_Transformer_Load",

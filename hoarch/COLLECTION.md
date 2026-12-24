@@ -154,7 +154,7 @@ package zip with README and listing copy, and a coloured P2S project. Build one 
 | cemetery | Old Cemetery | 15 headstones in 5 shapes, 2 obelisks, a mausoleum, railing on a granite curb, 2 dead trees | Light Gray; Gray + Black; Black Walnut |
 | treelot | Christmas Tree Lot | 9 trees in stands, the sales shack, lot fence, TREES sign | Cocoa Brown + Mistletoe Green; Red + Ivory White; White + Red |
 | signs | Trackside Signs | whistle posts, mileposts, speed boards, yard limit, flanger signs, 2 station boards | White + Black |
-| poles | Telephone Poles | 6 poles, 4- and 6-pin crossarms with aqua insulators, 2 transformers | Black Walnut; Cocoa Brown + Turquoise; Gray |
+| telpoles | Telephone Poles | 6 poles, 4- and 6-pin crossarms with aqua insulators, 2 transformers | Black Walnut; Cocoa Brown + Turquoise; Gray |
 | lamps | Victorian Street Lamps | acorn, boulevard and platform lamps, 2 each | Iron Gray Metallic + Ivory White |
 | ironfence | Wrought Iron Fence | 4 fence runs, 5 posts, a double gate on 2 gate posts | Gray + Black |
 

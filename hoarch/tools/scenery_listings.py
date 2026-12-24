@@ -30,6 +30,7 @@ EBAY = {
     "cemetery": "HO Scale Cemetery Set Headstones Mausoleum Iron Fence Dead Trees Halloween",
     "treelot": "HO Scale Christmas Tree Lot 9 Trees Sales Shack Fence Sign Christmas Village",
     "signs": "HO Scale Railroad Signs 20 pc Whistle Posts Mileposts Speed Boards Yard Limit",
+    "telpoles": "HO Scale Telephone Poles 6 pc Crossarms Glass Insulators Transformers 1:87",
     "lamps": "HO Scale Victorian Street Lamps 6 pc Acorn Boulevard Platform Cast Iron Look",
     "ironfence": "HO Scale Wrought Iron Fence with Gate Stone Curb Spear Bars Victorian 1:87",
 }
