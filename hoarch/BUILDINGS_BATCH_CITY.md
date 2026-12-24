@@ -1,8 +1,19 @@
 # City and factory batch: buildings 115 to 126
 
 Asked for: more buildings, "factories, city style buildings, business, maybe some other styles of
-houses also". Status: **massing only, for the owner's review**. Nothing is detailed, exported or
-sliced. The scripts are in `massing/<key>.py`; the sheets come out in `out/massing/` (not in git).
+houses also". Status, 24 December 2026:
+
+| Building | State |
+|---|---|
+| Tannenbrook (116) | released, v1.1 |
+| Aurelia (120), Halfway (121), Thistledown (124) | released, v1.0 |
+| Harkness (117), Donnelly (122) | being detailed |
+| Ellery, Calloway, Lockridge, Dockett, Halloran, Windward | massing only |
+
+None has been test printed. The owner, on the brewery and the cottage: "They look amazing".
+Released models may differ from the massing below: Halfway has its own crown, colours and a smaller,
+furnished forecourt, and Donnelly drops a storey and becomes two houses that also sell singly.
+The massing scripts are in `massing/<key>.py`; the sheets come out in `out/massing/` (not in git).
 
 Four factories, five city and business buildings, three houses. Each starts from one real building
 or a documented type, none shares a layout with another or with houses 1 to 114, and every plan
