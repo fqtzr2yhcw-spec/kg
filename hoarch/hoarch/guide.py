@@ -51,7 +51,8 @@ BUILDINGS = [
 NAMES = dict(BUILDINGS)
 # what a colour is used for, where the general words don't fit the building
 USED = {"dockett": {"Windows_Stone": "windows and the office door (printed with supports)", "Windows_Leaves": "shutters and iron doors, black over stone (printed with supports)",
-                    "Yellow": "vanes, lettering and badges"}}
+                    "Yellow": "vanes, lettering and badges"},
+        "lockridge": {"Windows_Iron": "the windows' dark glass and sashes (printed with supports)", "Windows_Tile": "the windows' frames, on the same plate"}}
 # building numbers: the place in the list, but for the city and factory batch, whose numbers were given in the plan
 # (BUILDINGS_BATCH_CITY.md) and which are finished out of order
 NUMBERS = {**{k: n for n, (k, _) in enumerate(BUILDINGS, 1)}, "ellery": 115, "tannenbrook": 116, "harkness": 117, "calloway": 118, "lockridge": 119, "aurelia": 120, "halfway": 121, "donnelly": 122, "dockett": 123, "thistledown": 124}
