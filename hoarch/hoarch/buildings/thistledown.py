@@ -6,16 +6,20 @@ gable, a long low house whose back roof comes nearly to the ground, a leaning st
 corner between them with the front door at its foot, a crooked field-stone chimney and a kitchen wing, in a planted garden
 behind a moat with a humped bridge.
 
-- Walls: rough trowelled plaster, one ring for the ground storey and one piece on its own floor for everything above it (three
-  gables and the turret). Odd field stones push out through the plaster and climb the corners.
-- Roofs: shingles in wandering courses on ridges that sag. They are cut where the slopes flatten out: the steep tops are hollow
-  and print upright; the eaves have flat soffits and drop over pegs on the wall tops. The courses run level at the cut, so the
-  joint is just another course.
-- Cornices: at the joint, snail-shell joist ends under a crooked log; at the eaves, a hewn beam grown over with ivy under
-  toadstool corbels; the turret has both as rings let into its wall.
-- Windows: frames of boughs with crazy diamond leads below, toadstool frames above, burdock leaves over the attic lights.
-- No part needs a brim: the chimney comes in short lengths with tenons, and what stands on a narrow foot has a thin sheet of its
-  own to peel off.
+Walls: rough trowelled plaster, one ring for the ground storey and one piece on its own floor for everything above it (three
+gables and the turret). Odd field stones push out through the plaster and climb the corners.
+
+Roofs: shingles in wandering courses on ridges that sag. They are cut where the slopes flatten out: the steep tops are hollow
+and print upright; the eaves have flat soffits and drop over pegs on the wall tops. The courses run level at the cut, so the
+joint is just another course.
+
+Cornices: at the joint, snail-shell joist ends under a crooked log; at the eaves, a hewn beam grown over with ivy under
+toadstool corbels; the turret has both as rings let into its wall.
+
+Windows: frames of boughs with crazy diamond leads below, toadstool frames above, burdock leaves over the attic lights.
+
+No part needs a brim: the chimney comes in short lengths with tenons, and what stands on a narrow foot has a thin sheet of its
+own to peel off.
 
 usage: python3 -m hoarch.buildings.thistledown [check] [export]
 """
@@ -386,12 +390,12 @@ class House:
                 self.w2 = self.w2 - cut
             col = "Windows_Leaves" if kind == "door" else "Windows_Doors"
             zones = [("Glass", sp["glass"]), (col, sp["sash"]), ("Timber", sp["frame"])]
-            kit.add(("DOOR-" if kind == "door" else "WIN-") + name, col, sp["insert"].transform(A), P=inv34(A), group="inserts",
+            kit.add(("DOOR-" if kind == "door" else "WIN-") + name, col, sp["insert"].transform(A), P=inv34(A), group="inserts" if st == 1 else "upper windows",
                     render=[(c, m.transform(A)) for c, m in zones], change=(sp["change"], "Timber") if kind == "door" else None)
         for name, f, sp in self.dormers:
             A = f.A
             zones = [("Glass", sp["glass"]), ("Windows_Doors", sp["sash"]), ("Timber", sp["frame"])]
-            kit.add("WIN-" + name, "Windows_Doors", sp["insert"].transform(A), P=inv34(A), group="inserts", render=[(c, m.transform(A)) for c, m in zones])
+            kit.add("WIN-" + name, "Windows_Doors", sp["insert"].transform(A), P=inv34(A), group="dormers", render=[(c, m.transform(A)) for c, m in zones])
         for i, (f, u, v, w, h, seed, sense) in enumerate(SHUTTERS):
             m, cs = S.shutter(w, h, seed, sense)
             for q in self.wins:
@@ -409,7 +413,7 @@ class House:
             back = f.place(ext(rect(-20, ZF + 1.6, 200, 60), -9.0, -T - 0.02)) ^ slab(CS1.offset(-T - 0.04, JoinType.Miter, 4.0), 0, 90)
             m = f.place(m)
             m = (m ^ f.place(ext(rect(-20, 0, 200, 60), -T - 0.04, 9.0))) + (m ^ back)
-            kit.add(f"STONES-{i}", "Stone", _main(m), P=inv34(f.A), group="walls")
+            kit.add(f"STONES-{i}", "Stone", _main(m), P=inv34(f.A), group="inserts")
         self.say("openings")
 
     def timbers(self):
@@ -445,7 +449,7 @@ class House:
             else:
                 self.w1 = self.w1 - c
             for j, pc in enumerate(sorted(_bits(m, 6.0), key=lambda q: -q.volume())):
-                kit.add(name + (f"-{j}" if j else ""), "Timber", f.place(pc), P=inv34(f.A), group="walls")
+                kit.add(name + (f"-{j}" if j else ""), "Timber", f.place(pc), P=inv34(f.A), group="walls" if st == 2 else "inserts")
         self.say("timbers")
 
     def cornices(self):
@@ -762,9 +766,9 @@ def _garden(kit, h):
             low = s_ ^ box([0, 0, 0], [300, 300, G + 6.0])
             g = g - union([low.translate([0.15 * math.cos(q), 0.15 * math.sin(q), -0.02]) for q in np.arange(8) * math.pi / 4])
         lo, hi = _split(g, 6.0)
-        kit.add(nm, "Earth", _main(g), group="base", change=(6.0, "Lawn"), render=[("Earth", lo), ("Lawn", hi)])
+        kit.add(nm, "Earth", _main(g), group="foundation", change=(6.0, "Lawn"), render=[("Earth", lo), ("Lawn", hi)])
     for (name, color, m, change, render, P, foot) in items:
-        p = kit.add(name, color, _main(m), P=P, group="garden", change=change, render=render)
+        p = kit.add(name, color, _main(m), P=P, group="foundation" if name == "WATER" or name.startswith("SHORE") else "garden", change=change, render=render)
         p.foot = foot
     h.say("garden")
 
