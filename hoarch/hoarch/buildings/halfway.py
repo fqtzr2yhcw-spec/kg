@@ -253,13 +253,13 @@ class Range:
         w = m.transform(A)
         return self.kit.add(name, c0, w, P=inv34(A), group=group, change=(h, c1), render=[(c0, lo.transform(A)), (c1, hi.transform(A))])
 
-    def frieze(self, name, f, u0, u1, v0, h, band, group="cornice", depth=0.8, pitch=None):
+    def frieze(self, name, f, u0, u1, v0, h, band, group="cornice", depth=1.0, pitch=None):
         """A frieze strip on face ``f`` and the shallow bed for it (returned, in the world)."""
         L = u1 - u0 - 0.3
         rel = band(L, h - 0.3) if pitch is None else band(L, h - 0.3, pitch)
         m = D.strip(L, h - 0.3, rel).translate([u0 + 0.15, v0 + 0.15, 0.0])
         A = Facade(f.p0 - f.n * depth, f.p1 - f.n * depth).A
-        self.flat(name, A, m, 1.0, "Tile", "Sun", group)
+        self.flat(name, A, m, 1.4, "Tile", "Sun", group)
         return f.place(ext(rect(u0, v0, u1, v0 + h), -depth, 5.0))
 
     # -------------------------------------------------------------- the walls and what is in them
@@ -294,9 +294,9 @@ class Range:
                 rel = rect(w / 2 - 0.4, 0, w / 2 + 0.4, h - 3.0) + rect(0, 0, w, 0.7) + D.agave((w / 2, h - 4.8), 4.2, 3, w=1.2, a0=50, a1=130, droop=0.1) + \
                     cs_union([D.leaf((w / 2, 1.6 + 3.1 * k), 90 - s * 34, 3.4, 1.1, bend=s * 0.12) for k in range(6) for s in (-1, 1)])
             m = D.strip(w, h, rel).translate([u - w / 2, ZD + 0.1, 0.0])
-            A = Facade(f.p0 - f.n * 0.6, f.p1 - f.n * 0.6).A
-            self.flat(f"PILASTER-{i + 1:02d}", A, m, 1.0, "Tile", "Sun", "walls")
-            pil.append(f.place(ext(rect(u - w / 2 - 0.15, ZD - 1.0, u + w / 2 + 0.15, S1 + 1.0), -0.6, 5.0)))
+            A = Facade(f.p0 - f.n * 0.8, f.p1 - f.n * 0.8).A
+            self.flat(f"PILASTER-{i + 1:02d}", A, m, 1.4, "Tile", "Sun", "walls")
+            pil.append(f.place(ext(rect(u - w / 2 - 0.15, ZD - 1.0, u + w / 2 + 0.15, S1 + 1.0), -0.8, 5.0)))
 
         # the tile base
         ring = OUT.offset(0.8, MIT, 4.0)
@@ -374,7 +374,7 @@ class Range:
         beds["station"] += [fr("FRIEZE-station-front", FA["st_s"], CA[2] - (TX + TH) + 0.6, FA["st_s"].L - 2.0, ZB + 1.6, 6.0, D.steps_band),
                             fr("FRIEZE-station-side", FA["st_w"], 2.0, SY1 - CB[3] - 0.6, ZB + 1.6, 6.0, D.steps_band),
                             fr("FRIEZE-station-back", FA["st_n"], 2.0, 58.0, ZB + 1.6, 6.0, D.steps_band)]
-        beds["shop"].append(fr("FRIEZE-shop-back", FA["sh_n"], 2.0, 46.0, ZB + 1.0, 4.8, D.bolt_band, pitch=5.2))
+        beds["shop"].append(fr("FRIEZE-shop-back", FA["sh_n"], 2.0, 46.0, ZB + 1.4, 4.6, D.bolt_band, pitch=5.2))
         for a, k in (("front", "cf_s"), ("east", "cf_e"), ("back", "cf_n"), ("west", "cf_w")):
             beds["cafe"].append(fr("FRIEZE-cafe-" + a, FA[k], 2.0, FA[k].L - 2.0, ZB + 1.2, 5.6, D.agave_band))
         for k, (cs, zt) in out.items():
@@ -429,9 +429,9 @@ class Range:
         inner = z.offset(-1.0, MIT, 4.0)
         edge = z - z.offset(-0.9, MIT, 4.0)
         rel = ((d_ - (circle((0, 1.6), 3.9, 40) - circle((0, 1.6), 3.1, 40))) + (r_ ^ inner)) ^ inner
-        m = ext(z, 0, 1.8) + ext(D.open_(rel + edge + rect(-17, 0, 17, 0.9), 0.2) ^ z, 1.75, 2.6)
+        m = ext(z, 0, 1.4) + ext(D.open_(rel + edge + rect(-17, 0, 17, 0.9), 0.2) ^ z, 1.35, 2.4)
         A = f.A @ np.vstack([np.c_[np.eye(3), [f.L / 2, ZB + 0.02, 0.0]], [0, 0, 0, 1]])
-        self.flat("SUNRISE", A, m, 1.8, "Tile", "Sun", "cornice", back=((z.offset(-1.4, MIT, 4.0) - z.offset(-2.2, MIT, 4.0)) + (r_ ^ z.offset(-3.0, MIT, 4.0))) ^ rect(-30, 8.0, 30, 40))
+        self.flat("SUNRISE", A, m, 1.4, "Tile", "Sun", "cornice", back=((z.offset(-1.4, MIT, 4.0) - z.offset(-2.2, MIT, 4.0)) + (r_ ^ z.offset(-3.0, MIT, 4.0))) ^ rect(-30, 8.0, 30, 40))
         self.say("parapets and roofs")
 
         # the cafe's pylon and its sign
@@ -496,11 +496,11 @@ class Range:
                     rel = (z - z.offset(-0.9, MIT, 4.0)) + t + rect(-Lc / 2 + 3, 2.2, Lc / 2 - 3, 3.0)
                     d_, r_ = D.halfsun((0, 14.6), 4.6, 7, core=0.40, w=0.7)
                     rel = rel + ((d_ + r_) ^ z)
-                    q = ext(z, 0, 2.0) + ext(D.open_(rel, 0.15) ^ z, 1.95, 2.8)
-                    A = Facade(f.p0 - f.n * 0.8, f.p1 - f.n * 0.8).A @ np.vstack([np.c_[np.eye(3), [f.L / 2, ZB + 1.55, 0]], [0, 0, 0, 1]])
-                    self.flat("SIGN-" + word.lower(), A, q, 2.0, "Tile", "Trim", "pavilion", back=((z.offset(-1.4, MIT, 4.0) - z.offset(-2.2, MIT, 4.0)) + (D.halfsun((0, 7.2), 9.0, 9, core=0.4, w=0.8)[1] ^ z.offset(-3.0, MIT, 4.0))) ^ rect(-30, 7.6, 30, 40))
-                    beds.append(f.place(ext(rect(a, ZB + 1.4, b, ZB + 12.0), -0.8, 5.0)))
-                    self.crest = f.place(ext(rect(a - 0.2, ZB + 1.4, b + 0.2, 99.0), -0.8, 9.0))
+                    q = ext(z, 0, 1.4) + ext(D.open_(rel, 0.15) ^ z, 1.35, 2.4)
+                    A = Facade(f.p0 - f.n * 1.0, f.p1 - f.n * 1.0).A @ np.vstack([np.c_[np.eye(3), [f.L / 2, ZB + 1.55, 0]], [0, 0, 0, 1]])
+                    self.flat("SIGN-" + word.lower(), A, q, 1.4, "Tile", "Trim", "pavilion", back=((z.offset(-1.4, MIT, 4.0) - z.offset(-2.2, MIT, 4.0)) + (D.halfsun((0, 7.2), 9.0, 9, core=0.4, w=0.8)[1] ^ z.offset(-3.0, MIT, 4.0))) ^ rect(-30, 7.6, 30, 40))
+                    beds.append(f.place(ext(rect(a, ZB + 1.4, b, ZB + 12.0), -1.0, 5.0)))
+                    self.crest = f.place(ext(rect(a - 0.2, ZB + 1.4, b + 0.2, 99.0), -1.0, 9.0))
                 else:
                     lo, hi = 2.0, f.L - 2.0
                     if name == "front":
@@ -520,13 +520,15 @@ class Range:
                 pks.append(slab(sec(2.0).offset(0.2, MIT, 4.0), 2.2, 60.0))
                 # the glazed collar round its foot
                 o, i = sec(2.0).offset(1.9, MIT, 4.0), sec(2.0).offset(0.2, MIT, 4.0)
-                q = slab(o - i, G, G + 5.0) + slab(o.offset(0.5, MIT, 4.0) - i, G + 4.99, G + 5.8) + slab(o.offset(-0.2, MIT, 4.0) - i, G + 5.79, G + 6.6)
+                zc = ZD - 2.0
+                q = slab(o - i, 3.0, zc) + slab(o.offset(0.4, MIT, 4.0) - i, zc - 0.01, zc + 0.4) + slab(o.offset(0.7, MIT, 4.0) - i, zc + 0.39, zc + 1.4) + slab(o.offset(-0.2, MIT, 4.0) - i, zc + 1.39, ZD)
+                pks.append(slab(o.offset(0.15, MIT, 4.0), 3.0, 60.0))
                 g = []
                 for e in facades(rect(*o.bounds())):
-                    g += [e.place(ext(rect(u - 0.22, G + 0.6, u + 0.22, G + 4.4), -0.35, 1)) for u in np.linspace(0, e.L, 5)[1:-1]]
-                    g += [e.place(ext(rect(0.8, G + 2.3, e.L - 0.8, G + 2.7), -0.35, 1))]
+                    g += [e.place(ext(rect(u - 0.22, G + 0.2, u + 0.22, zc), -0.35, 1)) for u in np.linspace(0, e.L, 5)[1:-1]]
+                    g += [e.place(ext(rect(0.4, (G + 0.2 + zc) / 2 - 0.2, e.L - 0.4, (G + 0.2 + zc) / 2 + 0.2), -0.35, 1))]
                 q = _main(q - union(g))
-                kit.add(f"COLLAR-{name}-{len(pier)}", "Tile", q, group="pavilion", change=(5.0, "Sun"), render=_bycolour(q, G + 5.0, "Tile", "Sun"))
+                kit.add(f"COLLAR-{name}-{len(pier)}", "Tile", q, group="pavilion", change=(round(zc - 3.0, 1), "Sun"), render=_bycolour(q, zc, "Tile", "Sun"))
             slab_ = m - union(beds)
             brick = union(pier)
             whole = _main(slab_ + brick)
@@ -626,11 +628,11 @@ class Range:
             self.flat("SIGN-tower-" + k if col == "Trim" else "TOWER-stalk-" + k, A, q, 1.4, "Tile", col, "top")
             cutp.append(ext(pan.offset(0.15, MIT, 4.0), 0.0, 6.0).transform(A))
         cutp = union(cutp)
-        ten = lambda z: at(sq(hz(z) - w + 1.4))
         s1 = _brick_taper(lambda z: sec(hz(z)), Z2, Z3, inner=lambda z: at(sq(hz(Z2) - w)) if z < Z2 + 3 else at(sq(hz(z) - w)))
-        s1 = s1 + slab(at(sq(hz(Z3) - w + 1.2) - sq(hz(Z3) - w - 0.3)), Z3 - 1.0, Z3 + 1.8)
+        hi_ = hz(Z3) - w
+        s1 = s1 + union([slab(at(sq(hi_ + 0.6) - sq(hi_ - 0.2 * j)), Z3 - 1.8 + 0.2 * j, Z3 - 1.6 + 0.2 * j) for j in range(9)]) + slab(at(sq(hi_ - 0.2) - sq(hi_ - 1.7)), Z3 - 0.01, Z3 + 2.0)
         kit.add("TOWER-2", "Brick", _main(s1 - cutp), group="top")
-        s2 = _brick_taper(lambda z: sec(hz(z)), Z3, Z4, inner=lambda z: at(sq(hz(z) - w + (1.4 if z < Z3 + 1.9 else 0.0))))
+        s2 = _brick_taper(lambda z: sec(hz(z)), Z3, Z4, inner=lambda z: at(sq(hz(max(z, Z3 + 0.0) if z > Z3 + 2.1 else Z3) - w)))
         s2 = s2 + slab(at(sq(H1 - 2.4)), Z4 - 3.0, Z4 + 1.6)
         kit.add("TOWER-3", "Brick", _main(s2 - cutp), group="top")
         # the crown: a corbelled tray, four half suns standing in it, a stepped lantern, the vane
@@ -667,7 +669,9 @@ class Range:
         lan = lan + slab(at(sq(2.0)), Z5 - 1.4, Z5 + 0.1)
         lan = lan - slab(at(rect(-2.65, -0.95, 2.65, 0.95).rotate(-45)), Z5 + 13.0, Z5 + 20)
         lan = lan - slab(at(sq(9)), Z5 - 5, Z5)                 # (the lantern stands flat; the tray's socket takes a loose glue drop)
-        kit.add("CROWN-lantern", "Tile", _main(lan), group="top", change=(14.4, "Trim"), render=_bycolour(_main(lan), Z5 + 14.4, "Tile", "Trim"))
+        hi, lo = _main(lan).split_by_plane([0.0, 0.0, 1.0], Z5 + 14.4)
+        kit.add("CROWN-lantern", "Tile", lo, group="top")
+        kit.add("CROWN-lantern-cap", "Trim", hi + slab(at(sq(3.7)) - at(rect(-2.65, -0.95, 2.65, 0.95).rotate(-45)), Z5 + 15.4, Z5 + 16.4), group="top")
         zt = Z5 + 18.0
         d_, r_ = D.halfsun((0, 7.0), 7.6, 7, core=0.42, w=1.5)
         van = rect(-2.4, -4.8, 2.4, 0) + poly([(-2.4, 0), (2.4, 0), (1.5, 3.6), (-1.5, 3.6)]) + rect(-9.0, 3.4, 9.0, 5.4) + poly([(12.6, 4.4), (8.0, 1.6), (8.0, 7.2)]) + poly([(-12.6, 4.4), (-8.0, 1.6), (-8.0, 7.2)]) + \
@@ -716,8 +720,8 @@ def _site(h):
     plant("cafe", "AGAVE-4", "Agave", D.agave_plant(0, 0, 5.2, 5.8, 9, 0, stalk=17.0), 238.0, 54.5, 2.8)
     plant("cafe", "AGAVE-5", "Agave", D.agave_plant(0, 0, 3.6, 4.6, 8, 20), 194.0, 50.0, 2.2)
     plant("cafe", "PEAR-3", "Cactus", D.prickly_pear(0, 0, 0.9, 10), 217.0, 52.0, 3.0)
-    for i, (b, x, y, r) in enumerate((("corner", 18.0, 42.0 - 5.0, 2.4), ("corner", 40.0, 8.0, 2.8), ("corner", 30.6, 13.0, 2.2), ("cafe", 227.5, 52.0, 2.4), ("cafe", 205.0, 50.0, 2.0))):
-        plant(b, f"BARREL-{i + 1}", "Cactus", D.barrel(0, 0, r, r * 1.5) + M.cylinder(0.9, r * 0.42, r * 0.30, 14).translate([0, 0, r * 1.5 - 0.3]), x, y, r * 0.86, (round((0.4 + r * 1.5 - 0.3) / 0.2) * 0.2 - 0.4, "Sun"))
+    for i, (b, x, y, r) in enumerate((("corner", 18.0, 42.0 - 5.0, 2.4), ("corner", 42.0, 7.6, 2.8), ("corner", 30.6, 13.0, 2.2), ("cafe", 227.5, 52.0, 2.4), ("cafe", 205.0, 50.0, 2.0))):
+        plant(b, f"BARREL-{i + 1}", "Cactus", D.barrel(0, 0, r, 3.7) + M.cylinder(1.0, r * 0.42, r * 0.30, 14).translate([0, 0, 3.4]), x, y, r * 0.86, (3.4, "Sun"))
     # -- the road sign: an arrow to the cafe
     arrow = poly([(0, 0), (31, 0), (31, -3.2), (41, 7.0), (31, 17.2), (31, 14.0), (0, 14.0), (3.4, 7.0)])
     posts = rect(7.0, -18.0, 11.0, 1) + rect(23.0, -18.0, 27.0, 1) + rect(5.6, -15.5, 12.4, -14.0) + rect(21.6, -15.5, 28.4, -14.0)
@@ -726,11 +730,11 @@ def _site(h):
     rel = (arrow - arrow.offset(-1.0, MIT, 4.0)) + t.translate((17.6 - tw / 2, 2.6))
     ds, rs = D.halfsun((17.0, 14.0), 7.0, 7, core=0.42, w=0.9)
     hump = D.stepped_dome((17.0, 13.6), 8.6, 4)
-    sg = ext(arrow + posts + hump, 0, 3.0) + ext(D.open_(rel + ((ds + rs) ^ hump) , 0.15), 2.95, 3.8)
+    sg = ext(arrow + posts + hump, 0, 1.4) + ext(D.open_(rel + ((ds + rs) ^ hump), 0.15), 1.35, 2.6) + ext(posts - arrow.offset(-0.5, MIT, 4.0) - hump, 1.35, 3.4)
     ang = math.radians(-14)
     A = np.c_[[math.cos(ang), math.sin(ang), 0], [0, 0, 1.0], [math.sin(ang), -math.cos(ang), 0], [13.0, 20.6, G + 16.9]]
-    pots["corner"].append(ext(rect(6.8, -20.6, 11.2, 0) + rect(22.8, -20.6, 27.2, 0), -0.2, 3.2).transform(A))
-    h.flat("SIGN-eats", A, sg, 3.0, "Tile", "Trim", "extras", back=(arrow.offset(-1.4, MIT, 4.0) - arrow.offset(-2.2, MIT, 4.0)) + (D.halfsun((17.0, 3.6), 8.4, 9, core=0.4, w=0.8)[1] ^ arrow.offset(-2.8, MIT, 4.0)))
+    pots["corner"].append(ext(rect(6.8, -20.6, 11.2, 0) + rect(22.8, -20.6, 27.2, 0), -0.2, 3.6).transform(A))
+    h.flat("SIGN-eats", A, sg, 1.4, "Tile", "Trim", "extras", back=(arrow.offset(-1.4, MIT, 4.0) - arrow.offset(-2.2, MIT, 4.0)) + (D.halfsun((17.0, 3.6), 8.4, 9, core=0.4, w=0.8)[1] ^ arrow.offset(-2.8, MIT, 4.0)))
 
     rng = np.random.default_rng(7)
     sandz = G + 0.8
@@ -798,24 +802,25 @@ def _site(h):
     item("TIRES-2", "Iron", D.tires(0, 0, 3), 76.0, 192.0)
     item("TIRES-3", "Iron", D.tires(0, 0, 4), 71.0, 175.0)
     booth = slab(rect(-5.4, -5.4, 5.4, 5.4), 0, 1.6) + slab(rect(-4.8, -4.8, 4.8, 4.8), 1.5, 24.0) + slab(rect(-5.6, -5.6, 5.6, 5.6), 23.2, 24.0) + slab(rect(-5.6, -5.6, 5.6, 5.6), 23.99, 25.2) + \
-        slab(rect(-4.2, -4.2, 4.2, 4.2), 25.1, 26.6) + slab(rect(-2.6, -2.6, 2.6, 2.6), 26.5, 28.0)
+        slab(rect(-3.0, -3.0, 3.0, 3.0), 25.1, 26.2)
     for f in facades(rect(-4.8, -4.8, 4.8, 4.8)):
         pan = cs_union([rect(1.2, 2.6 + 6.9 * k, 4.4, 8.6 + 6.9 * k) + rect(5.2, 2.6 + 6.9 * k, 8.4, 8.6 + 6.9 * k) for k in range(3)])
         booth = booth - f.place(ext(pan, -0.7, 2))
-    item("BOOTH", "Tile", booth, 143.0, 19.0, 0, (24.0, "Trim"), foot_=True)
+    item("BOOTH", "Tile", booth, 143.0, 19.0, 0, foot_=True)
+    top = slab(rect(-5.9, -5.9, 5.9, 5.9), 25.2, 26.4) + slab(rect(-4.4, -4.4, 4.4, 4.4), 26.3, 28.0) + slab(rect(-2.8, -2.8, 2.8, 2.8), 27.9, 29.6) - slab(rect(-3.2, -3.2, 3.2, 3.2), 25.0, 26.4)
+    kit.add("BOOTH-cap", "Trim", top.translate([143.0, 19.0, G - 0.6]), group="extras")
     air = slab(rect(-3.4, -2.6, 3.4, 2.6), 0, 1.8) + M.hull(slab(rect(-2.8, -2.1, 2.8, 2.1), 1.7, 1.9) + slab(rect(-2.2, -1.7, 2.2, 1.7), 11.0, 11.2)) + slab(rect(-2.8, -2.1, 2.8, 2.1), 11.1, 12.4) + \
         D._ring_y(0.0, 3.0, -1.6, 1.6, (0, 15.2)) + slab(rect(-2.4, -1.6, 2.4, 1.6), 12.3, 14.0)
     for s in (-1, 1):
         air = air + D._ring_y(2.2, 2.8, *sorted((1.5 * s, 2.1 * s)), (0, 15.2)) + box([-0.35, min(1.5 * s, 2.0 * s), 15.0], [0.35, max(1.5 * s, 2.0 * s), 17.2]) + box([-0.3, min(1.5 * s, 2.0 * s), 14.8], [1.5, max(1.5 * s, 2.0 * s), 15.5])
         air = air + D._ring_y(1.0, 2.0, *sorted((1.4 * s, 2.6 * s)), (0, 6.6))
-    item("AIR-STAND", "Sun", air, 72.0, 97.0, 45, (12.4, "Trim"), foot_=True)
-    # the ice chest prints on its back, its word in the second colour
-    ic = rect(0, 0, 17, 11)
-    t, tw = D.text("ICE", 5.0, thin=0.85)
-    q = ext(ic, 0, 7.4) + ext(rect(-0.4, 10.0, 17.4, 11.0), 0, 7.4) + ext((ic - ic.offset(-0.8, MIT, 4.0)) + t.translate((8.5 - tw / 2, 3.2)), 7.35, 8.2)
-    A = np.c_[[1.0, 0, 0], [0, 0, 1.0], [0, -1.0, 0], [116.0, SY0 - 1.7, G]]
-    h.flat("ICE-CHEST", A, q, 7.4, "Tile", "Trim", "extras")
-    bench = slab(rect(-9, -2.4, 9, 2.4), 3.6, 4.8)
+    item("AIR-STAND", "Sun", air, 72.0, 97.0, 45, foot_=True)
+    ic = box([-8.5, -3.9, 0], [8.5, 3.9, 10.2]) + box([-9.0, -4.4, 9.4], [9.0, 4.4, 11.0]) + box([-7.6, -3.0, 10.9], [7.6, 3.0, 12.0]) - box([-6.9, -9.0, 1.6], [6.9, -3.1, 8.8])
+    item("ICE-CHEST", "Trim", ic, 124.6, SY0 - 6.2)
+    t, tw = D.text("ICE", 4.8, thin=0.85)
+    q = rect(-6.7, 0, 6.7, 6.9)
+    A = np.c_[[1.0, 0, 0], [0, 0, 1.0], [0, -1.0, 0], [124.6, SY0 - 6.2 - 3.1, G - 0.6 + 1.75]]
+    h.flat("SIGN-ice", A, ext(q, 0, 1.4) + ext(t.translate((-tw / 2, 1.05)), 1.35, 2.2), 1.4, "Tile", "Trim", "extras")
     seat_ = union([ext(rect(-9, 0, 9, 1.4), 0, 4.8), ext(cs_union([rect(-9, 4.6 * 0 + 2.0 + 2.6 * k, 9, 3.6 + 2.6 * k) for k in range(3)]), 0, 1.6),
                    ext(rect(-7.6, 0, -5.4, 9.2) + rect(5.4, 0, 7.6, 9.2), 0, 1.7), ext(rect(-7.6, -4.4, -5.4, 0.2) + rect(5.4, -4.4, 7.6, 0.2), 0, 4.6)])
     for i, (x, y, n) in enumerate(((226.0, CY0 - 2.3, (0, -1.0)), (HX1 - 2.3, 103.4, (-1.0, 0)))):
@@ -825,9 +830,9 @@ def _site(h):
     drum = M.cylinder(9.6, 3.1, 3.1, 32) + union([M.cylinder(0.6, 3.4, 3.4, 32).translate([0, 0, z]) for z in (0.0, 3.1, 6.1, 9.0)])
     item("DRUMS", "Wood", union([drum, drum.translate([6.7, 0.6, 0]), drum.translate([3.2, 5.9 - 0.1, 0]), box([0, 0, 0], [6, 5, 9.0]).translate([0.2, 0.4, 0])]), 182.0, 185.6)
     tank = M.cylinder(20.0, 4.0, 4.0, 40).rotate([0, 90, 0]).translate([-10, 0, 6.2]) + union([M.sphere(4.0, 40).scale([0.55, 1, 1]).translate([10.0 * s, 0, 6.2]) for s in (-1, 1)]) + \
-        union([box([7.0 * s - 1.2, -3.4, 0], [7.0 * s + 1.2, 3.4, 5.0]) for s in (-1, 1)]) + box([-8.2, -3.4, 0], [8.2, 3.4, 1.2]) + box([-1.6, -1.6, 8.0], [1.6, 1.6, 11.4])
+        union([box([7.0 * s - 1.2, -3.4, 0], [7.0 * s + 1.2, 3.4, 5.0]) for s in (-1, 1)]) + box([-8.2, -3.4, 0], [8.2, 3.4, 1.2]) + box([-8.0, -1.8, 1.0], [8.0, 1.8, 4.0]) + box([-1.6, -1.6, 8.0], [1.6, 1.6, 11.4])
     item("TANK", "Trim", _main(tank), 214.0, 187.4)
-    can = M.cylinder(7.0, 2.3, 2.7, 24) + M.cylinder(0.8, 3.0, 3.0, 24).translate([0, 0, 6.9]) + M.cylinder(1.2, 3.0, 1.6, 24).translate([0, 0, 7.6])
+    can = M.cylinder(7.0, 2.8, 2.8, 24) + M.cylinder(1.0, 3.1, 3.1, 24) + M.cylinder(0.8, 3.0, 3.0, 24).translate([0, 0, 6.9]) + M.cylinder(1.2, 3.0, 1.6, 24).translate([0, 0, 7.6])
     item("CAN-1", "Wood", can, 236.0, 187.0)
     item("CAN-2", "Wood", can, 146.0, 112.0)
 

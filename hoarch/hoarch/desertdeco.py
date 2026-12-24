@@ -270,7 +270,7 @@ def agave_band(L, h, p=9.0):
     return cs_union(out) ^ rect(0, 0, L, h)
 
 
-def strip(L, h, relief, t0=1.0, t1=0.6, end=(0.0, 0.0)):
+def strip(L, h, relief, t0=1.4, t1=0.6, end=(0.0, 0.0)):
     """A frieze strip: a ground ``t0`` thick and the relief ``t1`` proud of it, its ends cut back by ``end``."""
     g = rect(end[0], 0, L - end[1], h)
     return ext(g, 0, t0) + ext(open_(relief ^ g, 0.2), t0 - 0.05, t0 + t1)
@@ -282,7 +282,7 @@ def _insert(op, bars, frame, seat, leaf_=None, change=None, sash=0.8, floor=None
     plug = op.offset(-CLR, MIT, 4.0)
     if leaf_ is None:
         solid = (plug - plug.offset(-sash, MIT, 4.0)) + (bars ^ plug)
-        panes = [c for c in (plug - solid).decompose() if c.offset(-0.75, RND, 2.0, 16).area() < 1e-6]
+        panes = [c for c in (plug - solid).decompose() if c.offset(-0.8, RND, 2.0, 16).area() < 1e-6]
         solid = solid + cs_union([c.offset(0.06, MIT, 4.0) for c in panes]) if panes else solid
         solid = solid ^ plug
         glass, body = ext(plug, -PL, -PL + GL), ext(solid, -PL + GL - 0.01, -PL + GL + 1.2)
@@ -341,7 +341,9 @@ def win_agave(w, h, mull=True):
     bars = [rect(-w, zt - 0.45, w, zt + 0.45)]
     if mull:
         bars.append(rect(-0.4, 0, 0.4, zt))
-    for a, L in ((24, 0.62), (57, 0.92), (90, 1.02), (123, 0.92), (156, 0.62)):
+    if w < 10:                                                  # a narrow light: three plain leaves
+        bars += [leaf((0, zt - 0.3), a, L * (h - zt), 1.3, bend=0.12 * (a - 90) / 90) for a, L in ((38, 0.80), (90, 0.92), (142, 0.80))]
+    for a, L in ((24, 0.62), (57, 0.92), (90, 1.02), (123, 0.92), (156, 0.62)) if w >= 10 else ():
         q = leaf((0, zt), a, L * min(h - zt + 1.6, w * 0.62), 1.5, bend=0.18 * (a - 90) / 90)
         bars.append(q - q.offset(-0.75, RND, 2.0, 16))
     ins = _inside(op)
@@ -583,8 +585,8 @@ def pump(x, y):
         for k in range(4):                                     # the meter's grille
             parts.append(box([-1.9, min(s * 2.0, s * 2.55), 4.0 + 1.4 * k], [1.9, max(s * 2.0, s * 2.55), 4.8 + 1.4 * k]))
         e = s * 3.05
-        parts.append(_tube([(e, -1.0, 13.6), (e + s * 0.35, -1.25, 11.0), (e + s * 0.35, -1.1, 7.0), (e + s * 0.35, -0.3, 4.9), (e + s * 0.35, 0.7, 5.2), (e + s * 0.35, 1.1, 7.6), (e + s * 0.35, 1.1, 9.6)], 0.55))
-        parts.append(box([min(e, e + s * 0.95), 0.55, 9.2], [max(e, e + s * 0.95), 1.65, 12.0]))
+        parts.append(_tube([(e, -1.0, 13.6), (e + s * 0.02, -1.25, 11.0), (e + s * 0.02, -1.1, 7.0), (e + s * 0.02, -0.3, 4.9), (e + s * 0.02, 0.7, 5.2), (e + s * 0.02, 1.1, 7.6), (e + s * 0.02, 1.1, 9.6)], 0.55))
+        parts.append(box([min(e - s * 0.2, e + s * 0.75), 0.55, 9.2], [max(e - s * 0.2, e + s * 0.75), 1.65, 12.0]))
     zg = 19.0
     globe = _ring_y(0.0, 2.9, -1.3, 1.3, (0, zg + 2.9)) + box([-1.75, -1.3, zg - 0.05], [1.75, 1.3, zg + 1.0])
     d, r = halfsun((0, 0), 2.4, 7, core=0.42, w=0.6)

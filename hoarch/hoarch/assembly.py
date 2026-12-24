@@ -25,14 +25,14 @@ back of the leaves, inside the house.
 
 # Buildings designed so that nothing relies on a brim (the owner's brims don't stick): their notes say so
 # in place of COMMON_TOP's brim sentence, and their Bambu projects have the brim off.
-NO_BRIM = {"tannenbrook", "thistledown"}
+NO_BRIM = {"tannenbrook", "thistledown", "halfway"}
 _BRIM = """Brim ON (Bambu 'Auto' is fine) for the tall or thin parts: wall shells, roof, the porch tops
 (they print upside down on the roof's flat top, the posts and railings standing up), chimneys,
 finials, and the flat gable ornaments and lace. Windows and doors"""
 _NO_BRIM = """No part needs a brim: every tall part is wide enough at its foot, or has its own thin foot to
 snap off. Windows and doors"""
 # Buildings whose doors are on a plate of their own (green leaves under stone frames, say): two plates with supports.
-LEAVES = {"tannenbrook", "thistledown"}
+LEAVES = {"tannenbrook", "thistledown", "halfway"}
 _SUPPORTS = """every plate except the Windows_Doors plate.
   SUPPORTS ON for the Windows_Doors plate only:"""
 _TWO_SUPPORTS = """every plate except the Windows_Doors and Windows_Leaves plates.
@@ -2048,6 +2048,30 @@ and doors (Windows_Leaves: the plum leaves, then the timber) print face up with 
 frames only. One change each: beams timber to green, toadstools caps to white, beds green to
 lilac, the ground earth to lawn, the water blue to lily pads, the top of the chimney to its pots.
 """),
+    "halfway": ("THE HALFWAY STATION AND CAFE - DESERT ROADSIDE STATION", """  1. GROUND-west and GROUND-east edge to edge on the layout (the joint follows the paving), then the two BEDs into their
+     pockets.
+  2. BASE-tile into its seat in the paving: it ties the two halves together, so let the glue set with everything flat.
+  3. WALLS down over the base's lip. The PILASTER strips into their beds, then every window and door from outside; a door's
+     frame stands on the base's sill.
+  4. BELT onto the pegs on the walls. The three PARAPETs onto its pegs; the ROOF sheets down inside them onto the belt's
+     ledge; the FRIEZE strips into their beds; the COPINGs; SUNRISE on the shop's front, its foot on the belt.
+  5. TOWER-1 onto the belt with its four half suns; TOWER-belt; TOWER-2 over the belt's square lip and TOWER-3 over the lip on
+     TOWER-2. When that has set, the two HALFWAY signs (front and left) and the two stalk panels (right and back) into
+     their long beds, across the joint; CROWN-tray, the four CROWN suns, CROWN-lantern, and last VANE in its slot.
+  6. PYLON-cafe in the gap in the cafe's parapet, its shoulders and cap, then its sign. COOLER and CHIMNEY on the cafe's roof.
+  7. The canopies: slip a COLLAR over each pier's foot, glue the feet into their sockets and the inner end down on the belt
+     and against the wall and the tower. Then the FASCIA strips, the signs in the middle of each end (GAS to the front, TIRES
+     to the side), the roof sheet and the coping. Press the collars down onto the paving.
+  8. The forecourt: ISLANDs, then PUMPS into them; booth, air stand, tires, ice chest, benches, drums, cans and tank into
+     their pockets; SIGN-eats and the plants into the sand.
+""", """Peel off the thin feet first (the pumps, the booth, the air stand, the plants): bend the sheet down along its
+scored line. Ground, base, walls, belt, parapets and tower print upright; the canopies, each with its two piers, upside down on
+their flat tops, and CROWN-tray upside down too; every sign, frieze, pilaster, panel, sun, bench and the vane on their backs.
+Windows (Windows_Doors) and doors (Windows_Leaves: the blue leaves, then the frames) print face up with supports ON,
+which stand under their frames only. One change each: tile to orange (friezes, base, collars, sun panels),
+tile to bone (the words, the booth, the lantern), canopies bone to brick, pumps orange to their bone globes, beds
+sand to their bone kerbs, barrel cactus green to its flower.
+"""),
     "section4": ("SECTION HOUSE No. 4 - TOOL HOUSE AND SPEEDER SHED", """  1. TOOL-FOUNDATION on the layout, the door side toward the track; TOOL-WALLS onto it; the door and windows; TOOL-CORNICE-frieze, then TOOL-CORNICE-crown; TOOL-ROOF; STOVEPIPE down into the hole in the back slope.
   2. SPEEDER-FOUNDATION with its gable end to the speeder's spur; SPEEDER-WALLS onto it; the doors and window; SPEEDER-CORNICE-course, then SPEEDER-CORNICE-crown; SPEEDER-ROOF.
 """, """Walls and roofs print upright. Windows and doors print face up with supports under their frames only.
@@ -2110,6 +2134,7 @@ JOINERY = dict(
     prow="four storey shells and three belts stacked on a wedge plan, the turret one with them; the stone dormers seated in pockets in the slate; the cresting glued by its whole feet along the flat top; the spire on the turret's lip",
     laurel="the site one part with a seat cut for everything standing on it, the water cast to drop into the creek; the wheel in two halves on an axle carried by a pier and a bearing; the flume on its bents; the footbridge one piece",
     thistledown="the roofs cut where their slopes flatten: hollow tops onto flat-soffited eaves that drop over pegs on the wall tops; every window, shutter, timber and cornice in its own crooked seat, so it fits one way; the chimney in five short tenoned lengths; built-in feet to peel off instead of a brim; every garden piece in a pocket in the ground",
+    halfway="each canopy in one piece with its two thick tapered piers, the feet in sockets under glazed collars, the other end on the belt and glued to the parapet and the tower; the tower's lifts on square lips with long sign panels let in across the joint; pegs on the wall tops and the belt; friezes, pilasters and signs in shallow beds; built-in feet to peel off instead of a brim; everything on the forecourt in a pocket",
     ashgrove="the passage a vaulted liner of its own, printed upside down, the ground storey lowered over it; the stone arch faces flush on its ends; the jettied upper storey on the joist cornice; the bargeboards glued by their whole backs; ridge and hip rolls printed with the tiles",
     tannenbrook="two modules that glue together on a flat face; four storey shells and three belts in the brewhouse, the great arched window tying two of them; each tower on a curb on the roof deck, its slated mansard on the walls' lip, the dormers in flat seats, the vanes in slots; the stepped gable's tongue in a slot in the deck; the stack in five lengths, tenon into socket; the dock, its canopy with the brackets, and the cask stacks one piece each",
 )
@@ -2132,6 +2157,7 @@ ZIPNAME.update({"pallets": "Loaded_Pallets_Pack", "drums": "Oil_Drums_and_Barrel
 ZIPNAME.update({"windtower": "Wind_Tower_Section_Load", "nacelle": "Wind_Nacelle_and_Hub_Load", "transformer": "Power_Transformer_Load",
                 "linepipe": "Coated_Line_Pipe_Load", "tarps": "Tarped_Flatcar_Loads", "steel": "Steel_Mill_Loads",
                 "vessel": "Pressure_Vessel_Load", "propeller": "Ship_Propeller_Load"})
+ZIPNAME["halfway"] = "Halfway_Station_and_Cafe"
 from .loadnames import ZIPNAMES as _LOADS2       # the second series (hoarch.flatloads2)
 ZIPNAME.update(_LOADS2)
 
