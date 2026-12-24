@@ -1,6 +1,6 @@
 # HO City and Factory Batch (Buildings 115-126): Pricing and Listings
 
-_So far: the Tannenbrook Brewery (116), the Harkness Foundry (117), the Aurelia Theatre (120), the Halfway Station and Cafe (121), the Donnelly Tenements (122) and the Thistledown (124). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house, the theatre about one and a half times); they have not been checked against sold listings._
+_So far: the Tannenbrook Brewery (116), the Harkness Foundry (117), the Calloway Machine Works (118), the Aurelia Theatre (120), the Halfway Station and Cafe (121), the Donnelly Tenements (122) and the Thistledown (124). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house, the theatre about one and a half times); they have not been checked against sold listings._
 
 ## The short version
 
@@ -8,6 +8,7 @@ _So far: the Tannenbrook Brewery (116), the Harkness Foundry (117), the Aurelia 
 |---|---|---|---|---|---|---|---|---|
 | 116 | The Tannenbrook Brewery | Tower brewery with stock house and rail dock | $149 | $329 | $102 | $253 | 40 h 19 m | 173 |
 | 117 | The Harkness Foundry | Sandstone iron foundry your track runs into, with yard and jib crane | $129 | $289 | $91 | $225 | 25 h 8 m | 155 |
+| 118 | The Calloway Machine Works | Sawtooth-roofed factory with a corner office, tank tower and yard gantry | $129 | $289 | $92 | $226 | 24 h 0 m | 148 |
 | 120 | The Aurelia Theatre | Streamline movie house on a corner, with eight shops | $129 | $289 | $89 | $223 | 24 h 10 m | 142 |
 | 121 | The Halfway Station and Cafe | Desert roadside station, shop and cafe | $99 | $219 | $72 | $171 | 15 h 36 m | 144 |
 | 122 | The Donnelly Tenements (the pair; one house: kit $79, built $179) | Two city walk-ups over shops, 1889 and 1891 | $139 | $309 | $102 | $244 | 26 h 25 m | 173 |
@@ -19,6 +20,7 @@ _So far: the Tannenbrook Brewery (116), the Harkness Foundry (117), the Aurelia 
 |---|---|---|---|---|---|---|
 | The Tannenbrook Brewery | 1100 g, $22.00 | 40 h 19 m | 173 | 26 | $25.30 / $29.30 | 9.9 x 8.1 x 12.7 in |
 | The Harkness Foundry | 768 g, $15.37 | 25 h 8 m | 155 | 19 | $18.67 / $22.67 | 9.3 x 9.6 x 6.2 in |
+| The Calloway Machine Works | 707 g, $14.15 | 24 h 0 m | 148 | 23 | $17.45 / $21.45 | 9.7 x 9.6 x 6.2 in |
 | The Aurelia Theatre | 865 g, $17.30 | 24 h 10 m | 142 | 29 | $20.60 / $24.60 | 9.9 x 9.8 x 9.6 in |
 | The Halfway Station and Cafe | 445 g, $8.90 | 15 h 36 m | 144 | 22 | $12.20 / $16.20 | 9.8 x 7.8 x 7.5 in |
 | The Donnelly Tenements (the pair) | 656 g, $13.11 | 26 h 25 m | 173 | 28 | $16.41 / $20.41 | 6.9 x 7.6 x 7.3 in |
@@ -143,6 +145,64 @@ MATERIAL
 - PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they disappear into the stone.
 
 Perfect for HO model railroads, industrial scenes and dioramas.
+Not a toy: small parts, for ages 14+. Ships in a padded box.
+```
+
+---
+
+## The Calloway Machine Works: Sawtooth-roofed factory with a corner office, tank tower and yard gantry (building 118)
+
+**Suggested price:** kit $129, built & painted $289.
+
+### eBay titles
+
+- **Kit** (79/80): `HO Scale Factory Building Kit 1:87 Sawtooth Roof Machine Shop Railroad Industry`
+- **Built & painted** (80/80): `HO Scale Factory Built 1:87 Sawtooth Roof Machine Shop Water Tank Tower Industry`
+
+### Etsy titles
+
+- **Kit** (136/140): `HO Scale Factory Building Kit, 1:87 Sawtooth Roof Machine Works, Clock Tower with Water Tank, Loading Docks, Gantry Yard, Model Railroad`
+- **Built & painted** (132/140): `HO Scale Factory, Built and Painted, 1:87 Sawtooth Roof Machine Works, Clock Tower with Water Tank, Docks and Gantry, Model Railroad`
+
+### Etsy tags (13)
+
+`ho scale building, ho scale factory, sawtooth roof, machine shop, industrial building, model railroad, train layout, 1:87 scale, water tower, loading dock, diorama building, ho structure kit, model train gift`
+
+### Description (paste, then keep the Kit or Built paragraph)
+
+```
+THE CALLOWAY MACHINE WORKS - HO SCALE (1:87) SAWTOOTH-ROOFED FACTORY OF ABOUT 1912
+
+The roof is the building. Six great saw teeth stand across the works, each one a wall of glass in ornate green ironwork: a line shaft runs the length of every light, with pulleys and belts, twisted columns and curved brackets, and a row of ventilators stands along the ridge. Behind the glass the roofs run down in rust-red corrugated iron. On the street corner is the office, its corner cut off for the front door, with CALLOWAY MACHINE WORKS on the roof above. A tower with three clocks carries the water tank. After the American daylight factories of about 1910.
+
+An original design, drawn and 3D printed by us. The name is made up, so it fits any railroad.
+
+FEATURES
+- Six north lights, each glazed in pale gray behind raised green ironwork, with gutters and rain heads between
+- An office door under half a great gear, between lead screws for columns, OFFICE on its lintel
+- Every band is drawn from a machinist's tool chest: belts and pulleys, a twist drill, calipers and gears, hexagon bolts, a rack, spanners and nuts
+- A different window for each part: spanner-headed shop windows, office windows in a loop of belting, drafting-room windows held in calipers, tower windows between twist drills, hexagon-nut windows in the saw teeth
+- Pale glazed brick with patterned tile panels, on a red tile base
+- Two planked loading docks with bumpers and packing cases: one on the yard, one along the back for your siding
+- A yard to look into: a yellow gantry over a new lathe, a fly press, lead screws and gears on skids, oil drums, a street wall
+- Finished on every side: at the back a brick boiler stack and a coal pocket
+
+KIT VERSION
+- 148 parts, each printed in its own colours: it looks finished without painting.
+- Windows and doors push into the wall openings, frame and glass in one piece.
+- Supports removed, parts bagged by assembly step, with an illustrated build guide.
+- Parts locate on lips, slots or flat glue faces, so everything lines up square. Assemble with CA (super) glue.
+
+BUILT & PAINTED VERSION
+- Fully assembled and glued, details hand-painted. Ready to set on your layout.
+
+SIZE
+- Footprint 9.7 x 9.6 in (247 x 245 mm); 6.2 in (158 mm) tall.
+
+MATERIAL
+- PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they disappear into the brick.
+
+Track is not included. Perfect for HO model railroads, industrial scenes and dioramas.
 Not a toy: small parts, for ages 14+. Ships in a padded box.
 ```
 
