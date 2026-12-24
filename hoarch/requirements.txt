@@ -1,5 +1,5 @@
 # hoarch: python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt
-manifold3d>=3.0      # the geometry kernel
+manifold3d>=3.0,<4     # the geometry kernel (4.0 dropped FillRule, which core.py and storefront.py use)
 numpy
 trimesh              # analysis: the glue audit
 rtree                # trimesh's spatial index (closest-point queries)
