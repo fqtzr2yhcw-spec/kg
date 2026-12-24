@@ -476,6 +476,12 @@ for _k, _t in _AIR.items():
     _maj, _min = (_h[-1][0] if _h else "1.0").split(".")
     _h.append((f"{_maj}.{int(_min) + 1}", "2026-12-23", _t))
 
+HISTORY.setdefault("harkness", []).append(("1.1", "2026-12-24", "Lower walls (WALLS-1): the twelve slim piers of the arcades inside, 3 mm wide, each "
+                                           "printed alone for 42 mm. A low kerb along the floor and a tie girder half-way up now join them, so they cannot "
+                                           "wobble or come loose. Nothing changes outside. Only the WALLS-1 plate is new. The guide now says that double-stack container cars are too tall for the doors."))
+HISTORY.setdefault("aurelia", []).append(("1.1", "2026-12-24", "Ground-floor walls (WALLS-1): the slim piers between the shop fronts, 3.4 mm deep, each printed alone "
+                                          "for 34 mm. A rib behind each one doubles its depth. Nothing changes outside. New plates: WALLS-1 and the two "
+                                          "halves of the base, whose low lips give way to the ribs."))
 HISTORY.setdefault("tannenbrook", []).append(("1.1", "2026-12-24", "Guide text only: the description on the build guide's second page is now "
                                               "written for the buyer. The print files are unchanged; nothing to reprint."))
 

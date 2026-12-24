@@ -14,6 +14,7 @@ usage: python3 tools/release.py <building> [...] [--no-stages]
 """
 import argparse
 import glob
+import json
 import os
 import shutil
 import time
@@ -26,6 +27,15 @@ def release(key, stages=True):
     u = logdir(key)
     if not os.path.exists(os.path.join(OUT, key, "kit", "manifest.json")):
         progress(f"{key} release FAILED {time.strftime('%H:%M')}: no export (run tools/check.py {key} first)")
+        return False
+    with open(os.path.join(OUT, key, "kit", "manifest.json")) as f:
+        todo = [p.get("name", "?") for p in json.load(f)["plates"] if not (p.get("slice") or {}).get("time")]
+    if todo:
+        progress(f"{key} release FAILED {time.strftime('%H:%M')}: {len(todo)} plates not sliced; the export has not finished ({', '.join(todo[:4])})")
+        return False
+    empty = [os.path.basename(p) for p in glob.glob(os.path.join(OUT, key, "kit", "parts", "**", "*.stl"), recursive=True) if os.path.getsize(p) < 700]
+    if empty:
+        progress(f"{key} release FAILED {time.strftime('%H:%M')}: empty pieces ({', '.join(empty[:4])})")
         return False
     if stages:
         run(["-m", "hoarch.stages", key], os.path.join(u, "stages.log"), "stage pictures")

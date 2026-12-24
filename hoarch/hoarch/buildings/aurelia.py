@@ -300,6 +300,13 @@ def _notches():
     return NOTCH[0]
 
 
+def _ribs():
+    """A rib behind each slim pier between two shop fronts: the pier alone, 3.4 x 5 mm, would print by itself for 34 mm."""
+    xs = [(p + q) / 2 for (_, p), (_, q) in zip(SHOPX, SHOPX[1:])]
+    ys = [(p + q) / 2 for (_, p), (_, q) in zip(SHOPY, SHOPY[1:])]
+    return cs_union([rect(x - 2.2, FY + T - 0.1, x + 2.2, FY + T + 3.6) for x in xs] + [rect(FY + T - 0.1, y - 2.2, FY + T + 3.6, y + 2.2) for y in ys])
+
+
 # ================================================================== the storeys
 def walls(kit, keep):
     # ---- the ground floor
@@ -334,6 +341,7 @@ def walls(kit, keep):
     m = m - slab(SLOT, 0, 99)
     m = m - _entries(None, cut=True)
     m = m ^ slab(rect(-20, -20, 300, 300), z0, 99)
+    m = m + (slab(_ribs(), z0, 37.4) - _entries(None, cut=True) - lands - _cuts(0, Z1))
     kit.add("WALLS-1", "Turquoise", m, group="walls", change=(HT, "Beige"),
             render=[("Turquoise", m.trim_by_plane([0, 0, -1.0], -(z0 + HT))), ("Beige", m.trim_by_plane([0, 0, 1.0], z0 + HT))])
     # ---- everything above
@@ -753,7 +761,7 @@ def base(kit, keep):
         if o.block.z0 + o.v0 < 10:
             b = o.spec["cut"].bounds()
             clr.append(ext(rect(b[0] - 1.0, -9, b[2] + 1.0, 9), -12.0, 3.0).transform(o.local_frame()))
-    m = m + ((lips - union(clr)) ^ slab(pl, 0, 9))
+    m = m + ((lips - union(clr) - slab(off(_ribs(), 0.3), 0, 9)) ^ slab(pl, 0, 9))
     cut = lambda s: slab(rect(-50, -50, XJ - 0.05, 400) if s < 0 else rect(XJ + 0.05, -50, 400, 400), -1, 20)
     # dovetails under the building tie the halves
     dv = cs_union([poly([(XJ - 0.2, y - 3.4), (XJ + 5.0, y - 5.0), (XJ + 5.0, y + 5.0), (XJ - 0.2, y + 3.4)]) for y in (25.6, 80.0, 226.0)])

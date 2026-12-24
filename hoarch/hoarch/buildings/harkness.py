@@ -288,7 +288,10 @@ def walls(kit, keep):
             parts.append(box([x0 - 0.1, y, ZF], [x1 + 0.1, y + T, ZA]))
     nv = slab(NAVEP - off(NAVEP, -T), ZF, ZN)
     Y = np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]])
-    nv = nv - many([M.extrude(_pointed(19.0, 0.0, 36.0).translate((NY0 + BAY * (k + 0.5), 0.0)), 200).transform(Y) for k in range(7)])
+    # the arcades' arches, over a kerb along the floor and with a tie girder half-way up: without them each pier, 3 x 8.6 mm,
+    # would print alone for 42 mm
+    ties = rect(-20, 0, 400, ZF + 2.4) + rect(-20, 21.0, 400, 23.4)
+    nv = nv - many([M.extrude(_pointed(19.0, 0.0, 36.0).translate((NY0 + BAY * (k + 0.5), 0.0)) - ties, 200).transform(Y) for k in range(7)])
     nv = nv - box([XC - WAY, 0, 0], [XC + WAY, NY0 + 9, 99])
     nv = nv - M.extrude(_pointed(34.0, 0.0, 34.0), 9.0).transform(XZ(NY1 - T - 1)).translate([XC, 0, 0])
     m = many(parts + [nv]) - slab(off(OFFICE.cs, -0.05) + off(CUPOLA.cs, -0.05), 0, 99) - slab(OFFICE.cs, ZO1, 99)
