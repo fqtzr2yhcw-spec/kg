@@ -84,9 +84,10 @@ EAVE_B = dict(pitch=20.55, margin=0.0, layers=[dict(kind="course", h=3.0, orn="r
 PADS = {"A": [1.9, 29.3, 56.7, 84.1], "B": [1.9, 22.45, 43.0, 63.55, 84.1]}
 FINS = {"A": (30.0, 56.0), "B": (28.4, 57.6)}
 FLIGHT = {"A": 1, "B": -1}                          # which way the first flight climbs, seen from the street
-GATE = {"A": -10.0, "B": 8.4}                       # where the drop ladder hangs, from the landing's middle
+GATE = {"A": -10.0, "B": -14.6}                     # where the drop ladder is drawn up, from the landing's middle
 SHOPS = {"A": [("deli", 17.0, 27.2, 1, "DELI"), ("barber", 69.0, 27.2, -1, "BARBER")],
          "B": [("tailor", 35.6, 28.6, 1, "TAILOR"), ("laundry", 67.9, 28.6, -1, "LAUNDRY")]}
+GW, GH = 36.0, 27.0                                 # one board of the painted sign on the blind flank
 AWN = {"A": "deli", "B": "laundry"}
 
 
@@ -261,11 +262,10 @@ class House:
         pin = cs_union([rect(x - 1.5, y - 1.5, x + 1.5, y + 1.5) for x, y in POSTS])
         hole = pin.offset(0.18, MIT, 4.0)
         # the ghost sign's bed on the outer flank
-        fk, self.gs = ("left", (6.4, 5.6)) if k == "A" else ("right", (6.4, 5.6))
-        f = FC[fk]
-        self.gA = _at(Facade(f.p0 - f.n * 0.8, f.p1 - f.n * 0.8).A, f.L / 2, ZU[1] + 3.4)
-        bed = ext(rect(-16.65, -0.15, 16.65, 23.15), 0.0, 6.0).transform(self.gA)
-        thick = M.hull(ext(rect(-17.5, -0.6, 17.5, 23.6), -1.7, -1.0).transform(self.gA) + ext(rect(-17.5, -2.0, 17.5, 23.6), -1.05, -1.0).transform(self.gA))
+        f = FC["left" if k == "A" else "right"]
+        self.gA = [_at(Facade(f.p0 - f.n * 0.8, f.p1 - f.n * 0.8).A, f.L / 2, ZU[i] + 1.4) for i in (1, 2)]
+        bed = union([ext(rect(-GW / 2 - 0.15, -0.15, GW / 2 + 0.15, GH + 0.15), 0.0, 6.0).transform(A) for A in self.gA])
+        thick = union([M.hull(ext(rect(-GW / 2 - 0.5, 0.6, GW / 2 + 0.5, GH + 0.5), -1.7, -1.0).transform(A) + ext(rect(-GW / 2 - 0.5, -0.9, GW / 2 + 0.5, GH + 0.5), -1.05, -1.0).transform(A)) for A in self.gA])
         # the first floor: open to the top where the shops go in
         w = self.brick(OUT, inner, 2.0, S1) + slab(post, 2.0, S1)
         for a, b_ in {"A": ((30.8, 36.3), (49.7, 55.2)), "B": ((17.0, 21.1), (50.1, 53.4))}[k]:
@@ -274,7 +274,7 @@ class House:
         self.add("WALLS-1", "Brick", _main(w), group="walls")
         for i, z in enumerate(ZU):
             w = self.brick(OUT, inner, z, z + HW, bands=(z + 3.0, z + 14.0)) + slab(post, z, z + HW)
-            if i == 1:
+            if i >= 1:
                 w = (w + (thick ^ slab(OUT, z, z + HW))) - bed
             tong = union([box([43 + a - 3.35, y0, z - 1], [43 + a + 3.35, y1, z + 1.65]) for a in (-13.0, 0.0, 13.0) for y0, y1 in ((-1, 2.6), (DP - 2.6, DP + 1))])
             w = w - cut - tong - slab(hole, z - 1, z + 1.9)
@@ -285,20 +285,32 @@ class House:
         self.say("walls")
 
     def basket(self, w, z):
-        """Moulded brick between the front windows: a basket weave in a plain border."""
-        for x in (26.2, 59.8):
-            pan = rect(x - 4.0, z + 6.0, x + 4.0, z + 19.2)
-            gr = pan.offset(0.25, MIT, 4.0) - pan.offset(-0.2, MIT, 4.0)
-            q = 2.52
-            ln = []
+        """Moulded brick between the front windows: a basket weave in a proud border of headers, its joints alike both ways."""
+        f, q, j = FC["front"], 2.6, 0.2
+        slab_ = lambda cs, a, b: f.place(ext(cs, a, b))
+        for x in (26.25, 59.75):
+            u0, v0 = x - 1.5 * q - j, z + 6.0
+            u1, v1 = u0 + 3 * q + 2 * j, v0 + 5 * q + 2 * j
+            pan, brd = rect(u0, v0, u1, v1), rect(u0 - 1.4, v0 - 1.4, u1 + 1.4, v1 + 1.4)
+            bk = []                                             # the bricks of the weave
             for i in range(3):
-                for j in range(5):
-                    a, b = x - 3.78 + q * i, z + 6.3 + q * j
-                    ln += [rect(a + q - 0.2, b, a + q + 0.2, b + q), rect(a, b + q - 0.1, a + q, b + q + 0.1)]
-                    ln.append(rect(a + q / 2 - 0.2, b, a + q / 2 + 0.2, b + q) if (i + j) % 2 else rect(a, b + q / 2 - 0.1, a + q, b + q / 2 + 0.1))
-            f = FC["front"]
-            w = w + (f.place(ext(pan, -0.8, 0.0)) ^ slab(OUT, 0, 200)) + f.place(ext(pan.offset(-0.2, MIT, 4.0), -0.1, 0.25))
-            w = w - f.place(ext((cs_union(ln) ^ pan.offset(-0.2, MIT, 4.0)), -0.1, 1.0)) - f.place(ext(gr, -0.25, 1.0))
+                for n in range(5):
+                    a, b = u0 + j + q * i, v0 + j + q * n
+                    for t in (0, 1):
+                        c = q / 2 * t
+                        bk.append(rect(a + j, b + c + j, a + q - j, b + c + q / 2 - j) if (i + n) % 2 else rect(a + c + j, b + j, a + c + q / 2 - j, b + q - j))
+            hd = []                                             # the headers round it
+            n = 8
+            for k in range(n):
+                c = (u1 - u0) / n
+                hd += [rect(u0 + c * k + j, e, u0 + c * (k + 1) - j, e + 1.2) for e in (v0 - 1.4, v1 + 0.2)]
+            n = 10
+            for k in range(n):
+                c = (v1 - v0) / n
+                hd += [rect(e, v0 + c * k + j, e + 1.2, v0 + c * (k + 1) - j) for e in (u0 - 1.4, u1 + 0.2)]
+            hd += [rect(a, b, a + 1.2, b + 1.2) for a in (u0 - 1.4, u1 + 0.2) for b in (v0 - 1.4, v1 + 0.2)]
+            w = w - slab_(brd.offset(0.2, MIT, 4.0), -0.35, 3.0) + slab_(brd.offset(0.25, MIT, 4.0), -1.0, -0.34)
+            w = w + slab_(cs_union(bk), -0.4, 0.15) + slab_(cs_union(hd), -0.4, 0.3)
         return w
 
     # -------------------------------------------------------------- the string courses: printed upside down, brackets and all
@@ -408,18 +420,26 @@ class House:
         A = np.array([[1.0, 0, 0, W / 2], [0, 0, -1.0, -3.4], [0, 1.0, 0, zt]])
         m = m - ext(foot.offset(0.14, MIT, 4.0), -0.12, 1.55).transform(A)
         self.add("CROWN", "Tin", _main(m), P=print_flip(), group="cornice")
-        self.flat("CREST", A, cr)
-        # the blind flank's painted board
-        L2 = 33.0
-        a, b = (("DAILY", "BREAD") if k == "A" else ("INDIA", "TEA"))
-        g = rect(-L2 / 2, 0, L2 / 2, 23.0)
-        rel = [g.offset(-0.5, MIT, 4.0) - g.offset(-1.3, MIT, 4.0)]
-        for s, v, wd in ((a, 13.0, 1.0), (b, 3.0, 1.0)):
-            t, tw = D.text(s, 6.6, thin=0.95, wide=1.0 if s != "TEA" else 1.2, gap=1.2 if s != "TEA" else 1.8)
-            assert tw < L2 - 4.0, (s, tw)
+        self.flat("CREST", A, cr, back=self.back)
+        b0, b1, hw, hs = (-27.0, 27.0, 9.6, ((-21.0, 9.6), (-8.0, 18.0), (8.0, 18.0), (21.0, 9.6))) if k == "A" else (-25.0, 25.0, 8.6, ((-20.0, 8.6), (-7.0, 21.0), (7.0, 21.0), (20.0, 8.6)))
+        y0, y1 = -3.35, 1.8                                     # from the crest's back to the crown's back edge
+        bt = box([W / 2 + b0, y0, zt], [W / 2 + b1, y1, zt + 1.6]) + box([W / 2 + b0, y0, zt], [W / 2 + b1, y0 + 1.6, zt + hw])
+        for x, h_ in hs:
+            bt = bt + M.hull_points([(W / 2 + x + q, y, v) for q in (-1.2, 1.2) for y, v in ((y0, zt), (y1, zt), (y1, zt + 1.6), (y0, zt + h_), (y0 + 1.7, zt + h_))])
+        self.add("CREST-BACK", "Tin", bt, group="cornice")
+        # the blind flank's painted sign: the words over the picture, a board to a storey
+        g = rect(-GW / 2, 0, GW / 2, GH)
+        fr = g.offset(-0.6, MIT, 4.0) - g.offset(-1.5, MIT, 4.0)
+        rel = [fr]
+        hh = 7.8
+        for s, v in ((("DAILY" if k == "A" else "INDIA"), 15.4), (("BREAD" if k == "A" else "TEA"), 3.6)):
+            t, tw = D.text(s, hh, thin=1.05, wide={"BREAD": 0.95, "TEA": 1.3}.get(s, 1.08), gap={"TEA": 2.4}.get(s, 1.1))
+            assert tw < GW - 4.4, (s, tw)
             rel.append(t.translate((-tw / 2, v)))
-        rel.append(cs_union([rect(-13.0, 11.0, -2.0, 11.7), rect(2.0, 11.0, 13.0, 11.7), circle((0, 11.35), 0.7, 14)]))
-        self.flat("WALL-SIGN", self.gA, ext(g, 0, 1.4) + ext(cs_union(rel), 1.35, 2.0), group="walls")
+        rel.append(cs_union([rect(-14.0, 13.05, -2.2, 13.85), rect(2.2, 13.05, 14.0, 13.85), circle((0, 13.45), 0.9, 16)]))
+        self.flat("WALL-SIGN-words", self.gA[1], ext(g, 0, 1.4) + ext(cs_union(rel), 1.35, 2.0), group="walls")
+        pic = [(fr, 0.6)] + (D.loaf() if k == "A" else D.teapot())
+        self.flat("WALL-SIGN-picture", self.gA[0], ext(g, 0, 1.4) + union([ext(D.open_(c ^ g, 0.2), 1.35, 1.4 + t) for c, t in pic]), group="walls")
         self.say("cornice")
 
     def crest(self):
@@ -449,16 +469,19 @@ class House:
             wing = D.mirror(poly([(Lb - 0.1, 0), (Lb + yw / 2 + 3.6, 0), (Lb + yw / 2 + 3.6, 4.6), (Lb + 4.0, 7.4), (Lb - 0.1, 8.6)]))
             c = (0.0, 9.0)
             fw, fe, fk = D.fan(c, 18.2, 11, 6, 174, w=3.1, r0=2.4, short=0.24, t=1.0)
+            web = cs_union([(circle(c, q + 0.42, 64) - circle(c, q - 0.42, 64)) for q in (9.6,)])      # a rib from feather to feather
             tips = [(18.2 * (1 - (0.24 if j % 2 else 0)) + 1.0, a) for j, a in enumerate(np.linspace(6, 174, 11))]
-            back = cs_union([circle((c[0] + (r_ - 2.6) * math.cos(math.radians(a)), c[1] + (r_ - 2.6) * math.sin(math.radians(a))), 2.7, 24) for r_, a in tips]) + (circle(c, 15.0, 64) ^ rect(-60, 9, 60, 60))
-            bird = D.peacock((0.4, 9.6), 1.0)
-            halo = bird.offset(0.55, RND, 2.0, 16)
+            back = cs_union([circle((c[0] + (r_ - 2.6) * math.cos(math.radians(a)), c[1] + (r_ - 2.6) * math.sin(math.radians(a))), 3.0, 28) for r_, a in tips]) + (circle(c, 16.4, 64) ^ rect(-60, 9, 60, 60))
+            bird = D.peacock((0.5, 9.6), 1.22)
+            halo = bird.offset(0.7, RND, 2.0, 16)
             sd = D.mirror(sum_([D.feather((Lb + 0.4, 1.8 + 1.8 * j), 14 + 9 * j, 6.4 - 0.9 * j, 1.9)[0] for j in range(2)]))
             gnd = (cs_union([bn, wing, back]) ^ rect(-60, 0, 60, 60))
             lim = gnd.offset(-0.4, RND, 2.0, 24)
             rl = [((bn - bn.offset(-0.8, MIT, 4.0)) + t.translate((-tw / 2, 1.9)), 0.8), ((wing - wing.offset(-0.7, MIT, 4.0)) + (sd ^ wing.offset(-0.9, MIT, 4.0)), 0.8),
-                  ((fw - fk - halo - bn) ^ lim, 0.6), ((fe - fk - halo) ^ lim, 1.0), (bird - circle((-1.5, 20.2), 0.3, 10) - bn.offset(-0.8, MIT, 4.0), 1.4)]
+                  (((fw + (web ^ rect(-60, 11.4, 60, 60))) - fk - halo - bn) ^ lim, 0.6), ((fe - fk - halo) ^ lim, 1.0), (bird - circle((0.5 - 1.75 * 1.22, 9.6 + 10.5 * 1.22), 0.34, 10) - bn.offset(-0.8, MIT, 4.0), 1.4)]
         bx = gnd.bounds()
+        i_ = gnd.offset(-1.8, MIT, 4.0) ^ rect(-60, 12.0, 60, 60)
+        self.back = (i_ - i_.offset(-0.5, MIT, 4.0)) + (cs_union([rect(q - 0.2, 12.0, q + 0.2, 60) for q in np.arange(-32, 33, 4.0)]) ^ i_)      # its seams, seen from the roof
         foot = rect(bx[0] + 4.0, -1.2, bx[2] - 4.0, 0.4)
         m = ext(gnd + foot, 0, 1.4) + union([ext(D.open_(c_ ^ gnd, 0.2), 1.35, 1.4 + h) for c_, h in rl])
         return _main(m), foot
@@ -555,20 +578,20 @@ class House:
         self.add("AWNING-" + nm, "Trim", m + st, A=A, group="street", change=(0.6, "Green" if k == "A" else "Bloom"), render=[("Trim", st - m), ("Green" if k == "A" else "Bloom", m)])
 
     def escapes(self):
-        """Front and rear: three landings each, a drop ladder, and at the rear a ladder to the roof."""
+        """Front and rear: three landings each, a drop ladder drawn up on the lowest, and at the rear a ladder to the roof."""
         k, d = self.k, FLIGHT[self.k]
         s = k.lower()
         L1, L2, L3 = D.landing(s, d, 0, gate=GATE[k]), D.landing(s, -d, d), D.landing(s, 0, -d, slot=-13.0)
-        zt = LTOP = ZU[0] + D.LT + D.RAIL - 1.1
-        drop = D.ladder(zt - 21.5, hooks=False)
+        z0 = ZU[0] - 2.6                                        # the drop ladder, drawn up against the lowest landing's rail
+        drop = D.ladder(24.0)
         up = D.ladder(ZP + 5.0 - (ZU[2] + D.LT - 0.75))
         turn = lambda m, r: m.rotate([0, 0, 180]).translate([W, DP, 0]) if r else m
         for r, nm in ((0, "front"), (1, "rear")):
             for i, m in enumerate((L1, L2, L3)):
                 self.add(f"ESCAPE-{nm}-{i + 2}", "Iron", turn(m.translate([43.0, 0, ZU[i]]), r), group="balcony")
-            A = np.array([[1.0, 0, 0, 43.0 + GATE[k]], [0, 0, -1.0, -D.LD - 0.05], [0, 1.0, 0, 21.5]])
+            A = np.array([[1.0, 0, 0, 43.0 + GATE[k]], [0, 0, -1.0, -D.LD - 0.35], [0, 1.0, 0, z0]])
             if r:
-                A = np.array([[-1.0, 0, 0, W - 43.0 - GATE[k]], [0, 0, 1.0, DP + D.LD + 0.05], [0, 1.0, 0, 21.5]])
+                A = np.array([[-1.0, 0, 0, W - 43.0 - GATE[k]], [0, 0, 1.0, DP + D.LD + 0.35], [0, 1.0, 0, z0]])
             self.add(f"LADDER-{nm}", "Iron", drop.transform(A), A=A, group="balcony")
         A = np.array([[-1.0, 0, 0, W - 43.0 + 13.0], [0, 0, 1.0, DP + 1.12], [0, 1.0, 0, ZU[2] + D.LT - 0.75]])
         self.add("LADDER-roof", "Iron", up.transform(A), A=A, group="balcony")

@@ -703,6 +703,39 @@ def shop(w, ht, kind, side=1, style="a", hg=26.0, dw=8.6, board=False):
     return r
 
 
+# ------------------------------------------------------------------ the painted signs' pictures, on a board 36 x 27
+def loaf():
+    """A round-topped loaf on a board, three slashes in its crust, an ear of wheat to each side, steam over it."""
+    top = CS.hull_points([(-10.5, 6.6), (10.5, 6.6), (11.6, 9.4), (10.6, 12.6), (6.0, 15.2), (-6.0, 15.2), (-10.6, 12.6), (-11.6, 9.4)]).offset(-1.0, MIT, 4.0).offset(1.0, RND, 2.0, 24)
+    cuts = cs_union([band([(x - 1.7, 9.0), (x + 0.1, 11.0), (x + 0.9, 13.6)], [0.3, 0.62, 0.3]) for x in (-5.6, 0.0, 5.6)])
+    brd = _rr(-14.4, 3.4, 14.4, 5.8, 1.1)
+    st = cs_union([band([(x, 16.9), (x + 0.9, 18.6), (x - 0.7, 20.6), (x + 0.5, 22.9)], [0.45, 0.7, 0.7, 0.4]) for x in (-5.0, 0.0, 5.0)])
+    ear = []
+    for k in range(5):
+        for s in (-1, 1):
+            a = math.radians(90 - s * 30)
+            c = np.array([13.7 + s * 0.95, 10.6 + 2.3 * k])
+            d, n = np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)])
+            ear.append(CS.hull_points([tuple(c - d * 1.25), tuple(c + n * 0.62), tuple(c + d * 1.35), tuple(c - n * 0.62)]))
+    ear = mirror(cs_union(ear + [rect(13.3, 7.4, 14.1, 21.0), CS.hull_points([(13.2, 20.6), (14.2, 20.6), (13.7, 23.4)])]))
+    return [(top - cuts, 1.2), (brd, 0.6), (st, 0.6), (ear, 0.6)]
+
+
+def teapot():
+    """A round-bellied teapot with a curled handle and a swan spout, a cup beside it, steam over both."""
+    belly = circle((0, 0), 1.0, 56).scale((7.0, 5.7)).translate((-2.6, 9.9))
+    foot = rect(-6.0, 3.6, 0.8, 5.0)
+    lid = (circle((0, 0), 1.0, 40).scale((4.2, 2.4)).translate((-2.6, 15.0)) ^ rect(-60, 15.0, 60, 60)) + circle((-2.6, 18.1), 1.0, 20)
+    seam = rect(-7.0, 14.45, 1.8, 15.0)
+    spout = band([(3.0, 7.4), (6.0, 8.6), (6.6, 11.8), (8.8, 13.8)], [1.7, 1.25, 0.9, 0.85])
+    hand = band([(-8.6, 13.0), (-11.6, 14.4), (-13.6, 11.6), (-12.4, 8.0), (-9.2, 6.8)], [0.7, 0.85, 0.9, 0.85, 0.7])
+    cup = poly([(9.4, 8.8), (15.0, 8.8), (14.2, 6.2), (13.0, 5.0), (11.4, 5.0), (10.2, 6.2)]) + rect(9.0, 3.6, 15.4, 4.5) + rect(11.5, 4.2, 12.9, 5.4)
+    st = cs_union([band([(x, y), (x + 0.8, y + 1.7), (x - 0.6, y + 3.6), (x + 0.5, y + 5.6)], [0.45, 0.68, 0.68, 0.4]) for x, y in ((10.8, 10.6 + 5.4), (13.6, 10.6 + 5.0))])
+    leaf = cs_union([CS.hull_points([(-2.6, 7.0), (-2.6 + s * 2.5, 9.2), (-2.6 + s * 3.0, 12.0), (-2.6 + s * 0.8, 10.4)]) for s in (-1, 1)])
+    leaf = leaf - rect(-2.95, 6, -2.25, 13)
+    return [(belly - seam - leaf + foot, 1.2), (lid - seam, 1.0), (spout + hand, 0.8), (cup, 1.0), (st, 0.6)]
+
+
 # ------------------------------------------------------------------ the fire escapes
 LL, LD, LT = 38.0, 11.0, 1.6                                    # a landing: length, depth, floor
 RAIL = 9.4                                                      # its rail over the floor
@@ -810,8 +843,8 @@ def landing(style="a", flight=0, hatch=0, slot=0, gate=0):
     return main_(m)
 
 
-def ladder(L, w=5.4, hooks=True):
-    """A flat ladder, printed on its back; its ends rolled over if ``hooks``."""
+def ladder(L, w=5.4):
+    """A flat ladder, printed on its back."""
     q = rect(-w / 2, 0, -w / 2 + 1.3, L) + rect(w / 2 - 1.3, 0, w / 2, L)
     n, p = _fit(L - 1.2, 3.3)
     q = q + cs_union([rect(-w / 2, 0.6 + p * k - 0.5, w / 2, 0.6 + p * k + 0.5) for k in range(n + 1)])
