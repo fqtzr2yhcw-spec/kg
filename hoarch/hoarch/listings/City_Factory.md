@@ -8,10 +8,10 @@ _So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Fou
 |---|---|---|---|---|---|---|---|---|
 | 115 | The Ellery Mills | New England textile mill across a river, with weir, wheel and bell tower | $139 | $309 | $102 | $244 | 23 h 45 m | 177 |
 | 116 | The Tannenbrook Brewery | Tower brewery with stock house and rail dock | $149 | $329 | $102 | $253 | 40 h 19 m | 173 |
-| 117 | The Harkness Foundry | Sandstone iron foundry your track runs into, with yard and jib crane | $129 | $289 | $91 | $225 | 25 h 8 m | 155 |
+| 117 | The Harkness Foundry | Sandstone iron foundry your track runs into, with yard and jib crane | $129 | $289 | $91 | $225 | 25 h 11 m | 155 |
 | 118 | The Calloway Machine Works | Sawtooth-roofed factory with a corner office, tank tower and yard gantry | $129 | $289 | $92 | $226 | 24 h 0 m | 148 |
 | 119 | Lockridge & Vane | Corner department store with dressed show windows and a rooftop tea room | $129 | $289 | $93 | $227 | 20 h 39 m | 108 |
-| 120 | The Aurelia Theatre | Streamline movie house on a corner, with eight shops | $129 | $289 | $89 | $223 | 24 h 10 m | 142 |
+| 120 | The Aurelia Theatre | Streamline movie house on a corner, with eight shops | $129 | $289 | $89 | $223 | 24 h 22 m | 142 |
 | 121 | The Halfway Station and Cafe | Desert roadside station, shop and cafe | $99 | $219 | $72 | $171 | 15 h 36 m | 144 |
 | 122 | The Donnelly Tenements (the pair; one house: kit $79, built $179) | Two city walk-ups over shops, 1889 and 1891 | $139 | $309 | $102 | $244 | 26 h 25 m | 173 |
 | 123 | The Dockett Terminal Stores | Railroad warehouse your track runs through, with four battlemented towers | $129 | $289 | $89 | $222 | 29 h 44 m | 141 |
@@ -23,10 +23,10 @@ _So far: the Ellery Mills (115), the Tannenbrook Brewery (116), the Harkness Fou
 |---|---|---|---|---|---|---|
 | The Ellery Mills | 654 g, $13.08 | 23 h 45 m | 177 | 16 | $16.38 / $20.38 | 9.4 x 7.2 x 8.3 in |
 | The Tannenbrook Brewery | 1100 g, $22.00 | 40 h 19 m | 173 | 26 | $25.30 / $29.30 | 9.9 x 8.1 x 12.7 in |
-| The Harkness Foundry | 768 g, $15.37 | 25 h 8 m | 155 | 19 | $18.67 / $22.67 | 9.3 x 9.6 x 6.2 in |
+| The Harkness Foundry | 768 g, $15.37 | 25 h 11 m | 155 | 19 | $18.67 / $22.67 | 9.3 x 9.6 x 6.2 in |
 | The Calloway Machine Works | 707 g, $14.15 | 24 h 0 m | 148 | 23 | $17.45 / $21.45 | 9.7 x 9.6 x 6.2 in |
 | Lockridge & Vane | 655 g, $13.10 | 20 h 39 m | 108 | 22 | $16.40 / $20.40 | 8.1 x 8.4 x 8.1 in |
-| The Aurelia Theatre | 865 g, $17.30 | 24 h 10 m | 142 | 29 | $20.60 / $24.60 | 9.9 x 9.8 x 9.6 in |
+| The Aurelia Theatre | 865 g, $17.30 | 24 h 22 m | 142 | 29 | $20.60 / $24.60 | 9.9 x 9.8 x 9.6 in |
 | The Halfway Station and Cafe | 445 g, $8.90 | 15 h 36 m | 144 | 22 | $12.20 / $16.20 | 9.8 x 7.8 x 7.5 in |
 | The Donnelly Tenements (the pair) | 656 g, $13.11 | 26 h 25 m | 173 | 28 | $16.41 / $20.41 | 6.9 x 7.6 x 7.3 in |
 | The Dockett Terminal Stores | 874 g, $17.48 | 29 h 44 m | 141 | 26 | $20.78 / $24.78 | 9.3 x 8.8 x 7.5 in |
