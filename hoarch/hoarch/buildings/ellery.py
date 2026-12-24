@@ -207,12 +207,17 @@ class Mills:
             assert q[0] + u > 0.2 and q[2] + u < F.L - 0.2, (n, "off its wall", q[0] + u, F.L - q[2] - u)
             assert q[1] + z > z0 - 0.7 and q[3] + z < z1 - 0.05, (n, "too high or low", q[1] + z - z0, z1 - q[3] - z)
             A = _at(F.A, u, z)
-            self.add(("DOOR-" if k == "door" else "WIN-") + n, col, s["insert"].transform(A), A=A, group="inserts", render=[(cc, m.transform(A)) for cc, m in (("Glass", s["glass"]), (col, s["insert"] - s["glass"]))])
+            if n == "office":                                   # a green leaf, the frame white from the wall's face out
+                hi, lo = (s["insert"] - s["glass"]).split_by_plane([0, 0, 1.0], 0.004)
+                self.add("DOOR-" + n, "Windows_Green", s["insert"].transform(A), A=A, group="inserts", change=(2.2, "Windows_White"), render=[(cc, m.transform(A)) for cc, m in (("Glass", s["glass"]), ("Windows_Green", lo), (col, hi))])
+                self.flat("OFFICE-SIGN", _at(A, 0, 0, 0.6), s["board"].translate([0, 0, -0.6]), group="inserts")
+            else:
+                self.add(("DOOR-" if k == "door" else "WIN-") + n, col, s["insert"].transform(A), A=A, group="inserts", render=[(cc, m.transform(A)) for cc, m in (("Glass", s["glass"]), (col, s["insert"] - s["glass"]))])
             c.append(ext(s["cut"], -9.0, 3.0).transform(A))
             p.append(ext(s["seat"].offset(0.2, MIT, 4.0), -1.0, 0.0).transform(A))
         return union(c) if c else M(), union(p) if p else M()
 
-    def posts(self, p, w=2.3, d=4.6):
+    def posts(self, p, w=2.3, d=4.2):
         x0, y0, x1, y1 = p.bounds()
         return [(x, y) for x in (x0 + d, x1 - d) for y in (y0 + d, y1 - d)], w
 
@@ -229,7 +234,7 @@ class Mills:
             m = X.lap_twill(p, inner, z0, z1, point=kind, step=2.0 if kind == 0 else 1.7)
             pads = union([ext(c, -1.0, 0.0).transform(F[i].A) for i, c in bare.items()]) if bare else M()
             m = m + (pads ^ slab(p, z0, z1))
-        P, w = self.posts(p, d=T + 2.2)
+        P, w = self.posts(p)
         sq = lambda r: cs_union([rect(x - r, y - r, x + r, y + r) for x, y in P])
         m = m + (bed ^ slab(p, z0, z1)) + slab(sq(w) - (p - inner), z0, z1)
         if kind != "rubble" and corner:                         # rebates for the corner boards
@@ -241,13 +246,15 @@ class Mills:
         m = m - cut
         if z0 > ZF:
             m = m - slab(sq(1.38), z0 - 1, z0 + down)
+        if name == "EAST-1":
+            m = m - self.axle(0.2)
         if pins and up:
             m = m + slab(sq(1.2), z1 - 0.05, z1 + up)
         self.add(name, "Granite" if kind == "rubble" else "Clapboard", _main(m), group="walls")
         if kind != "rubble" and corner:
-            self.corners(name, p, z0, z1, corner, [FAC[b][s] for s in SIDES])
+            self.corners(name, p, z0, z1, corner, 35.96 if b == "T" else 999.0)
 
-    def corners(self, name, p, z0, z1, c, F):
+    def corners(self, name, p, z0, z1, c, behind=999.0):
         """White corner boards, an L each, printed lying on one leg."""
         x0, y0, x1, y1 = p.bounds()
         H = z1 - z0 - 0.1
@@ -258,7 +265,7 @@ class Mills:
             gr = rect(-o - 1, c * 0.42 - 0.35, -o + 0.4, c * 0.42 + 0.35) + rect(c * 0.42 - 0.35, -o - 1, c * 0.42 + 0.35, -o + 0.4)      # a sunk line up each face
             m = m - ext(gr, z0 + 2.6, z1 - 2.6)
             B = np.array([[s, 0, 0, x], [0, t, 0, y], [0, 0, 1.0, 0]], float)
-            m = m.transform(B)
+            m = m.transform(B) ^ box([-9, -9, 0], [300, behind, 400])
             # on the bed: the leg that lies along y (its outer face down)
             n = np.array([-s, 0, 0.0])
             R = np.array([[0, 0, 1.0, 0], [0, 0, 0, 0], [-n[0], -n[1], 0, 0]])
@@ -266,7 +273,7 @@ class Mills:
             self.add(f"{name}-BOARD-{i + 1}", "Trim", m, P=R, group="walls")
 
     # -------------------------------------------------------------- string courses and cornices
-    def course(self, name, p, z, h, top, F, orn, out=1.5, void=None, T=T1, hole=True, c1="Green", grow=0.0, full=False):
+    def course(self, name, p, z, h, top, F, orn, out=1.5, void=None, T=T1, hole=True, c1="Green", full=False, less=None):
         """A string course printed upside down: a rounded shelf over a band of ornament, two colours, one change."""
         inn = T + 1.0
         a = lambda o, q0, q1: _ring(p, 90 if full and q0 >= z + h - top - 1e-6 else inn, o, q0, q1, void)
@@ -277,19 +284,21 @@ class Mills:
             cs = orn(u1 - u0, zt - z).translate((u0, 0)) ^ rect(u0 + 0.05, 0, u1 - 0.05, zt - z)
             for c, w in (cs if isinstance(cs, list) else [(cs, 1.2)]):
                 m = m + ext(c, 0.4, w).transform(_at(f.A, 0, z))
-        P, _ = self.posts(p, d=T + 2.2)
+        P, _ = self.posts(p)
         pads = cs_union([rect(x - 2.6, y - 2.6, x + 2.6, y + 2.6) for x, y in P]) ^ p.offset(-0.6, MIT, 4.0)
         m = m + slab(pads, z, z + h)
         if hole:
             m = m - slab(cs_union([rect(x - 1.38, y - 1.38, x + 1.38, y + 1.38) for x, y in P]), z - 1, z + h + 1)
+        if less is not None:
+            m = m - less
         self.upside(name, _main(m), zt, "Trim", c1)
 
-    def eave(self, name, p, F, rows, prof, void):
+    def eave(self, name, p, F, rows, prof, void, sign=None):
         """Under the main roofs: a core with bracket after bracket under a broad shelf (white), and the coverlet strip between."""
         z, zt, zb = ZA, ZR, ZA + 7.6
         m = _ring(p, T2 + 0.2, 0.0, z, zt, void) + _ring(p, T2 + 2.4, 0.0, zt - 2.0, zt, void)
         m = m + _ring(p, T2 + 0.2, 2.6, zb, zb + 0.8, void) + _ring(p, T2 + 0.2, 3.4, zb + 0.79, zt - 1.6, void) + _ring(p, T2 + 0.2, 4.2, zt - 1.61, zt - 1.2, void) + _ring(p, T2 + 2.4, EO, zt - 1.21, zt, void)
-        P, _ = self.posts(p, d=T2 + 2.2)
+        P, _ = self.posts(p)
         m = m + slab(cs_union([rect(x - 2.6, y - 2.6, x + 2.6, y + 2.6) for x, y in P]) ^ p.offset(-0.6, MIT, 4.0), z, z + 4.0)
         m = m - slab(cs_union([rect(x - 1.38, y - 1.38, x + 1.38, y + 1.38) for x, y in P]), z - 1, z + 3.0)
         for i, (f, us) in enumerate(F):
@@ -297,6 +306,8 @@ class Mills:
             L = u1 - u0
             n, q = X._fit(L, 11.05)
             at = [u0 + q * (k + 0.5) for k in range(n)]
+            if sign and i == 0:
+                at = [u0 + 2.0, u1 - 2.0]
             for u in at:
                 A = np.array([[f.n[0], 0, -f.u[0], f.p0[0] + f.u[0] * u], [f.n[1], 0, -f.u[1], f.p0[1] + f.u[1] * u], [0, 1.0, 0, 0]])
                 m = m + ext(prof, -0.95, 0.95).transform(A)
@@ -306,6 +317,10 @@ class Mills:
             pat, off = X.draft(rows, L, c, 0.6)
             pat = pat.translate((u0, z + 0.6)) - cs_union([rect(u - 1.75, z + 3.2, u + 1.75, 200) for u in at])
             bd = rect(u0, z, u1, z + 0.75)
+            if sign and i == 0:                                 # the name in place of the pattern
+                tx, tw = X.text(sign, 5.0, 0.86, 0.6, 0.96)
+                assert tw < L - 7.4, tw
+                pat, bd = tx.translate((u0 + L / 2 - tw / 2, z + 1.25)), CS()
             rel = X.open_((pat + bd) ^ keep, 0.3)
             s = ext(keep, 0.02, 1.4) + ext(rel, 1.39, 2.0)
             self.flat(f"{name}-STRIP-{i + 1}", _at(f.A, 0, 0), s)
@@ -341,7 +356,7 @@ class Mills:
         # brackets, seen from the side: (out from the wall, height)
         curl = poly([(-0.5, z + 9.5), (3.6, z + 9.5), (3.9, z + 8.4), (3.5, z + 7.4), (2.4, z + 6.8), (1.9, z + 5.4), (1.7, z + 4.2), (-0.5, z + 4.0)]) + circle((2.7, z + 7.6), 1.25, 24) + circle((1.0, z + 4.9), 0.95, 20)
         step = poly([(-0.5, z + 9.5), (3.9, z + 9.5), (3.9, z + 8.0), (3.0, z + 7.0), (3.0, z + 6.4), (2.0, z + 5.4), (2.0, z + 4.8), (1.0, z + 4.0), (-0.5, z + 4.0)])
-        self.eave("WEST-CORNICE", PW, FFW, X.PINES, curl, ABUT)
+        self.eave("WEST-CORNICE", PW, FFW, X.PINES, curl, ABUT, sign="ELLERY MILLS")
         self.eave("EAST-CORNICE", PE, FFE, X.ROSES, step, ABUT + TV)
         self.say("cornices")
         for k, p, F in (("W", PW, FW), ("E", PE, FE)):
@@ -353,9 +368,9 @@ class Mills:
         L, W = 120.0, 74.0
         z1 = ZR + PR_ * (EO + W / 2 - MH)
         zp = MZ + MP * MH
-        prof = lambda W=W: poly([(0, ZR), (W, ZR), (W, ZR + PR_ * EO), (W / 2 + MH, z1), (W / 2 + MH, MZ), (W / 2, zp), (W / 2 - MH, MZ), (W / 2 - MH, z1), (0, ZR + PR_ * EO)])
-        P = prof()
-        tower = box([180.9, 0, 0], [209.1, 36.05, 300]) if k == "E" else M()
+        prof = lambda b, h: poly([(0, ZR), (W, ZR), (W, ZR + PR_ * EO), (W / 2 + MH, z1), (W / 2 + b, z1), (W / 2 + b, h), (W / 2, zp), (W / 2 - b, h), (W / 2 - b, z1), (W / 2 - MH, z1), (0, ZR + PR_ * EO)])
+        P = prof(MH, MZ)
+        tower = box([180.35, 0, 0], [209.65, 36.05, 300]) if k == "E" else M()
         for fn in ("front", "rear"):                            # the gables: boards, rake boards, a light or a loading door
             f = F[fn]
             body = P - P.offset(-0.02, MIT, 4.0) + P
@@ -398,7 +413,7 @@ class Mills:
                     h_ = X.mirror(X.horn((2.6, 0), 1.9, 1.2, 150, (0.8, 0.45))).translate((37.0, MZ - 1.6)) if k == "E" else cs_union([q.translate((37.0, MZ - 3.0)) for q in X.bobbin(4.6, 3.4)[:1]])
                     rel.append((h_ ^ P, 1.4))
             if k == "E" and fn == "front":
-                rel = [(c - rect(22.7, 0, 51.3, 300), w) for c, w in rel]
+                rel = [(c - rect(22.3, 0, 51.7, 300), w) for c, w in rel]
             m = m + union([ext(X.open_(c - seat.offset(0.15, MIT, 4.0), 0.25), -0.5, w) for c, w in rel])
             if (k, fn) == ("W", "front"):
                 m = m - ext(rect(37 - 1.65, 119.35, 37 + 1.65, 122.65), -5, 5)       # the hoist beam's hole
@@ -408,7 +423,8 @@ class Mills:
                 self.add(("DOOR-" if "load" in nmw else "WIN-") + nmw, "Windows_Green", sp["insert"].transform(A), A=A, group="roof", render=[(cc, q.transform(A)) for cc, q in (("Glass", sp["glass"]), ("Windows_Green", sp["insert"] - sp["glass"]))])
         # a frame half way along
         A = _at(F["front"].A, 0, 0, -61.0)
-        fr = P - P.offset(-4.0, MIT, 4.0) + (rect(0, ZR, W, ZR + 4) ^ P) + (rect(W / 2 - 2, ZR, W / 2 + 2, 300) ^ P) + (X.line([(6, ZR), (W / 2, z1)], 3.6) + X.line([(W - 6, ZR), (W / 2, z1)], 3.6) ^ P)
+        P_ = prof(MH - 1.9, MZ + MP * 1.9)
+        fr = P_ - P_.offset(-4.0, MIT, 4.0) + (rect(0, ZR, W, ZR + 4) ^ P_) + (rect(W / 2 - 2, ZR, W / 2 + 2, 300) ^ P_) + ((X.line([(6, ZR), (W / 2, z1)], 3.6) + X.line([(W - 6, ZR), (W / 2, z1)], 3.6)) ^ P_)
         self.add(f"{nm}-FRAME", "Clapboard", ext(fr, 0, 2.0).transform(A), A=A, group="roof")
         # the roof sheets, the monitor's lights, its roof and the ridge
         t = 1.4
@@ -446,7 +462,7 @@ class Mills:
         xc = (p.bounds()[0] + p.bounds()[2]) / 2
         tv = (t + 0.4) * math.hypot(1, MP)
         zt = zp + tv
-        ya, yb = (36 - 9.0 if k == "W" else 36.1), 156 + 2.2
+        ya, yb = (36 - 9.0 if k == "W" else 37.0), 156 + 2.2
         n = int(round((yb - ya) / 6.0))
         q = (yb - ya) / n
         cap = CS.hull_points([(-3.0, zt - 1.5 + 0.06), (3.0, zt - 1.5 + 0.06), (3.0, zt - 0.7), (1.1, zt + 1.1), (-1.1, zt + 1.1), (-3.0, zt - 0.7)]) - poly([(-9, zt - 9 * MP + 0.05), (0, zt + 0.05), (9, zt - 9 * MP + 0.05), (9, zt - 20), (-9, zt - 20)])
@@ -468,17 +484,20 @@ class Mills:
             for i in range(i0, i1):
                 a = i * e + sh
                 joints.append(rect(a - 0.17, v, a + 0.17, v + c))
-                x = i + 0.5 * (j % 2) + 0.5
-                if k == "W":                                    # a chain of open diamonds
-                    r = abs(((x - 12) % 6) - 3)
-                    q = abs(j - (2 if small else 7))
-                    on = abs(r * 2 - q) in ((6,) if not small else (4,)) or (r < 0.6 and q == 0)
-                else:                                           # crosses in twill
-                    on = (int(2 * x) + (j if (j // 6) % 2 == 0 else -j)) % 12 == 0 or (not small and j in (0,) and i % 2 == 0)
+                x = 2 * i + j % 2 + 1                           # half slates; a row's parity follows its number
+                if k == "W":                                    # open diamonds joined in a chain, a small one in each
+                    if small:
+                        on = abs(x % 8 - 3) + abs(j - 2) in (0, 2)
+                    else:
+                        q = abs(x % 12 - 6) + abs(j - 7)
+                        on = q in (0, 2, 6)
+                else:                                           # twill turned back in points
+                    jj = j if j < 7 else 14 - j
+                    on = (x + jj) % 10 == 1
                 if on:
                     pale.append(rect(a + 0.17, v + 0.17, a + e - 0.17, v + c - 0.17))
         g = rect(u0, 0, u1, S)
-        return ext(g, 0, t) + ext(g - (cs_union(joints) ^ g), t - 0.01, t + 0.4) + ext(cs_union(pale) ^ g, t + 0.39, t + 0.8)
+        return ext(g, 0, t) + ext(g - (cs_union(joints) ^ g), t - 0.01, t + 0.4) + ext(cs_union(pale) ^ rect(u0, 0, u1, S - 3.6), t + 0.39, t + 0.8)
 
     # -------------------------------------------------------------- the mill over the water
     def river_mill(self):
@@ -512,7 +531,10 @@ class Mills:
         P = [(88.0, 97.0), (152.0, 97.0), (88.0, 145.0), (152.0, 145.0)]
         self.pin = P
         self.add("RIVER-1", "Granite", _main(m), group="walls")
-        tx, tw = X.text("ELLERY MILLS", 5.4, 0.86, 0.62, 0.98)
+        t0, w0 = X.text("COTTON", 5.2, 0.86, wide=0.96)
+        t1, w1 = X.text("WOOL", 5.2, 0.86, wide=0.96)
+        q0 = X.shuttle(9.6, 2.9, (w0 + 6.6, 2.6))
+        tx, tw = t0 + (q0[0] - q0[1] + q0[2]) + t1.translate((w0 + 13.2, 0)), w0 + 13.2 + w1
         g = rect(82.7 + 0.1, 31.1, 157.2, 38.5)
         assert tw < 70, tw
         bd = g.offset(-0.25, MIT, 4.0) - g.offset(-0.95, MIT, 4.0)
@@ -545,8 +567,8 @@ class Mills:
         t = 1.4
         for sd in ("front", "rear"):
             f = F[sd]
-            A = _slope(f, 3.6, z4 - 0.6 * pr, pr)
-            m = self.slate(0.05, L - 0.05, (3.6 + W / 2) * math.hypot(1, pr) - 0.06, t, "E").transform(A) - box([0, 0, 0], [240, 200, z4 + 0.02])
+            A = _slope(f, 3.2, z4 - 0.2 * pr, pr)
+            m = self.slate(0.05, L - 0.05, (3.2 + W / 2) * math.hypot(1, pr) - 0.06, t, "E").transform(A) - box([0, 0, 0], [240, 200, z4 + 0.02]) - box([81, 153.3, 0], [82.7, 160, 99]) - box([157.3, 153.3, 0], [159, 160, 99])
             self.flat(f"RIVER-ROOF-{sd}", A, _main(m).transform(inv34(A)), h=t + 0.4, c0="Roof", c1="Granite", group="roof")
         zt = zp + (t + 0.4) * math.hypot(1, pr)
         cap = CS.hull_points([(-2.6, zt - 1.45), (2.6, zt - 1.45), (2.6, zt - 0.7), (1.0, zt + 0.9), (-1.0, zt + 0.9), (-2.6, zt - 0.7)]) - poly([(-9, zt - 9 * pr + 0.05), (0, zt + 0.05), (9, zt - 9 * pr + 0.05), (9, zt - 20), (-9, zt - 20)])
@@ -561,7 +583,7 @@ class Mills:
         z = TZ
         FF = [(F["front"], None), (F["right"], (0.0, 23.9)), (F["left"], (0.1, 24.0))]
         all4 = [(F[s], None) for s in SIDES]
-        back = CS.square((400, 400), True).translate((195, 236.05)) - rect(0, 0, 1, 1)      # nothing proud of the back below the roofs
+        back = CS.square((400, 400), True).translate((195, 235.98))      # nothing proud of the back below the roofs
         self.storey("TOWER-1", "T", p, z[0], z[1], "rubble", 5.6, {2: rect(-1, 0, 99, 99)}, seed=21)
 
         def bas(L, h):
@@ -587,7 +609,8 @@ class Mills:
         A3 = [_at(f.A, u, zc, -0.8) for f, u in m0]
         for i, A in enumerate(A3):
             self.flat(f"CLOCK-{i + 1}", A, ext(dl, 0.0, 1.4) + ext(dr, 1.39, 2.0), c0="Trim", c1="Green", group="walls")
-        self.course("TOWER-CORNICE-2", p, z[5], 5.0, 2.0, all4, spin, out=2.4, T=T2, full=True)
+        feet = union([box([195 + q * 7.3 - 1.25, 24 - 3.55, z[6] - 0.8], [195 + q * 7.3 + 1.25, 24 + 3.55, z[6] + 1]) for q in (-1, 1)])
+        self.course("TOWER-CORNICE-2", p, z[5], 5.0, 2.0, FF, spin, out=2.4, T=T2, full=True, void=back, less=feet)
         # the belfry: arches on all sides over a woven parapet
         T = 2.4
         m = slab(p - p.offset(-T, MIT, 4.0), z[6], z[7]) + slab((p - p.offset(-5.2, MIT, 4.0)) ^ cs_union([rect(x - 5.2, y - 5.2, x + 5.2, y + 5.2) for x in (181, 209) for y in (12, 36)]) - p.offset(-T, MIT, 4.0) + CS(), z[6], z[7])
@@ -627,13 +650,12 @@ class Mills:
                         [((195 + q * hx_ + e, 24 + (-1 if s % 2 else 1) * (hy_ - 1.0)) if s < 2 else (195 + (-1 if s % 2 else 1) * (hx_ - 1.0), 24 + q * hy_ + e)) + (zz,) for e in (-0.45, 0.45)]
                     if a >= 1.0 and b_ <= 16.0:
                         m.append(M.hull_points(c(ax, ay, zb + a) + c(bx, by, zb + b_)))
-        m = union(m) + slab(circle((195, 24), 5.4, 40), zb + 22.0, zb + 24.0) + X.cop(12.0, 4.6, 3.4, 8).translate([195, 24, zb + 23.99])
-        zt = zb + 36.0
+        m = union(m) + M.cylinder(2.01, 4.2, 6.2, 40).translate([195, 24, zb + 20.6]) + slab(circle((195, 24), 6.2, 40), zb + 22.6, zb + 24.0) + X.cop(9.6, 5.6, 3.3, 7).translate([195, 24, zb + 23.99])
+        zt = zb + 33.6
         m = m - box([195 - 1.65, 24 - 1.15, zt - 7.6], [195 + 1.65, 24 + 1.15, zt + 1])
         self.add("TOWER-ROOF", "Copper", _main(m), group="roof")
         o, r = X.ram_vane()
-        A = np.array([[-1.0, 0, 0, 195.0], [0, 0, 1.0, 23.0], [0, 1.0, 0, zt + 2.0]])
-        A = np.array([[1.0, 0, 0, 195.0], [0, 0, -1.0, 25.0], [0, 1.0, 0, zt + 2.0]])
+        A = np.array([[1.0, 0, 0, 195.0], [0, 0, -1.0, 25.0], [0, 1.0, 0, zt + 2.6]])
         self.add("VANE", "Copper", (ext(o, 0, 2.0) + ext(r, 1.99, 2.6)).transform(A), A=A, group="roof")
         self.say("tower")
 
@@ -647,25 +669,24 @@ class Mills:
             c = cs_union([X._rot(rect(-60, k * 2.6 - 0.2, 60, k * 2.6 + 0.2), 45 if q > 0 else -45).translate((f.L / 2, zc)) ^ (rect(f.L / 2, 0, 99, 300) if q > 0 else rect(-1, 0, f.L / 2, 300)) for k in range(-14, 15) for q in (-1, 1)])
             gr.append(ext(c ^ rect(2.7, z0, f.L - 2.7, z1), -0.35, 1).transform(f.A))
         m = m - union(gr)
-        P, w = self.posts(p, d=T2 + 2.2)
+        P, w = self.posts(p)
         sq = lambda r: cs_union([rect(x - r, y - r, x + r, y + r) for x, y in P])
         m = m + slab(sq(w) - (p - inner), z0, z1)
         c = 2.7
         x0, y0, x1, y1 = p.bounds()
         m = m + slab((p - p.offset(-T2 - 1.0, MIT, 4.0)) ^ cs_union([rect(x - 5, y - 5, x + 5, y + 5) for x in (x0, x1) for y in (y0, y1)]), z0, z1)
         reb = _rebate(p, c)
-        m = m - slab(reb, z0 - 1, z1 + 1)
         for f, u in faces:
             A = _at(f.A, u, zc)
             m = m + (ext(dl.offset(1.0, RND, 2.0, 40), -2.4, -0.81).transform(A) ^ slab(p, z0, z1)) - ext(dl.offset(0.14, MIT, 4.0), -0.8, 3).transform(A)
-        m = m - slab(sq(1.38), z0 - 1, z0 + 1.8) + slab(sq(1.2), z1 - 0.05, z1 + 2.6)
+        m = m - slab(reb, z0 - 1, z1 + 1) - slab(sq(1.38), z0 - 1, z0 + 1.8) + slab(sq(1.2), z1 - 0.05, z1 + 2.6)
         self.add("TOWER-3", "Clapboard", _main(m), group="walls")
-        self.corners("TOWER-3", p, z0, z1, 2.6, None)
+        self.corners("TOWER-3", p, z0, z1, 2.6, 35.96)
 
     # -------------------------------------------------------------- the ground, the river and its works
     def item(self, name, colour, m, x, y, turn=0.0, foot=False, sink=0.6, z=ZF, where=None, **kw):
         """Something that stands on the ground, in a socket of its own shape."""
-        cs = cs_union([c for c in m.slice(0.05).decompose() if c.area() > 0.3])
+        cs = (m ^ box([-200, -200, -1], [200, 200, sink + (0.02 if where is None else 0.72)])).project()
         T = lambda q: q.rotate([0, 0, turn]).translate([x, y, z - sink])
         (self.pock if where is None else where).append(T(slab(cs.offset(0.15, MIT, 4.0), 0, 6.0)))
         q = m.translate([0, 0, 0])
@@ -694,13 +715,13 @@ class Mills:
             # the yard on it
             g = lot - notch
             seat = p.offset(0.12, MIT, 4.0) - p.offset(-T1 - 0.3, MIT, 4.0)
-            P, r = self.posts(p, d=T1 + 2.2)
+            P, r = self.posts(p)
             seat = seat + cs_union([rect(x - r - 0.2, y - r - 0.2, x + r + 0.2, y + r + 0.2) for x, y in P])
             room = p.offset(-T1 - 4.4, MIT, 4.0) - rect(0, 93, SX, 99)
             over = p
             if not w:
                 seat = seat + (PT.offset(0.12, MIT, 4.0) - PT.offset(-T1 - 0.3, MIT, 4.0))
-                P, r = self.posts(PT, d=T1 + 2.2)
+                P, r = self.posts(PT)
                 seat = seat + cs_union([rect(x - r - 0.2, y - r - 0.2, x + r + 0.2, y + r + 0.2) for x, y in P])
                 room = room + PT.offset(-T1 - 5.0, MIT, 4.0)
                 over = over + PT
@@ -714,7 +735,7 @@ class Mills:
             here = [q for q in self.pock if (q.bounding_box()[0] < X0) == w]
             if here:
                 m = m - union(here)
-            self.add(f"{nm}-YARD", "Yard", _main(m), group="foundation")
+            self.add(f"{nm}-YARD", "Yard", _main(m - self.axle(0.25)), group="foundation")
             # steps down to the footbridge
             n = 4
             s = 1 if w else -1
@@ -743,7 +764,9 @@ class Mills:
         under = cs_union([rect(x - r, 80, x + r, 200) for x, r, _ in ARCH])
         seat = (seat - under.offset(-0.2, MIT, 4.0)) + cw
         open_w = lot - seat.offset(0.5, MIT, 4.0)
-        fo, ho = X.ripples(open_w, 7, 46, wake=[(111.0, 153.0, 3.0), (138.5, 153.0, 2.6)], run=(6.0, 14.0))
+        fo, ho = X.stream(open_w, (85.0, 90.0, 95.5, 101.5, 107.0, 115.0, 121.0, 127.0, 132.5, 143.0, 148.5, 154.0), SY - 2.0, 152.0, 7, wake=[(111.0, 153.0, 3.0), (138.5, 153.0, 2.6)], hw=(0.5, 0.75), hold=0.7, cross=0.42)
+        f2, h2 = X.stream(open_w ^ rect(80, 0, 137, 200), (85.5, 91.0, 97.0, 103.0, 115.5, 121.0, 127.0, 133.0), 92.0, YW, 8, hw=(0.6, 0.7), hold=1.0, cross=0.5)
+        fo, ho = fo + f2, ho + h2
         m = slab(lot, 0, 2.4) + slab(fo, 2.39, 3.0) - slab(ho, 2.0, 5)
         m = m.translate([0, 0, 11.6]) - slab(seat, 13.4, 30)
         for q in self.pond:
@@ -758,9 +781,11 @@ class Mills:
         legs = rect(82.1, 4.5, 83.6, 16.5) + rect(156.4, 4.5, 157.9, 16.5) + rect(117.0, 4.5, 123.0, 16.5) + poly([(117.2, 5), (117.2, 4.4), (120, 1.4), (122.8, 4.4), (122.8, 5)])
         fixed = weir + pit + race + legs
         op = lot - fixed.offset(0.5, MIT, 4.0)
-        fo, ho = X.ripples(op ^ rect(0, 0, 136.4, 99), 11, 60, foot=YW - 9.9, wake=[(120.0, 18.0, 3.4), (138.5, 38.0, 2.0)])
-        f2, h2 = X.ripples(op ^ rect(140.6, 0, 200, 99), 12, 14, foot=WY + 0.5, run=(5.0, 11.0))
+        xs = np.linspace(84.6, 134.8, 11)
+        fo, ho = X.stream(op ^ rect(0, 0, 136.4, 99), xs, YW - 11.0, -1.0, 11, wake=[(120.0, 18.0, 3.4)], hw=(1.15, 0.45), hold=0.42, boil=[(82.6, 136.2, YW - 9.8, 8.5)])
+        f2, h2 = X.stream(op ^ rect(136.0, 0, 200, 99), (142.4, 146.6, 151.0, 155.6), WY - 1.0, -1.0, 12, wake=[(138.5, 38.6, 1.6)], hw=(1.1, 0.45), hold=0.6, boil=[(140.6, 157.6, WY - 0.4, 13.0)])
         fo, ho = fo + f2, ho + h2
+        ho = ho - fo.offset(0.7, MIT, 4.0)
         tabs = cs_union([rect(X0 - 5, y - 5, X0 + 1, y + 5) + rect(X1 - 1, y - 5, X1 + 5, y + 5) for y in (30.0, 66.0)])
         m = slab(lot, 0, WL) + slab(fo, WL - 0.01, WL + 0.6) - slab(ho, WL - 0.4, 5) + slab(tabs, 0, 1.2) - slab(fixed.offset(0.12, MIT, 4.0), 1.8, 30) - slab((weir + race).offset(-2.4, MIT, 4.0), -1, 9)
         for q in self.tail:
@@ -785,9 +810,9 @@ class Mills:
         t = np.linspace(math.asin(4.8 / rr), math.pi / 2, 24)
         c = poly(np.vstack([[(WY, 1.8), (YW, 1.8), (YW, WU)], np.c_[WY + rr * np.cos(t), WZ - rr * np.sin(t)]]))
         m = ext(c, 140.1, 157.9).transform(np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]]))
-        fo, ho = X.ripples(rect(141, 73.5, 157, YW), 13, 12, run=(3.0, 7.0))
+        fo, ho = CS(), cs_union([X.band([(x + 0.3, YW - 0.4), (x - 0.3, 79.5), (x + 0.2, 74.2)], 0.45) for x in (143.6, 147.0, 150.8, 154.4)])
         gx, gy = 149.0, 79.6
-        m = m - slab(ho, WU - 0.4, 40) + slab(fo - rect(140, 76, 159, 81), WU - 0.01, WU + 0.4) - union([box([gx + s * 7.5 - 1.45, gy - 2.75, WU - 2.7], [gx + s * 7.5 + 1.45, gy + 0.15, 40]) for s in (-1, 1)])
+        m = m - slab(ho, WU - 0.4, 40) - union([box([gx + s * 7.5 - 1.45, gy - 2.75, WU - 2.7], [gx + s * 7.5 + 1.45, gy + 0.15, 40]) for s in (-1, 1)])
         hi, lo = m.split_by_plane([0, 0, 1.0], 12.8 + 0.004)
         self.add("RACE", "Granite", _main(m), change=(11.0, "Water"), group="water", render=[("Granite", lo), ("Water", hi)])
         A = np.array([[1.0, 0, 0, gx], [0, 0, -1.0, gy], [0, 1.0, 0, WU]])
@@ -805,8 +830,7 @@ class Mills:
         self.add("WHEEL", "Wood", a.transform(np.array([[0, 0, 1.0, 143.2], [1.0, 0, 0, WY], [0, 1.0, 0, WZ]])), A=np.array([[0, 0, 1.0, 143.2], [1.0, 0, 0, WY], [0, 1.0, 0, WZ]]), group="walkway")
         B = np.array([[0, 0, -1.0, 154.8], [-1.0, 0, 0, WY], [0, 1.0, 0, WZ]])
         self.add("WHEEL-RIM", "Wood", b.transform(B), A=B, group="walkway")
-        ax = ext(X.HEX(af), 136.6, 159.1).transform(np.array([[0, 0, 1.0, 0], [1.0, 0, 0, WY], [0, 1.0, 0, WZ]]))
-        self.add("AXLE", "Wood", ax, group="walkway")
+        self.add("AXLE", "Wood", self.axle(), group="walkway")
         # -- the footbridge: two low arches of granite printed on their side, woven iron panels let into it
         zd = 10.4
         ar = []
@@ -836,22 +860,29 @@ class Mills:
         m = m - ext(sl, 0.6, 2.4) - ext(sl, 9.6, 11.4)
         self.add("FOOTBRIDGE", "Granite", _main(m).transform(A), A=A, group="walkway")
         for i, w0 in enumerate((0.7, 9.7)):
-            self.add(f"BRIDGE-PANEL-{i + 1}", "Green", ext(self.panel(84.6, 155.4, zd - 1.2, zd + 8.4), w0, w0 + 1.6).transform(A), A=_at(A, 0, 0, w0), group="walkway")
+            self.add(f"BRIDGE-PANEL-{i + 1}", "Green", ext(self.panel(84.6, 155.4, zd - 1.2, zd + 7.6), w0, w0 + 1.6).transform(A), A=_at(A, 0, 0, w0), group="walkway")
         self.say("river")
 
     @staticmethod
+    def axle(g=0.0, af=3.4):
+        """The wheel's axle, ``g`` bigger all round."""
+        return ext(X.HEX(af + 2 * g), 136.6 - g, 159.1 + g).transform(np.array([[0, 0, 1.0, 0], [1.0, 0, 0, WY], [0, 1.0, 0, WZ]]))
+
+    @staticmethod
     def panel(a, b, z0, z1):
-        """A cast-iron side for the footbridge: woven bars and bolls between square posts, no thin rods."""
+        """A cast-iron side for the footbridge: shuttles between square posts, broad bars, no thin rods."""
         g = rect(a, z0, b, z1)
         n = 4
         q = (b - a) / n
-        inn = rect(a + 1.4, z0 + 2.7, b - 1.4, z1 - 1.4)
-        A_, B_ = X._weave(b - a, z1 - z0, 3.7, 1.45)
-        la = (A_ + B_).translate(((a + b) / 2, (inn.bounds()[1] + inn.bounds()[3]) / 2)) ^ inn
-        med = cs_union([X._oval(3.5, 2.7, (a + q * (k + 0.5), (inn.bounds()[1] + inn.bounds()[3]) / 2)) for k in range(n)])
-        po = cs_union([rect(a + q * k - 1.1, z0, a + q * k + 1.1, z1 + 0.4) + circle((a + q * k, z1 + 1.0), 1.3, 20) for k in range(1, n)] + [rect(a, z0, a + 2.0, z1 + 0.4), rect(b - 2.0, z0, b, z1 + 0.4)])
-        r = (g - inn) + la + med + po
-        fill = cs_union([c for c in (inn - r).decompose() if c.offset(-0.55, RND, 2.0, 12).is_empty()])      # no hole too small to print
+        lo, hi = z0 + 2.7, z1 - 1.4
+        c, h = (lo + hi) / 2, hi - lo
+        r = g - rect(a + 1.4, lo, b - 1.4, hi)
+        for k in range(n):                                      # a great shuttle to a bay, its bobbin in it, a ring at every post
+            x = a + q * (k + 0.5)
+            body = X.shuttle(q - 1.4, h + 1.0, (x, c))[0]
+            r = r + ((body - body.offset(-1.5, RND, 2.0, 24)) ^ g) + X._oval(3.6, 1.0, (x, c)) + rect(x - q / 2 + 1, c - 0.7, x + q / 2 - 1, c + 0.7)
+        r = r + cs_union([rect(a + q * k - 1.1, z0, a + q * k + 1.1, z1) for k in range(1, n)] + [rect(a, z0, a + 2.0, z1), rect(b - 2.0, z0, b, z1)])
+        fill = cs_union([w for w in (g - r).decompose() if w.offset(-0.55, RND, 2.0, 12).is_empty()])      # no hole too small to print
         return r + fill
 
     # -------------------------------------------------------------- what the hands left about
@@ -876,15 +907,25 @@ class Mills:
         self.add("HOIST", "Wood", ext(hb, 0, 2.9).transform(A), A=A, group="roof")
         b = bl(9, L=10.0, W=8.4, H=7.6).translate([0, 0, 96.6]) - box([-3.2, -1.65, 100.9], [3.2, 1.65, 120])
         self.add("HOIST-BALE", "Trim", _main(b.rotate([0, 0, 90]).translate([45.0, 26.4, 0])), group="roof")
-        # wool on the tenterhooks in the yard behind
-        for i, (x, y) in enumerate(((40.0, 171.0), (199.0, 171.0))):
-            g = rect(-21, 3.0, 21, 13.0)
-            fr = cs_union([rect(a - 1.3, -1.4, a + 1.3, 14.4) for a in (-21.0, -7.0, 7.0, 21.0)] + [rect(-22.3, 12.4, 22.3, 14.0), rect(-22.3, 2.0, 22.3, 3.6)])
-            ck = cs_union([rect(-20, v - 0.45, 20, v + 0.45) for v in (5.6, 8.0, 10.4)] + [rect(v - 0.45, 3, v + 0.45, 13) for v in np.arange(-18.2, 20, 2.8)]) if i == 0 else cs_union([X._rot(rect(-30, v - 0.6, 30, v + 0.6), 45, (0, 8)) ^ g for v in np.arange(-22, 42, 3.4)])
+        # blankets drying in the yards behind, hung on a tenter frame each and sagging between its posts
+        for i, (x, y, rows) in enumerate(((40.0, 171.0, X.ROSES), (199.0, 171.0, X.TRACKS))):
+            ps = (-21.0, -7.0, 7.0, 21.0)
+            fr = cs_union([rect(a - 1.3, -1.4, a + 1.3, 16.6) + poly([(a - 1.3, 16.5), (a + 1.3, 16.5), (a, 17.8)]) for a in ps] + [rect(-22.3, 13.4, 22.3, 15.6), rect(-22.3, 1.6, 22.3, 3.0)])
             A = np.array([[-1.0, 0, 0, x], [0, 0, 1.0, y - 1.0], [0, 1.0, 0, ZF]])
-            m = ext(g + fr, 0, 1.4) + ext(fr + (ck ^ g), 1.39, 2.0)
-            self.flat(f"TENTER-{i + 1}", A, m, group="street")
-            for a in (-21.0, -7.0, 7.0, 21.0):
+            self.add(f"TENTER-{i + 1}", "Wood", ext(fr, 0, 2.0).transform(A), A=A, group="street")
+            t = np.linspace(-19.6, 19.6, 57)
+            sag = np.abs(np.sin(np.pi * (t + 7.0) / 14.0)) ** 0.8
+            cl = poly(np.vstack([np.c_[t, 4.6 - 1.5 * sag], np.c_[t, 15.0 - 1.4 * sag][::-1]]))
+            pat = X._bits([r * (8 if i else 6) for r in rows], 0.85)
+            q = pat.bounds()
+            pat = pat.translate((-(q[0] + q[2]) / 2, 9.0 - (q[1] + q[3]) / 2)) if i == 0 else cs_union([pat.translate((-(q[0] + q[2]) / 2, v)) for v in (4.4, 9.4)])
+            hook = cs_union([rect(a - 0.7, 13.6, a + 0.7, 16.0) for a in (-18.4, -7.0, 7.0, 18.4)])
+            cl = cl + hook
+            rim = cl - cl.offset(-0.8, MIT, 4.0)
+            m = ext(cl, 0, 1.4) + ext(X.open_((pat ^ cl.offset(-1.3, MIT, 4.0)) + rim, 0.3), 1.39, 2.0)
+            B = _at(A, 0, 0, 2.0)
+            self.flat(f"BLANKET-{i + 1}", B, m, group="street")
+            for a in ps:
                 self.pock.append(box([x - a - 1.45, y - 1.2, ZF - 1.4], [x - a + 1.45, y + 1.2, ZF + 5]))
         # ducks
         for i, (x, y, r, w, z) in enumerate(((104.0, 40.0, -70, self.tail, WL), (111.0, 33.0, -110, self.tail, WL), (100.0, 170.0, 200, self.pond, WU), (107.0, 164.0, 160, self.pond, WU), (99.0, 161.0, 120, self.pond, WU))):

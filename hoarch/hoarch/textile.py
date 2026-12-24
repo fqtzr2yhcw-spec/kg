@@ -8,7 +8,7 @@ with another building.
 - windows ``win_shuttle``, ``win_boll``, ``win_hank``, ``win_horns``, ``win_warp``, ``win_stair``, ``win_yarn``, ``win_reed``; doors
   ``door_load``, ``door_office``, ``door_back``.
 - ``text``: the fat slab letters of 1836.
-- the water: ``ripples``, ``fall``; the works: ``wheel``, ``gate``; the tower: ``dial``, ``bell``, ``cop``, ``ram_vane``.
+- the water: ``stream``, ``fall``; the works: ``wheel``, ``gate``; the tower: ``dial``, ``bell``, ``cop``, ``ram_vane``.
 
 Millimetres at 1:87.1, for a 0.4 mm nozzle at 0.2 mm layers. Local frames are (u, v, w): w = 0 is the wall's face.
 """
@@ -224,16 +224,15 @@ def horn(c, r, turns=1.35, a0=100.0, w=(0.95, 0.5), s=1):
 
 
 def yarn(r, c=(0.0, 0.0), t=0.72):
-    """The winds of a ball of yarn: three sets of curves crossing."""
-    out = []
-    for a, sh in ((20, 0.0), (140, 0.0), (260, 0.0)):
-        for d in (-0.02, 0.36, 0.72):
-            R = r * 1.45
-            k = r * (0.15 + d)
-            q = circle((0, k - R), R + t / 2, 64) - circle((0, k - R), R - t / 2, 64)
-            q = q ^ poly([(0, 0), (r * 1.6 * math.cos(math.radians(26)), r * 1.6 * math.sin(math.radians(26))), (0, r * 2), (-r * 1.6 * math.cos(math.radians(26)), r * 1.6 * math.sin(math.radians(26)))])
-            out.append(_rot(q, a))
-    return (cs_union(out) ^ circle((0, 0), r, 48)).translate(c)
+    """The winds of a ball of yarn: three bundles of curves, each wound over the last."""
+    big = lambda k, a, R: _rot(circle((0, k - R), R, 96), a)      # the ball below one wind
+    arc = lambda k, a, R=1.35: _rot(circle((0, k - R * r), R * r + t / 2, 96) - circle((0, k - R * r), R * r - t / 2, 96), a)
+    one = big(0.30 * r, 28, 1.35 * r)
+    two = big(0.02 * r, 128, 1.6 * r)
+    A = cs_union([arc(0.30 * r, 28), arc(0.30 * r - 2.6, 28), arc(0.30 * r - 5.2, 28)]) ^ one
+    B = cs_union([arc(0.02 * r, 128, 1.6), arc(0.02 * r + 2.6, 128, 1.6)]) - one
+    C = cs_union([arc(0.02 * r, 128, 1.6)] + [arc(k, 252, 1.8) for k in (0.52 * r, 0.52 * r - 2.6)]) - one - two
+    return ((A + B + C) ^ circle((0, 0), r, 48)).translate(c)
 
 
 # ------------------------------------------------------------------ coverlet patterns in little squares
@@ -292,7 +291,7 @@ def draft(rows, L, c, m=0.0):
 # ------------------------------------------------------------------ letters: fat slabs
 def glyph(ch, S=0.27, t=0.155):
     """(shape one high, width)."""
-    W = {"E": .78, "L": .74, "R": .86, "Y": .86, "M": 1.06, "I": .50, "S": .70, "O": .80, "F": .74, "C": .76, "1": .52, "8": .72, "3": .70, "6": .72}[ch]
+    W = {"E": .78, "L": .74, "R": .86, "Y": .86, "M": 1.06, "I": .50, "S": .70, "O": .80, "F": .74, "C": .76, "1": .52, "8": .72, "3": .70, "6": .72, "T": .80, "N": .94, "W": 1.16, "&": .96}[ch]
     s0 = 0.10
     stem = lambda x, y0=0.0, y1=1.0: rect(x, y0, x + S, y1)
     slabs = lambda x, y: rect(x - s0, y, x + S + s0, y + t)
@@ -326,6 +325,13 @@ def glyph(ch, S=0.27, t=0.155):
     elif ch == "C":
         q = ring(0, W + 0.02, 0, 1) - rect(W * 0.62, 0.36, W + 1, 0.66) + rect(W - 0.10 - t * 0.6, 0.64, W, 0.94) + rect(W - 0.10 - t * 0.6, 0.06, W, 0.36)
         q = q - rect(W * 0.62, 0.37, W + 1, 0.63)
+    elif ch == "T":
+        x = (W - S) / 2
+        q = stem(x) + slabs(x, 0) + rect(0, 1 - t, W, 1) + mirror(rect(W / 2 - t, 0.66, W / 2, 1)).translate((W / 2, 0))
+    elif ch == "N":
+        q = rect(0.12, 0, 0.12 + S * 0.6, 1) + rect(W - 0.12 - S * 0.6, 0, W - 0.12, 1) + rect(0, 0, 0.40, t) + rect(0, 1 - t, 0.3, 1) + rect(W - 0.40, 1 - t, W, 1) + poly([(0.12, 1), (0.12 + S * 1.15, 1), (W - 0.12, 0), (W - 0.12 - S * 1.15, 0)])
+    elif ch == "W":
+        q = cs_union([poly([(a, 1), (a + S * k, 1), (b + 0.05, 0), (b - 0.09, 0)]) for a, k, b in ((0.06, 1.0, 0.36), (0.50, 1.0, 0.80))] + [poly([(a - S * 0.55, 1), (a, 1), (b + 0.09, 0), (b - 0.05, 0)]) for a, b in ((0.68, 0.36), (1.10, 0.80))]) + rect(-0.02, 1 - t, 0.42, 1) + rect(W - 0.32, 1 - t, W + 0.02, 1)
     elif ch in "S":
         a = np.array([(W - 0.12, 0.74), (W * 0.62, 0.92), (W * 0.30, 0.89), (0.15, 0.74), (W * 0.32, 0.57), (W * 0.66, 0.43), (W - 0.15, 0.27), (W * 0.68, 0.10), (W * 0.36, 0.08), (0.12, 0.27)])
         q = band(a, (0.07, 0.08, 0.10, 0.125, 0.14, 0.14, 0.125, 0.10, 0.08, 0.07), 6) + rect(W - 0.17, 0.64, W - 0.02, 0.98) + rect(0.02, 0.02, 0.17, 0.36)
@@ -348,6 +354,21 @@ def text(s, h, gap=0.85, space=0.5, wide=1.0):
         q, w = glyph(ch)
         out.append(q.scale((h * wide, h)).translate((x, 0)))
         x += w * h * wide + gap
+    return cs_union(out), x - gap
+
+
+def plain(s, h=4.0, t=0.8, gap=0.8):
+    """Small signs: plain block letters with no stroke or hole under ``t``. (cross-section, width)"""
+    x, out = 0.0, []
+    for ch in s:
+        w = {"O": 2.6, "F": 2.0, "I": t, "C": 2.3, "E": 2.0}[ch]
+        r = rect(0, 0, w, h)
+        rr = r.offset(-0.7, MIT, 4.0).offset(0.7, RND, 2.0, 20) if w > 1.5 else r
+        q = {"O": lambda: rr - rect(t, t, w - t, h - t), "I": lambda: r, "C": lambda: rr - rect(t, t, w - t, h - t) - rect(w - t - 0.1, 1.3, w + 1, h - 1.3),
+             "E": lambda: rect(0, 0, t, h) + rect(0, 0, w, t) + rect(0, h - t, w, h) + rect(0, h / 2 - t / 2, w, h / 2 + t / 2),
+             "F": lambda: rect(0, 0, t, h) + rect(0, h - t, w, h) + rect(0, h / 2 - t / 2, w, h / 2 + t / 2)}[ch]()
+        out.append(q.translate((x, 0)))
+        x += w + gap
     return cs_union(out), x - gap
 
 
@@ -470,9 +491,9 @@ def win_warp(w=8.6, h=14.8):
     eye = mirror(cs_union([circle((w / 2 + 0.95, zc * q), 0.4, 12) for q in (0.36, 0.64, 0.92)]))
     kb, kg = bobbin(3.6, 3.0, (0, h - 0.2), 2)
     s = rect(-w / 2 - 1.6, -1.4, w / 2 + 1.6, 0.3)
-    bars = rect(-w, zc - 0.45, w, zc + 0.45) + (_oval(1.5, 1.3, (0, zc)) ^ rect(-9, zc, 9, 99))
-    bars = bars + cs_union([line([(0.9 * math.cos(a), zc + 0.9 * math.sin(a)), (9 * math.cos(a), zc + 9 * math.sin(a))], 0.7) for a in np.radians([30, 60, 90, 120, 150])])
-    bars = bars + cs_union([rect(-w / 2 + w * k / 3 - 0.34, 0, -w / 2 + w * k / 3 + 0.34, zc) for k in (1, 2)] + [rect(-w, zc / 2 - 0.45, w, zc / 2 + 0.45)])
+    bars = rect(-w, zc - 0.45, w, zc + 0.45) + (_oval(1.1, 1.0, (0, zc)) ^ rect(-9, zc, 9, 99))
+    bars = bars + cs_union([line([(0.6 * math.cos(a), zc + 0.6 * math.sin(a)), (9 * math.cos(a), zc + 9 * math.sin(a))], 0.7) for a in np.radians([45, 90, 135])])
+    bars = bars + cs_union([rect(-0.36, 0, 0.36, zc)] + [rect(-w, zc * k / 3 - q, w, zc * k / 3 + q) for k, q in ((1, 0.34), (2, 0.34))])
     seat = cs_union([base, ear, kb, s, op])
     return _insert(op, bars, [(base - ins, 0, 1.0), (ear - ins, 0, 1.0), (ear - eye - ins, 0.99, 1.5), (kb - ins, 0, 1.4), (kb - kg - ins, 1.39, 2.0), (s - ins, 0, 2.0)], seat)
 
@@ -586,19 +607,24 @@ def door_office(w=9.6, h=22.0):
     post = mirror(poly([(x + b, a * H) for a, b in prof] + [(x - b, a * H) for a, b in prof[::-1]]))
     ring = mirror(cs_union([rect(x - 1.3, H * q - 0.16, x + 1.3, H * q + 0.16) for q in (0.44, 0.5, 0.56)]))
     y = h + 0.4
-    fr = rect(-x - 1.5, H - 0.1, x + 1.5, y + 5.6)
-    t, tw = text("OFFICE", 3.5, 0.75, wide=0.72)
-    hood = rect(-x - 2.3, y + 5.5, x + 2.3, y + 6.7)
+    B = x + 1.75
+    fr = rect(-x - 1.5, H - 0.1, x + 1.5, y + 0.5) + rect(-B - 0.75, y - 0.1, B + 0.75, y + 6.3)
+    bd = rect(-B, y + 0.45, B, y + 5.85)                         # OFFICE, a board of its own let into the lintel
+    t, tw = plain("OFFICE")
+    assert tw < 2 * B - 1.0, tw
+    hood = rect(-B - 1.1, y + 6.2, B + 1.1, y + 7.4)
+    y += 0.7
     ped = poly([(-x - 1.9, y + 6.6), (x + 1.9, y + 6.6), (x * 0.55, y + 7.8), (2.4, y + 9.8), (-2.4, y + 9.8), (-x * 0.55, y + 7.8)])
     rh = mirror(horn((2.5, y + 9.4), 1.75, 1.15, 160, (0.8, 0.42)))
     face = poly([(-1.3, y + 11.0), (1.3, y + 11.0), (1.0, y + 8.6), (0.6, y + 6.9), (-0.6, y + 6.9), (-1.0, y + 8.6)]).offset(0.15, RND, 2.0, 12)
     nose = cs_union([circle((q, y + 9.6), 0.3, 10) for q in (-0.62, 0.62)])
     seat = cs_union([base, post, fr, hood, ped, rh, face, op, rect(-x, 0, x, H)])
-    frl = [(base - ins, 0, 0.8), (post, 0, 1.4), (post - ring, 1.39, 2.2), (fr - ins, 0, 1.2), (t.translate((-tw / 2, y + 1.2)), 1.19, 1.8), (hood, 0, 2.6), (ped, 0, 1.2), (rh, 0, 2.2), (face, 0, 2.6)]
+    frl = [(base - ins, 0, 0.8), (post, 0, 1.4), (post - ring, 1.39, 2.2), (fr - ins, 0, 0.6), (fr - bd.offset(0.14, MIT, 4.0) - ins, 0.59, 1.8), (hood, 0, 2.6), (ped, 0, 1.2), (rh, 0, 2.2), (face, 0, 2.6)]
     frl[-1:] = [(face, 0, 2.2), (face - nose, 2.19, 2.8)]
     m = _insert(op, None, frl, seat, leaf_=leaf_, floor=0.6)
     m["glass"] = m["glass"] + ext(op.offset(-CLR, MIT, 4.0) ^ rect(-9, zc, 9, 99), -PL, -PL + 0.4)
     m["insert"] = main_(m["insert"] + m["glass"])
+    m["board"] = ext(bd, 0.6, 2.0) + ext(t.translate((-tw / 2, y + 0.45)), 1.99, 2.6)
     return m
 
 
@@ -628,42 +654,56 @@ def door_back(w=9.0, h=19.0, kind=0):
 
 
 # ------------------------------------------------------------------ the water
-def ripples(region, seed=0, n=60, foot=None, wake=(), run=(7.0, 17.0), w=(0.5, 0.95)):
-    """(foam, hollows): white crests drawn out along a stream that runs toward -y, and hollows between them. ``foot``: the y the
-    water boils under a fall at; ``wake``: points it parts round, (x, y, half width)."""
+def stream(region, xs, y0, y1, seed=0, wake=(), hw=(1.15, 0.42), hold=0.45, cross=0.8, boil=None, lace=(0.0, 0.0)):
+    """(foam, hollows) on water that runs from ``y0`` down to ``y1``: long streaks drawn out with the current, thick at the top and
+    trailing off, joined by crescents; hollow ripples between them. ``xs``: where the streaks start; ``wake``: piers they part
+    round (x, y, half width); ``hold``: how far down the shortest one gets; ``boil``: (x0, x1, y, depth) a lace of foam."""
     rng = np.random.default_rng(seed)
     b = region.bounds()
-    inn = region.offset(-0.9, MIT, 4.0)
+    run = y0 - y1
 
-    def flow(x, y):
+    def at(x, y):
         dx = 0.0
-        for cx, cy, r in wake:                                  # bent aside round a pier and closing behind it
-            d = y - cy
-            dx += (1 if x >= cx else -1) * (r + 1.2) * math.exp(-((x - cx) / (r * 1.7)) ** 2) * math.exp(-(d / 7.0) ** 2)
-        return x + dx + 0.8 * math.sin(y / 6.5 + x / 9.0)
-    F, H = [], []
-    for k in range(n * 2):
-        x, L = rng.uniform(b[0] + 1.5, b[2] - 1.5), rng.uniform(*run)
-        y = b[1] + (b[3] - b[1]) * rng.random() ** (0.62 if foot is not None else 1.0)
-        T = np.linspace(0, 1, 7)
-        s = rng.uniform(-1.4, 1.4)
-        P = np.array([(flow(x + s * t * t, y - L * t), y - L * t) for t in T])
-        q = band(P, (0.42, w[1] if k % 2 == 0 else w[0] + 0.15, w[1] * 0.9, 0.42), 3)
-        (F if k % 2 == 0 else H).append(q)
+        for cx, cy, r in wake:
+            k = (y - cy) / (9.0 if y > cy else 13.0)
+            dx += (1 if x >= cx else -1) * (r + 1.6) * math.exp(-((x - cx) / (r * 2.2)) ** 2) * math.exp(-k * k)
+        return x + dx + 0.9 * math.sin(y / 7.5 + x / 11.0) + 0.35 * math.sin(y / 3.1 + x)
+    F, H, ln = [], [], []
+    for x in xs:
+        L = run * min(1.06, rng.uniform(hold, 1.25))
+        T = np.linspace(0, 1, max(8, int(L / 4)))
+        w = hw[0] * rng.uniform(0.8, 1.15)
+        P = np.array([(at(x, y0 - L * t), y0 - L * t) for t in T])
+        F.append(band(P, [w * (1 - 0.35 * t) * (1 + 0.22 * math.sin(9 * t + x)) + (hw[1] - w * 0.65) * t ** 2 for t in T], 3))
+        ln.append((x, L))
+    for (xa, La), (xb, Lb) in zip(ln[:-1], ln[1:]):             # crescents between neighbours, bowed down the stream
+        y = y0 - rng.uniform(2.0, 5.0)
+        while y > y0 - min(La, Lb) + 2:
+            t = (y0 - y) / run
+            if rng.random() < cross * (1.05 - 0.75 * t):
+                p, q = at(xa, y), at(xb, y)
+                if abs(q - p) < 11:
+                    h = 0.30 * abs(q - p) + 0.7
+                    F.append(band([(p, y), ((p + q) / 2, y - h), (q, y)], (0.5, 0.42 + 0.5 * (1 - t), 0.5), 6))
+            y -= rng.uniform(4.6, 8.4)
+        xm = (xa + xb) / 2
+        y = y0 - rng.uniform(5.0, 9.0)
+        while y > y1 - 2:                                       # and ripples in the water between
+            L = rng.uniform(5.0, 11.0)
+            H.append(band([(at(xm, y - L * t) + 0.5 * math.sin(6 * t + xm), y - L * t) for t in np.linspace(0, 1, 5)], (0.35, 0.6, 0.6, 0.35), 3))
+            y -= L + rng.uniform(1.0, 3.5)
     f = cs_union(F)
-    if foot is not None:                                        # the boil: scallops thrown out from the foot, thinning
-        blob = []
-        for x in np.arange(b[0] + 1, b[2], 2.1):
-            r = rng.uniform(1.6, 3.2)
-            blob.append(circle((x + rng.uniform(-0.6, 0.6), foot - rng.uniform(0.0, 3.0)), r, 20))
-            if rng.random() < 0.6:
-                blob.append(circle((x + rng.uniform(-1, 1), foot - rng.uniform(5.0, 9.5)), rng.uniform(0.8, 1.7), 16))
-        boil = cs_union(blob)
-        hole = cs_union([circle((x + rng.uniform(-0.8, 0.8), foot - rng.uniform(1.6, 5.0)), rng.uniform(0.7, 1.15), 14) for x in np.arange(b[0] + 2, b[2] - 1, 3.4)])
-        f = f + (boil - hole)
-    for cx, cy, r in wake:                                      # a collar of foam at the pier's nose
-        f = f + (circle((cx, cy), r + 1.4, 30) ^ rect(cx - 9, cy - 1.0, cx + 9, cy + 9))
+    for x0, x1, y, d in (boil or ()):                           # where it falls in: a broad lace of foam, holed, scalloped at its edge
+        n, q = _fit(x1 - x0, 3.6)
+        bl = [rect(x0, y - d * 0.45, x1, y)] + [circle((x0 + q * (k + 0.5) + rng.uniform(-0.5, 0.5), y - d * rng.uniform(0.38, 0.62)), q * rng.uniform(0.55, 0.8), 24) for k in range(n)]
+        ho = [_oval(rng.uniform(0.75, 1.1), rng.uniform(0.6, 0.85), (x0 + q * (k + 0.5 * (j % 2) + 0.35) + rng.uniform(-0.4, 0.4), y - 1.5 - 2.3 * j), 18) for k in range(n) for j in range(int(d / 2.3)) if rng.random() < 0.85]
+        f = f + (cs_union(bl) - cs_union(ho))
+    for cx, cy, r in wake:                                      # a collar at each pier's nose
+        f = f + (circle((cx, cy), r + 1.3, 30) ^ rect(cx - 9, cy - 2.0, cx + 9, cy + 9))
+    inn = region.offset(-0.6, MIT, 4.0)
     f = open_(f ^ inn, 0.38)
+    f = f + cs_union([c for c in (inn - f).decompose() if c.offset(-0.45, RND, 2.0, 12).is_empty()] or [CS()])
+    f = cs_union([c for c in f.decompose() if c.area() > 5.0])
     h = open_((cs_union(H) ^ inn) - f.offset(0.7, MIT, 4.0), 0.38)
     return f, h
 
@@ -771,7 +811,7 @@ def cop(H, r0, r1, n=9):
 
 def ram_vane():
     """(outline, relief): a ram walking on a shuttle that turns with the wind, on a stout stem."""
-    sh = shuttle(30.0, 4.4, (0, 0))
+    sh = shuttle(31.0, 4.4, (0, 0))
     y = 1.7
     body = _oval(6.6, 3.5, (-0.4, y + 6.4))
     fleece = cs_union([circle((-0.4 + 6.3 * math.cos(a), y + 6.4 + 3.25 * math.sin(a)), 1.0, 14) for a in np.linspace(0, 2 * math.pi, 18, endpoint=False)])
@@ -780,28 +820,28 @@ def ram_vane():
     hd = CS.hull_points([(6.0, y + 11.6), (8.2, y + 12.0), (11.4, y + 8.8), (10.6, y + 7.7), (7.4, y + 8.8)]).offset(0.3, RND, 2.0, 16)
     tail = _oval(1.0, 1.7, (-7.0, y + 6.0))
     hn = horn((6.7, y + 9.2), 2.5, 1.2, 80, (1.0, 0.55), 1)
-    stem = rect(-1.5, -9.4, 1.5, 0)
-    fl = poly([(-14.4, 0), (-17.6, 3.0), (-15.0, 3.0), (-10.8, 0.0), (-15.0, -3.0), (-17.6, -3.0)])
-    out = cs_union([sh[0], body, fleece, legs, neck, hd, tail, hn, stem, fl]).offset(0.3, RND, 2.0, 16).offset(-0.3, RND, 2.0, 16)
-    rel = cs_union([hn, circle((9.0, y + 10.4), 0.45, 10), sh[0] - sh[1] + sh[2]] + [_oval(0.95, 0.75, (x, v)) for x, v in ((-4.6, y + 7.6), (-2.2, y + 8.4), (0.4, y + 8.2), (-4.0, y + 5.0), (-1.4, y + 5.8), (1.4, y + 6.0), (-0.2, y + 4.0), (2.8, y + 3.9))])
+    stem = rect(-1.5, -10.0, 1.5, 0)
+    slot = rect(-4.2, -0.6, 4.2, 0.6).offset(-0.3, MIT, 4.0).offset(0.3, RND, 2.0, 12)      # the bobbin's place, nothing else on it
+    out = cs_union([sh[0], body, fleece, legs, neck, hd, tail, hn, stem]).offset(0.3, RND, 2.0, 16).offset(-0.3, RND, 2.0, 16)
+    rel = cs_union([hn, circle((9.0, y + 10.4), 0.45, 10), sh[0] - slot] + [_oval(0.95, 0.75, (x, v)) for x, v in ((-4.6, y + 7.6), (-2.2, y + 8.4), (0.4, y + 8.2), (-4.0, y + 5.0), (-1.4, y + 5.8), (1.4, y + 6.0), (-0.2, y + 4.0), (2.8, y + 3.9))])
     return out, rel ^ out
 
 
 # ------------------------------------------------------------------ life round it
-def bale(L=11.0, W=7.4, H=7.0, seed=0, nb=3):
-    """A bale of cotton: bagging bulged between its bands, a tuft bursting out."""
+def bale(L=11.0, W=7.8, H=7.2, seed=0, nb=4):
+    """A bale of cotton: its bagging swells between the bands, and the cotton bursts out where it is torn."""
     rng = np.random.default_rng(seed)
     q = L / nb
-    out = []
+    out = [box([-L / 2 + 0.5, -W / 2 + 0.75, 0], [L / 2 - 0.5, W / 2 - 0.75, H - 0.75])]
     for k in range(nb):
-        x0, x1 = -L / 2 + q * k, -L / 2 + q * (k + 1)
-        g = 0.45
-        out.append(M.hull(box([x0, -W / 2 + g, 0], [x1, W / 2 - g, H - g]) + box([x0 + 0.9, -W / 2, 0], [x1 - 0.9, W / 2, H - 0.9]) + box([x0 + 0.9, -W / 2 + 0.9, 0], [x1 - 0.9, W / 2 - 0.9, H])))
-        if k:
-            out.append(box([x0 - 0.55, -W / 2 + 0.05, 0], [x0 + 0.55, W / 2 - 0.05, H - 0.05]))
+        a, b = -L / 2 + q * k + 0.24, -L / 2 + q * (k + 1) - 0.24
+        j = rng.uniform(-0.15, 0.15)
+        out.append(M.hull(box([a, -W / 2 + 0.75, 0], [b, W / 2 - 0.75, H - 0.75]) + box([a + 0.45, -W / 2 + j, 0.9], [b - 0.45, W / 2 + j, H - 1.7]) + box([a + 0.45, -W / 2 + 1.5, 0], [b - 0.45, W / 2 - 1.5, H]) + box([a + 0.45, -W / 2 + 0.45, 0], [b - 0.45, W / 2 - 0.45, H - 0.5])))
     m = union(out)
-    c = (rng.uniform(-L / 4, L / 4), 0)
-    return m + M.sphere(1.5, 16).scale([1.3, 1.0, 0.55]).translate([c[0] + 1.2, 0.8, H - 0.2]) + M.sphere(1.2, 14).scale([1.0, 1.2, 0.6]).translate([c[0] - 0.6, -0.8, H - 0.2])
+    for k in range(3):                                          # tufts
+        x, y, r = rng.uniform(-L / 3, L / 3), rng.uniform(-W / 5, W / 5), rng.uniform(1.0, 1.6)
+        m = m + M.sphere(r, 14).scale([1.15, 1.0, 0.6]).translate([x, y, H - 0.35])
+    return m
 
 
 def barrel(r=3.5, h=9.4):
