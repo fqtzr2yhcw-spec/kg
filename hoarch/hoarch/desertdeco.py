@@ -655,7 +655,7 @@ def agave_plant(x, y, R=5.0, h=5.6, n=9, turn=0.0, stalk=0.0):
             sec[0] = sec[0] + [(q[0], q[1], 0.0) for q in sec[0]]
             p += [M.hull_points(sec[j] + sec[j + 1]) for j in range(3)]
     if stalk:
-        p.append(M.cylinder(stalk, 1.0, 0.8, 14))
+        p.append(M.cylinder(stalk, 1.6, 1.2, 14))
         for j in range(4):
             zz, rr = stalk * (0.62 + 0.11 * j), 2.1 - 0.35 * j
             for q in range(5):
