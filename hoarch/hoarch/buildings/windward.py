@@ -40,7 +40,8 @@ RENDER_MAT = {"Ivory": "ivory", "Black": "hull", "Red": "red", "Wood": "wood", "
 PALETTE = {"ivory": ["#F6F3EA", 0.7, 0.0], "hull": ["#15171A", 0.5, 0.0], "red": ["#BB3D43", 0.6, 0.0], "wood": ["#AE835B", 0.7, 0.0], "silver": ["#C8C8C8", 0.32, 0.55], "blue": ["#0078BF", 0.55, 0.0],
            "sand": ["#E8DBB7", 0.9, 0.0], "paving": ["#C9CBCD", 0.9, 0.0], "block": ["#8FDDF2", 0.18, 0.0], "green": ["#3F8E43", 0.8, 0.0], "glass": ["#0C1218", 0.12, 0.0]}
 VIEWS = {"hero": [-36, 20, 70, 0.575, [0, 0, -23]], "steps": [-36, 28, 70, 0.84, [0, 0, -30]], "front": [0, 8, 85, 0.58, [0, 0, -12]], "rear": [146, 22, 70, 0.575, [0, 0, -23]],
-         "door": [-24, 17, 85, None, [116, 62, 32], 330], "bow": [-68, 22, 85, None, [60, 100, 50], 560], "bridge": [-30, 14, 85, None, [160, 82, 140], 400], "top": [-30, 50, 80, 0.62, [0, 0, -10]]}
+         "door": [-24, 17, 85, None, [118, 62, 32], 330], "pool": [-40, 36, 85, None, [76, 62, 10], 330], "bridge": [-30, 14, 85, None, [152, 82, 146], 330], "stern": [168, 20, 85, None, [146, 165, 38], 380],
+         "top": [-30, 50, 80, 0.62, [0, 0, -10]]}
 
 # ================================================================== the plan and the heights
 T = 2.4
@@ -400,7 +401,7 @@ def _gunwale(cs, z, zd, zt, mould, keep_, slots, cut, ports=None, run=None):
     m = layers(cs, void, z, mould)
     zz = z + 0.2 * len(mould)
     toe = zd + 1.2
-    m = m + slab(off(cs, 0.6) - void, zz - 0.01, toe - 0.2) + slab(off(cs, 0.4) - void, toe - 0.21, toe)
+    m = m + slab(off(cs, 0.9) - void, zz - 0.01, toe - 0.2) + slab(off(cs, 0.8) - void, toe - 0.21, toe)
     bw = slab(cs - off(cs, -1.6), toe - 0.01, zt) ^ many(keep_)
     if ports is not None:
         pr, rim = ports
@@ -577,7 +578,7 @@ def terrace(kit, keep):
     b, tx = W.board_text("WINDWARD", NL, 6.2, 4.0)
     for sg, nm in ((-1, "left"), (1, "right")):
         F = _name_frame(sg)
-        m = m + many([ext(b.offset(-0.2 * k, JoinType.Round, 2.0, 24), -4.0, -0.2 * k) for k in range(12)]).transform(F) - ext(b.offset(0.15, JoinType.Round, 2.0, 24), 0, 9).transform(F)
+        m = m + many([ext(b.offset(-0.2 * k, JoinType.Round, 2.0, 24) + rect(3.0, 3.1, NL - 3.0, 20), -4.0, -0.2 * k) for k in range(12)]).transform(F) - ext(b.offset(0.15, JoinType.Round, 2.0, 24) + rect(2.4, 3.1, NL - 2.4, 20), 0, 9).transform(F)
         _flat(kit, "NAME-" + nm, "Black", "Ivory", ext(b, 0, 1.2) + ext(tx, 1.1, 2.0), 1.2, F, "foundation")
     m = m - slab(house, 0, 99) - slab(tw, 0, 99)
     m = m.trim_by_plane([0, 0, -1.0], -(ZD0 - 2.0))
@@ -596,7 +597,7 @@ def terrace(kit, keep):
     top = ZD0 + 7.4
     toe = ZD0 + 1.2
     void = off(H1, -2.5)
-    m = slab(H1 - void, ZD0 - 0.6, toe - 0.4) + slab(off(H1, 0.3) - void, toe - 0.8, toe - 0.2) + slab(H1 - void, toe - 0.21, toe)
+    m = slab(off(H1, 0.5) - void, ZD0 - 0.6, toe - 0.6) + slab(off(H1, 0.8) - void, toe - 0.61, toe - 0.2) + slab(off(H1, 0.7) - void, toe - 0.21, toe)
     kb = [_xz(_sweep(48.0, 15.0, toe, top, 1), 0, YC), box([0, YC, 0], [300, 300, top])]
     bw = slab(H1 - off(H1, -1.6), toe - 0.01, top) ^ many(kb)
     rr = Run(H1, (150, YC))
@@ -726,7 +727,7 @@ def tops(kit, keep):
     fo = lambda e: W.raked(a, b, 0, 0.01, 0, e).slice(0.005).translate((FX, FY))
     rays = cs_union([rect(0, -0.4, 90, 0.4).rotate(t).translate((FX, FY)) for t in np.arange(0, 360, 15.0)]) ^ off(L3, 2.0)
     COW = [(103.0, YC - 13.0), (103.0, YC + 13.0)]
-    m = m + slab(rays - fo(2.4) - cs_union([circle(c, 3.6, 24) for c in COW]), ZR3 - 0.01, ZR3 + 0.6) + slab(soft(L3, 2.8, 144) - soft(L3, 2.0, 144), ZR3 - 0.01, ZR3 + 0.6) - slab(circle(ST, RS + 0.65, 144), 0, 300)
+    m = m + slab(rays - fo(2.4) - cs_union([circle(c, 4.5, 24) for c in COW]), ZR3 - 0.01, ZR3 + 0.6) + slab(soft(L3, 2.8, 144) - soft(L3, 2.0, 144), ZR3 - 0.01, ZR3 + 0.6) - slab(circle(ST, RS + 0.65, 144), 0, 300)
     m = m + slab(fo(-3.0), ZR3 - 0.01, ZR3 + 1.4)
     m = m - slab(_holes(off(CL3, -4.0) - fo(4.0), 24.0, 4.0), z - 1, z + 1.8)
     kit.add("ROOF-sun", "Ivory", m, group="roof")

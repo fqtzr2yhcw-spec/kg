@@ -171,10 +171,10 @@ def ct_waves(L, h, pitch=8.4):
     be printed, an eye in every curl."""
     def one(k, p):
         f = lambda q: [((x - 0.5) * p, y * h) for x, y in q]
-        w = poly(np.vstack([spline(f([(-0.06, 0.13), (0.12, 0.16), (0.34, 0.34), (0.54, 0.70), (0.74, 0.93), (0.99, 1.0)]), 8, False),
-                            spline(f([(0.99, 1.0), (0.86, 0.80), (0.79, 0.58), (0.80, 0.36), (0.90, 0.20), (1.06, 0.12)]), 8, False), f([(1.06, -1), (-0.06, -1)])]))
-        c = ((0.60 - 0.5) * p, 0.47 * h)
-        eye = circle(c, 0.62, 16) + line(spline([(c[0], c[1] + 0.3), (c[0] - 1.0, c[1] - 0.15), (c[0] - 2.0, c[1] - 0.95)], 5, False), 0.55)
+        w = poly(np.vstack([spline(f([(-0.06, 0.13), (0.12, 0.16), (0.34, 0.34), (0.54, 0.72), (0.72, 1.0), (0.99, 1.12)]), 8, False),
+                            spline(f([(0.99, 1.12), (0.87, 0.82), (0.79, 0.58), (0.80, 0.36), (0.90, 0.20), (1.06, 0.12)]), 8, False), f([(1.06, -1), (-0.06, -1)])]))
+        c = ((0.63 - 0.5) * p, 0.43 * h)
+        eye = (circle(c, 0.55, 16) + circle((c[0] - 1.5, c[1] - 0.75), 0.22, 10)).hull()
         return (rect(-p / 2 - 0.01, -0.5, p / 2 + 0.01, h + 1) - w) + eye
     n = max(1, int(round(L / pitch)))
     p = L / n
@@ -184,7 +184,7 @@ def ct_waves(L, h, pitch=8.4):
 
 
 def gull(w, h):
-    """A gull seen from ahead, wings raised and bent."""
+    """A gull seen from ahead, wings raised and bent, a tie left down its middle to hold what hangs between the wings."""
     q = [(0.0, 0.18), (0.10, 0.52), (0.22, 0.84), (0.34, 0.86), (0.50, 0.60)]
     a = spline([(x * w, y * h) for x, y in q], 6, False)
     t = np.linspace(0, 1, len(a))
@@ -193,7 +193,7 @@ def gull(w, h):
     n = np.c_[-d[:, 1], d[:, 0]] / np.hypot(*d.T)[:, None]
     wing = poly(np.vstack([a - n * wd[:, None] / 2, (a + n * wd[:, None] / 2)[::-1]]))
     body = blob([(-0.9, 0.18 * h), (0, 0.02 * h), (0.9, 0.18 * h), (0.55, 0.42 * h), (0, 0.56 * h), (-0.55, 0.42 * h)], 6)
-    return wing + wing.mirror((1.0, 0.0)) + body
+    return wing + wing.mirror((1.0, 0.0)) + body - rect(-0.36, -9, 0.36, 99)
 
 
 def ct_gulls(L, h, pitch=11.4):
@@ -214,7 +214,8 @@ def ct_flags(L, h, pitch=4.4):
 
 def fish(L=5.0, h=2.2):
     b = blob([(L * 0.5, 0), (L * 0.26, h * 0.42), (-L * 0.06, h * 0.46), (-L * 0.30, h * 0.14), (-L * 0.30, -h * 0.14), (-L * 0.06, -h * 0.46), (L * 0.26, -h * 0.42)], 6)
-    return b + poly([(-L * 0.22, 0), (-L * 0.5, h * 0.5), (-L * 0.42, 0), (-L * 0.5, -h * 0.5)]) - circle((L * 0.27, h * 0.10), 0.28, 8)
+    t = poly([(-L * 0.20, 0), (-L * 0.5, h * 0.5), (-L * 0.42, 0), (-L * 0.5, -h * 0.5)])
+    return (b ^ rect(-L * 0.20, -9, 9, 9)) + (t ^ rect(-9, -9, -L * 0.20 - 0.75, 9))              # (a tie left between body and tail)
 
 
 def ct_fish(L, h, pitch=6.8):
@@ -236,8 +237,9 @@ def propeller(r, n=3, a0=90.0):
 
 def ct_props(L, h, pitch=5.8):
     def one(k, p):
-        w, hub = propeller(h / 2 + 0.30, 3, 90.0 + 180.0 * (k % 2))
-        return (w + hub).translate((0, h / 2 - (0.2 if k % 2 == 0 else -0.2)))
+        w, hub = propeller(h / 2 + 0.30, 3, 90.0)
+        w = cs_union([q if q.bounds()[1] > -0.35 * h else ((q ^ rect(-99, -99, 0, 99)) + hub).hull() + ((q ^ rect(0, -99, 99, 99)) + hub).hull() for q in (w - hub).decompose()])
+        return (w + hub).translate((0, h / 2 - 0.25))
     return _repeat(L, pitch, one)
 
 
@@ -631,7 +633,7 @@ def cowl(r=2.1, h=6.6, R=4.0):
     t = np.array([-sin(A[-1]), 0, cos(A[-1])])
     path.append(tuple(end + t * 1.0)), rs.append(rs[-1] + 0.15)
     body, e, _ = tube(path, rs)
-    body = body + M.cylinder(0.8, r + 1.1, r + 1.1, 32) + M.cylinder(1.1, r + 1.1, r, 32).translate([0, 0, 0.79]) + M.cylinder(0.8, r + 0.35, r + 0.35, 32).translate([0, 0, h * 0.55])
+    body = body + M.cylinder(0.8, r + 2.0, r + 2.0, 32) + M.cylinder(1.6, r + 1.7, r, 32).translate([0, 0, 0.79]) + M.cylinder(0.8, r + 0.35, r + 0.35, 32).translate([0, 0, h * 0.55])
     F = frame(e, [0, 1.0, 0], np.cross(t, [0, 1.0, 0]), t)
     if np.linalg.det(F[:, :3]) < 0:
         F = frame(e, [0, -1.0, 0], np.cross(t, [0, 1.0, 0]), t)
@@ -704,9 +706,9 @@ def parasol(r=10.5, h=4.6, n=8):
     hi = dome ^ (slab(off(rect(-99, -99, 99, 99) - A, -0.05), -1, 99) + slab(circle((0, 0), hub, 32), 1.75, 99))
     hi = hi - slab(circle((0, 0), hub + 0.1, 32), -1, 1.75)
     knob = M.revolve(poly([(0, h - 0.5), (1.3, h - 0.5), (1.3, h + 0.5), (0.5, h + 1.4), (0, h + 1.5)]), 16)
-    lo = lo - M.cylinder(1.3, 1.65, 1.65, 24).translate([0, 0, -0.01])
+    lo = lo - M.cylinder(1.3, 1.95, 1.95, 24).translate([0, 0, -0.01])
     H = 21.0
-    pole = M.revolve(poly([(0, 0), (3.6, 0), (3.6, 1.0), (1.7, 2.6), (1.5, 5.4), (4.6, 8.6), (4.6, 9.8), (1.5, 9.8), (1.5, H + 1.2), (0, H + 1.2)]), 32)
+    pole = M.revolve(poly([(0, 0), (4.2, 0), (4.2, 1.0), (2.1, 2.8), (1.9, 5.8), (4.6, 8.6), (4.6, 9.8), (1.8, 9.8), (1.8, H + 1.2), (0, H + 1.2)]), 32)
     return lo, hi + knob, pole, H
 
 
