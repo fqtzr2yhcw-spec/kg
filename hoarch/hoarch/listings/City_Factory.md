@@ -1,12 +1,13 @@
 # HO City and Factory Batch (Buildings 115-126): Pricing and Listings
 
-_So far: the Tannenbrook Brewery (116), the Aurelia Theatre (120) and the Thistledown (124). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house, the theatre about one and a half times); they have not been checked against sold listings._
+_So far: the Tannenbrook Brewery (116), the Harkness Foundry (117), the Aurelia Theatre (120) and the Thistledown (124). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house, the theatre and the foundry about one and a half times); they have not been checked against sold listings._
 
 ## The short version
 
 | # | Building | Style | Kit | Built & painted | Your net, kit (eBay) | Your net, built (eBay) | Print time | Parts |
 |---|---|---|---|---|---|---|---|---|
 | 116 | The Tannenbrook Brewery | Tower brewery with stock house and rail dock | $149 | $329 | $102 | $253 | 40 h 19 m | 173 |
+| 117 | The Harkness Foundry | Sandstone iron foundry your track runs into, with yard and jib crane | $129 | $289 | $91 | $225 | 25 h 8 m | 155 |
 | 120 | The Aurelia Theatre | Streamline movie house on a corner, with eight shops | $129 | $289 | $89 | $223 | 24 h 10 m | 142 |
 | 124 | The Thistledown | Storybook cottage with moat, bridge and garden | $99 | $219 | $69 | $168 | 21 h 45 m | 119 |
 
@@ -15,6 +16,7 @@ _So far: the Tannenbrook Brewery (116), the Aurelia Theatre (120) and the Thistl
 | Building | Filament (with ~12% waste) | Print time | Parts | Plates | Materials, kit / built | Size (W x D x H) |
 |---|---|---|---|---|---|---|
 | The Tannenbrook Brewery | 1100 g, $22.00 | 40 h 19 m | 173 | 26 | $25.30 / $29.30 | 9.9 x 8.1 x 12.7 in |
+| The Harkness Foundry | 769 g, $15.37 | 25 h 8 m | 155 | 19 | $18.67 / $22.67 | 9.3 x 9.6 x 6.2 in |
 | The Aurelia Theatre | 865 g, $17.30 | 24 h 10 m | 142 | 29 | $20.60 / $24.60 | 9.9 x 9.8 x 9.6 in |
 | The Thistledown | 565 g, $11.29 | 21 h 45 m | 119 | 22 | $14.59 / $18.59 | 9.2 x 8.1 x 5.9 in |
 
@@ -74,6 +76,69 @@ MATERIAL
 - PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as brick courses and boards.
 
 Perfect for HO model railroads and dioramas.
+Not a toy: small parts, for ages 14+. Ships in a padded box.
+```
+
+---
+
+## The Harkness Foundry: Sandstone iron foundry your track runs into, with yard and jib crane (building 117)
+
+**Suggested price:** kit $129, built & painted $289.
+
+**Track clearance, to state in every listing:** the way through the great doors is 54 mm (2.1 in) wide and 75 mm (2.95 in) high above the layout's surface, with no floor or sill, and stays open for 190 mm (7.5 in) inside.
+
+### eBay titles
+
+- **Kit** (80/80): `HO Scale Iron Foundry Building Kit 1:87 Factory Track Runs Inside Model Railroad`
+- **Built & painted** (80/80): `HO Scale Iron Foundry Built 1:87 Stone Factory Track Runs In Crane Yard Industry`
+
+### Etsy titles
+
+- **Kit** (140/140): `HO Scale Iron Foundry Building Kit, 1:87 Victorian Stone Factory Your Track Runs Into, Cupola Stacks, Skip Hoist, Crane Yard, Model Railroad`
+- **Built & painted** (137/140): `HO Scale Iron Foundry, Built and Painted, 1:87 Victorian Stone Factory Your Track Runs Into, Cupola Stacks and Crane Yard, Model Railroad`
+
+### Etsy tags (13)
+
+`ho scale building, iron foundry, ho scale factory, industrial building, model railroad, train layout, 1:87 scale, steel mill, rail served, victorian factory, diorama building, ho structure kit, model train gift`
+
+### Description (paste, then keep the Kit or Built paragraph)
+
+```
+THE HARKNESS FOUNDRY - HO SCALE (1:87) IRON FOUNDRY OF ABOUT 1880
+
+Run your own track in at the doors. They stand open under a great cast-iron arch, HARKNESS FOUNDRY round it in gold, with a fan of iron petals and flames glowing furnace orange above the train. Behind the arch is a building shaped like a church for iron: a high nave lit from both sides, a louvred ventilator along its ridge, and low aisles under riveted plate roofs. The cupola house stands up through one side with two iron stacks, and a skip hoist climbs from the yard to its charging door. After the big sandstone foundries of eastern Pennsylvania in the 1880s.
+
+An original design, drawn and 3D printed by us. The name is made up, so it fits any railroad.
+
+YOUR TRACK RUNS IN
+- The way through the doors is 54 mm (2.1 in) wide and 75 mm (2.95 in) high above the layout's surface, with no floor or sill in the way.
+- It stays open 190 mm (7.5 in) inside: a 40- or 50-foot car stands wholly in the building.
+- Track, trains and roadbed are not included. Please check your tallest car on your own track and roadbed first.
+
+FEATURES
+- A cast-iron front with latticed columns, a fan over the doors and two tall blue doors on long iron straps
+- Hammer-dressed stone walls with buttresses, star anchor plates and dressed brown corners
+- A different iron or stone band at every level: pouring ladles and stars, crossed hammers and tongs, crucibles, tongues of flame, the ends of pig-iron bars
+- An office on the street corner with its own gable, iron trim and chimney
+- A yard to look into: timber jib crane, stacks of moulding flasks, bins of pig iron, coke and sand, skids of new castings, a brass bell
+- Finished on every side: at the back a great wheel window with two iron ladles hung either side like a pair of scales, and big arched yard doors
+
+KIT VERSION
+- 155 parts, each printed in its own colours: it looks finished without painting.
+- Windows and doors push into the wall openings, frame and glass in one piece.
+- Supports removed, parts bagged by assembly step, with an illustrated build guide.
+- Parts locate on lips, slots or flat glue faces, so everything lines up square. Assemble with CA (super) glue.
+
+BUILT & PAINTED VERSION
+- Fully assembled and glued, details hand-painted. Ready to set down over your track.
+
+SIZE
+- Footprint 9.3 x 9.6 in (237 x 244 mm); 6.2 in (157 mm) tall.
+
+MATERIAL
+- PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they disappear into the stone.
+
+Perfect for HO model railroads, industrial scenes and dioramas.
 Not a toy: small parts, for ages 14+. Ships in a padded box.
 ```
 

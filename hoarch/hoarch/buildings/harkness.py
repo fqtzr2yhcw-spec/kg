@@ -418,7 +418,8 @@ def bands(kit, keep):
     for n, tag in (((0, -1), "end"), ((0, 1), "end"), ((-1, 0), "side"), ((1, 0), "side")):
         _strip(kit, "FRIEZE-cupola-" + {(0, -1): "front", (0, 1): "rear", (-1, 0): "west", (1, 0): "east"}[n], F.rl_flames, CUPOLA, *n, ZCF, 5.0, "FRIEZE-cupola-" + tag, over=1.2 if tag == "end" else 0.0)
     kit.add("BAND-cupola-corbels", "Brown", F.ring(CUPOLA.cs, off(CUPI, 0.2), ZCW, 2.0, _rl_corbels, base=1.0), group="bands")
-    kit.add("CROWN-cupola", "Iron", F.ring(CUPOLA.cs, off(CUPI, 0.2), ZCW + 2.0, 1.4, cap=[2.0, 2.4, 2.8, 2.8, 2.8, 2.4, 2.0]) + slab(off(CUPI, 0.05) - off(CUPI, -1.4), ZCW + 0.6, ZCE) + slab(off(CUPI, 0.3) - off(CUPI, -0.2), ZCW + 2.0, ZCE), group="bands")
+    # printed top down: its rim stands 5 mm out past the lip that finds the wall
+    kit.add("CROWN-cupola", "Iron", F.ring(CUPOLA.cs, off(CUPI, 0.2), ZCW + 2.0, 1.4, cap=[2.0, 2.4, 2.8, 2.8, 2.8, 2.4, 2.0]) + slab(off(CUPI, 0.05) - off(CUPI, -1.4), ZCW + 0.6, ZCE) + slab(off(CUPI, 0.3) - off(CUPI, -0.2), ZCW + 2.0, ZCE), P=print_flip(), group="bands")
     # ---- the nave: the ladles and the strap of stars, then the cope the roof lies on
     for sg, tag in ((-1, "west"), (1, "east")):
         f = Block("n", _r(NX0, NY0, NX1, NY1), ZF, ZNW)
