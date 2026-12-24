@@ -619,6 +619,22 @@ Small pieces that sell by the pack. The rules:
 - A pack's plates hold `per_run` packs. The README gives grams per pack, and LISTING.txt is the
   draft listing.
 
+### The second batch: whole scenes for the 0.2 mm nozzle (`scenes2*.py`, `packs2*.py`, `SCENERY_BATCH2.md`)
+
+- Each pack is a place on a layout, not a bag of one thing, made like the fine loads: the 0.2 mm nozzle, 0.10 mm
+  layers, an H2C project. `packs2.scene_pack` makes an entry; `loadnames.SCENE_ZIPNAMES` holds the names.
+- A slender thing gets a real base, and the base is part of the scene: chairs in pairs on a flagstone patio,
+  jack-o'-lanterns on straw bales, mums in a plank box, a wash bench on duckboards. One thin-footed chair or pot by
+  itself failed `strength_audit.py` (contact under 40 mm2).
+- The stem under a big top is at least 15 % of the top's area (urn, bird bath, martin house, table legs).
+- Texture made of small balls (hedges, roses, leaves) starts on a flat foot 0.3 mm high, and each ball is set on a 45
+  degree point (`blob`), so none starts in mid-air.
+- Cloth hung from an outstretched arm is ragged in steps that always go lower toward the body; a sawtooth hem has
+  tips that print on air (the scarecrow's sleeves).
+- Brick joints cut round a corner leave loose slivers: keep vertical joints 0.4 mm clear of every corner.
+- The render's scene shows exactly the pieces of one sale. Water, soil and paths are stand-ins, and the listing says so.
+- An animal needs its head clear of its legs: a bear nosing the ground read as an elephant.
+
 
 ## Flatcar loads (`flatloads.py`)
 

@@ -119,7 +119,7 @@ def wall_tent():
     parts.append(chain([(0, -D - 0.6, ridge - 0.65, 0.55), (0, -D + 1, ridge - 0.65, 0.55)], 14))                 # the ridge pole's end
     parts.append(M.hull(M.sphere(0.5, 12).translate([0, -D - 0.6, ridge - 0.7]) + box([-0.3, -D - 0.1, ridge - 2.6], [0.3, -D + 0.4, ridge - 2.5])))
     seams = [along_y((sec.offset(0.16, JoinType.Miter) - sec.offset(-0.4, JoinType.Miter)) ^ above(wall + 0.6), y - 0.22, y + 0.22) for y in np.arange(-D + 0.25, D, 5.75)]
-    parts += seams + [box([x - 0.5, -D - 4.4, CAMP_Z - 0.02], [x + 3.4, -D - 2.3, CAMP_Z + 0.35]) for x in (-1.5,)]
+    parts += seams
     return union(parts)
 
 
@@ -254,12 +254,14 @@ def trail_sign():
 
 
 def _bear():
-    """A black bear on all fours, nose down to the ground."""
+    """A black bear on all fours, head up."""
     p = [chain([(-5.4, 0, 6.4, 2.5), (-2.6, 0, 6.9, 2.85), (0.8, 0, 7.2, 2.7), (3.0, 0, 7.0, 2.4)], 32), M.sphere(1.7, 24).scale([1.5, 1.0, 0.8]).translate([2.0, 0, 8.7])]
-    p.append(chain([(3.0, 0, 7.2, 2.2), (5.2, 0, 6.2, 1.9), (6.7, 0, 4.9, 1.7)], 28))                             # neck and skull
-    p.append(chain([(6.9, 0, 4.3, 1.4), (8.0, 0, 2.5, 0.92), (8.4, 0, 1.35, 0.78)], 22))                          # muzzle
-    p.append(M.sphere(0.45, 10).translate([8.72, 0, 0.6]))
-    p += [M.sphere(0.75, 14).scale([0.7, 1, 1]).translate([5.7, s * 1.3, 6.9]) for s in (-1, 1)]
+    p.append(chain([(2.8, 0, 7.2, 2.35), (4.4, 0, 8.0, 2.05), (5.6, 0, 8.7, 1.75)], 28))                          # neck and skull
+    p.append(chain([(6.4, 0, 8.4, 1.15), (7.5, 0, 8.15, 0.86)], 22))                                               # a short blunt muzzle
+    p.append(M.sphere(0.42, 12).scale([0.8, 1.15, 0.85]).translate([8.25, 0, 8.45]))
+    p += [M.sphere(0.78, 16).scale([0.55, 1, 1]).translate([5.2, s * 1.35, 10.1]) for s in (-1, 1)]
+    p += [M.sphere(0.2, 8).translate([6.85, s * 0.78, 9.0]) for s in (-1, 1)]
+    p.append(M.hull(box([3.2, -1.1, 4.6], [3.6, 1.1, 4.7]) + box([5.6, -0.7, 7.3], [7.7, 0.7, 7.5])))              # throat
     legs = (((3.0, 1.25, 6.2, 1.6), (3.5, 1.45, 3.4, 1.2), (3.6, 1.45, 0.75, 1.1), (4.5, 1.45, 0.6, 0.9)), ((2.4, -1.25, 6.2, 1.6), (1.7, -1.45, 3.4, 1.2), (1.2, -1.45, 0.75, 1.1), (2.1, -1.45, 0.6, 0.9)),
             ((-5.0, 1.2, 6.0, 2.0), (-5.0, 1.45, 3.4, 1.35), (-5.9, 1.45, 0.75, 1.1), (-5.0, 1.45, 0.6, 0.9)), ((-4.6, -1.2, 6.0, 2.0), (-3.7, -1.45, 3.4, 1.35), (-3.6, -1.45, 0.75, 1.1), (-2.7, -1.45, 0.6, 0.9)))
     p += [chain(list(q), 20) for q in legs]
@@ -301,18 +303,19 @@ def chop_block():
 
 def scene_camp():
     s = {}
-    F._put(s, "lake", ext_z(poly([(-92, -62), (92, -62), (92, -26), (60, -22), (25, -27), (-10, -21), (-50, -26), (-92, -22)]), -0.8, 0.15))
+    F._put(s, "lake", ext_z(poly([(-92, -80), (92, -80), (92, -26), (60, -22), (25, -27), (-10, -21), (-50, -26), (-92, -22)]), -0.8, 0.15))
     F._put(s, "sand", ext_z(poly([(-92, -27), (-50, -31), (-10, -26), (25, -32), (60, -27), (92, -31), (92, -13), (55, -11), (15, -15), (-25, -9), (-60, -13), (-92, -10)]), -0.8, 0.25))
-    show_at(s, canoe(), "Red", (GUNWALE_Z, "Caramel"), -40, -42, 0.1, 14)
-    show_at(s, canoe(), "Mistletoe Green", (GUNWALE_Z, "Caramel"), 50, -45, 0.1, -9)
+    show_at(s, canoe(), "Red", (GUNWALE_Z, "Caramel"), -40, -46, 0.1, 14)
+    show_at(s, canoe(), "Mistletoe Green", (GUNWALE_Z, "Caramel"), 56, -48, 0.1, -9)
     show_at(s, canoe_over(), "Mistletoe Green", None, -52, -18, 0.25, -6)
     d = dock().rotate([180, 0, 0])
-    for k in range(3):
-        F._put(s, "Cocoa Brown", d.rotate([0, 0, 90]).translate([6, -20 - 30.3 * k + 12, 8.0]))
+    for k in range(2):
+        F._put(s, "Cocoa Brown", d.rotate([0, 0, 90]).translate([8, -30 - 30.3 * k, 8.0]))
     t = wall_tent()
     show_at(s, t, "Cocoa Brown", (CAMP_Z, "Bone White"), -44, 34, 0, 12)
     show_at(s, t, "Cocoa Brown", (CAMP_Z, "Bone White"), 6, 38, 0, -4)
-    show_at(s, pup_tent(), "Bone White", None, 48, 34, 0, -28)
+    show_at(s, pup_tent(), "Bone White", None, 47, 36, 0, -24)
+    show_at(s, pup_tent(), "Bone White", None, 78, 38, 0, -44)
     show_at(s, fire_ring(), "Gray", (FIRE_Z, "Mandarin Orange"), -14, 2, 0)
     for a in (150, 270, 30):
         x, y = polar(14.5, a, (-14, 2))
@@ -320,8 +323,8 @@ def scene_camp():
     show_at(s, picnic_table(), "Caramel", (TABLE_Z, "Red"), 42, 2, 0, 16)
     show_at(s, picnic_table(), "Caramel", (TABLE_Z, "Red"), 74, 12, 0, -30)
     show_at(s, trail_sign(), "Cocoa Brown", (SIGN_Z, "Sunflower Yellow"), -76, 2, -2.0, 24, stand=True)
-    show_at(s, bears(), "Cocoa Brown", (BEAR_Z, "Black"), 70, -12, 0.1, 118)
-    show_at(s, chop_block(), "Caramel", None, -74, 22, 0, 20)
+    show_at(s, bears(), "Cocoa Brown", (BEAR_Z, "Black"), 72, -14, 0.1, 205)
+    show_at(s, chop_block(), "Caramel", None, 20, 6, 0, 20)
     return s
 
 
