@@ -484,32 +484,32 @@ def roofs(kit, keep):
         x0 = XC - TW1 if sx < 0 else XC + TW0
         y0 = Y0 - TF if sy < 0 else Y1 + TF - 26.0
         A = [x0, y0, ZR]
-        kit.add(f"TOWER-{k + 1}", "Brick", hd.translate(A), key="TOWER", group="towers", change=(17.0, "Stone"), render=[("Brick", _split(hd, 17.0, False).translate(A)), ("Stone", st.translate(A))])
+        kit.add(f"TOWER-{k + 1}", "Brick", hd.translate(A), key="TOWER", group="top", change=(17.0, "Stone"), render=[("Brick", _split(hd, 17.0, False).translate(A)), ("Stone", st.translate(A))])
         c = (x0 + 13.0, y0 + 13.0)
         q = rect(-10.15, -10.15, 10.15, 10.15)
         seat = {0: circle((0, 0), 6.8, 8), 1: circle((0, 0), 8.8, 8).rotate(22.5)}.get(k, circle((0, 0), 6.7, 40))
         dk = slab(q, 0, 1.6) - slab(seat, 1.0, 9)
         dk = dk - many([box([x - 0.2, -20, 1.2], [x + 0.2, 20, 9]) for x in np.arange(-8.4, 9, 2.8)]) + slab(seat, 0, 1.0)
         zt = ZR + zd
-        kit.add(f"DECK-{k + 1}", "Gray", dk.translate([*c, zt]), key=("DECK-ball", "DECK-lamp", "DECK-vane", "DECK-vane")[k], group="towers")
+        kit.add(f"DECK-{k + 1}", "Gray", dk.translate([*c, zt]), key=("DECK-ball", "DECK-lamp", "DECK-vane", "DECK-vane")[k], group="top")
         zt += 1.0
         if k == 0:
             lo, hi, zb = D.time_ball()
             zb = 12.2
             m = (lo + hi)
-            p = kit.add("TIMEBALL", "Iron", m.translate([*c, zt]), group="towers", change=(zb, "Yellow"), render=[("Iron", _split(m, zb, False).translate([*c, zt])), ("Yellow", _split(m, zb).translate([*c, zt]))])
+            p = kit.add("TIMEBALL", "Iron", m.translate([*c, zt]), group="top", change=(zb, "Yellow"), render=[("Iron", _split(m, zb, False).translate([*c, zt])), ("Yellow", _split(m, zb).translate([*c, zt]))])
             p.foot = peel_foot
         elif k == 1:
             b, g, zg, cap, zc = D.lamp()
             m = b + g
-            kit.add("LAMP", "Iron", m.translate([*c, zt]), group="towers", change=(zg, "Yellow"), render=[("Iron", _split(m, zg, False).translate([*c, zt])), ("Yellow", _split(m, zg).translate([*c, zt]))])
-            kit.add("LAMP-cap", "Iron", cap.translate([*c, zt + zc]), group="towers")
+            kit.add("LAMP", "Iron", m.translate([*c, zt]), group="top", change=(zg, "Yellow"), render=[("Iron", _split(m, zg, False).translate([*c, zt])), ("Yellow", _split(m, zg).translate([*c, zt]))])
+            kit.add("LAMP-cap", "Iron", cap.translate([*c, zt + zc]), group="top")
         else:
             a = math.radians(-32)
-            kit.add(f"VANE-base-{k - 1}", "Iron", D.vane_base().rotate([0, 0, math.degrees(a)]).translate([*c, zt]), P=np.hstack([frame([0, 0, 0], [math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1])]), key="VANE-base", group="towers")
+            kit.add(f"VANE-base-{k - 1}", "Iron", D.vane_base().rotate([0, 0, math.degrees(a)]).translate([*c, zt]), P=np.hstack([frame([0, 0, 0], [math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1])]), key="VANE-base", group="top")
             A = frame([c[0], c[1], zt + 2.6], [math.cos(a), math.sin(a), 0], [0, 0, 1], [math.sin(a), -math.cos(a), 0])
             A[:, 3] -= A[:, 2] * 1.2
-            kit.add(f"VANE-{k - 1}", "Yellow", D.vane("hook" if k == 2 else "cock").transform(A), P=inv34(A), key="VANE-hook" if k == 2 else "VANE-cock", group="towers")
+            kit.add(f"VANE-{k - 1}", "Yellow", D.vane("hook" if k == 2 else "cock").transform(A), P=inv34(A), key="VANE-hook" if k == 2 else "VANE-cock", group="top")
     # ---- the hoist house, the ventilators
     b, r = D.hoist_house()
     for k, y in enumerate((YC[0] + 1.0, YC[3] - 1.0)):
@@ -555,12 +555,12 @@ def docks(kit, keep):
     top = top - many([box([x0 - 1, y - 0.2, DOCK - 0.4], [X0 + 1, y + 0.2, DOCK + 1]) for y in np.arange(y0 + 7.4, y1 - 2, 7.4)]) - box([x0 + 2.0, y0 - 1, DOCK - 0.4], [x0 + 2.4, y1 + 1, DOCK + 1])
     st = many([box([x0 + 2.0, y0 - 3.0 * (k + 1), ZF], [X0 - 2.6, y0 + 0.1 - 3.0 * k, ZF + (DOCK - ZF) * (4 - k) / 5]) for k in range(4)])
     m = m + top + st - slab(ft, 0, 99)
-    kit.add("DOCK", "Brick", m, group="yard", change=(h, "Stone"), render=[("Brick", _split(m, ZF + h, False)), ("Stone", _split(m, ZF + h))])
+    kit.add("DOCK", "Brick", m, group="dock", change=(h, "Stone"), render=[("Brick", _split(m, ZF + h, False)), ("Stone", _split(m, ZF + h))])
     cn = D.canopy()
     zc = ZO2 + 1.6
     for k, i in enumerate((0, 2)):
         A = frame([X0, YC[i], zc], [0, -1.0, 0], [-1.0, 0, 0], [0, 0, 1.0])
-        kit.add(f"CANOPY-{k + 1}", "Iron", cn.mirror([1, 0, 0]).transform(np.array([[0, -1.0, 0, X0], [1.0, 0, 0, YC[i]], [0, 0, 1.0, zc]])) if False else cn.transform(A) if np.linalg.det(A[:, :3]) > 0 else cn.transform(np.array([[0, -1.0, 0, X0], [1.0, 0, 0, YC[i]], [0, 0, 1.0, zc]])), P=print_flip(), key="CANOPY", group="yard")
+        kit.add(f"CANOPY-{k + 1}", "Iron", cn.mirror([1, 0, 0]).transform(np.array([[0, -1.0, 0, X0], [1.0, 0, 0, YC[i]], [0, 0, 1.0, zc]])) if False else cn.transform(A) if np.linalg.det(A[:, :3]) > 0 else cn.transform(np.array([[0, -1.0, 0, X0], [1.0, 0, 0, YC[i]], [0, 0, 1.0, zc]])), P=print_flip(), key="CANOPY", group="dock")
     # ---- the hoists and the load
     for k, y in enumerate(HOISTS):
         lo, hi = D.hoist(k == 0)
@@ -568,8 +568,8 @@ def docks(kit, keep):
         if np.linalg.det(A[:, :3]) < 0:
             A = frame([X0, y + 1.6, ZLB], [-1.0, 0, 0], [0, 0, 1.0], [0, -1.0, 0])
         A[:, 3] = [X0, y - A[1, 2] * 1.6, ZLB]
-        kit.add("HOIST-loaded" if k == 0 else "HOIST-hook", "Iron", (lo + hi).transform(A), P=inv34(A), group="yard")
-    kit.add("SLINGLOAD", "Walnut", D.slung_load().translate([X0 - 10.4, HOISTS[0], ZLB - 18.0 - 5.6]), group="yard")
+        kit.add("HOIST-loaded" if k == 0 else "HOIST-hook", "Iron", (lo + hi).transform(A), P=inv34(A), group="dock")
+    kit.add("SLINGLOAD", "Walnut", D.slung_load().translate([X0 - 10.4, HOISTS[0], ZLB - 18.0 - 5.6]), group="dock")
     # ---- the platforms inside the tunnel
     for h, a, b in (("west", XC - TN + 0.15, XC - CLR_), ("east", XC + CLR_, XC + TN - 0.15)):
         ed = b if h == "west" else a
@@ -578,17 +578,17 @@ def docks(kit, keep):
         g = [box([a - 1, y - 0.2, DOCK - 0.4], [b + 1, y + 0.2, DOCK + 1]) for y in np.arange(PLAT[0] + 2.8, PLAT[1] - 1, 2.8)]
         fc = [box([min(ed + s, ed - s * 0.8), y, ZF + 1.4], [max(ed + s, ed - s * 0.8), y + 11.6, DOCK - 3.0]) for y in np.arange(PLAT[0] + 1.4, PLAT[1] - 11, 13.2)]
         m = m - many(g + fc)
-        kit.add("PLATFORM-" + h, "Brick", m, group="yard", change=(10.0, "Stone"), render=[("Brick", _split(m, ZF + 10.0, False)), ("Stone", _split(m, ZF + 10.0))])
+        kit.add("PLATFORM-" + h, "Brick", m, group="platforms", change=(10.0, "Stone"), render=[("Brick", _split(m, ZF + 10.0, False)), ("Stone", _split(m, ZF + 10.0))])
     P = [("sacks", "west", 13.0), ("bales", "east", 12.0), ("casks", "west", 40.0), ("cases", "east", 52.0), ("bales", "west", PLAT[1] - PLAT[0] - 14.0), ("casks", "east", PLAT[1] - PLAT[0] - 14.0)]
     col = {"casks": "Walnut", "cases": "Walnut", "sacks": "Stone", "bales": "Stone"}
     cg = {k: D.cargo(k) for k in col}
     for k, (kd, h, v) in enumerate(P):
         x = XC - TN + 6.0 if h == "west" else XC + TN - 6.0
-        kit.add(f"FREIGHT-{k + 1}-{kd}", col[kd], cg[kd].rotate([0, 0, 90 if h == "west" else -90]).translate([x, PLAT[0] + v, DOCK]), key="FREIGHT-" + kd, group="freight")
+        kit.add(f"FREIGHT-{k + 1}-{kd}", col[kd], cg[kd].rotate([0, 0, 90 if h == "west" else -90]).translate([x, PLAT[0] + v, DOCK]), key="FREIGHT-" + kd, group="platforms")
     A = _face(W, XC + TN - 0.1, PLAT[0] + 16 + 34.2 / 2, DOCK + 0.7)
-    kit.add("HANDTRUCK", "Walnut", D.hand_truck().transform(A), P=inv34(A), group="freight")
+    kit.add("HANDTRUCK", "Walnut", D.hand_truck().transform(A), P=inv34(A), group="platforms")
     for k, (kd, y) in enumerate((("sacks", YC[0] + 21.0), ("cases", YC[1] + 22.0), ("casks", YC[2] + 23.0))):
-        kit.add(f"FREIGHT-{k + 7}-{kd}", col[kd], cg[kd].rotate([0, 0, 90]).translate([X0 - 8.0, y, DOCK]), key="FREIGHT-" + kd, group="freight")
+        kit.add(f"FREIGHT-{k + 7}-{kd}", col[kd], cg[kd].rotate([0, 0, 90]).translate([X0 - 8.0, y, DOCK]), key="FREIGHT-" + kd, group="dock")
 
 
 # ================================================================== the ground
