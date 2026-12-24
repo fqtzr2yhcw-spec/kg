@@ -1,7 +1,9 @@
 """Pack entries for the second batch of scenery packs (SCENERY_BATCH2.md): the garden, the camp, the pumpkin patch and
-the backyard (geometry in hoarch.scenes2 and scenes2d). hoarch.packs2b and packs2c hold the rest. All are made for the
+the backyard (geometry in hoarch.scenes2, scenes2d, scenes2e and scenes2f). hoarch.packs2b and packs2c hold the rest. All are made for the
 0.2 mm nozzle; hoarch.packs merges them in. Generic hardware only: no maker's, shop's or railroad's names or marks."""
 from . import scenes2 as G
+from . import scenes2d as C
+from . import scenes2e as K
 from .loadnames import SCENE_ZIPNAMES
 from .loads2 import _p
 
@@ -16,6 +18,7 @@ def scene_pack(key, title, per_run, blurb, pieces, price, title_listing, tags, e
     assert len(extra["ebay"]) <= 80 and len(title_listing) <= 140, (key, len(extra["ebay"]), len(title_listing))
     d = dict(title=title, zipname=SCENE_ZIPNAMES[key], per_run=per_run, blurb=blurb + NOTE, pieces=pieces, scene=scene, standins=standins,
              listing=dict(price=price, title=title_listing, tags=tags), extra=extra,
+             views={"hero": [-30, 26, 60, 0.7, [0, 0, 0]], "rear": [150, 28, 60, 0.7, [0, 0, 0]], "close": [-24, 14, 85, 0.36, [0, 0, 2]]},
              shown="The ground and anything else in the pictures that the list above does not name is not included.", **more)
     if assembly:
         d["assembly"] = assembly
@@ -49,4 +52,61 @@ PACKS = dict([
                 "train layout scenery", "diorama garden"] + TAIL,
                dict(ebay="HO Scale Victorian Garden 28 pc Fountain Statues Lions Topiary Arbor Hedges 1:87", era="Any (Victorian to modern)"),
                G.SCENES["garden"], G.STANDINS),
+    scene_pack("camp", "Lakeside Camp", 1,
+               "A summer camp at the water's edge. Two canvas wall tents on board floors with their flaps tied back, two cots "
+               "and a trunk inside each, and two smaller wedge tents; three wood-and-canvas canoes, two of them cut at the "
+               "waterline so they float on any water, ribbed inside with cane seats, a paddle and packs, the third turned "
+               "over on the beach; two lengths of plank dock on log piles, a fire ring well alight with three split-log "
+               "seats round it, two picnic tables with checked cloths, a basket and a pie, a chopping block with the axe "
+               "left in it, a routed trail sign, and a black bear with her cub up on its hind legs.",
+               [_p("Wall-tent", C.wall_tent, "Cocoa Brown", 2, (C.CAMP_Z, "Bone White"), "the board floor brown, the canvas bone white"),
+                _p("Wedge-tent", C.pup_tent, "Bone White", 2),
+                _p("Canoe-red", C.canoe, "Red", 1, (C.GUNWALE_Z, "Caramel"), "the hull red, the woodwork caramel"),
+                _p("Canoe-green", C.canoe, "Mistletoe Green", 1, (C.GUNWALE_Z, "Caramel"), "the hull green, the woodwork caramel"),
+                _p("Canoe-turned-over", C.canoe_over, "Mistletoe Green", 1),
+                _p("Dock-section", C.dock, "Cocoa Brown", 2),
+                _p("Fire-ring", C.fire_ring, "Gray", 1, (C.FIRE_Z, "Mandarin Orange"), "the stones gray, the fire orange"),
+                _p("Log-seat", C.log_seat, "Cocoa Brown", 3),
+                _p("Picnic-table", C.picnic_table, "Caramel", 2, (C.TABLE_Z, "Red"), "the table caramel, the cloth and what is on it red"),
+                {**_p("Trail-sign", C.trail_sign, "Cocoa Brown", 1, (C.SIGN_Z, "Sunflower Yellow"), "the boards brown, the lettering yellow"), "show": "stand"},
+                _p("Bear-and-cub", C.bears, "Cocoa Brown", 1, (C.BEAR_Z, "Black"), "the ground brown, the bears black"),
+                _p("Chopping-block", C.chop_block, "Caramel", 1)],
+               "34.99", "HO Scale Lakeside Camp Set 18 pc | Canvas Tents Canoes Dock Campfire Picnic Tables Bear | Printed in Color | 1:87",
+               ["ho scale tent", "ho scale canoe", "miniature campsite", "campfire miniature", "ho scale dock", "picnic table mini", "black bear miniature",
+                "train layout scenery", "lake diorama"] + TAIL,
+               dict(ebay="HO Scale Lakeside Camp 18 pc Tents Canoes Dock Campfire Picnic Tables Bear 1:87", era="1900s to modern"),
+               C.SCENES["camp"], C.STANDINS),
+    scene_pack("pumpkins", "Pumpkin Patch", 1,
+               "The farm at the end of October. Four stretches of field where ribbed pumpkins of every size lie in their "
+               "vines, a scarecrow in a ragged coat with straw at its cuffs, and a hay wagon dressed for rides, bales round "
+               "its deck and spoked wheels under it. The farm stand has its board counter, shelves of jugs and jars, a "
+               "striped canvas roof with a scalloped edge and a PUMPKINS sign; round it stand three slatted bins and three "
+               "bushel baskets heaped full, four pots of mums and three carved jack-o'-lanterns, each with its own face. Four "
+               "corn shocks, two stepped stacks of bales, six single bales, four lengths of split-rail fence and a HAYRIDES "
+               "sign finish the set.",
+               [_p("Pumpkin-field", K.patch, "Mistletoe Green", 4, (K.VINE_Z, "Pumpkin Orange"), "the vines green, the pumpkins orange"),
+                _p("Scarecrow", K.scarecrow, "Brown", 1, (K.CROW_Z, "Sunflower Yellow"), "the coat brown, the sack head and straw hat yellow"),
+                _p("Hay-wagon-deck", K.wagon_bed, "Mistletoe Green", 1, (K.WAGON_Z, "Desert Tan"), "the deck green, the bales tan"),
+                _p("Hay-wagon-gear", K.wagon_gear, "Mistletoe Green", 1),
+                _p("Farm-stand", K.farm_stand, "Caramel", 1),
+                _p("Farm-stand-roof", K.stand_roof, "Red", 1),
+                {**_p("Farm-stand-sign", K.stand_sign, "Ivory White", 1, (K.BOARD_Z, "Pumpkin Orange"), "the board white, the lettering orange"), "show": "stand"},
+                _p("Pumpkin-bin", K.bin_, "Caramel", 3, (K.BIN_Z, "Pumpkin Orange"), "the bin caramel, the pumpkins orange"),
+                _p("Bushel-basket", K.basket, "Caramel", 3, (K.BIN_Z, "Pumpkin Orange"), "the basket caramel, the pumpkins orange"),
+                _p("Jack-o-lantern-grin", lambda: K.jack(0, 4.4), "Pumpkin Orange", 1),
+                _p("Jack-o-lantern-howl", lambda: K.jack(1, 3.6), "Pumpkin Orange", 1),
+                _p("Jack-o-lantern-scowl", lambda: K.jack(2, 3.9), "Pumpkin Orange", 1),
+                _p("Pot-of-mums", K.mums, "Brown", 4, (K.MUM_Z, "Lemon Yellow"), "the pot brown, the flowers yellow"),
+                _p("Corn-shock", K.shock, "Desert Tan", 4),
+                _p("Bale-stack", K.bale_stack, "Desert Tan", 2),
+                _p("Straw-bale", K.bale, "Desert Tan", 6),
+                {**_p("Split-rail-fence", K.rail_fence, "Dark Brown", 4), "show": "stand"},
+                {**_p("Hayrides-sign", K.field_sign, "Ivory White", 1, (K.BOARD_Z, "Pumpkin Orange"), "the board white, the lettering orange"), "show": "stand"}],
+               "36.99", "HO Scale Pumpkin Patch Set 40 pc | Farm Stand Scarecrow Hay Wagon Corn Shocks Jack-o-Lanterns | Printed in Color | 1:87",
+               ["ho scale pumpkins", "pumpkin patch", "ho scale farm stand", "halloween diorama", "ho scale scarecrow", "hay wagon miniature", "fall train layout",
+                "jack o lantern mini", "corn shock"] + TAIL,
+               dict(ebay="HO Scale Pumpkin Patch 40 pc Farm Stand Scarecrow Hay Wagon Jack-o-Lanterns 1:87", era="Any autumn, 1900s to modern"),
+               K.SCENES["pumpkins"], K.STANDINS,
+               assembly=["Hay wagon: turn the running gear over onto its wheels and glue the deck across the two bolsters.",
+                         "Farm stand: glue the roof flat on top of the walls, then the sign to the front board."]),
 ])
