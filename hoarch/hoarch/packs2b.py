@@ -163,5 +163,5 @@ PACKS = dict([
                          "Drop the round piece of water into the slack tub and the long one into the hitching-rail trough, on a thin film of glue.",
                          "Wagon box: stand the two sawhorses on their feet, about 22 mm apart, and glue the flat floor of the box across them.",
                          "The loose wheels lean on the box or a wall, or lie flat. The rest stands by itself."],
-               views=_views(0.62, -6.0)),
+               views=_views(0.74, -6.0)),
 ])
