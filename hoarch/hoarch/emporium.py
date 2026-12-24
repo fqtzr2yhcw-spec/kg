@@ -864,7 +864,7 @@ def freight():
     ca = union([M.cylinder(24, 2.5, 2.5, 32).rotate([0, 90, 0]).translate([0, y, z]) for y, z in ((-2.4, 2.1), (2.4, 2.1), (0, 6.2))]) + box([0, -2.4, 0], [24, 2.4, 3.0])
     ca = ca + union([box([x - 0.6, -5.2, 0], [x + 0.6, 5.2, 9.2]) ^ (union([M.cylinder(30, 2.9, 2.9, 32).rotate([0, 90, 0]).translate([-1, y, z]) for y, z in ((-2.4, 2.1), (2.4, 2.1), (0, 6.2))])) for x in (5.0, 19.0)])
     ca = (ca ^ box([-1, -9, 0], [30, 9, 20])).translate([-12, 0, 0])
-    return [("CRATES", cr, 51.4, 7.0, 4, "Bronze", None), ("HAT-BOXES", hb, 14.0, 8.0, 10, "Plum", None), ("CRATE-OF-CLOTH", fm, 88.0, 12.5, -10, "Bronze", (6.0, "Plum")), ("CARPETS", ca, 30.0, 30.0, 6, "Plum", None)]
+    return [("CRATES", cr, 51.4, 7.0, 4, "Bronze", None), ("HAT-BOXES", hb, 14.0, 8.0, 10, "Plum", None), ("CRATE-OF-CLOTH", fm, 88.0, 14.5, -10, "Bronze", (6.0, "Plum")), ("CARPETS", ca, 30.0, 30.0, 6, "Plum", None)]
 
 
 def hoist(w=17.0, d=13.0):
