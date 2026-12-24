@@ -2059,7 +2059,7 @@ One change of filament each: WALLS-1 turquoise to beige at 8 mm (the tiled foot)
 yellow for the letters; the soffit beige to yellow; the terrazzo, boards, signs, posters, parapets,
 medallion and pylon to their second colour; the two brick signs to beige for the painted letters.
 """),
-    "calloway": ("THE CALLOWAY MACHINE WORKS - SAWTOOTH-ROOFED FACTORY WITH A CORNER OFFICE AND A TANK TOWER", """  The glass of the six saw teeth is roof, not wall: count it as skylight if you compare the windows with the walls. It looks to the left of the building as you face the street. The roof goes on before the office's upper floor, because the office's eave hangs over it.
+    "calloway": ("THE CALLOWAY MACHINE WORKS - SAWTOOTH-ROOFED FACTORY WITH A CORNER OFFICE AND A TANK TOWER", """  The glass of the six saw teeth faces the left-hand side of the building as you look at it from the street. The saw-tooth roof goes on before the office's upper floor, because the office's eave hangs over it.
   1. BASE on the bench, the office step at its front right corner.
   2. WALLS-1 (the whole ground floor: works, office and tower, one part) down over the lips of the base.
   3. The lower openings, pushed in from outside: twelve WINDOW-shop; four DOOR-dock, high up over the docks; six WINDOW-office and DOOR-office in the office; DOOR-time in the tower's front and WINDOW-nut-10 in its side. Then the eight TILE panels in the beds under the side windows, a PLAQUE on each of the six middle piers of the two sides, SIGN-time over the tower door, and the PORTAL over the office door, standing on the base.

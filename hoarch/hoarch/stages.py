@@ -27,7 +27,8 @@ LATER = {"roof", "cupola", "top", "dormers", "extras", "street", "addins", "pavi
 OPEN = {"porch": "porch", "portico": "portico", "balcony": "balcony", "escape": "fire escapes", "gallery": "gallery", "stoop": "steps",
         "boardwalk": "boardwalk", "dock": "dock and its canopy", "walkway": "walkway and chutes",
         "signtower": "sign tower"}
-EARLY = {"harkness": ("ROOF-aisle",)}      # low roofs that go on before the upper walls: shown with the storeys
+EARLY = {"harkness": ("ROOF-aisle",), "calloway": ("RAINHEAD", "ROOF-office", "SIGN-roof")}      # roofs that go on before the upper walls: shown with the storeys
+EARLY_WORD = {"calloway": "the saw-tooth roof and the docks"}
 TOPS = re.compile(r"roof|finial|crest|spire|chimney|weathervane", re.I)
 
 
@@ -68,7 +69,7 @@ def stage_sets(kit, key=None):
     for g, word in OPEN.items():
         if any(base(p.group) == g for p in parts) and word not in kinds:
             kinds.append(word)
-    caps = ["The foundation and the first storey", "Every storey, with its windows, doors and cornices" + (" (and the low roofs)" if key in EARLY else "")]
+    caps = ["The foundation and the first storey", "Every storey, with its windows, doors and cornices" + (f" (and {EARLY_WORD.get(key, 'the low roofs')})" if key in EARLY else "")]
     sets = [s1, s2]
     if s3 != s2:
         sets.append(s3)
