@@ -19,15 +19,15 @@ buyers: list the pilots first.
 | 4 | station | Filling Station | Visible-bowl gas pumps, air tower, oil rack, tyre rack, drinks cooler, blank price signs | v1.0 |
 | 5 | mainstreet | Main Street Sidewalk | Post clock, hydrants, mailboxes, parking meters, newsstand, barber pole, benches, horse trough | v1.0 |
 | 6 | farmyard | Farmyard | Hand pump and trough, beehives, hen house, corn shocks, hay bales, wheelbarrow, feed bunk, windmill pump | v1.0 |
-| 7 | wharf | Fishing Wharf | Lobster trap stacks, dories, net piles, float strings, fish boxes, pilings with gulls | planned |
+| 7 | wharf | Fishing Wharf | Lobster trap stacks, dories, net piles, float strings, fish boxes, pilings with gulls | v1.0 |
 | 8 | smithy | Blacksmith and Wagon Yard | Forge and bellows, anvils, wagon wheels, a wagon box and running gear, hitching rail | v1.0 |
 | 9 | camp | Lakeside Camp | Two wall tents, two wedge tents, three canoes, two dock lengths, fire ring, three log seats, two picnic tables, trail sign, bear and cub, chopping block (18) | v1.0 |
 | 10 | pumpkins | Pumpkin Patch | Four pumpkin-field strips, scarecrow, hay wagon, farm stand, three bins, three baskets, three jack-o'-lanterns on bales, four boxes of mums, four corn shocks, bales, split-rail fence, HAYRIDES sign (40) | v1.0 |
 | 11 | backyard | Backyard | Two clothes lines, washing bench, privy, dog house, three garden beds, two wood piles, rain barrel, sandbox, barbecue, two patios with chairs and table, martin house (17) | v1.0 |
-| 12 | jobsite | Construction Site | Portable toilets, skips, barricades, cones, mortar mixer, trench box, block stacks | planned |
+| 12 | jobsite | Construction Site | Portable toilets, skips, barricades, cones, mortar mixer, trench box, block stacks | v1.0 |
 
 Geometry: `hoarch/scenes2.py` (garden, and the helpers every pack shares), `scenes2d.py` (camp), `scenes2e.py` (pumpkins),
 `scenes2f.py` (backyard),
-`scenes2b.py` (depot, station, mainstreet, smithy), `scenes2c.py` (rooftops, farmyard, wharf, jobsite); the entries are in
+`scenes2b.py` (depot, station, mainstreet, smithy), `scenes2c.py` to `scenes2c4.py` (rooftops, farmyard, wharf, jobsite); the entries are in
 `hoarch/packs2.py`, `packs2b.py` and `packs2c.py`. While drawing: `tools/piecetest.py` (one solid, floats, overhangs) and
 `tools/piecelook.py` (close-up renders).

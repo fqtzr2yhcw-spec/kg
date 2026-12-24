@@ -1,6 +1,6 @@
 # HO Fine-Detail Scenery Scenes: Pricing and Listings
 
-_The 10 fine-detail scenery scenes (0.2 mm nozzle, 0.10 mm layers). Updated 24 December 2026. Prices are the ones in each pack's LISTING.txt; costs use the flatcar loads' sheet's assumptions for a small parcel._
+_The 12 fine-detail scenery scenes (0.2 mm nozzle, 0.10 mm layers). Updated 24 December 2026. Prices are the ones in each pack's LISTING.txt; costs use the flatcar loads' sheet's assumptions for a small parcel._
 
 ## The short version
 
@@ -18,6 +18,8 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Blacksmith and Wagon Yard | $36.99 | $29.48 | $31.15 | 22 | 3 h 48 m | 16 g |
 | City Rooftops | $36.99 | $28.25 | $29.93 | 24 | 12 h 56 m | 68 g |
 | Farmyard | $36.99 | $28.92 | $30.59 | 26 | 8 h 55 m | 39 g |
+| Fishing Wharf | $36.99 | $28.46 | $30.13 | 30 | 11 h 9 m | 60 g |
+| Construction Site | $36.99 | $28.46 | $30.13 | 30 | 11 h 6 m | 60 g |
 
 - **Every piece prints in its colours, ready to place:** one colour, or one filament change at a height the whole plate shares. Say "printed in color, no painting" in every listing.
 - **When to list:** the pumpkin patch from August; the garden, backyard and camp from early spring; the rest sell on layouts all year. Say "0.10 mm layers" and show a close-up: the detail is what the price is for.
@@ -39,6 +41,8 @@ Every count in this sheet is **per sale**: what goes in the box for one buyer. E
 | Blacksmith and Wagon Yard | 16 g, $0.32 | 3 h 48 m | $1.40 | 1 x Forge 35 x 18 x 12 mm; 1 x Great bellows 26 x 16 x 10 mm; 1 x Anvil on stump 9 x 8 x 7 mm; 1 x Anvil on crib 13 x 10 x 6 mm; 1 x Coal bin 13 x 10 x 9 mm; 1 x Slack tub 9 x 7 x 6 mm; 1 x Slack tub water 5 x 5 x 1 mm; 1 x Tool board 23 x 21 x 6 mm; 1 x Workbench 18 x 11 x 10 mm; 1 x Tire bender 19 x 15 x 8 mm; 1 x Grindstone 13 x 10 x 7 mm; 1 x Wagon box 38 x 14 x 8 mm; 2 x Sawhorse 16 x 6 x 6 mm; 1 x Wagon running gear 33 x 19 x 12 mm; 1 x Wheel rack 15 x 15 x 13 mm; 2 x Wagon wheel 15 x 15 x 3 mm; 1 x Tiring platform 20 x 20 x 5 mm; 1 x Hitching rail trough 22 x 14 x 8 mm; 1 x Hitching trough water 16 x 4 x 1 mm; 1 x Blacksmith sign 29 x 21 x 6 mm | 1 sale |
 | City Rooftops | 68 g, $1.37 | 12 h 56 m | $2.63 | 1 x Water tank 46 x 36 x 35 mm; 1 x Tank tower 47 x 36 x 35 mm; 1 x Cooling tower 38 x 35 x 28 mm; 1 x Chimney three pots 32 x 17 x 8 mm; 1 x Chimney four pots 30 x 12 x 12 mm; 1 x Chimney capped 28 x 14 x 9 mm; 1 x Pigeon loft 36 x 31 x 23 mm; 1 x Stair house 37 x 29 x 23 mm; 1 x Stair house door 22 x 10 x 2 mm; 2 x Skylight curb 27 x 20 x 10 mm; 2 x Skylight lid 24 x 18 x 2 mm; 2 x Turbine ventilator 13 x 12 x 12 mm; 2 x Mushroom fan 13 x 13 x 13 mm; 2 x Gooseneck 17 x 17 x 7 mm; 2 x Pipe vents 16 x 14 x 9 mm; 2 x Roof hatch 15 x 12 x 6 mm; 1 x Roofers pallet 18 x 16 x 13 mm | 1 sale |
 | Farmyard | 39 g, $0.78 | 8 h 55 m | $1.96 | 1 x Windmill tower 93 x 29 x 28 mm; 1 x Windmill wheel 28 x 28 x 6 mm; 1 x Windmill tail 22 x 10 x 2 mm; 1 x Stock tank 33 x 12 x 8 mm; 1 x Hen house 33 x 25 x 24 mm; 1 x Hen house roof 27 x 26 x 18 mm; 1 x Hen run 28 x 21 x 10 mm; 1 x Hens feeding 22 x 16 x 6 mm; 1 x Hens scratching 20 x 13 x 7 mm; 1 x Hogs 27 x 20 x 10 mm; 1 x Sow and piglets 26 x 18 x 5 mm; 1 x Hog trough 23 x 8 x 4 mm; 3 x Corn shock 23 x 16 x 16 mm; 1 x Bale stack 32 x 12 x 11 mm; 2 x Round bale 17 x 16 x 14 mm; 2 x Box hives 19 x 10 x 9 mm; 1 x Skep bench 28 x 15 x 8 mm; 1 x Hand pump 21 x 16 x 14 mm; 1 x Feed bunk 37 x 11 x 8 mm; 1 x Hay barrow 22 x 18 x 9 mm; 1 x Milk cooler 26 x 19 x 15 mm; 1 x Harrow 29 x 24 x 4 mm | 1 sale |
+| Fishing Wharf | 60 g, $1.19 | 11 h 9 m | $2.42 | 2 x Wharf section 88 x 56 x 16 mm; 1 x Trap stack 22 x 19 x 17 mm; 1 x Trap row 22 x 11 x 9 mm; 1 x Traps on end 13 x 10 x 8 mm; 1 x Dory with oars 53 x 17 x 10 mm; 1 x Dories nested 53 x 17 x 12 mm; 1 x Dory laid up 53 x 17 x 10 mm; 2 x Trestle 17 x 9 x 8 mm; 1 x Fish boxes 19 x 14 x 11 mm; 1 x Bait barrels 19 x 12 x 6 mm; 1 x Cleaning table 28 x 13 x 9 mm; 2 x Lobster crate 16 x 11 x 7 mm; 2 x Lobster tray 15 x 10 x 2 mm; 1 x Buoy rack 26 x 22 x 3 mm; 1 x Buoy rack tall 29 x 15 x 3 mm; 1 x Life ring rack 21 x 15 x 3 mm; 1 x Net heap 26 x 18 x 6 mm; 1 x Net flaked 31 x 14 x 6 mm; 1 x Net drying 45 x 23 x 19 mm; 1 x Mooring dolphin 32 x 16 x 16 mm; 1 x Gull piles 31 x 22 x 9 mm; 1 x Hand winch 15 x 13 x 12 mm; 1 x Anchor and chain 22 x 19 x 3 mm; 2 x Bollard 7 x 6 x 6 mm; 1 x Rope coils 18 x 10 x 5 mm | 1 sale |
+| Construction Site | 60 g, $1.20 | 11 h 6 m | $2.42 | 2 x Scaffold bay 53 x 28 x 17 mm; 1 x Rolloff dumpster 62 x 28 x 26 mm; 1 x Skip 44 x 26 x 23 mm; 1 x Trench box 39 x 28 x 24 mm; 2 x Portable toilet 29 x 15 x 14 mm; 1 x Mortar mixer 29 x 18 x 16 mm; 1 x Light tower trailer 33 x 21 x 17 mm; 1 x Light tower mast 48 x 19 x 3 mm; 2 x Wheelbarrow 21 x 9 x 8 mm; 1 x Block pallet 14 x 14 x 12 mm; 1 x Bag pallet 14 x 12 x 10 mm; 1 x Brick pallet 14 x 14 x 12 mm; 1 x Lumber stack 29 x 15 x 10 mm; 1 x Saw bench 26 x 12 x 11 mm; 1 x Gang box 20 x 11 x 10 mm; 2 x Road barricade 30 x 22 x 2 mm; 2 x Barricade feet 24 x 17 x 5 mm; 2 x A frame barricade 18 x 10 x 10 mm; 1 x Drums 29 x 16 x 10 mm; 1 x Cones 42 x 14 x 7 mm; 1 x Sign road work 32 x 22 x 1 mm; 1 x Sign detour 22 x 21 x 1 mm; 2 x Sign stand 13 x 13 x 5 mm | 1 sale |
 
 Filament at $20/kg, power about $0.02 a print hour, packing $1.00 a pack. eBay: 13.6% of item + shipping, plus $0.40 an order. Etsy: 6.5% transaction and 3% + $0.25 payment processing on item + shipping, plus the $0.20 listing fee. Shipping charged at cost (about $5.00 USPS Ground Advantage).
 
@@ -959,6 +963,228 @@ SIZE
 - Hay barrow: 0.9 x 0.7 x 0.4 in (22 x 18 x 9 mm)
 - Milk cooler: 1.0 x 0.7 x 0.6 in (26 x 19 x 15 mm)
 - Harrow: 1.2 x 1.0 x 0.2 in (29 x 24 x 4 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Fishing Wharf
+
+**Price:** $36.99.
+
+**In each sale (30 pieces):**
+
+- 2 x Wharf section (88 x 56 x 16 mm)
+- 1 x Trap stack (22 x 19 x 17 mm)
+- 1 x Trap row (22 x 11 x 9 mm)
+- 1 x Traps on end (13 x 10 x 8 mm)
+- 1 x Dory with oars (53 x 17 x 10 mm)
+- 1 x Dories nested (53 x 17 x 12 mm)
+- 1 x Dory laid up (53 x 17 x 10 mm)
+- 2 x Trestle (17 x 9 x 8 mm)
+- 1 x Fish boxes (19 x 14 x 11 mm)
+- 1 x Bait barrels (19 x 12 x 6 mm)
+- 1 x Cleaning table (28 x 13 x 9 mm)
+- 2 x Lobster crate (16 x 11 x 7 mm)
+- 2 x Lobster tray (15 x 10 x 2 mm)
+- 1 x Buoy rack (26 x 22 x 3 mm)
+- 1 x Buoy rack tall (29 x 15 x 3 mm)
+- 1 x Life ring rack (21 x 15 x 3 mm)
+- 1 x Net heap (26 x 18 x 6 mm)
+- 1 x Net flaked (31 x 14 x 6 mm)
+- 1 x Net drying (45 x 23 x 19 mm)
+- 1 x Mooring dolphin (32 x 16 x 16 mm)
+- 1 x Gull piles (31 x 22 x 9 mm)
+- 1 x Hand winch (15 x 13 x 12 mm)
+- 1 x Anchor and chain (22 x 19 x 3 mm)
+- 2 x Bollard (7 x 6 x 6 mm)
+- 1 x Rope coils (18 x 10 x 5 mm)
+
+### eBay
+
+- **Title** (80/80): `HO Scale Fishing Wharf Set 30 pc Pier Dories Lobster Traps Nets Buoys Gulls 1:87`
+- **Item specifics for this pack:** Color: Gray, Caramel, Sunflower Yellow, Mistletoe Green, Red, Silver, Pumpkin Orange, Cocoa Brown, White, Black. Number of Pieces: 30. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (116/140): `HO Scale Fishing Wharf Set 30 pc | Pier Sections, Dories, Lobster Traps, Nets, Buoys, Fish Boxes, Gulls | Color 1:87`
+- **Tags (13):** `ho scale wharf, ho scale dock, ho lobster traps, ho scale dory, fishing pier ho, harbor diorama, ho scale boat, nautical miniature, train layout scenery, ho scale scenery, ho scale details, model train gift, 1:87 scale`
+- **Colours:** Gray, Caramel, Sunflower Yellow, Mistletoe Green, Red, Silver, Pumpkin Orange, Cocoa Brown, White, Black
+
+### Description (paste on both)
+
+```
+FISHING WHARF - HO SCALE (1:87) SCENERY PACK
+
+A working fishing wharf, and the wharf to put it on: two planked sections on piles, each 88 x 56 mm, that butt end to end into a pier 176 mm long. Lobster traps are stacked three high, laths, bows, net heads and all. There are four banks dories: one with her oars and trawl tub aboard, two nested, and one to turn bottom up on the trestles. Cod lie on ice in the fish boxes, herring in the bait barrels, and lobsters on their sorting trays. Add the cleaning table with its knife and fillets, buoys on their racks, a life ring, nets heaped with their corks on, a net hung out to dry that you can see through, a hand winch, a fisherman's anchor, bollards, coiled hawsers, and gulls on the pilings. Printed in its colours with a 0.2 mm nozzle: nothing to paint.
+
+What's in the pack:
+  - 2 x Wharf section
+  - 1 x Trap stack
+  - 1 x Trap row
+  - 1 x Traps on end
+  - 1 x Dory with oars
+  - 1 x Dories nested
+  - 1 x Dory laid up
+  - 2 x Trestle
+  - 1 x Fish boxes
+  - 1 x Bait barrels
+  - 1 x Cleaning table
+  - 2 x Lobster crate
+  - 2 x Lobster tray
+  - 1 x Buoy rack
+  - 1 x Buoy rack tall
+  - 1 x Life ring rack
+  - 1 x Net heap
+  - 1 x Net flaked
+  - 1 x Net drying
+  - 1 x Mooring dolphin
+  - 1 x Gull piles
+  - 1 x Hand winch
+  - 1 x Anchor and chain
+  - 2 x Bollard
+  - 1 x Rope coils
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting. A few parts glue together (super glue): Butt the two wharf sections end to end, the sockets along the shore side. Drop the pegs under the buoy racks and the life ring's board into the pairs of sockets. Lay the red dory bottom up across the two trestles, and a lobster tray on each crate.
+
+The ground and anything else in the pictures that the list above does not name is not included.
+
+SIZE
+- Wharf section (each of 2): 3.5 x 2.2 x 0.6 in (88 x 56 x 16 mm)
+- Trap stack: 0.9 x 0.7 x 0.7 in (22 x 19 x 17 mm)
+- Trap row: 0.9 x 0.4 x 0.4 in (22 x 11 x 9 mm)
+- Traps on end: 0.5 x 0.4 x 0.3 in (13 x 10 x 8 mm)
+- Dory with oars: 2.1 x 0.7 x 0.4 in (53 x 17 x 10 mm)
+- Dories nested: 2.1 x 0.7 x 0.5 in (53 x 17 x 12 mm)
+- Dory laid up: 2.1 x 0.7 x 0.4 in (53 x 17 x 10 mm)
+- Trestle (each of 2): 0.7 x 0.4 x 0.3 in (17 x 9 x 8 mm)
+- Fish boxes: 0.8 x 0.5 x 0.4 in (19 x 14 x 11 mm)
+- Bait barrels: 0.7 x 0.5 x 0.3 in (19 x 12 x 6 mm)
+- Cleaning table: 1.1 x 0.5 x 0.3 in (28 x 13 x 9 mm)
+- Lobster crate (each of 2): 0.6 x 0.4 x 0.3 in (16 x 11 x 7 mm)
+- Lobster tray (each of 2): 0.6 x 0.4 x 0.1 in (15 x 10 x 2 mm)
+- Buoy rack: 1.0 x 0.9 x 0.1 in (26 x 22 x 3 mm)
+- Buoy rack tall: 1.1 x 0.6 x 0.1 in (29 x 15 x 3 mm)
+- Life ring rack: 0.8 x 0.6 x 0.1 in (21 x 15 x 3 mm)
+- Net heap: 1.0 x 0.7 x 0.3 in (26 x 18 x 6 mm)
+- Net flaked: 1.2 x 0.6 x 0.3 in (31 x 14 x 6 mm)
+- Net drying: 1.8 x 0.9 x 0.8 in (45 x 23 x 19 mm)
+- Mooring dolphin: 1.3 x 0.6 x 0.6 in (32 x 16 x 16 mm)
+- Gull piles: 1.2 x 0.9 x 0.4 in (31 x 22 x 9 mm)
+- Hand winch: 0.6 x 0.5 x 0.5 in (15 x 13 x 12 mm)
+- Anchor and chain: 0.9 x 0.7 x 0.1 in (22 x 19 x 3 mm)
+- Bollard (each of 2): 0.3 x 0.3 x 0.3 in (7 x 6 x 6 mm)
+- Rope coils: 0.7 x 0.4 x 0.2 in (18 x 10 x 5 mm)
+
+HO scale (1:87). An original design, drawn and 3D printed by us in PLA. Weather it with chalks or washes if you like.
+Not a toy: small parts, for ages 14+.
+```
+
+---
+
+## Construction Site
+
+**Price:** $36.99.
+
+**In each sale (30 pieces):**
+
+- 2 x Scaffold bay (53 x 28 x 17 mm)
+- 1 x Rolloff dumpster (62 x 28 x 26 mm)
+- 1 x Skip (44 x 26 x 23 mm)
+- 1 x Trench box (39 x 28 x 24 mm)
+- 2 x Portable toilet (29 x 15 x 14 mm)
+- 1 x Mortar mixer (29 x 18 x 16 mm)
+- 1 x Light tower trailer (33 x 21 x 17 mm)
+- 1 x Light tower mast (48 x 19 x 3 mm)
+- 2 x Wheelbarrow (21 x 9 x 8 mm)
+- 1 x Block pallet (14 x 14 x 12 mm)
+- 1 x Bag pallet (14 x 12 x 10 mm)
+- 1 x Brick pallet (14 x 14 x 12 mm)
+- 1 x Lumber stack (29 x 15 x 10 mm)
+- 1 x Saw bench (26 x 12 x 11 mm)
+- 1 x Gang box (20 x 11 x 10 mm)
+- 2 x Road barricade (30 x 22 x 2 mm)
+- 2 x Barricade feet (24 x 17 x 5 mm)
+- 2 x A frame barricade (18 x 10 x 10 mm)
+- 1 x Drums (29 x 16 x 10 mm)
+- 1 x Cones (42 x 14 x 7 mm)
+- 1 x Sign road work (32 x 22 x 1 mm)
+- 1 x Sign detour (22 x 21 x 1 mm)
+- 2 x Sign stand (13 x 13 x 5 mm)
+
+### eBay
+
+- **Title** (80/80): `HO Scale Construction Site Set 30 pc Scaffold Dumpster Barricade Cone Signs 1:87`
+- **Item specifics for this pack:** Color: Sunflower Yellow, Mistletoe Green, Light Gray, Marine Blue, White, Black, Titan Gray, Caramel, Red, Pumpkin Orange. Number of Pieces: 30. Item size: see SIZE below.
+
+### Etsy
+
+- **Title** (117/140): `HO Scale Construction Site Set 30 pc | Scaffold, Dumpsters, Mixer, Light Tower, Barricades, Cones, Signs | Color 1:87`
+- **Tags (13):** `ho construction site, ho scaffolding, ho scale dumpster, ho traffic cones, road work signs ho, portable toilet ho, job site diorama, ho street scene, train layout scenery, ho scale scenery, ho scale details, model train gift, 1:87 scale`
+- **Colours:** Sunflower Yellow, Mistletoe Green, Light Gray, Marine Blue, White, Black, Titan Gray, Caramel, Red, Pumpkin Orange
+
+### Description (paste on both)
+
+```
+CONSTRUCTION SITE - HO SCALE (1:87) SCENERY PACK
+
+Everything for a job in progress, and for closing the street in front of it. Two bays of tube scaffold, each two lifts high with planked decks. A roll-off dumpster 58 mm long and a chain-lift skip, both heaped with broken block, concrete and lath. An arched-spreader trench box, a towed mortar mixer with its grate and paddles, a light tower on its trailer, two steel wheelbarrows and two portable toilets. Pallets of concrete block, strapped brick and bagged mortar, a unit of plywood and framing lumber, a saw bench with the saw left in the cut, and a gang box. For the street there are striped road barricades, folding A-frames with flashers, drums, cones, and ROAD WORK AHEAD and DETOUR signs on their stands. Printed in its colours with a 0.2 mm nozzle: nothing to paint.
+
+What's in the pack:
+  - 2 x Scaffold bay
+  - 1 x Rolloff dumpster
+  - 1 x Skip
+  - 1 x Trench box
+  - 2 x Portable toilet
+  - 1 x Mortar mixer
+  - 1 x Light tower trailer
+  - 1 x Light tower mast
+  - 2 x Wheelbarrow
+  - 1 x Block pallet
+  - 1 x Bag pallet
+  - 1 x Brick pallet
+  - 1 x Lumber stack
+  - 1 x Saw bench
+  - 1 x Gang box
+  - 2 x Road barricade
+  - 2 x Barricade feet
+  - 2 x A frame barricade
+  - 1 x Drums
+  - 1 x Cones
+  - 1 x Sign road work
+  - 1 x Sign detour
+  - 2 x Sign stand
+
+Printed in colour: every piece comes off the printer in its finished colours, so it is ready to place. No painting. A few parts glue together (super glue): Drop the pegs under each road barricade into the two sockets of its feet, and each sign's peg into its stand. Drop the light tower's mast into the socket at the front of the trailer's housing, lamps facing the side you like. Stand the scaffold bays on their sills; set side by side, their decks make one run.
+
+The ground and anything else in the pictures that the list above does not name is not included.
+
+SIZE
+- Scaffold bay (each of 2): 2.1 x 1.1 x 0.7 in (53 x 28 x 17 mm)
+- Rolloff dumpster: 2.5 x 1.1 x 1.0 in (62 x 28 x 26 mm)
+- Skip: 1.7 x 1.0 x 0.9 in (44 x 26 x 23 mm)
+- Trench box: 1.5 x 1.1 x 1.0 in (39 x 28 x 24 mm)
+- Portable toilet (each of 2): 1.2 x 0.6 x 0.5 in (29 x 15 x 14 mm)
+- Mortar mixer: 1.1 x 0.7 x 0.6 in (29 x 18 x 16 mm)
+- Light tower trailer: 1.3 x 0.8 x 0.7 in (33 x 21 x 17 mm)
+- Light tower mast: 1.9 x 0.7 x 0.1 in (48 x 19 x 3 mm)
+- Wheelbarrow (each of 2): 0.8 x 0.4 x 0.3 in (21 x 9 x 8 mm)
+- Block pallet: 0.6 x 0.5 x 0.5 in (14 x 14 x 12 mm)
+- Bag pallet: 0.6 x 0.5 x 0.4 in (14 x 12 x 10 mm)
+- Brick pallet: 0.6 x 0.6 x 0.5 in (14 x 14 x 12 mm)
+- Lumber stack: 1.1 x 0.6 x 0.4 in (29 x 15 x 10 mm)
+- Saw bench: 1.0 x 0.5 x 0.4 in (26 x 12 x 11 mm)
+- Gang box: 0.8 x 0.4 x 0.4 in (20 x 11 x 10 mm)
+- Road barricade (each of 2): 1.2 x 0.9 x 0.1 in (30 x 22 x 2 mm)
+- Barricade feet (each of 2): 0.9 x 0.7 x 0.2 in (24 x 17 x 5 mm)
+- A frame barricade (each of 2): 0.7 x 0.4 x 0.4 in (18 x 10 x 10 mm)
+- Drums: 1.1 x 0.6 x 0.4 in (29 x 16 x 10 mm)
+- Cones: 1.7 x 0.5 x 0.3 in (42 x 14 x 7 mm)
+- Sign road work: 1.2 x 0.9 x 0.1 in (32 x 22 x 1 mm)
+- Sign detour: 0.9 x 0.8 x 0.1 in (22 x 21 x 1 mm)
+- Sign stand (each of 2): 0.5 x 0.5 x 0.2 in (13 x 13 x 5 mm)
 
 HO scale (1:87). An original design, drawn and 3D printed by us in PLA. Weather it with chalks or washes if you like.
 Not a toy: small parts, for ages 14+.

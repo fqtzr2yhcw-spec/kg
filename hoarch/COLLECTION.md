@@ -175,6 +175,8 @@ with an H2C project. Counts are per sale. One run of the plates makes one sale. 
 | camp | Lakeside Camp | 2 wall tents, 2 wedge tents, 3 canoes, 2 dock lengths, fire ring, 3 log seats, 2 picnic tables, trail sign, bear and cub, chopping block | 18 |
 | pumpkins | Pumpkin Patch | 4 field strips, scarecrow, hay wagon, farm stand, bins and baskets, 3 jack-o'-lanterns, mums, 4 corn shocks, bales, split-rail fence, sign | 40 |
 | backyard | Backyard | 2 clothes lines, wash bench, privy, dog house, 3 garden beds, 2 wood piles, rain barrel, sandbox, barbecue, 2 patios, martin house | 17 |
+| wharf | Fishing Wharf | 2 wharf sections on piles (176 mm end to end), lobster traps, 4 dories, trestles, fish boxes, bait barrels, cleaning table, lobster crates, buoy and life-ring racks, nets, dolphin and gull piles, winch, anchor, bollards, rope | 30 |
+| jobsite | Construction Site | 2 scaffold bays, roll-off dumpster, skip, trench box, 2 portable toilets, mortar mixer, light tower, 2 wheelbarrows, block, brick, bag and lumber stacks, saw bench, gang box, barricades, drums, cones, ROAD WORK AHEAD and DETOUR signs | 30 |
 
 ### Flatcar loads (`hoarch/flatloads.py`)
 
