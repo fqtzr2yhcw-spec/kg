@@ -131,11 +131,13 @@ MALT = Block("tower-malt", _r(T0, TY, T1, TB), ZD, ZMW)
 BLOCKS = [BREW, BAY, BOIL, STOCK, TWL, TWR, MALT]
 XM = (T0 + T1) / 2                                  # the malt tower's axis
 LC, RC = XM - 49.0, XM + 49.0                       # the window pairs' axes on the front and the back
-YS = (47.5, 90.5)                                   # and on the sides
+YS = (40.0, 69.0, 98.0)                             # the single windows' axes on the sides
+XS = (29.0, 65.0, 101.0, 137.0)                     # and across the back
 BAYS = [SY0 + 15.4 + 24.2 * k for k in range(7)]    # the stock house's bays along the track
 FB = (15.5, 40.0, 64.5)                             # and across its front and back
 BL_V0, BL_V1, BL_HW = 60.6 - ZF, 104.6 - ZF, 8.6    # the blind arches
 DOCK_Z = 13.4
+LDOCK = 158.2                                       # the dock and its canopy
 
 
 def _ops():
@@ -147,7 +149,9 @@ def _ops():
         o.fam = name.split(":")[0]
         o.name = name.replace(":", "-")
         out.setdefault(key, []).append(o)
-    mash, kettle, malt, hop = T.window_tbmash(), T.window_tbkettle(), T.window_tbmalt(), T.window_tbhop()
+    # pairs on the front, single lights on the sides and back: no wall more than half window
+    mash, kettle, malt, hop = (fn(pitch=16.2) for fn in (T.window_tbmash, T.window_tbkettle, T.window_tbmalt, T.window_tbhop))
+    one, kettle1, malt1, hop1 = T.window_tbmash(n=1), T.window_tbkettle(n=1), T.window_tbmalt(n=1, pitch=13.2), T.window_tbhop(n=1)
     hop3 = T.window_tbhop(w=8.0, h=18.6, n=3, pitch=12.8)
     z2, z3, z4 = ZU1 + 5.2, ZU2 + 4.4, ZU3 + 4.4
     for tag, x in (("L", LC), ("R", RC)):
@@ -156,32 +160,33 @@ def _ops():
         add("brew", BREW, (x, Y0), z3, malt, f"MALT:F{tag}")
         add("brew", BREW, (x, Y0), z4, hop, f"HOP:F{tag}")
     for i, y in enumerate(YS):
-        add("brew", BREW, (X0, y), 16.0, mash, f"MASH:W{i}")
-        add("brew", BREW, (X0, y), z2, kettle, f"KETTLE:W{i}")
-        add("brew", BREW, (X0, y), z3, malt, f"MALT:W{i}")
-        add("brew", BREW, (X0, y), z4, hop, f"HOP:W{i}")
-        add("brew", BREW, (X1, y), z4, hop, f"HOP:E{i}")
-    add("brew", BREW, (RC, Y1), z2, kettle, "KETTLE:B2")
-    for i, x in enumerate((LC, XM, RC)):
-        add("brew", BREW, (x, Y1), z3, malt, f"MALT:B{i}")
-        add("brew", BREW, (x, Y1), z4, hop, f"HOP:B{i}")
-    add("brew", BREW, (RC, Y1), ZF, T.door_tbice(12.0, 24.0, 1), "DOOR-yard:B", "door")
+        add("brew", BREW, (X0, y), 16.0, one, f"MASH1:W{i}")
+        add("brew", BREW, (X0, y), z2, kettle1, f"KETTLE1:W{i}")
+        add("brew", BREW, (X0, y), z3, malt1, f"MALT1:W{i}")
+        add("brew", BREW, (X0, y), z4, hop1, f"HOP1:W{i}")
+        add("brew", BREW, (X1, y), z4, hop1, f"HOP1:E{i}")
+    for i, x in enumerate(XS):
+        if x > BX1:
+            add("brew", BREW, (x, Y1), z2, kettle1, f"KETTLE1:B{i}")
+        add("brew", BREW, (x, Y1), z3, malt1, f"MALT1:B{i}")
+        add("brew", BREW, (x, Y1), z4, hop1, f"HOP1:B{i}")
+    add("brew", BREW, (XS[3], Y1), ZF, T.door_tbice(12.0, 24.0, 1), "DOOR-yard:B", "door")
     add("brew", BAY, (XM, TY), ZF, T.door_tbwagon(), "DOOR-wagon:F", "door")
     add("brew", BAY, (XM, TY), ZU1 + 4.4, T.window_tbgreat(), "GREAT:F")
     add("brew", BAY, (XM, TY), z4, hop3, "HOP3:F")
     # the boiler house
-    m17 = T.window_tbmash(pitch=17.0)
-    for i, y in enumerate((134.5, 171.5)):
-        add("boil", BOIL, (X0, y), 16.0, m17, f"MASH17:BW{i}")
-    add("boil", BOIL, (BX1, 171.5), 16.0, m17, "MASH17:BE")
+    slim = T.window_tbmash(w=7.4, n=1)
+    for i, y in enumerate((132.0, 153.0, 174.0)):
+        add("boil", BOIL, (X0, y), 16.0, slim, f"MASHB:W{i}")
+    for i, y in enumerate((162.5, 177.5)):
+        add("boil", BOIL, (BX1, y), 16.0, slim, f"MASHB:E{i}")
     xb = (X0 + BX1) / 2
     add("boil", BOIL, (xb, BY1), ZF, T.door_tbice(18.0, 28.0), "DOOR-boiler:B", "door")
-    one = T.window_tbmash(n=1)
     for i, x in enumerate((xb - 29.0, xb + 29.0)):
         add("boil", BOIL, (x, BY1), 16.0, one, f"MASH1:B{i}")
     add("boil", BOIL, (xb, BY1), 48.4, T.window_tbeye(), "EYE:B")
     # the stock house
-    loop, cell, cell14 = T.window_tbloop(), T.window_tbcellar(), T.window_tbcellar(h=14.0)
+    loop, cell, cell14 = T.window_tbloop(), T.window_tbcellar(w=8.2), T.window_tbcellar(h=14.0)
     zl = 82.6
     for i, u in enumerate(FB):
         add("stock", STOCK, (SX0 + u, SY0), zl, loop, f"LOOP:F{i}")
@@ -280,7 +285,12 @@ def _skin(f, b, reg):
             out = out + T._st(top, 0.0, 0.8)
         return out
     if b is STOCK:
-        lo = _brick_storeys(reg ^ rect(-9, -9, L + 9, Z1 - ZF), L, [(0.0, Z1 - ZF)], True, (PIER, PIER), 17 + i)
+        lo = reg ^ rect(-9, -9, L + 9, Z1 - ZF)
+        if i == 1:                                    # a flat band of brick for the canopy's wall board to lie on
+            bed = rect(41.0 - SY0, Z1 - 4.4 - ZF, 41.0 - SY0 + LDOCK, Z1 - ZF - 0.2)
+            lo = _brick_storeys(lo - bed, L, [(0.0, Z1 - ZF)], True, (PIER, PIER), 17 + i) + T._st(bed ^ reg, 0.0, 0.6) + ext(bed ^ reg ^ bed.translate((0.0, 0.6)), 0.0, 0.62)
+        else:
+            lo = _brick_storeys(lo, L, [(0.0, Z1 - ZF)], True, (PIER, PIER), 17 + i)
         va, vb = ZU1 - ZF, SE - LEDGE - 0.6 - ZF
         cs = {0: FB, 1: [y - SY0 for y in BAYS], 2: [SX1 - SX0 - u for u in FB], 3: [SY1 - y for y in BAYS[4:]]}[i]
         rec = cs_union([rect(c - BL_HW - 0.3, BL_V0 - 0.3, c + BL_HW + 0.3, BL_V1) for c in cs])
@@ -410,7 +420,7 @@ def _outline(blocks):
 def _ease(kit, name, e=0.15):
     """Where a corner's brackets reach over the ring under them, the ring gives way."""
     lo, up = (next(p for p in kit.parts if p.name == name + t) for t in ("-lower", "-upper"))
-    fat = union([up.solid.translate([x, y, z]) for x in (-e, e) for y in (-e, e) for z in (-e, 0.0)])
+    fat = union([up.solid.translate([x, y, 0.0]) for x in (-e, e) for y in (-e, e)])
     if (lo.solid ^ up.solid).volume() > 0.05:
         lo.solid = lo.solid - fat
 
@@ -432,7 +442,7 @@ def brewhouse(kit, keep):
     # the boiler house, one part with the ground floor
     bs = wall_shell([BOIL], OPS["boil"], t=Tw, corners="none", siding=_skin, water_table=False, gables=[(BOIL, 2, GABLE)],
                     undress=[slab(ocs.offset(0.01), 0.0, 100.0)])
-    bs = bs + (_lip_top(BOIL.cs, Z1) - slab(ocs.offset(1.0), 0, 99) - box([X0, BY1 - 5.0, Z1 - 5], [BX1, BY1, Z1 + 9]))
+    bs = bs + (_lip_top(BOIL.cs, Z1) - slab(ocs.offset(2.5), 0, 99) - box([X0, BY1 - 5.0, Z1 - 5], [BX1, BY1, Z1 + 9]))
     w1 = st["shells"][0] + (bs - slab(ocs.offset(-0.4), 0.0, 100.0)) - lip_keep(BOIL.cs, Tw, ZF, 1.2)
     kit.add("WALLS-1", "Stone", w1, group="walls", change=(ZS, "Brick"),
             render=[("Stone", w1.trim_by_plane([0, 0, -1.0], -(ZF + ZS))), ("Brick", w1.trim_by_plane([0, 0, 1.0], ZF + ZS))])
@@ -586,17 +596,19 @@ def stockhouse(kit, keep):
     fA = np.array([[1.0, 0, 0, gx0], [0, 0, -1.0, SY0], [0, 1.0, 0, SD]])
     g = ext(gab, -Tw, 0.0) + ext(rect(0.0, -1.3, L, 0.01), -Tw, 0.0)
     line = gab - gab.offset(-1.2, J3_, 4.0) - rect(-9, -9, 999, 0.6)
-    g = g + T._st(line, 0.0, 0.6) + T.brick_tb(gab - line)
+    g = g + ext(line, -0.05, 0.6) + T.brick_tb(gab - line)
+    sb = cs_union([rect(xm - 25.0, 3.0, xm + 25.0, 14.6), circle((xm - 25.0, 8.8), 3.6, 24), circle((xm + 25.0, 8.8), 3.6, 24), circle((xm, 15.6), 7.4, 40)]) ^ gab.offset(-1.5, J3_, 4.0)
+    g = g + ext(sb.offset(-0.4, J3_, 4.0), -0.05, 0.6)                            # a flat bed for the name board
     kit.add("STOCK-gable", "Brick", g.transform(fA), P=inv34(fA), group="roof")
     cop = (gab.offset(1.7, J3_, 4.0) - gab.offset(0.05, J3_, 4.0)) ^ rect(-9.0, ph - 0.01, L + 1.0, 99.0)
     cop = cop - rect(-9, 0, -0.0, 99)
     kit.add("STOCK-gable-coping", "Stone", ext(cop, -Tw - 0.8, 1.1).transform(fA), P=inv34(fA), group="roof")
     # the name: on the gable, and along the parapet over the track
-    bd = cs_union([rect(xm - 25.0, 3.0, xm + 25.0, 14.6), circle((xm - 25.0, 8.8), 3.6, 24), circle((xm + 25.0, 8.8), 3.6, 24), circle((xm, 15.6), 7.4, 40)]) ^ gab.offset(-1.5, J3_, 4.0)
+    bd = sb
     rim = bd - bd.offset(-0.7, J3_, 4.0)
     words = text_cs("TANNENBROOK", 4.0, "sans", grow=0.06, track=0.25).translate((xm, 9.3)) + text_cs("BREWERY", 3.8, "sans", grow=0.09, track=0.6).translate((xm, 4.3))
     logo = T.fir((xm, 15.0), 6.2, 5.0)
-    _sign(kit, "STOCK-gable-sign", bd, rim + words + logo, fA, 0.55)
+    _sign(kit, "STOCK-gable-sign", bd, rim + words + logo, fA, 0.6)
     fE = np.array([[0, 0, 1.0, SX1 + 0.0], [1.0, 0, 0, SY0], [0, 1.0, 0, SD]])
     Ls = SY1 - SY0
     bd = rect(Ls / 2 - 67.0, 0.5, Ls / 2 + 67.0, ph - 0.3)
@@ -640,7 +652,7 @@ def grounds(kit, keep):
         gr = [box([x0 - 1, min(ys) + d, 0], [x1 + 1, min(ys) + d + 0.5, 20]) ^ M.hull_points([(x, ys[0], z) for x in (x0 - 1, x1 + 1) for z in (z1 - 0.4, z1 + 9)] + [(x, ys[1], z) for x in (x0 - 1, x1 + 1) for z in (z0 + zlo - 0.4, z1 + 9)]) for d in np.arange(1.2, abs(dy) - 0.6, 1.9)]
         return m - union(gr)
     xb = (X0 + BX1) / 2
-    base = base + yard + ramp(XM - 11.0, XM + 11.0, TY - 0.6, -7.6) + ramp(xb - 10.0, xb + 10.0, BY1 + 0.6, 7.6) + box([RC - 7.0, Y1 + 0.6, 0.0], [RC + 7.0, Y1 + 5.0, 3.2])
+    base = base + yard + ramp(XM - 11.0, XM + 11.0, TY - 0.6, -7.6) + ramp(xb - 10.0, xb + 10.0, BY1 + 0.6, 7.6) + box([XS[3] - 7.0, Y1 + 0.6, 0.0], [XS[3] + 7.0, Y1 + 5.0, 3.2])
     glue = box([X1, SY0 - 1.8, -1], [X1 + 20, 400, 9])
     kit.add("BASE-brewhouse", "Granite", base - glue - house, group="foundation")
     sb = foundation([STOCK], 0.0, ZF, style="tbsetts") + ramp(SX0 + FB[1] - 10.0, SX0 + FB[1] + 10.0, SY0 - 0.6, -7.6)
@@ -671,19 +683,19 @@ def grounds(kit, keep):
     fl = fl + rings.translate([0, 0, 5.4])
     x0 = BX1 + 1.55
     fl = fl.transform(np.array([[0, 0, 1.0, x0], [1.0, 0, 0, ys], [0, 1.0, 0, zy]]))
-    fl = (fl ^ box([0, 0, 0], [xs - 11.5 - 1.15, 400, 50])) - box([0, 0, 0], [BX1 + 2.3, 400, ZF + 0.3]) - box([0, 0, 0], [900, 400, zy + 0.02])
+    fl = (fl ^ box([0, 0, 0], [xs - 11.5 - 1.05, 400, 50])) - box([0, 0, 0], [BX1 + 2.3, 400, ZF + 0.3]) - box([0, 0, 0], [900, 400, zy + 0.02])
     kit.add("STACK-flue", "Brick", fl, P=np.array([[0, 1.0, 0, 0], [0, 0, -1.0, 0], [-1.0, 0, 0, 0]]), group="stack")
     # the dock along the track, its steps, the canopy, the casks
-    Ld, y0 = 158.2, 41.0
+    Ld, y0 = LDOCK, 41.0
     xd = SX1 + 1.0
-    d = T.dock_tb(Ld, 12.4, DOCK_Z).translate([xd, y0, 0.0]) - slab(STOCK.cs.offset(1.8, J3_, 4.0), -1, ZF + 0.2) - house
+    d = (T.dock_tb(Ld, 12.4, DOCK_Z).translate([xd, y0, 0.0]) + box([SX1 + 0.23, y0, ZF + ZS + 0.2], [xd + 0.5, y0 + Ld, DOCK_Z])) - slab(STOCK.cs.offset(1.8, J3_, 4.0), -1, ZF + 0.2) - house
     kit.add("DOCK", "Walnut", d, P=print_flip(), group="dock")
-    s = T.dock_steps_tb(9.0, DOCK_Z, 6, 2.5).rotate([0, 0, 180]).translate([xd + 11.2, y0 - 0.05, 0.0])
+    s = T.dock_steps_tb(9.0, DOCK_Z, 6, 2.5).rotate([0, 0, 180]).translate([xd + 11.2, y0, 0.0])
     kit.add("DOCK-steps", "Walnut", s, group="dock")
     ys_ = [1.6] + [y + 12.1 - y0 for y in BAYS[:6] if y + 12.1 - y0 > 3] + [Ld - 1.6]
     can = T.canopy_tb(Ld, 13.6, ys=ys_, h=12.6, hb=4.0)
     Pc = np.array([[0, 1.0, 0, 0], [0, 0, 1.0, 0], [1.0, 0, 0, 0]])
-    kit.add("CANOPY", "Iron", can.translate([SX1 + 0.55, y0, Z1 - 0.2]) - house, P=Pc, group="dock")
+    kit.add("CANOPY", "Iron", can.translate([SX1 + 0.6, y0, Z1 - 0.2]) - house, P=Pc, group="dock")
     A = np.array([[0, 1.0, 0, SX1 + 2.6], [-1.0, 0, 0, BAYS[2]], [0, 0, 1.0, DOCK_Z]])
     Pk = np.array([[1.0, 0, 0, 0], [0, 0, 1.0, 0], [0, -1.0, 0, 0]])
     ks = T.keg_stack_tb((4, 3, 2))

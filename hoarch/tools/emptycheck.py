@@ -9,6 +9,7 @@ This runs every piece and lists each line that made an empty section or passed a
 An empty solid can be harmless (a groove that falls off the edge of a deck): look at each line it lists.
 
 usage: python3 tools/emptycheck.py [pack ...]     (no packs: all of them)
+       python3 tools/emptycheck.py --buildings <building> ...
 """
 import collections
 import sys
@@ -49,6 +50,9 @@ class _Sections:
     def __getattr__(self, name):
         return getattr(CS, name)
 
+    def __instancecheck__(self, x):
+        return isinstance(x, CS)
+
 
 def _union(parts, _plain=core.union):
     parts = list(parts)
@@ -57,7 +61,9 @@ def _union(parts, _plain=core.union):
     return _plain(parts)
 
 
-def main(keys):
+def main(keys, buildings=False):
+    if buildings:
+        mods = [_common.building(k) for k in keys]                   # (imported first, so their sections are watched too)
     sections, plain = _Sections(), core.union
     for name, m in list(sys.modules.items()):
         if name.startswith("hoarch.") and m is not core:
@@ -65,15 +71,20 @@ def main(keys):
                 m.CS = sections
             if getattr(m, "union", None) is plain:
                 m.union = _union
-    for k in keys:
+    for k, mod in zip(keys, mods) if buildings else ():
+        current[0] = k
+        mod.build()
+    for k in keys if not buildings else ():
         for pc in PACKS[k]["pieces"]:
             current[0] = f"{k}/{pc['name']}"
             pc["fn"]()
     for (f, line, tag, text), where in sorted(hits.items()):
         print(f"{f}:{line} {tag}: {', '.join(sorted(where)[:4])}\n    {text}")
-    print(f"loads checked: {len(keys)}; lines with something empty: {len(hits)}")
+    print(f"{'buildings' if buildings else 'loads'} checked: {len(keys)}; lines with something empty: {len(hits)}")
     return any(t == "clockwise section" for _, _, t, _ in hits)
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--buildings"]:
+        sys.exit(main(sys.argv[2:], buildings=True))
     sys.exit(main(sys.argv[1:] or list(PACKS)))

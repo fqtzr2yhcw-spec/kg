@@ -102,7 +102,7 @@ def blind_tb(L, v0, v1, centres, hw, d=1.2, e0=0.0, e1=0.0, vtop=None):
         r = hw + g
         return poly([(c - r, v0 - g), (c + r, v0 - g)] + [(c + r * math.cos(a), vs + r * math.sin(a)) for a in np.linspace(0, math.pi, 33)])
     skin = full - cs_union([hole(c) for c in centres])
-    out = [_st(skin, 0.0, d)]
+    out = [_st(skin, 0.0, d), ext(rect(-e0, 0.0, L + e1, d + 0.4), 0.0, d)]       # (its foot stands on the plate, so no step there)
     bricks = brick_tb(skin - cs_union([hole(c, 3.4) - rect(-999, -999, 999, vs) for c in centres]))
     out.append(bricks.translate([0, 0, d - 0.02]))
     ring, vous, strings = [], [], []
@@ -1391,7 +1391,7 @@ def dock_tb(L, W=13.0, H=9.4, plank=1.8):
     for x in (0.9, W - 2.4):
         out.append(box([x, 0.0, H - t - 1.8], [x + 1.5, L, H - t + 0.01]))
     n = int(round(L / 14.0))
-    ys = np.linspace(1.6, L - 1.6, n + 1)
+    ys = np.linspace(1.3, L - 1.3, n + 1)
     for y in ys:
         for x in (1.65, W - 1.65):
             out.append(box([x - 1.3, y - 1.3, 0.0], [x + 1.3, y + 1.3, H - t + 0.01]))
