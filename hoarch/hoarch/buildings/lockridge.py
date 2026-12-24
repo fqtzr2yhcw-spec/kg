@@ -76,7 +76,7 @@ def _windows():
             u = U0 + X.BAY * (k + 0.5)
             u = u if w == "front" else D - u
             out += [(w, f"{w}-3-{k + 1}", u, Z4 + 6.4, t, "window"), (w, f"{w}-4-{k + 1}", u, Z6 + 5.6, f, "window")]
-    out += [("rear", f"rear-2-{i + 1}", u, Z2 + 6.0, a, "window") for i, u in enumerate((22.0, 60.0, 98.0))] + [("rear", "rear-1", 98.0, 14.0, a, "window")]
+    out += [("rear", f"rear-2-{i + 1}", u, Z2 + 6.0, a, "window") for i, u in enumerate((26.0, 98.0))] + [("rear", "rear-1", 98.0, 14.0, a, "window")]
     for z, q, g in ((Z4 + 6.0, a, 3), (Z6 + 6.0, b, 4)):
         out += [("cn", f"court-n-{g}-{i + 1}", u, z, q, "window") for i, u in enumerate((16.0, 46.6, 77.2))]
         out += [("cw", f"court-w-{g}-{i + 1}", u, z, q, "window") for i, u in enumerate((22.0, 54.0))]
@@ -127,8 +127,8 @@ ARC = lambda deg: math.radians(deg) * R           # along the drum's face from i
 WR = lambda m, r=R: X.wrap(m, C, r)
 STREET = rect(-60, -60, W + 0.01, 40) + rect(-60, -60, 40, D + 0.01)      # the two streets' side of everything
 _PIN = 4.2
-POST1 = [(16.0, D - _PIN), (W - 14.0, D - _PIN), (W - _PIN, 16.0), (W - _PIN, D - 16.0), (62.0, D - _PIN)]
-POST2 = [(16.0, D - _PIN), (62.0, D - _PIN), (W - _PIN, 14.0), (W - _PIN, 66.0), (COURT[0] - _PIN, D - 12.0), (COURT[0] - 1.6, COURT[1] - _PIN)]
+POST1 = [(16.0, D - _PIN), (W - 14.0, D - _PIN), (W - _PIN, 16.0), (W - _PIN, D - 16.0), (56.4, D - _PIN)]
+POST2 = [(16.0, D - _PIN), (56.4, D - _PIN), (W - _PIN, 14.0), (W - _PIN, 66.0), (COURT[0] - _PIN, D - 7.0), (COURT[0] - 1.6, COURT[1] - _PIN)]
 
 
 def _sq(P, r):
@@ -201,7 +201,7 @@ class Store:
             cut, bed = self.cuts(z0 + 0.6, z1)
             shell = p - inn
             if name == "WALLS-1":
-                shell = shell + ((DR - pit) ^ rect(-9, -9, 47, 47)) - (rect(33, 2.4, 90, 33) if False else CS())
+                shell = shell + ((DR - pit) ^ rect(-9, -9, 47, 47))
             m = slab(shell, z0, z1)
             for z in np.arange(z0 + 5.6, z1 - 1, 5.6):          # tile courses behind and on the party wall
                 m = m - slab((p.offset(1, MIT, 4.0) - p.offset(-0.3, MIT, 4.0)) - STREET, z - 0.2, z + 0.2)
@@ -219,11 +219,11 @@ class Store:
             if name == "WALLS-1":
                 for q in (-26, 0, 26):                          # the doors' beds: flat, and the canopy's groove over them
                     F = self.tangent(q, 32.2)
-                    m = m - ext(rect(-7.6, ZF + 0.0, 7.6, ZF + 29.4) + (circle((0, ZF + 29.4), 7.6, 48) ^ rect(-9, ZF + 29.3, 9, 99)), 0.0, 9.0).transform(F)
+                    m = m - ext(rect(-7.6, ZF, 7.6, ZF + 22.0) + circle((0, ZF + 22.0), 7.6, 48), 0.0, 9.0).transform(F)
                 m = m - slab(circle(C, 40, 120) - circle(C, 33.3, 160), ZF + 37.0, ZF + 39.5) - self.cone(33.3, 35.2, ZF + 39.49)
             else:
                 m = m - slab(_sq(POST1, 1.38), z0 - 1, z0 + 1.8)
-                m = m - self.sector(50.0, z0 + 2.0, z1 - 8.5, 28, 40)       # behind the drum's second-floor glass
+                m = m - WR(ext(cs_union([X.leaf_light(ARC(24.5) * k, 5.0, 7.0, 14.0) for k in range(-2, 3)]), -6, 4)).translate([0, 0, z0])      # behind the drum's second-floor glass
             m = m + slab(_sq(POST1, 1.2), z1 - 0.05, z1 + ((Z2 - Z1) + 1.6 if name == "WALLS-1" else 6.0))
             self.add(name, "Tile", _main(m), group="walls")
         self.say("lower")
@@ -231,8 +231,7 @@ class Store:
     @staticmethod
     def cone(r0, r1, z):
         """A chamfer over a groove round the drum."""
-        return M.cylinder(r1 - r0 + 0.2, 60, 60, 160).translate([C[0], C[1], z]) - M.cylinder(r1 - r0 + 0.4, r0, r1 + 0.2, 160).translate([C[0], C[1], z - 0.1]) if False else (
-            M.cylinder(r1 - r0, 60, 60, 160) - M.cylinder(r1 - r0, r0, r1, 160)).translate([C[0], C[1], z])
+        return (M.cylinder(r1 - r0, 60, 60, 160) - M.cylinder(r1 - r0, r0, r1, 160)).translate([C[0], C[1], z])
 
     @staticmethod
     def tangent(deg, r):
@@ -320,7 +319,7 @@ class Store:
         m = m + WRR(ext(up, -1.8, 0.0), r1)
         bk = rect(-ARC(k), 2.3, ARC(k), 6.9)
         vine = X.scrollwork(2 * ARC(k), 4.4, 8.5).translate((-ARC(k), 2.5))
-        m = m + WR(ext(bk, 0.1, 1.6) + X.soft(vine, 1.6, 2.2)) + slab(sec(r1 - 1.0, r1) - sec(0, 1), 0, 0.01) * 0 if False else m + WR(ext(bk, 0.1, 1.6) + X.soft(vine, 1.6, 2.2))
+        m = m + WR(ext(bk, 0.1, 1.6) + X.soft(vine, 1.6, 2.2))
         rb = []                                                 # ribs across the top
         for d in np.linspace(-50, 50, 9):
             F = self.tangent(d, 0.0)
@@ -420,7 +419,7 @@ class Store:
         S = STREET
         out = lambda o: ((p.offset(o, MIT, 4.0) ^ S) + p.offset(min(o, 1.0), MIT, 4.0)) - p.offset(-i, MIT, 4.0)
         no = rect(W, -9, W + 9, D + 9)                          # flat to the neighbour
-        m = slab(out(2.6), z, z + 2.0) + slab(out(3.2) - no, z + 2.0, z + 2.6) + slab(out(3.8) - no, z + 2.6, z + 3.6) + slab(out(3.2) - no, z + 3.6, z + 4.0)
+        m = slab(out(2.6) - no, z, z + 2.0) + slab(out(3.2) - no, z + 2.0, z + 2.6) + slab(out(3.8) - no, z + 2.6, z + 3.6) + slab(out(3.2) - no, z + 3.6, z + 4.0)
         m = self.pads(m, POST1, p, Z1, Z2)
         o1 = lambda L, h: X.rep(lambda q: X.oval(0.95, 1.6, (0, h)) + rect(q / 2 - 0.4, 0.9, q / 2 + 0.4, h), L, h, 4.2)
         m = m + self.drops(p, z, z + 2.01, o1, 2.0, 3.4)
@@ -428,13 +427,15 @@ class Store:
         # the sign belt, in tile
         z = Z3
         out = lambda o, o2=1.0: ((p.offset(o, MIT, 4.0) ^ S) + p.offset(o2, MIT, 4.0)) - p.offset(-i, MIT, 4.0)
-        m = slab(out(1.6), z, z + 1.2) + slab(out(1.0, 0.6), z + 1.2, z + 8.0) + slab(out(1.8) - no, z + 7.6, z + 8.0) + slab(out(2.8) - no, z + 8.0, z + 9.4) + slab(out(2.2) - no, z + 9.4, z + 10)
-        vine = X.scrollwork(2 * ARC(66), 5.8, 9.4)
-        m = m + WR(X.soft(vine.translate((-ARC(66), 1.6)), 1.0, 1.6)).translate([0, 0, z])
-        m = m - slab(rect(COURT[0] - 0.2, COURT[1] - 0.2, W - 2.4, D - 2.4), z + 8.0, z + 11)      # a ledge for the court's roof
-        m = self.pads(m, POST1, p, Z3, Z3 + 6.4)
-        m = m + slab(_sq(POST2, 1.2) - rect(COURT[0] - 9, COURT[1] - 9, W, D), Z4 - 0.1, Z4 + 1.6)
-        m = m + slab(cs_union([rect(x - 2.6, y - 2.6, x + 2.6, y + 2.6) for x, y in POST2 if not (x > COURT[0] - 9 and y > COURT[1] - 9)]) ^ p.offset(-0.6, MIT, 4.0), Z4 - 2.0, Z4) if False else m
+        m = slab(out(1.0, 0.6), z, z + 9.0) + slab(out(1.9) - no, z + 8.6, z + 9.0) + slab(out(2.8) - no, z + 8.99, z + 10)
+        ct = rect(COURT[0] - 9, COURT[1] - 9, W, D)
+        m = m + slab((p.offset(-1.0, MIT, 4.0) - p.offset(-7.0, MIT, 4.0)) ^ ct, z, z + 8.0)      # what the court's roof lies on
+        vine = X.scrollwork(2 * ARC(66), 7.0, 10.4)
+        m = m + WR(X.soft(vine.translate((-ARC(66), 1.1)), 1.0, 1.8)).translate([0, 0, z])
+        m = m - slab(rect(COURT[0] - 6.0, COURT[1] - 6.0, W - 2.4, D - 2.4), z + 8.0, z + 11)
+        q = [(x, y) for x, y in POST2 if not (x > COURT[0] - 9 and y > COURT[1] - 9)]
+        m = m + slab(_sq(q, 2.6) ^ p.offset(-0.6, MIT, 4.0), z, Z4) + slab(_sq(q, 1.2), Z4 - 0.1, Z4 + 1.6)
+        m = m + slab(_sq(POST1, 2.6) ^ p.offset(-0.6, MIT, 4.0), z, z + 7.0) - slab(_sq(POST1, 1.38), z - 1, z + 6.4)
         self.add("SIGN-BELT", "Tile", _main(m), P=None, group="cornice")
         # over the third floor: a tile fillet, plum tongues under it
         p, i = UP, T2 + 1.0
@@ -460,7 +461,7 @@ class Store:
             m = m + ext(leaf, 0.7, 1.4).transform(_at(F.A, a, z))
         for d in np.linspace(-62.5, 62.5, 11):
             B = self.tangent(d, R)
-            B = np.c_[B[:, 2], B[:, 1], -B[:, 0], B[:, 3] + B[:, 0] * 0.9]
+            B = np.c_[B[:, 2], B[:, 1], -B[:, 0], B[:, 3] + B[:, 0] * 0.9 + np.array([0, 0, z])]
             br.append(ext(prof, 0, 1.8).transform(B))
         m = m + union(br)
         m = self.pads(m, POST2, p, Z7, Z8 - 1.6)
@@ -470,14 +471,11 @@ class Store:
         so = 9.0
         edge = lambda o: ((p.offset(o, RND, 2.0, 90) ^ S) + p.offset(1.4, MIT, 4.0)) - p.offset(-6.0, MIT, 4.0)
         m = slab(edge(so), z + 0.8, z + 2.2) + slab(edge(so - 0.5), z + 2.19, Z9)
-        sf = []
-        L = lambda a, b: X.scrollwork(b - a, 5.6, 8.5)
+        sf = [slab(p.offset(1.8, MIT, 4.0) - p.offset(-3.2, MIT, 4.0), z, z + 0.81)]
         for F, a, b in ((FRONT, U0 - 1.0, W - 1.0), (SIDE, 1.0, D - U0 + 1.0)):
-            sf.append(ext(X.soffit(b - a, 7.0), 0, 0.81).transform(np.array([[F.u[0], F.n[0], 0, F.p0[0] + F.u[0] * a + F.n[0] * 1.7], [F.u[1], F.n[1], 0, F.p0[1] + F.u[1] * a + F.n[1] * 1.7], [0, 0, 1.0, z]])))
-        w = X.soffit(2 * ARC(64), 7.0).translate((-ARC(64), 1.7))
-        sf.append(X.bend(ext(w, 0, 0.81), C, R).translate([0, 0, z]))
-        sf = union([s if s.volume() > 0 else s.mirror((0, 0, 1)) for s in sf])
-        m = m + sf
+            sf.append(ext(X.soffit(b - a, 7.0, X.fit(b - a, 8.5)[0]), 0, 0.81).transform(np.array([[F.u[0], F.n[0], 0, F.p0[0] + F.u[0] * a + F.n[0] * 1.7], [F.u[1], F.n[1], 0, F.p0[1] + F.u[1] * a + F.n[1] * 1.7], [0, 0, 1.0, z]])))
+        sf.append(X.bend(ext(X.soffit(2 * ARC(62.5), 7.0, 10).translate((-ARC(62.5), 1.7)), 0, 0.81), C, R).translate([0, 0, z]))
+        m = m + union(sf)
         self.rise("ROOF-SLAB", _main(m), z + 0.8, "Tile", "Bronze", flip=True, group="roof")
         self.say("courses")
 
@@ -521,7 +519,7 @@ class Store:
         z = Z9
         b, l, u, f = X.crown()
         T = lambda m, h: m.translate([C[0], C[1], z + h])
-        self.add("CROWN-DRUM", "Tile", T(b, 0.0), group="roof")
+        self.add("CROWN-DRUM", "Tile", T(b, 0.0), P=print_flip(), group="roof")
         self.add("CROWN-LEAVES", "Bronze", T(l, 8.0), group="roof")
         self.add("CROWN-BUD", "Plum", T(u, 8.0), group="roof")
         self.add("CROWN-MAST", "Bronze", T(f, 8.0), group="roof", foot=True)
@@ -547,27 +545,22 @@ class Store:
 
     # -------------------------------------------------------------- signs, dock, street
     def signs(self):
-        for F, u, n in ((FRONT, (U0 - 1 + W) / 2, "FRONT"), (SIDE, (D - U0 + 1) / 2, "SIDE")):
-            L = 130.0 if n == "FRONT" else 98.0
-            m = X.sign("LOCKRIDGE & VANE", L, 7.2, 5.3 if n == "FRONT" else 5.0)
-            self.flat("SIGN-" + n, _at(F.A, u - L / 2, Z3 + 1.0 if False else Z3 + 0.6, 1.6), m, group="cornice")
-        m = X.wall_sign(112.0, 58.0)
-        self.flat("SIGN-WALL", _at(PARTY.A, 20.0, 12.0, 0.0), m, group="walls")
+        for F, u, L, n in ((FRONT, (U0 + W) / 2, 132.0, "FRONT"), (SIDE, (D - U0) / 2, 100.0, "SIDE")):
+            self.flat("SIGN-" + n, _at(F.A, u - L / 2, Z3 - 0.4, 1.0), X.sign("LOCKRIDGE & VANE", L, 8.8, 6.5), group="cornice")
+        self.flat("SIGN-WALL", _at(PARTY.A, 20.0, 9.0), X.wall_sign(112.0, 58.0), group="walls")
 
     def yard(self):
-        x0, x1 = 78.0, 142.0                                    # the dock
+        x0, x1, xc = 78.0, 142.0, 114.0                         # the dock, its door
         y0 = D + 0.15
-        ur = lambda x: W - x
-        m, sl = X.dock(x1 - x0, 17.0, 9.0)
+        m, _ = X.dock(x1 - x0, 17.0, 9.0)
         self.add("DOCK", "Walk", m.translate([x0, y0, ZF]), group="dock")
-        A = _at(REAR.A, ur(114.0), ZF + 9.0)
-        self.flat("BAY-DOOR", A, X.bay_door(24.0, 24.0), h=1.6, c0="Iron", c1="Bronze", group="dock")
-        self.flat("SIGN-GOODS", _at(REAR.A, ur(114.0) - 0.0, Z2 + 0.2 + 0.0, 0.0) if False else _at(REAR.A, ur(114.0), 36.8 + 0.0), X.sign("GOODS IN", 34.0, 6.4, 4.2).translate([-17.0, 0, 0]), group="dock")
-        cn = X.dock_canopy(40.0, 13.0)
-        self.add("DOCK-CANOPY", "Iron", cn.transform(_at(REAR.A, ur(114.0), 0.0)) if False else cn.transform(np.array([[-1.0, 0, 0, 114.0], [0, 1.0, 0, D], [0, 0, 1.0, 0]])).transform(np.array([[1.0, 0, 0, 0], [0, 1.0, 0, 0], [0, 0, 1.0, 0]])), P=print_flip(), group="dock") if False else None
-        self.flat("BACK-DOOR", _at(BACK.A, 13.0, ZF), X.back_door(), h=1.6, c0="Iron", c1="Bronze", group="dock") if False else None
+        self.flat("BAY-DOOR", _at(REAR.A, W - xc, ZF + 9.05), X.bay_door(24.0, 24.0), h=1.6, c0="Iron", c1="Bronze", group="dock")
+        self.flat("SIGN-GOODS", _at(REAR.A, W - xc - 22.0, Z2 + 3.0), X.sign("GOODS IN", 44.0, 8.0, 5.6), group="dock")
+        cn = X.dock_canopy(40.0, 13.0).transform(np.array([[1.0, 0, 0, xc], [0, 1.0, 0, D], [0, 0, 1.0, 41.0]]))
+        self.add("DOCK-CANOPY", "Iron", cn, P=print_flip(), group="dock")
+        self.flat("BACK-DOOR", _at(REAR.A, W - 64.0, ZF), X.back_door(), h=1.6, c0="Iron", c1="Bronze", group="dock")
         for n, m, x, y, r, col, ch in X.freight():
-            m = m.rotate([0, 0, r]).translate([x0 + x, y0 + y, ZF + (9.0 if y < 17 else 0.0)])
+            m = m.rotate([0, 0, r]).translate([x0 + x, y0 + y, ZF + (9.0 if y < 13 else 0.0)])
             self.kitadd(n, m, col, ch)
 
     def kitadd(self, n, m, col, ch):

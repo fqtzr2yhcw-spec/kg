@@ -10,7 +10,7 @@ import math
 import numpy as np
 from manifold3d import CrossSection as CS, JoinType, Manifold as M
 
-from .core import box, circle, cs_union, poly, rect, slab, union
+from .core import box, circle, cs_union, poly, rect, revolve, slab, union
 from .desertdeco import CLR, GL, PL, _spline, line, main_, open_
 from .ornament import ext
 from .textile import _insert, band
@@ -525,6 +525,327 @@ def soft(cs, w0, w1, step=0.4):
     n = max(1, round((w1 - w0) / step))
     q = (w1 - w0) / n
     return union([ext(cs.offset(-0.14 * k, RND, 2.0, 12) if k else cs, w0 - 0.05, w0 + q * (k + 1)) for k in range(n)])
+
+
+def bend(m, c, R, a0=-135.0, fine=1.1):
+    """What was drawn on the flat of a ceiling, bent round a drum: u along it, v outward from the radius ``R``, w up."""
+    k = math.radians(a0)
+
+    def f(v):
+        v = np.asarray(v)
+        th, r = k - v[:, 0] / R, R + v[:, 1]
+        return np.c_[c[0] + r * np.cos(th), c[1] + r * np.sin(th), v[:, 2]]
+    return m.mirror((1, 0, 0)).refine_to_length(fine).warp_batch(f)
+
+
+def fit(L, p):
+    n = max(1, round(L / p))
+    return n, L / n
+
+
+def rep(f, L, h, p):
+    """``f(q)``, drawn about u = 0 for a bay ``q`` wide, in every bay of a band ``L`` by ``h``."""
+    n, q = fit(L, p)
+    c = f(q)
+    return cs_union([c.translate((q * (k + 0.5), 0)) for k in range(n)]) ^ rect(0, 0, L, h)
+
+
+def leaf_light(x, v0, w, h, n=17):
+    """A tall light with a round head drawn up to a soft point."""
+    t = np.linspace(0, 1, n)
+    top = np.c_[w / 2 * np.cos(t * math.pi / 2) ** 0.85, h - w * 0.62 + w * 0.62 * np.sin(t * math.pi / 2) ** 0.9]
+    return poly(np.vstack([[(-w / 2, 0), (w / 2, 0)], top, (top * (-1, 1))[::-1][1:]])).translate((x, v0))
+
+
+def drum_light(x, v0, w, h, kind=0):
+    if kind:
+        return leaf_light(x, v0, w, h)
+    return rect(x - w / 2, v0, x + w / 2, v0 + h - w / 2) + circle((x, v0 + h - w / 2), w / 2, 48)
+
+
+def soffit(L, d, n, bar=2.2):
+    """The carved underside of the roof slab, ``n`` panels between the consoles: a palmette in each, a rope of berries along the edge."""
+    q = L / n
+    c = burst((0, 0.9), d - 1.6, 5, 16, 164, 1.7, 1.5, 1.1)
+    out = [c.translate((q * (k + 0.5), 0)) for k in range(n)] + [rect(q * k - bar / 2, 0, q * k + bar / 2, d) for k in range(n + 1)]
+    out.append(rect(0, d - 0.9, L, d))
+    return open_(cs_union(out) ^ rect(0, 0, L, d), 0.34)
+
+
+# ------------------------------------------------------------------ doors and signs, flat on their backs
+def _leafed(op, glass, t=1.6, r=0.8, extra=None):
+    """A door: a rim, panes sunk between bronze stiles."""
+    rel = op - cs_union(glass)
+    m = ext(op, 0, t) + ext(rel ^ op, t - 0.01, t + r * 0.5)
+    if extra is not None:
+        m = m + ext(open_(extra ^ op, 0.34), t, t + r)
+    return m
+
+
+def entry_door(mid=False):
+    """A pair of doors under a fan light, 14.8 wide and 29.4 high."""
+    op = rect(-7.4, 0, 7.4, 22.0) + circle((0, 22.0), 7.4, 48)
+    g = [both(rect(1.0, 6.0, 5.9, 18.4) + circle((3.45, 18.4), 0.01, 8))]
+    fan = (circle((0, 21.6), 6.1, 40) - circle((0, 21.6), 2.4, 24)) ^ rect(-9, 21.6, 9, 99)
+    fan = fan - cs_union([line([(0, 21.6), (9 * math.cos(math.radians(a)), 21.6 + 9 * math.sin(math.radians(a)))], 0.85) for a in (36, 72, 108, 144)])
+    ex = both(burst((3.45, 1.2), 4.2, 5, 14, 166, 1.2, 1.1, 0.8)) + both(rect(1.0, 11.4, 5.9, 12.4)) + (pod((0, 12.0), 7.0, 3.0) if False else CS()) + circle((0, 21.6), 1.5, 24)
+    ex = ex + both(oval(0.6, 2.2, (0.95, 9.0)))
+    return _leafed(op, g + [fan], extra=ex)
+
+
+def bay_door(w=24.0, h=24.0):
+    """A delivery door of narrow slats, a leaf boss on the bar it is lifted by."""
+    op = rect(-w / 2, 0, w / 2, h)
+    m = ext(op, 0, 1.6)
+    rel = cs_union([rect(-w / 2 + 1.6, z, w / 2 - 1.6, z + 1.2) for z in np.arange(2.6, h - 2.6, 2.0)])
+    rim = op - rect(-w / 2 + 1.1, -1, w / 2 - 1.1, h - 1.1)
+    return m + ext(rel, 1.59, 2.0) + ext(rim + rect(-w / 2, 0, w / 2, 1.8), 1.59, 2.4) + ext(both(burst((5.4, 2.0), 4.4, 5, 14, 166, 1.2, 1.2, 0.9)), 1.6, 2.4)
+
+
+def back_door(w=10.4, h=21.0):
+    op = rect(-w / 2, 0, w / 2, h)
+    return _leafed(op, [both(rect(0.55, 9.6, 3.9, 19.2)), both(rect(0.55, 1.6, 3.9, 7.8))], extra=both(blade((0.5, 8.7), 4, 4.2, 1.5)) + circle((0, 8.7), 1.0, 18))
+
+
+def sign(s, L, H, h, wide=None, room=5.0):
+    """A name board from u = 0: a rim and letters of one height proud of it, the ends dressed with a leaf. (Letters fill the board.)"""
+    c, w = text(s, h, thin=0.95)
+    n = len(s.replace(" ", "")) - 1
+    k = (L - 2 * room - 0.9 * n) / (w - 0.9 * n) if wide is None else wide
+    k = min(k, 1.42)
+    c, w = text(s, h, thin=0.95, wide=k)
+    g = rect(0, 0, L, H)
+    rim = g - g.offset(-0.75, MIT, 4.0)
+    ends = blade((1.3, H / 2), 0, room - 1.9, 1.7) if (L - w) / 2 > 4.2 else CS()
+    rel = rim + c.translate(((L - w) / 2, (H - h) / 2)) + ends + mir(ends, L / 2)
+    return ext(g, 0, 1.4) + ext(open_(rel, 0.3), 1.39, 2.0)
+
+
+def wall_sign(L=112.0, H=58.0):
+    """The painted wall: the name over what the house sells, a gown at one side and a hat at the other."""
+    g = rect(0, 0, L, H).offset(-3.0, MIT, 4.0).offset(3.0, RND, 2.0, 32)
+    rel = [(g.offset(-1.0, MIT, 4.0) - g.offset(-1.9, MIT, 4.0), 0.6)]
+
+    def put(s, h, y, k=1.0):
+        c, w = text(s, h, thin=1.0, wide=k)
+        assert w < L - 6, (s, w)
+        rel.append((c.translate(((L - w) / 2, y)), 0.6))
+        return w
+    put("LOCKRIDGE & VANE", 8.4, 44.6, 0.97)
+    rel.append((scrollwork(92.0, 5.4, 11.5).translate((10.0, 37.6)), 0.6))
+    put("GOWNS", 7.4, 28.0, 1.1)
+    put("HATS", 7.4, 17.0, 1.1)
+    put("HOUSEWARES", 7.4, 6.0, 0.94)
+    for c, z in _gown(0, 0):
+        rel.append((c.scale((1.12, 1.12)).translate((17.6, 14.6)), 0.6 + 0.25 * z))
+    st = rect(-0.6, 0, 0.6, 12) + rect(-3, 0, 3, 1)
+    rel.append((st.scale((1.1, 1.0)).translate((94.4, 14.6)), 0.6))
+    for c, z in _hat(0, 0, 10.4, 5.6, 0):
+        rel.append((c.scale((1.3, 1.3)).translate((94.4, 26.0)), 0.6 + 0.25 * z))
+    m = ext(g, 0, 1.4)
+    for c, z in rel:
+        m = m + ext(open_(c ^ g, 0.3), 1.39, 1.4 + round(z / 0.2) * 0.2)
+    return m
+
+
+# ------------------------------------------------------------------ over the roof
+def _lathe(prof, seg=96):
+    return revolve([(float(r), float(z)) for r, z in prof], seg)
+
+
+def crown():
+    """The drum's crown, each piece from z = 0: (tiled drum, bronze leaves, plum bud, mast)."""
+    Rb = 31.4
+    d = _lathe([(Rb - 2.0, 0), (Rb + 1.4, 0), (Rb + 1.4, 1.0), (Rb, 1.8), (Rb, 5.6), (Rb + 1.6, 6.8), (Rb + 1.6, 8.0), (12.0, 8.0), (12.0, 6.6), (Rb - 2.0, 6.6)], 180)
+    n = 18
+    L = 2 * math.pi * Rb
+    ov = cs_union([oval(3.6, 1.6, (L * (k + 0.5) / n, 3.7)) - oval(2.4, 0.75, (L * (k + 0.5) / n, 3.7)) + oval(1.3, 0.45, (L * (k + 0.5) / n, 3.7)).offset(0.1) for k in range(n)] + [circle((L * (k + 0.03) / n + 0.0, 3.7), 0.95, 16) for k in range(n)])
+    d = d + union([wrap(soft(ov ^ rect(L * i / 3, 0, L * (i + 1) / 3, 8), 0.0, 0.8), (0, 0), Rb) for i in range(3)])
+    # the leaves: great lobed ones, a blade with a berry between, all of one ring; they lean out as they rise
+    R0, m = 26.0, 12
+    L = 2 * math.pi * R0
+    q = L / m
+    one = lobed((0, 1.0), 90, 18.0, 11.6, 0, 3, 0.0) + rect(-2.0, 0, 2.0, 6.0)
+    rib = cs_union([band([(0, 2.0), (0, 15.0)], (0.75, 0.45), 2)] + [both(band([(0, z), (2.4, z + 2.0), (3.6, z + 2.4)], (0.45, 0.4), 4)) for z in (3.2, 7.6, 11.4)])
+    two = blade((0, 0.5), 90, 12.6, 3.0) + circle((0, 13.4), 1.5, 20)
+    g = cs_union([one.translate((q * k, 0)) for k in range(m + 1)] + [two.translate((q * (k + 0.5), 0)) for k in range(m)] + [rect(0, 0, L, 3.6)]) ^ rect(0, 0, L, 30)
+    r = cs_union([rib.translate((q * k, 0)) for k in range(m + 1)] + [circle((q * (k + 0.5), 13.4), 1.5, 20) for k in range(m)] + [rect(0, 2.8, L, 3.6), rect(0, 0, L, 0.8)]) ^ rect(0, 0, L, 30)
+    lv = union([wrap(ext(g ^ rect(L * i / 3, 0, L * (i + 1) / 3 + 0.02, 30), 0, 1.8) + soft(r ^ g ^ rect(L * i / 3, 0, L * (i + 1) / 3 + 0.02, 30), 1.8, 2.6), (0, 0), R0, 0.0) for i in range(3)])
+
+    def lean(v):
+        v = np.asarray(v)
+        r = np.hypot(v[:, 0], v[:, 1])
+        k = (r + 0.030 * np.maximum(v[:, 2] - 2.0, 0) ** 1.85) / r
+        return np.c_[v[:, 0] * k, v[:, 1] * k, v[:, 2]]
+    lv = lv.refine_to_length(1.6).warp_batch(lean)
+    # the bud: ten petals wound a little round it
+    P = np.array([(18.0, 0.0), (20.6, 4.0), (21.4, 8.0), (20.2, 13.0), (16.6, 19.0), (11.4, 25.0), (6.4, 30.4), (3.4, 34.0)])
+    S = _spline(P, 6)
+    out = _lathe([(0, 0)] + [tuple(p) for p in S] + [(0, 34.0)], 180)
+    inn = _lathe([(0, -0.1), (15.8, -0.1)] + [(max(r - 2.2, 0.0), z) for r, z in S if z < 27.0] + [(0, 29.6)], 90)
+
+    def petals(v):
+        v = np.asarray(v)
+        r, th = np.hypot(v[:, 0], v[:, 1]), np.arctan2(v[:, 1], v[:, 0])
+        z = v[:, 2]
+        e = np.clip((34.0 - z) / 14.0, 0.15, 1.0) * np.clip(z / 3.0, 0.0, 1.0)
+        a = np.abs(np.sin(5 * (th + 0.028 * z)))
+        k = 1 - 0.105 * e * (1 - a) ** 1.7
+        return np.c_[v[:, 0] * k, v[:, 1] * k, z]
+    bud = out.refine_to_length(1.5).warp_batch(petals) - inn + M.cylinder(3.0, 1.6, 1.4, 24).translate([0, 0, 33.9])
+    ms = _lathe([(0, 0), (3.6, 0), (4.0, 0.8), (2.2, 2.0), (1.7, 3.4), (2.6, 4.6), (2.9, 5.6), (2.3, 7.0), (1.3, 7.8), (1.1, 9.0), (0.6, 13.6), (0, 13.6)], 40)
+    ms = ms + union([M.sphere(1.15, 16).translate([2.2 * math.cos(a), 2.2 * math.sin(a), 5.6]) for a in np.linspace(0, 2 * math.pi, 8)[:-1]]) - M.cylinder(3.2, 1.8, 1.6, 24).translate([0, 0, -0.01])
+    return d, main_(lv), main_(bud), main_(ms).translate([0, 0, 34.0])
+
+
+def skylight(a, b, h):
+    """An oval dome of glass on bronze ribs, from z = 0: solid inside, a berry on top."""
+    n = 14
+    t = np.linspace(0, 1, 15)
+    pr = [(0, 0), (1.0, 0), (1.0, 1.4)] + [(math.cos(q * math.pi / 2) ** 0.9, 1.4 + (h - 1.4) * math.sin(q * math.pi / 2)) for q in t[1:-1]] + [(0, h)]
+    k = 20.0
+    dome = revolve([(float(r * k), float(z)) for r, z in pr], 112)
+    ribs = []
+    for i in range(n):
+        ribs.append((dome.scale((1.035, 1.035, 1.04)) ^ box([-0.9 / 2 * 1.4, 0, 1.0], [0.9 / 2 * 1.4, 40, 40])).rotate([0, 0, 360 * i / n]))
+    ring = (dome.scale((1.035, 1.035, 1.0))) ^ (box([-50, -50, h * 0.46], [50, 50, h * 0.46 + 1.2]))
+    m = dome + union(ribs) + ring + _lathe([(0, h - 1.6), (3.6, h - 1.2), (3.0, h + 0.6), (1.6, h + 1.4), (0, h + 1.8)], 24)
+    return m.scale((a / k / 1.035, b / k / 1.035, 1.0))
+
+
+def _palm(x, h, s=1.0):
+    """A potted palm."""
+    f = [blade((x, h * 0.55), a, h * 0.52 * s, 1.5 * s, b) for a, b in ((90, 0), (60, -36), (120, 36), (28, -50), (152, 50))]
+    return cs_union(f) + rect(x - 0.5, 2.0, x + 0.5, h * 0.6) + poly([(x - 1.3, 0), (x + 1.3, 0), (x + 1.9, 2.8), (x - 1.9, 2.8)])
+
+
+def glasshouse(L=56.0, B=26.0, H=14.6, rise=10.4):
+    """The tea room, its corner at the origin: (core, [(name, frame, plate)]). Pale panes on the plates, bars and palms in bronze."""
+    t = 1.6
+    k = t + 0.4
+    sec = poly([(0, 0), (B, 0), (B, H), (B / 2, H + rise), (0, H)])
+    c = ext(sec, 0, L)
+    c = c.transform(np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]]))
+    hollow = ext(sec.offset(-k, MIT, 4.0) + rect(k, -1, B - k, 5), k, L - k).transform(np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]]))
+    core = c - hollow - box([k, B / 2 - 5.0, H], [L - k, B / 2 + 5.0, H + 40]) - box([L / 2 - 20, 4, -1], [L / 2 + 20, B - 4, 2])
+    core = c - hollow - ext(rect(k + 3, k + 3, L - k - 3, B - k - 3), 0, 90)
+
+    def plate(g, rel):
+        return ext(g, 0, 1.0) + ext(open_(((g - g.offset(-1.0, MIT, 4.0)) + rel) ^ g, 0.36), 0.99, 2.0)
+
+    def bars(x0, x1, n, z0, z1):
+        return cs_union([rect(x0 + (x1 - x0) * i / n - 0.45, z0, x0 + (x1 - x0) * i / n + 0.45, z1) for i in range(1, n)])
+    pl = []
+    w = rect(-0.0, 0, L, H - 0.2)
+    rel = rect(0, 0, L, 2.6) + bars(0, L, 8, 0, H) + rect(0, 10.4, L, 11.3) + cs_union([_palm(L * (i + 0.5) / 8 , 10.0).translate((0, 2.0)) for i in (1, 6)])
+    tab = rect(-2.6, 6.0, 2.6, 7.0) + rect(-0.5, 2.4, 0.5, 6.4) + oval(1.0, 0.9, (0, 7.8))
+    pl.append(("SOUTH", np.array([[1.0, 0, 0, 0], [0, 0, -1.0, 0], [0, 1.0, 0, 0]]), plate(w, rel + cs_union([tab.translate((L * (i + 0.5) / 8, 0)) for i in (3, 4)]))))
+    pl.append(("NORTH", np.array([[-1.0, 0, 0, L], [0, 0, 1.0, B], [0, 1.0, 0, 0]]), plate(w, rel + cs_union([_palm(L * (i + 0.5) / 8, 10.0).translate((0, 2.0)) for i in (3, 4)]))))
+    e = poly([(-2.0, 0), (B + 2.0, 0), (B + 2.0, H - 0.2), (B + 1.4, H - 0.2 + 0.3), (B / 2, H + rise - 0.3), (-1.4, H - 0.2 + 0.3), (-2.0, H - 0.2)])
+    er = rect(-3, 0, B + 3, 2.6) + rect(-3, H - 0.9, B + 3, H) + cs_union([rect(x - 0.45, 0, x + 0.45, H) for x in (5.0, B - 5.0)]) + burst((B / 2, H + 0.6), rise - 1.6, 5, 24, 156, 2.0, 2.0, 1.4)
+    dr = (rect(B / 2 - 4.0, 0, B / 2 + 4.0, 11.4) - rect(B / 2 - 3.0, 3.4, B / 2 - 0.5, 10.4) - rect(B / 2 + 0.5, 3.4, B / 2 + 3.0, 10.4))
+    er2 = er + _palm(B / 2, 10.0, 1.15).translate((0, 2.0))
+    pl.append(("WEST", np.array([[0, 0, -1.0, 0], [-1.0, 0, 0, B], [0, 1.0, 0, 0]]), plate(e, er + dr)))
+    pl.append(("EAST", np.array([[0, 0, 1.0, L], [1.0, 0, 0, 0], [0, 1.0, 0, 0]]), plate(e, er2)))
+    sl = math.hypot(B / 2, rise)
+    cs, sn = B / 2 / sl, rise / sl
+    ov = 3.0
+    for nm, up in (("ROOF-1", 1.75), ("ROOF-2", 0.0)):
+        g = rect(-3.4, -ov, L + 3.4, sl + up)
+        rf = bars(-3.4, L + 3.4, 9, -9, 99) + rect(-9, sl * 0.52, 99, sl * 0.52 + 0.9) + rect(-9, sl - 1.6, 99, sl + 9)
+        m = plate(g, rf)
+        A = np.array([[1.0, 0, 0, 0], [0, cs, -sn, 0], [0, sn, cs, H]]) if nm == "ROOF-1" else np.array([[-1.0, 0, 0, L], [0, -cs, sn, B], [0, sn, cs, H]])
+        pl.append((nm, A, m))
+    return core, pl
+
+
+def stairhead(w, d, h):
+    """The head of the stair, centred: (walls, a round-backed roof)."""
+    g = rect(-w / 2, -d / 2, w / 2, d / 2)
+    b = slab(g - g.offset(-1.8, MIT, 4.0), 0, h) + slab(g.offset(0.8, MIT, 4.0) - g.offset(-1.8, MIT, 4.0), h - 1.2, h) + slab(g.offset(0.4, MIT, 4.0) - g.offset(-1.8, MIT, 4.0), h - 1.6, h - 1.19)
+    A = np.array([[1.0, 0, 0, 0], [0, 0, -1.0, -d / 2], [0, 1.0, 0, 0]])
+    dr = rect(-3.6, 1.0, 3.6, 11.0) + circle((0, 11.0), 3.6, 32) - rect(-2.4, 6.0, -0.45, 11.2) - rect(0.45, 6.0, 2.4, 11.2)
+    b = b + soft(dr, 0.0, 0.8).transform(A) + soft(both(rect(6.0, 3.0, 9.4, 11.0) - rect(6.8, 3.8, 8.6, 10.2)), 0.0, 0.8).transform(A)
+    x = np.linspace(-w / 2 - 1.6, w / 2 + 1.6, 31)
+    arc = poly(np.vstack([[(-w / 2 - 1.6, 0), (w / 2 + 1.6, 0)], np.c_[x, 1.2 + 3.4 * (1 - (x / (w / 2 + 1.6)) ** 2)][::-1]]))
+    r = ext(arc, -d / 2 - 1.4, d / 2 + 1.4).transform(np.array([[1.0, 0, 0, 0], [0, 0, -1.0, 0], [0, 1.0, 0, 0]]))
+    seams = union([ext(arc.offset(0.5, MIT, 4.0) ^ rect(-99, 0, 99, 99), y - 0.5, y + 0.5).transform(np.array([[1.0, 0, 0, 0], [0, 0, -1.0, 0], [0, 1.0, 0, 0]])) for y in (-5.6, 0, 5.6)])
+    return b, r + seams
+
+
+# ------------------------------------------------------------------ behind and in front
+def dock(L, d, h):
+    """The loading dock against the wall (y = 0), steps at its left end: (solid, None)."""
+    m = box([0, 0, 0], [L, d, h])
+    m = m + union([box([x - 1.3, d - 0.05, h - 6.0], [x + 1.3, d + 1.2, h - 0.6]) for x in (10, 22, 34, 46, 58)])
+    m = m + union([box([-3.0 * (k + 1), 1.0, 0], [0.05, 10.0, h * (3 - k) / 4]) for k in range(3)])
+    pl = cs_union([rect(x - 0.2, -1, x + 0.2, d + 2) for x in np.arange(5.0, L, 5.0)])
+    return m - slab(pl, h - 0.4, h + 1), None
+
+
+def dock_canopy(L=40.0, d=13.0):
+    """A canopy on two solid scrolled brackets, x along the wall about 0, y out of it, its top at z = 0; it glues on its back."""
+    m = box([-L / 2, 0, -2.0], [L / 2, d, 0]) + box([-L / 2, 0, -3.8], [L / 2, 2.0, 0]) + box([-L / 2, d - 1.2, -3.2], [L / 2, d, 0])
+    pr = poly([(0, 0), (d - 2.0, 0), (d - 2.6, -2.8), (7.0, -4.2), (3.8, -7.0), (2.8, -11.5), (0, -12.5)])
+    for x in (-L / 2 + 2.0, L / 2 - 2.0):
+        m = m + ext(pr, x - 1.0, x + 1.0).transform(np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]])) + box([x - 2.0, 0, -12.5], [x + 2.0, 1.2, 0])
+    sc = cs_union([oval(1.7, 2.0, (x, -3.0)) for x in np.linspace(-L / 2 + 1.8, L / 2 - 1.8, 11)]) ^ rect(-L / 2, -5.4, L / 2, -2.0)
+    return m + ext(sc, 0, 1.4).transform(np.array([[1.0, 0, 0, 0], [0, 0, -1.0, d], [0, 1.0, 0, 0]]))
+
+
+def freight():
+    """What stands about on the dock and in the yard: [(name, solid, x, y, turn, colour, change)]."""
+    def crate(a, b, h):
+        m = box([-a / 2, -b / 2, 0], [a / 2, b / 2, h])
+        for z in np.arange(2.0, h - 0.6, 2.0):
+            m = m - (box([-a, -b, z - 0.2], [a, b, z + 0.2]) - box([-a / 2 + 0.4, -b / 2 + 0.4, 0], [a / 2 - 0.4, b / 2 - 0.4, h]))
+        for sx in (-1, 1):
+            m = m + box([min(sx * a / 2, sx * (a / 2 - 1.4)), -b / 2 - 0.4, 0], [max(sx * a / 2, sx * (a / 2 - 1.4)), b / 2 + 0.4, h])
+        return m
+    cr = crate(11, 9, 8) + crate(8, 7, 6.4).rotate([0, 0, 14]).translate([0.6, 0, 7.99]) + crate(8, 8, 6.4).rotate([0, 0, -8]).translate([10.4, -0.4, 0])
+    hb = M()
+    for x, y, z, r, h in ((0, 0, 0, 4.6, 5.0), (0.5, 0.2, 4.99, 3.9, 4.2), (-0.2, 0.0, 9.18, 3.2, 3.6), (8.2, 1.2, 0, 3.8, 4.4)):
+        b = M.cylinder(h, r - 0.4, r - 0.4, 40) + M.cylinder(1.4, r, r, 40).translate([0, 0, h - 1.4]) + M.cylinder(0.41, r - 0.4, r, 40).translate([0, 0, h - 1.8])
+        hb = hb + (b + (box([-0.6, -r - 0.3, 0], [0.6, r + 0.3, h]) ^ M.cylinder(h, r + 0.3, r + 0.3, 40))).translate([x, y, z])
+    hb = hb + box([3.0, -1.0, 0], [6.0, 2.0, 3.0])
+    pf = [(0, 0), (3.2, 0), (3.2, 1.0), (1.4, 1.8), (1.2, 4.6), (2.4, 5.6), (2.9, 8.0), (1.9, 10.6), (2.8, 13.6), (2.5, 15.4), (1.1, 16.4), (0.9, 17.4), (1.2, 18.2), (0, 18.8)]
+    fm = union([_lathe(pf, 40).scale((1, 0.86, 1)).translate([x, y, 0]) for x, y in ((0, 0), (7.4, 1.6), (3.2, 6.6))]) + slab(CS.hull_points([(-3.4, -2.8), (10.6, -1.4), (10.4, 4.6), (3.4, 9.6), (-0.4, 8.6), (-3.4, 2.4)]), 0, 1.2)
+    ca = union([M.cylinder(24, 2.5, 2.5, 32).rotate([0, 90, 0]).translate([0, y, z]) for y, z in ((-2.4, 2.1), (2.4, 2.1), (0, 6.2))]) + box([0, -2.4, 0], [24, 2.4, 3.0])
+    ca = ca + union([box([x - 0.6, -5.2, 0], [x + 0.6, 5.2, 9.2]) ^ (union([M.cylinder(30, 2.9, 2.9, 32).rotate([0, 90, 0]).translate([-1, y, z]) for y, z in ((-2.4, 2.1), (2.4, 2.1), (0, 6.2))])) for x in (5.0, 19.0)])
+    ca = (ca ^ box([-1, -9, 0], [30, 9, 20])).translate([-12, 0, 0])
+    return [("CRATES", cr, 48.0, 7.0, 4, "Bronze", None), ("HAT-BOXES", hb, 14.0, 8.0, 10, "Plum", None), ("DRESS-FORMS", fm, 86.0, 14.0, -8, "Tile", None), ("CARPETS", ca, 30.0, 30.0, 6, "Plum", None)]
+
+
+def planter():
+    """A bronze bowl of plum blossom."""
+    b = _lathe([(0, 0), (3.0, 0), (3.0, 0.9), (1.7, 1.6), (1.9, 2.4), (3.4, 4.2), (3.9, 5.4), (3.9, 6.0), (0, 6.0)], 48)
+    b = b + union([(M.sphere(1.0, 16).scale((0.7, 1.0, 1.7)) ^ box([-9, -9, -1.2], [9, 9, 9])).translate([3.0, 0, 3.9]).rotate([0, 0, 60 * k]) for k in range(6)])
+    f = M.sphere(3.4, 28).scale((1, 1, 0.8)).translate([0, 0, 6.2]) ^ box([-9, -9, 5.9], [9, 9, 20])
+    k = [(0, 0, 8.6)] + [(2.2 * math.cos(a), 2.2 * math.sin(a), 7.9) for a in np.linspace(0, 2 * math.pi, 6)[:-1]] + [(3.0 * math.cos(a + .6), 3.0 * math.sin(a + .6), 6.6) for a in np.linspace(0, 2 * math.pi, 8)[:-1]]
+    return main_((b ^ box([-9, -9, 0], [9, 9, 6.0])) + f + (union([M.sphere(1.25, 14).translate(list(q)) for q in k]) ^ box([-9, -9, 5.95], [9, 9, 20])))
+
+
+def paving(g, house, c, R, D):
+    """Joints: flags along the streets, a fan of them round the corner, setts in the yard."""
+    x0, y0, x1, y1 = g.bounds()
+    yard = g ^ rect(-60, D + 0.01, 400, 400)
+    walk = g - yard
+    cor = walk ^ rect(-60, -60, c[0], c[1])
+    st = walk - cor
+    out = []
+    for x in np.arange(c[0] + 11, x1, 11.0):
+        out.append(rect(x - 0.2, -60, x + 0.2, 2) ^ st)
+    for y in np.arange(c[1] + 11, D, 11.0):
+        out.append(rect(-60, y - 0.2, 2, y + 0.2) ^ st)
+    out += [rect(c[0], -6.7, 400, -6.3) ^ st, rect(-6.7, c[1], -6.3, D) ^ st]
+    out.append((circle(c, R + 6.7, 120) - circle(c, R + 6.3, 120)) ^ cor)
+    for a in np.arange(184, 268, 7.5):
+        a = math.radians(a)
+        out.append(line([(c[0] + (R - 2) * math.cos(a), c[1] + (R - 2) * math.sin(a)), (c[0] + 80 * math.cos(a), c[1] + 80 * math.sin(a))], 0.4) ^ cor)
+    for j, y in enumerate(np.arange(D + 3.6, y1, 3.6)):
+        out.append(rect(x0, y - 0.2, x1, y + 0.2) ^ yard)
+        out += [rect(x - 0.2, y - 3.6, x + 0.2, y) ^ yard for x in np.arange(x0 + (3.4 if j % 2 else 6.8), x1, 6.8)]
+    return cs_union(out) ^ g.offset(-0.8, MIT, 4.0)
 
 
 def png(cs_list, path, s=8, pad=2):
