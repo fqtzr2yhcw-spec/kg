@@ -168,7 +168,7 @@ Not a toy: small parts, for ages 14+. Ships in a padded box.
 
 **Suggested price:** kit $129, built & painted $289.
 
-**Track clearance, to state in every listing:** the way through the great doors is 54 mm (2.1 in) wide and 75 mm (2.95 in) high above the layout's surface, with no floor or sill, and stays open for 190 mm (7.5 in) inside.
+**Track clearance, to state in every listing:** the way through the great doors is 54 mm (2.1 in) wide and 75 mm (2.95 in) high above the layout's surface, with no floor or sill, and stays open for 190 mm (7.5 in) inside. By scale size, cars and engines up to about 17 ft tall pass on ordinary track and cork roadbed; modern double-stack container cars are too tall.
 
 ### eBay titles
 
@@ -521,6 +521,7 @@ An original design, drawn and 3D printed by us. The name is made up, so it fits 
 
 TRACK CLEARANCE
 - The way through is 54 mm (2.1 in) wide and 75 mm (2.95 in) high above the layout's surface, from end to end, with no floor or sill in the way. Lay straight track, and check your tallest and widest cars on your own track and roadbed first.
+- By scale size, cars and engines up to about 17 ft tall pass on ordinary track and cork roadbed. Modern double-stack container cars are too tall.
 
 FEATURES
 - Two moulded brick arches with carved keystones, and four barred iron gates folded back against the towers
