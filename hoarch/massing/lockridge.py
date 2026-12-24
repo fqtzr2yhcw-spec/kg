@@ -39,8 +39,8 @@ for z in FL[1:] + [ZT]:
 # the slab cornice on the street sides only, stopping at the party walls
 street = rect(-20, -20, W + 0.6, 60) + rect(-20, -20, 60, D + 0.6)
 for d, z0, z1 in ((1.6, ZC - 3, ZC - 1), (4.5, ZC - 1.2, ZC + 0.6), (8.5, ZC + 0.4, ZC + 3.4)):
-    m.add("trim", slab(upper.offset(d, JoinType.Round, 2.0, 96) ^ street, z0, z1))
-flat_roof(m, upper, ZC + 2.0, ph=5.0)
+    m.add("trim", slab((upper.offset(d, JoinType.Round, 2.0, 96) - upper.offset(-2.0, JoinType.Miter)) ^ street, z0, z1))
+flat_roof(m, upper, ZC, ph=7.0)
 for d, z0, z1 in ((1.6, ZC + 9, ZC + 11), (3.4, ZC + 11, ZC + 13.6)):
     m.add("trim", slab(circle(C, R + d, 96), z0, z1))
 m.add("roof", M.cylinder(5.0, R + 0.5, R - 9, 96).translate([C[0], C[1], ZC + 13.4]))
@@ -58,8 +58,8 @@ def chicago(axis, at, u0, u1, z0, z1, d=1.6):
         m.add("trim", face_panel(axis, -1, at, rect(a, zc - 0.35, b, zc + 0.35), -d, -d + 0.8))
 
 
-fx, fy = even(C[0] + 32, W - 3, 4), even(C[1] + 32, D - 3, 4)
-for axis, cs, w in (("x", fx, 29.0), ("y", fy, 26.0)):
+fx, fy = even(C[0] + 13, W - 3, 5), even(C[1] + 13, D - 3, 5)
+for axis, cs, w in (("x", fx, 25.0), ("y", fy, 21.6)):
     for c in cs:
         win(m, axis, -1, 0.0, c - w / 2 - 1, c + w / 2 + 1, ZF + 6, Z2 - 14, bars=(1, 1), sill=False)      # show windows
         win(m, axis, -1, 0.0, c - w / 2 - 1, c + w / 2 + 1, Z2 - 11.5, Z2 - 4.5, bars=(6, 1), sill=False)   # and their transoms
@@ -111,7 +111,7 @@ m.add("upper", bx(96, 60, ZC, 128, 92, ZC + 26))
 flat_roof(m, rect(96, 60, 128, 92), ZC + 26, ph=2.0, wall="upper", t=2.0)
 grid(m, "x", -1, 60.0, (112.0,), 9.0, [(ZC + 10, ZC + 21)], mat="upper", bars=(2, 2))
 grid(m, "y", -1, 96.0, (76.0,), 9.0, [(ZC + 10, ZC + 21)], mat="upper", bars=(2, 2))
-roof_tank(m, 176.0, 80.0, ZC + 2, r=13.0, h=25.0, leg=13.0)
+roof_tank(m, 176.0, 80.0, ZC, r=13.0, h=25.0, leg=13.0)
 stack(m, 108.0, D - 10, 14, 9, ZC, ZC + 24)
 man(m, 2, -4, ZF, -40)
 man(m, 104, -5, ZF, 0)
