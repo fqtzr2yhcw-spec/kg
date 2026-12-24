@@ -2183,6 +2183,35 @@ their frames only. One change each: water blue to white foam, roofs slate to pal
 white, strips, signs and bridge panels green to white, courses white to green, dials white to green, the office door green
 to white.
 """),
+    "lockridge": ("LOCKRIDGE & VANE - A CORNER DEPARTMENT STORE", """  1. At the bench: press every window into its wall ring from outside. Glue the seven SHOW pictures on the inside of WALLS-1,
+     one behind each big opening, picture outward: trunks, gowns, tea, toys along the front from the round corner;
+     cloth, hats, lamps along the side. BOW-3 and BOW-4, the dark curved glass, go inside the round corner of WALLS-3
+     and WALLS-4, bars outward.
+  2. WALLS-1 into the groove in the PAVEMENT. The round corner: the three DOORs into their flat beds, then DRUM-1 round them.
+     IRON-FRONT-1 (four bays) and IRON-SIDE-1 (three bays) flat on the two streets, bottom edge on the pavement.
+  3. CANOPY on top of DRUM-1, its inner edge in the groove. COURSE-1 down over the pins on the wall, then WALLS-2 over its
+     pins.
+  4. BOW-2 round the corner of WALLS-2, bars outward; DRUM-2 over it, the bars showing through its five arches. IRON-FRONT-2
+     and IRON-SIDE-2. SIGN-BELT over the pins, then SIGN-FRONT (the long one) and SIGN-SIDE under its shelf.
+  5. COURT-ROOF into the ledge at the back of the belt. WALLS-3 over the pins (it stands on the edge of that roof), COURSE-3,
+     WALLS-4, CONSOLES, ROOF-SLAB, each over the one below. COURT-PARAPET round the open sides of the court roof.
+  6. The skylight: SKYLIGHT-GLASS inside its kerb, SKYLIGHT-RIBS dropped into its slots.
+  7. ROOF inside the edge of the slab, PARAPET round it. On the round corner CROWN-DRUM, then CROWN-LEAVES, CROWN-BUD inside
+     them and CROWN-MAST on its tip.
+  8. The tea room: SOUTH, NORTH, WEST (the door) and EAST on the four sides of TEA-ROOM, then ROOF-1, the one with leaves along
+     its edge, on the street side, and ROOF-2 up against it. Stand it in its pocket. STAIR-ROOF on STAIR-HEAD, into
+     the other pocket. Five PLANTERs in the round pockets.
+  9. Behind: DOCK against the wall, BAY-DOOR on it, DOCK-CANOPY over the door, SIGN-GOODS above; BACK-DOOR by the steps; HATCH
+     under the HOIST; SIGN-WALL on the blind wall. CRATES and HAT-BOXES on the dock, CARPETS and CRATE-OF-CLOTH in the yard, four
+     PLANTERs on the pavement between the show windows.
+""", """Peel off the thin feet first (the two DRUMs, the three BOWs and the CROWN-MAST): bend the sheet down along its scored line.
+Walls, belt, parapet, drums, curved glass, crown leaves, bud, skylight, stair head and yard pieces print upright; COURSE-1,
+COURSE-3, CONSOLES, ROOF-SLAB, CROWN-DRUM, COURT-PARAPET and DOCK-CANOPY upside down; ironwork, show windows, doors,
+signs and the tea room's sides on their backs; the hoist on its back too. The windows (the Windows_ plate) print face up
+with supports ON, which stand under their frames only. One change each: ironwork, doors and tea room dark iron to
+bronze, show windows and signs purple to cream, windows dark iron to cream, canopy purple to bronze, planters
+bronze to purple, roof slab cream to bronze, COURSE-3 cream to purple, court roof gray to cream.
+"""),
     "donnelly": ("THE DONNELLY TENEMENTS - TWO CITY WALK-UPS OVER SHOPS", """  Two complete houses. Every plate and part is named for its house: Donnelly (maroon) or Brandt (caramel). Build one, or
   build both; the steps are the same for each.
   1. At the bench: press every window and door into its wall ring from outside, and the two shop windows into the notches in
@@ -2274,6 +2303,7 @@ JOINERY = dict(
     laurel="the site one part with a seat cut for everything standing on it, the water cast to drop into the creek; the wheel in two halves on an axle carried by a pier and a bearing; the flume on its bents; the footbridge one piece",
     thistledown="the roofs cut where their slopes flatten: hollow tops onto flat-soffited eaves that drop over pegs on the wall tops; every window, shutter, timber and cornice in its own crooked seat, so it fits one way; the chimney in five short tenoned lengths; built-in feet to peel off instead of a brim; every garden piece in a pocket in the ground",
     ellery="wall rings stacked on corner pins through every string course; the mill over the water held between the other two; the coverlet strips under a shelf and up round its brackets; the wheel on a six-sided axle that lies in a notch on the pit wall and a hole in the mill; monitor strips between the gables; the bell cast in one with its frame, in two pockets; the footbridge's panels and everything in the yards in a groove or a pocket",
+    lockridge="wall rings stacked on square pins through every course; each street's ironwork one flat plate a floor, glued by its whole back; the show windows flat pictures glued inside; the round corner's bronze in two curved shells over curved glass; the canopy in one piece in a groove; the skylight's ribs a star of walls that drops into slots in the glass; tea room, stair head and planters in pockets in the roof; built-in feet to peel off instead of a brim",
     donnelly="each fire escape landing one piece with its rails and the flight above it, on two brackets of the string course, three tongues locked under the wall of the next floor; wall rings stacked on pins through every string course; each crest in a slot in the crown with a buttressed back; frieze, wall signs and shopfronts in shallow beds; fences, stoops and everything in the yards and on the roofs in a groove or a pocket; two hidden keys under the pavement to join the pair",
     halfway="each canopy in one piece with its two thick tapered piers, the feet in sockets under glazed collars, the other end on the belt and glued to the parapet and the tower; the tower's lifts on square lips with long sign panels let in across the joint; pegs on the wall tops and the belt; friezes, pilasters and signs in shallow beds; built-in feet to peel off instead of a brim; everything on the forecourt in a pocket",
     ashgrove="the passage a vaulted liner of its own, printed upside down, the ground storey lowered over it; the stone arch faces flush on its ends; the jettied upper storey on the joist cornice; the bargeboards glued by their whole backs; ridge and hip rolls printed with the tiles",
