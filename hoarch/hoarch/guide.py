@@ -270,7 +270,7 @@ def filament_table(G):
         elif c == "Windows_Leaves":
             what = "doors (printed with supports)"
         elif c.startswith("Windows_"):
-            what = "windows, doors and shop fronts in this colour (printed with supports)" if G["key"] in AS.FRAMES else what
+            what = f"windows{' and doors' if G['key'] == 'ellery' else ', doors and shop fronts'} in this colour (printed with supports)" if G["key"] in AS.FRAMES else what
         rows.append([Paragraph(esc(c.replace("_", " ")), ST["small"]), "", Paragraph(esc(what), ST["small"]),
                      Paragraph(f"{grams[c]:.0f} g", ST["small"])])
         swatches.append(colors.HexColor(hexes[c]))
