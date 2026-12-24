@@ -194,6 +194,7 @@ def _plan(key):
     planks = (pal["materials"].get("planks") or ["#6F5034"])[0]
     from .packs import PACKS                      # pieces whose notes ask for a brim get one in the project
     brims = {pc["name"] for pc in PACKS.get(key, {}).get("pieces", []) if "brim" in (pc.get("note") or "")}
+    feet = {pc["name"] for pc in PACKS.get(key, {}).get("pieces", []) if pc.get("foot")}
     plates = []
     for p in man["plates"]:
         base = os.path.splitext(os.path.basename(p["file"]))[0]
@@ -218,7 +219,7 @@ def _plan(key):
             share = grams * max(min(z1, hmax) - z0, 0.0) / hmax
             n0, g0 = roles.get(h, (nm, 0.0))
             roles[h] = (n0, g0 + share)
-        plates.append({"base": base, "colour": col, "parts": parts, "bands": bands, "brim": any(n in brims for n in parts),
+        plates.append({"base": base, "colour": col, "parts": parts, "bands": bands, "brim": any(n in brims for n in parts), "foot": any(n in feet for n in parts),
                        "grams": grams, "roles": roles, "supports": col in SUPPORTED or col.startswith("Windows_"),
                        "file": os.path.join(kit, p["file"]), "preview": os.path.join(kit, p["preview"])})
     return man, plates
@@ -543,6 +544,8 @@ def write_project(key, path=None, verbose=True):
             sup += ("".join(f'    <metadata key="{k}" value="{v_}"/>\n' for k, v_ in
                             (("brim_type", "outer_only"), ("brim_width", "3"), ("brim_object_gap", "0.1")))
                     if p.get("brim") else "")
+            if p.get("foot"):                                    # the piece carries its own peel-off foot
+                sup += '    <metadata key="brim_type" value="no_brim"/>\n'
             nfaces = sum(len(m[1]) for m, _, _ in vols)
             parts_xml = "".join(
                 f'    <part id="{mid}" subtype="normal_part" uuid="{oid:08x}-{k:04x}-4c7e-8a5d-{mid:012x}">\n'

@@ -603,11 +603,12 @@ PACKS2 = dict([
           "Generic: no maker's name or plates.",
           [_p("Skid", E.skid, "Cocoa Brown", 1, (E.SKID_T, "Black"), "timber blocking, then the steel skid"),
            _p("Engine", E.engine, "Gray", 1, None, "pegs onto the skid beams"),
-           dict(_p("Turbocharger", E.turbo, "Iron Gray Metallic", 1, None,
-                   "pegs onto the engine's turbo platform; print with a brim. Its plate holds eight, 15 mm apart so each "
-                   "gets its whole brim and room to cool: copies closer than about 10 mm failed at layer 51 (0.08 mm "
-                   "layers), where the housings swell to full width. To add more, use Arrange with a spacing of 12 mm, "
-                   "not Clone"), batch=8, space=6.0),
+           dict(_p("Turbocharger", E.turbo_print, "Iron Gray Metallic", 1, None,
+                   "pegs onto the engine's turbo platform. It stands on a paper-thin foot that is part of the model and "
+                   "takes the place of the slicer's edge setting (off for this piece); snap or trim the foot off along "
+                   "the scored line before gluing. Its plate holds eight, spaced so the housings stay well apart: copies "
+                   "closer than about 10 mm failed at layer 51 (0.08 mm layers), where the housings swell to full width. "
+                   "To add more, use Arrange with a spacing of 6 mm, not Clone"), batch=8, space=3.0, foot=True),
            _p("Main-generator", E.generator, "Black", 1, None, "spigots into the flywheel housing, rails on the skid")],
           "34.99", "HO Scale Locomotive Engine and Main Generator Load | V16 Diesel on Shipping Skid | Flatcar Load | "
           "Printed in Color | 1:87",
@@ -624,7 +625,7 @@ PACKS2 = dict([
                     "Engine: its four sockets go over the pegs on the skid beams; glue the mounting flange to the beams.",
                     "Main generator: its spigot socket goes over the spigot on the engine's flywheel housing, its rails on the "
                     "beams. Glue the flange face and the rails.",
-                    "Turbocharger: its two sockets go over the pegs on the turbo platform between the aftercoolers, the "
+                    "Turbocharger: trim off its thin foot. Its two sockets go over the pegs on the turbo platform between the aftercoolers, the "
                     "turbine inlet against the end of the exhaust manifold. Glue the pedestal.",
                     "Thin super glue on the big faces only; the pegs locate everything."]),
 ])
