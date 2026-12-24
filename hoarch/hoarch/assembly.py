@@ -2165,7 +2165,7 @@ lilac, the ground earth to lawn, the water blue to lily pads, the top of the chi
 """),
     "halloran": ("THE HALLORAN - A NEW ENGLAND THREE-DECKER", """  1. LOT on the layout, FOUNDATION into its seat. The three WALKs into their beds. PORCH-FLOOR round the front corner and
      BACK-FLOOR behind, skirts on the ground and tight against the granite; FRONT-STEPS and BACK-STEPS.
-  2. At the bench: press every window and door into its wall ring from outside: on each floor seven single ones, a triple one
+  2. At the bench: press every window and door into its wall ring from outside: on each floor eight single ones, a triple one
      in the bay and one on the porch, the stair light, two doors (the number in the name is the floor). Glue four CARVINGs into the round front of
      each floor: shamrock, harp, shamrock, harp in BOW-1; gourd, horse, gourd, horse in BOW-2; maple leaf,
      ship, snowshoes, maple leaf in BOW-3 (from left to right as you face it).

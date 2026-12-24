@@ -368,7 +368,7 @@ def parts_by_colour(G):
         out.append(Paragraph(f"<b>{esc(c.replace('_', ' '))}</b> ({sum(q_['qty'] for q_ in qs)}): " +
                              esc(", ".join(names)), ST["small"]))
         out.append(Spacer(1, 3))
-    return out
+    return out[:-1]          # (no spacer after the last: on a full page it alone would start a new one, left blank)
 
 
 FINISH = [
