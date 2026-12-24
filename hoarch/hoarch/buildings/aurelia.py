@@ -43,7 +43,7 @@ RENDER_MAT = {"Beige": "beige", "Turquoise": "turquoise", "Red": "red", "Silver"
               "Black": "glass", "Windows_Silver": "silver", "Windows_Red": "red", "Windows_Turquoise": "turquoise", "Glass": "glass"}
 PALETTE = {"beige": ["#F7E6DE", 0.75, 0.0], "turquoise": ["#00B1B7", 0.5, 0.0], "red": ["#C12E1F", 0.45, 0.0], "silver": ["#C8C8C8", 0.3, 0.6],
            "yellow": ["#FEC600", 0.5, 0.0], "gray": ["#8C8D8F", 0.85, 0.0], "caramel": ["#AE835B", 0.85, 0.0]}
-VIEWS = {"hero": [-40, 10, 70, 0.62, [0, 0, 0]], "front": [0, 6, 85, 0.62, [0, 0, 0]], "rear": [146, 14, 70, 0.64, [0, 0, 0]],
+VIEWS = {"hero": [-40, 10, 70, 0.62, [0, 0, 0]], "steps": [-40, 24, 70, 0.76, [0, 0, -34]], "front": [0, 6, 85, 0.62, [0, 0, 0]], "rear": [146, 14, 70, 0.64, [0, 0, 0]],
          "street": [-90, 6, 85, 0.62, [0, 0, 0]], "closeup": [-41, 3, 85, None, [44, 40, 40], 420],
          "shops": [-24, 5, 85, None, [186, 14, 28], 400], "tower": [-34, 10, 85, None, [112, 30, 176], 480], "yard": [160, 14, 85, None, [180, 238, 46], 460]}
 
@@ -397,7 +397,7 @@ def walls(kit, keep):
 def _place(kit, ops):
     for o in ops:
         world, P, zones = O.place(o.spec, o.local_frame(), o.col, o.col, "Glass")
-        kit.add(o.name, o.col, world, P=P, key=o.fam, group="inserts", render=zones)
+        kit.add(o.name, o.col, world, P=P, key=o.fam, group="signtower" if o.name.startswith("PORTHOLE") else "inserts", render=zones)
 
 
 def _entries(kit, cut=False):

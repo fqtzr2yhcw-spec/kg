@@ -26,7 +26,7 @@ OUT = os.path.normpath(os.path.join(HERE, "..", "out"))
 LATER = {"roof", "cupola", "top", "dormers", "extras", "street", "addins", "pavilion"}
 OPEN = {"porch": "porch", "portico": "portico", "balcony": "balcony", "gallery": "gallery", "stoop": "steps",
         "boardwalk": "boardwalk", "dock": "dock and its canopy", "walkway": "walkway and chutes",
-        "marquee": "marquee", "signtower": "sign tower", "canopies": "canopies"}
+        "signtower": "sign tower"}
 TOPS = re.compile(r"roof|finial|crest|spire|chimney|weathervane", re.I)
 
 
@@ -90,16 +90,17 @@ def run(key, samples=24, res="1000x690"):
     box = ",".join(f"{v:.2f}" for v in lo + hi)
     sets, caps = stage_sets(kit)
     pal = os.path.join(d, "palette.json")
+    view = "steps" if "steps" in getattr(mod, "VIEWS", {}) else "hero"      # a view of its own for these wide pictures
     for k, names in enumerate(sets, 1):
         npz = os.path.join(sd, f"step{k}.npz")
         kit.render_npz(npz, only=lambda p, names=names: p.name in names)
         tmp = os.path.join(sd, f"_r{k}")
-        cmd = [sys.executable, "-m", "hoarch.render", "--npz", npz, "--views", "hero", "--samples", str(samples),
+        cmd = [sys.executable, "-m", "hoarch.render", "--npz", npz, "--views", view, "--samples", str(samples),
                "--res", res, "--out", tmp, "--bbox=" + box]
         if os.path.exists(pal):
             cmd += ["--palette", pal]
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, cwd=os.path.join(HERE, ".."))
-        shutil.move(os.path.join(tmp, "hero.png"), os.path.join(sd, f"step{k}.png"))
+        shutil.move(os.path.join(tmp, view + ".png"), os.path.join(sd, f"step{k}.png"))
         shutil.rmtree(tmp, ignore_errors=True)
         os.remove(npz)
         print(key, f"step{k}", len(names), "parts", flush=True)

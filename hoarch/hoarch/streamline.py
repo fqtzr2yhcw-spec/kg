@@ -618,7 +618,8 @@ def shop_entry(name, depth=6.0):
     m = m + union(leaf)
     glass = ext(g, zg, zg + GL)
     T = lambda x: x.translate([dc, 0, 0])
-    return T(m), T(glass)
+    room = box([-HW + 0.25, -9, -99], [HW - 0.25, 99, 99])       # the shop front goes in from the street with its entry on its back
+    return T(m) ^ room, T(glass)
 
 
 def shop_sign(name, w=25.0, h=6.0, k=0):

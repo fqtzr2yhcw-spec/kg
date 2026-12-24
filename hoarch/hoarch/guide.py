@@ -222,7 +222,7 @@ def facts_table(G):
     n_chg = sum(1 for p in plates if p.get("change"))
     ts = sum(secs((p.get("slice") or {}).get("time")) for p in plates)
     tg = sum(((p.get("slice") or {}).get("grams") or 0.0) for p in plates)
-    cols = sorted({p["colour"] for p in plates} | {p["change"]["to"] for p in plates if p.get("change")})
+    cols = {p["hex"].upper() for p in plates} | {p["change"]["to_hex"].upper() for p in plates if p.get("change")}   # spools, not plate names
     rows = []
     if G["dims"] is not None:
         w, d, h = G["dims"]
@@ -259,7 +259,7 @@ def filament_table(G):
              Paragraph("<b>About</b>", ST["small"])]]
     use = defaultdict(set)
     for q in man["parts"]:
-        use[q["colour"]].add(q["group"] or "parts")
+        use[q["colour"]].add({"signtower": "sign tower"}.get(q["group"], q["group"]) or "parts")
     swatches = []
     for c in sorted(grams, key=lambda c_: -grams[c_]):
         what = ", ".join(sorted(use.get(c, set()))) or "; ".join(sorted(set(notes[c])))
@@ -360,6 +360,14 @@ FINISH = [
      "slopes, a darker wash in the porch floor's plank joints, and soot at the chimney tops go a long way at HO scale."),
 ]
 
+# a building without shutters, porch or chimneys (AS.FRAMES)
+PLAIN = [("windows, doors and shutters", "windows, doors and shop fronts"),
+         ("into brick and stone joints, wiped off the faces; a light dry-brush of the trim colour over cornices and brackets",
+          "into the brick panels, the tile foot and the speed lines, wiped off the faces"),
+         ("; the door leaves in a darker shade of their colour or a wood tone", "; the door leaves in a darker shade of their colour"),
+         ("at the foot of the walls and down the roof slopes, a darker wash in the porch floor's plank joints, and soot at the "
+          "chimney tops go", "down the roofs and round the ventilators, streaks under the bands and a darker wash in the paving's joints go")]
+
 
 def build_story(G):
     s = []
@@ -458,6 +466,8 @@ def build_story(G):
     for h, t_ in FINISH:
         if G["key"] in AS.FRAMES:
             t_ = t_.replace("print the Windows_Doors plate with its", "print the Windows_ plates with their")
+            for a, b in PLAIN:
+                t_ = t_.replace(a, b)
         s.append(Paragraph(f"<b>{h}.</b> {esc(t_)}", ST["body"]))
     rest = [(n, p) for n, p in G["renders"].items() if n not in ("hero",)]
     if rest:
