@@ -26,7 +26,7 @@ included, the blue track, boxcar and figures left out.
 | 123 | `dockett` | The Dockett Terminal Stores | Railroad terminal warehouse | [Terminal Warehouse Central Stores](https://daytoninmanhattan.blogspot.com/2012/09/the-goliath-1891-terminal-warehouse.html), Eleventh Avenue, New York, 1890-91 | 239 x 249 | 264 |
 | 124 | `thistledown` | The Thistledown | Storybook cottage | [Spadena House](https://en.wikipedia.org/wiki/Spadena_House), Beverly Hills, California, 1921, by Harry Oliver | 247 x 205 | 150 |
 | 125 | `halloran` | The Halloran | New England three-decker | [Worcester three-deckers](https://college.holycross.edu/projects/worcester/immigration/3deckers.htm), Massachusetts, about 1885-1930 | 162 x 239 | 181 |
-| 126 | `windward` | The Windward | Streamline Moderne house | [Earl Butler House](https://sah-archipedia.org/buildings/IA-01-CE154), Des Moines, Iowa, 1935-37 | 253 x 185 | 168 |
+| 126 | `windward` | The Windward | Streamline Moderne house | [Earl Butler House](https://sah-archipedia.org/buildings/IA-01-CE154), Des Moines, Iowa, 1935-37 | 251 x 183 | 168 |
 
 ## What is new about each layout
 
@@ -63,20 +63,22 @@ included, the blue track, boxcar and figures left out.
 ## Walls, cornices and colours (plan)
 
 Colours are the owner's spools (`bambu/filament_library.json`). The wall skins, friezes and trim are
-ideas to be drawn new; check each against `COLLECTION.md` again before drawing.
+ideas to be drawn new. They were checked by keyword against `COLLECTION.md`, where chain links, rope,
+tassels, garlands, tulips, a brick diaper and plaster fallen away to adobe are already used; check each
+one again before drawing.
 
 | Building | Wall skin | Cornice idea | Colours |
 |---|---|---|---|
 | Ellery | the bank mills in split granite in long even courses, the river mill in brick with corduroy (ribbed) spandrels | a frieze of thread bobbins between granite billets | PLA Basic Light Gray and Brown, PLA Matte Ivory White, roof PLA Silk+ Titan Gray, doors PLA Matte Dark Blue |
-| Tannenbrook | pressed brick with projecting headers in a lattice, blind arches in gauged brick; matched boards on the towers | barley ears under hop-cone drops, brackets like keg staves; a different level on each tower stage | PLA Matte Dark Red and Desert Tan, towers PLA Basic Mistletoe Green, roofs PLA Metal Iron Gray, vanes PLA Basic Gold |
-| Harkness | hammer-dressed sandstone with buttresses | star-shaped anchor plates on an iron channel, chain-link course | PLA Matte Dark Brown and Latte Brown, roof PLA Basic Gray, doors PLA Matte Dark Blue, ironwork PLA Metal Iron Gray |
+| Tannenbrook | pressed brick with a sawtooth (dog-tooth) course every sixth row, blind arches in gauged brick; matched boards on the towers | barley ears under hop-cone drops, brackets like keg staves; a different level on each tower stage | PLA Matte Dark Red and Desert Tan, towers PLA Basic Mistletoe Green, roofs PLA Metal Iron Gray Metallic, vanes PLA Basic Gold |
+| Harkness | hammer-dressed sandstone with buttresses | star-shaped anchor plates on an iron channel over a course of pouring ladles | PLA Matte Dark Brown and Latte Brown, roof Inland PLA Gray, doors PLA Matte Dark Blue, ironwork PLA Metal Iron Gray Metallic |
 | Calloway | buff brick in stack-bond panels between plain piers | gear-tooth dentils and hexagon nuts | PLA Matte Caramel, sash PLA Basic Mistletoe Green, roof PLA Basic Light Gray, tank PLA Wood Black Walnut |
-| Lockridge & Vane | smooth glazed terra-cotta blocks with a beaded edge round every window | original leaf-and-berry ironwork on the two lower floors, a carved soffit under the slab | PLA Matte Ivory White, ironwork PLA Basic Bronze, accents PLA Metal Iridium Gold, sides Inland Bone White |
+| Lockridge & Vane | smooth glazed terra-cotta blocks with a beaded edge round every window | original leaf-and-berry ironwork on the two lower floors, a carved soffit under the slab | PLA Matte Ivory White, ironwork PLA Basic Bronze, accents PLA Metal Iridium Gold Metallic, sides Inland PLA Bone White |
 | Aurelia | smooth stucco with sunk speed lines, tile bases to the shops | ribs like neon tubing, a chevron band on the marquee; no brackets | PLA Basic Beige, Turquoise and Red, tower fins PLA Silk+ Silver, letters PLA Basic Sunflower Yellow |
-| Halfway | long light brick with panels of glazed tile | stepped sunrise tiles, tulip buds on the piers | PLA Matte Desert Tan, tile PLA Basic Bambu Green, pumps PLA Basic Red, apron PLA Basic Light Gray |
-| Donnelly | machine-pressed brick, one house with rubbed-brick bands, the other with moulded-brick rosette panels | pressed tin, two designs: lion masks and garlands; rayed half wheels and tassels | PLA Basic Maroon Red and PLA Matte Caramel, trim PLA Basic Light Gray and Bronze, fire escapes PLA Basic Black |
-| Dockett | hard red brick in tall piers with chamfered corners, iron shutters | corbels like stacked barrel heads, rope moulding, battlements on the towers | PLA Basic Brown, trim PLA Matte Latte Brown, shutters PLA Basic Black, roof PLA Basic Gray, tank PLA Wood Black Walnut |
-| Thistledown | rough plaster fallen away to rubble at the corners, crooked timbers | no straight cornice: a carved beam under each wavy eave with toadstool and vine corbels | Inland Bone White, timbers PLA Wood Black Walnut, roof PLA Basic Cocoa Brown, shutters PLA Matte Plum, water PLA Matte Marine Blue |
+| Halfway | long light brick with panels of glazed tile | stepped sunrise tiles, a band of overlapping disks on the piers | PLA Matte Desert Tan, tile PLA Basic Bambu Green, pumps PLA Basic Red, apron PLA Basic Light Gray |
+| Donnelly | machine-pressed brick, one house with rubbed-brick bands, the other with moulded-brick basket panels | pressed tin, two designs: lion masks with ring handles; rayed half wheels over pendant keys | PLA Basic Maroon Red and PLA Matte Caramel, trim PLA Basic Light Gray and Bronze, fire escapes PLA Basic Black |
+| Dockett | hard red brick in tall piers with chamfered corners, iron shutters | corbels like stacked barrel heads under a crate-strap moulding, battlements on the towers | PLA Basic Brown, trim PLA Matte Latte Brown, shutters PLA Basic Black, roof Inland PLA Gray, tank PLA Wood Black Walnut |
+| Thistledown | rough trowelled plaster with odd field stones set in it, crooked timbers | no straight cornice: a carved beam under each wavy eave with toadstool and vine corbels | Inland PLA Bone White, timbers PLA Wood Black Walnut, roof PLA Basic Cocoa Brown, shutters PLA Matte Plum, water PLA Matte Marine Blue |
 | Halloran | three lap sidings, one to each flat | paired spool brackets, a sawn ribbon frieze, a different one for each porch floor | the flats shaded dark to light, PLA Matte Caramel, Latte Brown and Desert Tan; trim PLA Matte Ivory White, accents PLA Matte Dark Red |
 | Windward | smooth concrete with board-mark bands at each deck | three round pipe mouldings per deck, portholes | PLA Matte Ivory White, bands PLA Basic Turquoise, base PLA Basic Black, railings PLA Silk+ Silver, glass block as its own strip in PETG Translucent Light Blue |
 

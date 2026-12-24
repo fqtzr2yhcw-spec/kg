@@ -77,8 +77,8 @@ band(m, rect(SX0 + 1.5, SY0, SX1, SY1), 0.0, 9.0, 1.2, mat="base")
 cornice(m, rect(SX0 + 4, SY0, SX1, SY1), SZ + 1.0, ((1.2, 4.0), (2.4, 2.0), (3.4, 2.0)))
 band(m, rect(SX0 + 1.5, SY0, SX1, SY1), 54.0, 56.4, 1.0)
 flat_roof(m, S, SZ, ph=6.0)
-par = CS([[(SX0 + 12, SZ), (SX1 - 12, SZ), (SX1 - 12, SZ + 14), (SX1 - 24, SZ + 14), (SX1 - 24, SZ + 22), (SX0 + 24, SZ + 22), (SX0 + 24, SZ + 14), (SX0 + 12, SZ + 14)]])
-m.add("wall", face_panel("x", -1, SY0, par, -3.4, 0.0))                       # the stepped gable to the street
+par = CS([[(SX0 + 12, SZ - 3), (SX1 - 12, SZ - 3), (SX1 - 12, SZ + 14), (SX1 - 24, SZ + 14), (SX1 - 24, SZ + 22), (SX0 + 24, SZ + 22), (SX0 + 24, SZ + 14), (SX0 + 12, SZ + 14)]])
+m.add("wall", face_panel("x", -1, SY0, par, -3.8, 0.4))                       # the stepped gable to the street
 cp = par.offset(1.2) - par
 m.add("trim", face_panel("x", -1, SY0, cp ^ rect(SX0, SZ + 8, SX1, SZ + 40), -4.0, 0.8))
 m.add("trim", M.cylinder(1.4, 8.0, 8.0, 48).rotate([90, 0, 0]).translate([(SX0 + SX1) / 2, SY0 + 0.4, SZ + 6]))

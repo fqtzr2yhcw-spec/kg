@@ -608,8 +608,10 @@ def pipe_rail(m, cs, region, z, h=11.0, pitch=13.0, mat="trim", bars=3):
 
 def finish(m, out, bed=256.0):
     """Save, print the size, and check: nothing floating, the plan inside the print bed."""
-    for v, (az, el, lens) in dict(hero=(-38, 16, 70), front=(0, 6, 85), rear=(150, 18, 70), aerial=(-30, 42, 60)).items():
-        m.views.setdefault(v, [az, el, lens, 0.92 if v in ("hero", "aerial") else 0.86, [0, 0, 0]])
+    h = max(p.bounding_box()[5] for ps in m.parts.values() for p in ps)
+    for v, (az, el, lens, mg, dz) in dict(hero=(-38, 16, 70, 0.9, 0.06), front=(0, 6, 85, 0.86, 0.0), rear=(150, 18, 70, 0.9, 0.06),
+                                          aerial=(-30, 42, 60, 0.92, 0.14)).items():
+        m.views.setdefault(v, [az, el, lens, mg, [0, 0, -dz * h]])           # aim a little low: tall models sit low in the frame
     lo, hi = m.save(out + ".npz", out + "_palette.json")
     fl = m.floating()
     size = hi - lo
