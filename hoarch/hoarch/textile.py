@@ -680,7 +680,7 @@ def stream(region, xs, y0, y1, seed=0, wake=(), hw=(1.15, 0.42), hold=0.45, cros
         y = y0 - rng.uniform(2.0, 5.0)
         while y > y0 - min(La, Lb) + 2:
             t = (y0 - y) / run
-            if rng.random() < cross * (1.05 - 0.75 * t):
+            if rng.random() < cross * (1.1 - 2.2 * t):
                 p, q = at(xa, y), at(xb, y)
                 if abs(q - p) < 11:
                     h = 0.30 * abs(q - p) + 0.7

@@ -530,7 +530,7 @@ class Mills:
             m = m + slab(cs_union([rect(x - 2.0, y - 2.3, x + 2.0, y + 2.3) for y in (96.2, 145.8)]) ^ p, z0, z1)
         P = [(88.0, 97.0), (152.0, 97.0), (88.0, 145.0), (152.0, 145.0)]
         self.pin = P
-        self.add("RIVER-1", "Granite", _main(m), group="walls")
+        self.add("RIVER-1", "Granite", _main(m), group="foundation")
         t0, w0 = X.text("COTTON", 5.2, 0.86, wide=0.96)
         t1, w1 = X.text("WOOL", 5.2, 0.86, wide=0.96)
         q0 = X.shuttle(9.6, 2.9, (w0 + 6.6, 2.6))
@@ -749,7 +749,7 @@ class Mills:
             f = Facade((X0, 3.0), (X0, 18.0)) if w else Facade((X1, 18.0), (X1, 3.0))
             jj, _ = X.stones(rect(-1, 0, 16, ZF), 6.0, 3.8, seed=51 if w else 52, low=0.0)
             q = q - ext(jj, -0.35, 1).transform(f.A)
-            self.add(f"{nm}-STEPS", "Granite", _main(q), group="walkway")
+            self.add(f"{nm}-STEPS", "Granite", _main(q), group="foundation")
         self.say("banks")
 
     def river(self):
@@ -764,15 +764,28 @@ class Mills:
         under = cs_union([rect(x - r, 80, x + r, 200) for x, r, _ in ARCH])
         seat = (seat - under.offset(-0.2, MIT, 4.0)) + cw
         open_w = lot - seat.offset(0.5, MIT, 4.0)
-        fo, ho = X.stream(open_w, (85.0, 90.0, 95.5, 101.5, 107.0, 115.0, 121.0, 127.0, 132.5, 143.0, 148.5, 154.0), SY - 2.0, 152.0, 7, wake=[(111.0, 153.0, 3.0), (138.5, 153.0, 2.6)], hw=(0.5, 0.75), hold=0.7, cross=0.42)
-        f2, h2 = X.stream(open_w ^ rect(80, 0, 137, 200), (85.5, 91.0, 97.0, 103.0, 115.5, 121.0, 127.0, 133.0), 92.0, YW, 8, hw=(0.6, 0.7), hold=1.0, cross=0.5)
-        fo, ho = fo + f2, ho + h2
+        lines, hol = [], []
+        rng = np.random.default_rng(7)
+        for x, r, _ in ARCH:                                    # long drift lines drawn together into each arch, ripples between
+            for k, q in enumerate(np.linspace(-0.82, 0.82, 5 if r > 9 else 3)):
+                t = np.linspace(0, 1, 9)
+                y0, y1 = SY - 1.5 - rng.uniform(0, 11), 151.6 + rng.uniform(0, 6)
+                P = np.c_[x + q * r * (1.0 + 0.28 * (1 - t) ** 1.5) + 0.6 * np.sin(5 * t + x + k), y0 + (y1 - y0) * t]
+                (lines if k % 2 == 0 else hol).append(X.band(P, (0.42, 0.55, 0.85, 0.5), 3))
+                P2 = np.c_[x + q * r * 0.9 + 0.4 * np.sin(4 * t + k), 91.6 - 7.4 * t]
+                (lines if k % 2 == 0 else hol).append(X.band(P2, (0.5, 0.8), 3))
+        for x, y, r in ((111.0, 153.2, 3.6), (138.5, 153.2, 3.2)):      # the water heaped at the piers
+            c = X.band([(x - r - 1.6, y - 0.6), (x - r * 0.7, y + 2.0), (x, y + 2.9), (x + r * 0.7, y + 2.0), (x + r + 1.6, y - 0.6)], (0.42, 0.85, 0.42), 6)
+            lines.append(c)
+            hol.append(c.translate((0, 2.6)))
+        fo = X.open_(cs_union(lines) ^ open_w.offset(-0.6, MIT, 4.0), 0.38)
+        ho = X.open_((cs_union(hol) ^ open_w.offset(-0.6, MIT, 4.0)) - fo.offset(0.7, MIT, 4.0), 0.38)
         m = slab(lot, 0, 2.4) + slab(fo, 2.39, 3.0) - slab(ho, 2.0, 5)
         m = m.translate([0, 0, 11.6]) - slab(seat, 13.4, 30)
         for q in self.pond:
             m = m - q
         hi, lo = m.split_by_plane([0, 0, 1.0], WU + 0.004)
-        self.add("POND", "Water", _main(m), change=(2.4, "Trim"), group="water", render=[("Water", lo), ("Trim", hi)])
+        self.add("POND", "Water", _main(m), change=(2.4, "Trim"), group="foundation", render=[("Water", lo), ("Trim", hi)])
         # -- the tail water
         lot = rect(x0, 0, x1, YW)
         weir = rect(82.1, YW - 9.6, PIT[0] - 0.1, YW)
@@ -791,7 +804,7 @@ class Mills:
         for q in self.tail:
             m = m - q
         hi, lo = m.split_by_plane([0, 0, 1.0], WL + 0.004)
-        self.add("TAIL-WATER", "Water", _main(m), change=(2.4, "Trim"), group="water", render=[("Water", lo), ("Trim", hi)])
+        self.add("TAIL-WATER", "Water", _main(m), change=(2.4, "Trim"), group="foundation", render=[("Water", lo), ("Trim", hi)])
         # -- the weir, drawn and printed on its back
         L, H, D = PIT[0] - 0.1 - 82.1, 12.2, 9.6
         w = X.fall(L, H, D, seed=4)
@@ -804,7 +817,7 @@ class Mills:
                     st.append((z, X.band([(xx, b - rng.uniform(0, 0.8)), (xx + rng.uniform(-0.5, 0.5), (a + b) / 2), (xx + rng.uniform(-0.6, 0.6), a)], (0.4, 0.55, 0.62), 3)))
         w = w + union([slab(c ^ rect(0.1, 0.1, L - 0.1, H - 0.1), z - 0.9, z + 0.55) for z, c in st])
         A = np.array([[1.0, 0, 0, 82.1], [0, 0, -1.0, YW], [0, 1.0, 0, 1.8]])
-        self.flat("WEIR", A, w, h=5.0, c0="Water", c1="Trim", group="water")
+        self.flat("WEIR", A, w, h=5.0, c0="Water", c1="Trim", group="river")
         # -- the race: a curved granite breast close to the wheel, water on it, the gate in it
         rr = 16.2
         t = np.linspace(math.asin(4.8 / rr), math.pi / 2, 24)
@@ -814,9 +827,9 @@ class Mills:
         gx, gy = 149.0, 79.6
         m = m - slab(ho, WU - 0.4, 40) - union([box([gx + s * 7.5 - 1.45, gy - 2.75, WU - 2.7], [gx + s * 7.5 + 1.45, gy + 0.15, 40]) for s in (-1, 1)])
         hi, lo = m.split_by_plane([0, 0, 1.0], 12.8 + 0.004)
-        self.add("RACE", "Granite", _main(m), change=(11.0, "Water"), group="water", render=[("Granite", lo), ("Water", hi)])
+        self.add("RACE", "Granite", _main(m), change=(11.0, "Water"), group="river", render=[("Granite", lo), ("Water", hi)])
         A = np.array([[1.0, 0, 0, gx], [0, 0, -1.0, gy], [0, 1.0, 0, WU]])
-        self.add("RACE-GATE", "Wood", X.gate().transform(A), A=A, group="water")
+        self.add("RACE-GATE", "Wood", X.gate().transform(A), A=A, group="river")
         # -- the pit's wall and the wheel
         m = slab(pit, 1.8, 15.6)
         F = [Facade((PIT[0], YW), (PIT[0], 40.0)), Facade((PIT[1], 40.0), (PIT[1], YW))]
@@ -825,12 +838,12 @@ class Mills:
         m = m + M.hull(box([PIT[0], WY - 5.0, 16.0], [PIT[1], WY + 5.0, 16.8]) + box([PIT[0], WY - 3.6, 20.0], [PIT[1], WY + 3.6, 21.6]))
         af = 3.4
         m = m - box([130, WY - 2.12, WZ - af / 2 - 0.14], [150, WY + 2.12, 40])
-        self.add("PIT-WALL", "Granite", _main(m), group="walkway")
+        self.add("PIT-WALL", "Granite", _main(m), group="river")
         a, b = X.wheel()
-        self.add("WHEEL", "Wood", a.transform(np.array([[0, 0, 1.0, 143.2], [1.0, 0, 0, WY], [0, 1.0, 0, WZ]])), A=np.array([[0, 0, 1.0, 143.2], [1.0, 0, 0, WY], [0, 1.0, 0, WZ]]), group="walkway")
+        self.add("WHEEL", "Wood", a.transform(np.array([[0, 0, 1.0, 143.2], [1.0, 0, 0, WY], [0, 1.0, 0, WZ]])), A=np.array([[0, 0, 1.0, 143.2], [1.0, 0, 0, WY], [0, 1.0, 0, WZ]]), group="river")
         B = np.array([[0, 0, -1.0, 154.8], [-1.0, 0, 0, WY], [0, 1.0, 0, WZ]])
-        self.add("WHEEL-RIM", "Wood", b.transform(B), A=B, group="walkway")
-        self.add("AXLE", "Wood", self.axle(), group="walkway")
+        self.add("WHEEL-RIM", "Wood", b.transform(B), A=B, group="river")
+        self.add("AXLE", "Wood", self.axle(), group="river")
         # -- the footbridge: two low arches of granite printed on their side, woven iron panels let into it
         zd = 10.4
         ar = []
@@ -857,10 +870,11 @@ class Mills:
         nose = M.hull_points([(x, z_, w_) for x, z_, w_ in ((117.2, 1.8, 11.9), (122.8, 1.8, 11.9), (120, 1.8, 14.9), (117.2, 5.4, 11.9), (122.8, 5.4, 11.9), (120, 5.4, 14.9), (120, 8.0, 11.9))])
         m = ext(body, 0, 12.0) - ext(gr, 11.65, 13) - ext(gr, -1, 0.4) + nose
         sl = rect(84.45, zd - 1.2, 155.55, zd + 9)
-        m = m - ext(sl, 0.6, 2.4) - ext(sl, 9.6, 11.4)
-        self.add("FOOTBRIDGE", "Granite", _main(m).transform(A), A=A, group="walkway")
+        m = m - ext(sl, 0.6, 2.2) - ext(sl, 9.6, 11.2)
+        self.add("FOOTBRIDGE", "Granite", _main(m).transform(A), A=A, group="river")
+        pl, rl = self.panel(84.6, 155.4, zd - 1.2, zd + 7.8)
         for i, w0 in enumerate((0.7, 9.7)):
-            self.add(f"BRIDGE-PANEL-{i + 1}", "Green", ext(self.panel(84.6, 155.4, zd - 1.2, zd + 7.6), w0, w0 + 1.6).transform(A), A=_at(A, 0, 0, w0), group="walkway")
+            self.flat(f"BRIDGE-PANEL-{i + 1}", _at(A, 0, 0, w0), ext(pl, 0, 1.4) + ext(rl, 1.39, 2.0), group="river")
         self.say("river")
 
     @staticmethod
@@ -870,20 +884,24 @@ class Mills:
 
     @staticmethod
     def panel(a, b, z0, z1):
-        """A cast-iron side for the footbridge: shuttles between square posts, broad bars, no thin rods."""
-        g = rect(a, z0, b, z1)
+        """A side for the footbridge, (plate, relief): a solid iron panel, a great shuttle to a bay, woven lozenges between them."""
         n = 4
         q = (b - a) / n
-        lo, hi = z0 + 2.7, z1 - 1.4
-        c, h = (lo + hi) / 2, hi - lo
-        r = g - rect(a + 1.4, lo, b - 1.4, hi)
-        for k in range(n):                                      # a great shuttle to a bay, its bobbin in it, a ring at every post
-            x = a + q * (k + 0.5)
-            body = X.shuttle(q - 1.4, h + 1.0, (x, c))[0]
-            r = r + ((body - body.offset(-1.5, RND, 2.0, 24)) ^ g) + X._oval(3.6, 1.0, (x, c)) + rect(x - q / 2 + 1, c - 0.7, x + q / 2 - 1, c + 0.7)
-        r = r + cs_union([rect(a + q * k - 1.1, z0, a + q * k + 1.1, z1) for k in range(1, n)] + [rect(a, z0, a + 2.0, z1), rect(b - 2.0, z0, b, z1)])
-        fill = cs_union([w for w in (g - r).decompose() if w.offset(-0.55, RND, 2.0, 12).is_empty()])      # no hole too small to print
-        return r + fill
+        top = [(a, z0), (b, z0), (b, z1)]
+        for k in range(n - 1, -1, -1):                          # its top edge dips a little in every bay
+            x = np.linspace(a + q * (k + 1), a + q * k, 13)[1:]
+            top += [(u, z1 - 0.9 * math.sin(math.pi * (u - a) / q) ** 2) for u in x]
+        g = poly(top)
+        lo = z0 + 1.7                                           # above the slot it stands in
+        c = (lo + z1 - 0.6) / 2
+        rel = [(g - g.offset(-0.85, MIT, 4.0)) ^ rect(a, lo, b, z1 + 1), rect(a, lo, b, lo + 0.85)]
+        for k in range(n):
+            sh = X.shuttle(q - 4.6, 4.9, (a + q * (k + 0.5), c))
+            rel += [sh[0] - sh[0].offset(-0.95, MIT, 4.0), X._oval(3.0, 0.72, (a + q * (k + 0.5), c))]
+        for k in range(n + 1):
+            lz = lambda r: poly([(a + q * k - r * 0.8, c), (a + q * k, c - r), (a + q * k + r * 0.8, c), (a + q * k, c + r)])
+            rel.append(lz(2.7) - lz(1.35))
+        return g, X.open_(cs_union(rel) ^ g, 0.3)
 
     # -------------------------------------------------------------- what the hands left about
     def life(self):
