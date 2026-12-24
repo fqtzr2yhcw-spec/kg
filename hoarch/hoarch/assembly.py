@@ -2123,7 +2123,7 @@ the great doors and yard doors blue to iron; the crane, hoist and skids walnut t
   15. The gates stand open for good: each GATE flat on the front of its tower, hinge edge to the arch, yellow hooks outwards.
   16. The DOCK against the west wall, steps to the front; FREIGHT-7 to -9 on it. The two CANOPYs over doors 1 and 9. HOIST-loaded and HOIST-hook, tails into the square holes over the loading doors, and the SLINGLOAD under the first.
 """, """Walls, bands, eaves, parapets, roof, tower heads, skylights, hoist houses, docks, freight and pavings
-print upright; the TIE, the canopies and the hoist houses' roofs upside down; the arches, gates, signs, gables, fire
+print upright; the TIE and the canopies upside down; the arches, gates, signs, gables, fire
 walls, skylight panes, vanes, hoists and hand truck flat, face up; the copings on their edges. The windows, doors and
 shutters print face up, on the two Windows_ plates, with supports under their frames only. The TIMEBALL has a
 thin foot, one layer at the edge, to snap off.

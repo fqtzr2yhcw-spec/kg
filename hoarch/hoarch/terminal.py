@@ -804,7 +804,7 @@ def slung_load(w=9.6, L=11.0, h=9.0, t=3.2):
     g = [box([-9, -L / 2 - 1, z], [9, L / 2 + 1, z + 0.4]) - box([-w / 2 + 0.4, -L / 2 + 0.4, 0], [w / 2 - 0.4, L / 2 - 0.4, 9]) for z in (1.8, 3.6)]
     st = [box([-w / 2 - 0.4, y - 0.6, 0], [w / 2 + 0.4, y + 0.6, h - 3.0]) for y in (-3.6, 3.6)] + [box([x - 0.6, -L / 2 - 0.4, 0], [x + 0.6, L / 2 + 0.4, h - 3.0]) for x in (-2.6, 2.6)]
     st += [box([-w / 2 + 0.2, y - 0.6, h - 3.4], [w / 2 - 0.2, y + 0.6, h + 0.4]) for y in (-3.6, 3.6)]
-    return many([m] + st) - many(g) - box([-4.5, -t / 2 - 0.15, h - 3.4], [4.5, t / 2 + 0.15, h + 9])
+    return many([m - many(g)] + st) - box([-4.5, -t / 2 - 0.15, h - 3.4], [4.5, t / 2 + 0.15, h + 9])
 
 
 def canopy(L=52.0, D=15.4, pier=47.0, pw=11.6, d0=1.8, notch=3.45, drop=14.4):
@@ -845,9 +845,9 @@ def cases(w, d, h, seed=0):
     return m + many(dia) - many([box([-w / 2 + 0.5, y - 0.2, h - 0.4], [w / 2 - 0.5, y + 0.2, h + 1]) for y in np.arange(-d / 2 + 1.6, d / 2 - 1, 1.6)])
 
 
-def sack(L=6.0, w=3.9, h=2.4):
+def sack(L=6.0, w=3.9, h=2.4, low=0.30):
     n = int(round(h / 0.2))
-    return many([slab(se((0, 0), L / 2 * f, w / 2 * f, 3.0, 24), 0.2 * k, 0.2 * k + 0.201) for k in range(n) for f in (1 - 0.30 * abs((k + 0.5) / n * 2 - 1) ** 2.4,)]) + many([slab(ell((s * L / 2, y), 0.75, 0.5, s * y * 30), 0.6, h - 0.8) for s in (-1, 1) for y in (-w * 0.28, w * 0.28)])
+    return many([slab(se((0, 0), L / 2 * f, w / 2 * f, 3.0, 24), 0.2 * k, 0.2 * k + 0.201) for k in range(n) for f in (1 - (low if k < n / 2 else 0.30) * abs((k + 0.5) / n * 2 - 1) ** 2.4,)]) + many([slab(ell((s * L / 2, y), 0.75, 0.5, s * y * 30), 0.6, h - 0.8) for s in (-1, 1) for y in (-w * 0.28, w * 0.28)])
 
 
 def bale(L=7.4, w=5.0, h=4.6):
@@ -855,19 +855,24 @@ def bale(L=7.4, w=5.0, h=4.6):
     return m + many([box([x - 0.45, -w / 2 - 0.3, 0], [x + 0.45, w / 2 + 0.3, h + 0.3]) for x in (-L * 0.28, L * 0.28)]) + box([-L / 2 - 0.3, -0.45, 0], [L / 2 + 0.3, 0.45, h + 0.3])
 
 
+def skid(x0, y0, x1, y1):
+    """The boards a heap stands on: a low skid, planked."""
+    return box([x0, y0, 0], [x1, y1, 0.8]) - many([box([x - 0.2, -99, 0.4], [x + 0.2, 99, 9]) for x in np.arange(x0 + 2.2, x1 - 1.0, 2.2)])
+
+
 def cargo(kind):
     """Freight for the platforms, one piece to a heap, about 10 mm deep and flat underneath."""
     if kind == "casks":
         P = [(-7.0, -2.3), (-2.3, -2.3), (2.4, -2.3), (-4.7, 2.0), (0.0, 2.0), (7.0, 1.6)]
-        return many([cask().translate([x, y, 0]) for x, y in P] + [cask(2.2, 6.2).translate([x, y, 6.79]) for x, y in ((-4.6, -0.9), (0.2, -0.9))]) + slab(rect(4.0, -1.4, 7.0, 1.6), 0, 1.0)
+        return many([cask().translate([x, y, 0]) for x, y in P] + [cask(2.2, 6.2).translate([x, y, 6.79]) for x, y in ((-4.6, -0.9), (0.2, -0.9))]).translate([0, 0, 0.6]) + skid(-9.8, -5.0, 9.8, 4.6)
     if kind == "cases":
-        return many([cases(9.0, 8.4, 8.0, 0).translate([-5.4, 0, 0]), cases(8.4, 7.0, 6.0, 1).translate([3.2, -0.6, 0]), cases(6.0, 5.6, 5.0, 1).translate([-5.0, 0.3, 7.99]), cases(5.0, 5.0, 3.6, 0).translate([9.0, 0.8, 0]), cases(6.4, 4.4, 3.4, 0).translate([2.6, -0.4, 5.99])])
+        return many([cases(9.0, 8.4, 8.0, 0).translate([-5.4, 0, 0]), cases(8.4, 7.0, 6.0, 1).translate([3.2, -0.6, 0]), cases(6.0, 5.6, 5.0, 1).translate([-5.0, 0.3, 7.99]), cases(5.0, 5.0, 3.6, 0).translate([9.0, 0.8, 0]), cases(6.4, 4.4, 3.4, 0).translate([2.6, -0.4, 5.99])]).translate([0, 0, 0.6]) + skid(-10.6, -4.6, 11.8, 4.6)
     if kind == "sacks":
         out = []
         for lv, xs in enumerate(((-6.2, 0.0, 6.2), (-3.1, 3.1), (0.0,))):
             for x in xs:
                 for y in (-2.0, 2.0) if lv < 2 else (0.0,):
-                    out.append(sack().rotate([0, 0, 90 if lv == 2 else 0]).translate([x, y, 2.2 * lv]))
+                    out.append(sack(low=0.30 if lv else 0.08).rotate([0, 0, 90 if lv == 2 else 0]).translate([x, y, 2.2 * lv]))
         return many(out)
     return many([bale().translate([-4.0, -2.3, 0]), bale().translate([-4.0, 2.5, 0]), bale().translate([3.6, 0.1, 0]), bale(6.6, 4.6, 4.2).rotate([0, 0, 90]).translate([-3.6, 0.0, 4.59])])
 
@@ -1065,9 +1070,9 @@ def hoist_house(w=26.0, d=18.0, h=13.0):
         g = g + ext(rect(-0.3, 0, 1.4, h) + rect(f.L - 1.4, 0, f.L + 0.3, h), -0.05, 0.4)
         out.append(f.place(g))
     rf = many([slab(off(P, 1.6), 0, 1.0), slab(off(P, 1.2), 0.99, 1.4)] + [M.hull_points([(sx * (w / 2 + 0.8 - q), sy * (d / 2 + 0.8 - q), z) for sx in (-1, 1) for sy in (-1, 1) for q, z in ((0, 1.39), (7.6, 5.0))])])
-    rf = rf + slab(circle((0, 0), 1.9, 20), 4.9, 6.4) + slab(circle((0, 0), 2.6, 20), 6.39, 7.4)
-    lip = slab(off(P, -2.4) - off(P, -4.0), -1.2, 0.01)
-    return many([m] + out), rf, lip
+    rf = rf + M.cylinder(1.6, 2.6, 1.9, 20).translate([0, 0, 4.7]) + M.cylinder(0.8, 1.9, 2.6, 20).translate([0, 0, 6.29]) + slab(circle((0, 0), 2.6, 20), 7.08, 7.9)
+    rf = rf - slab(off(P, 0.6) - off(P, -2.45), -1, 0.4)                     # (a shallow groove underneath for the walls' tops)
+    return many([m] + out), rf
 
 
 def vent(r=3.0, h=8.0):

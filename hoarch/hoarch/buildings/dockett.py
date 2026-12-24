@@ -511,15 +511,15 @@ def roofs(kit, keep):
             A[:, 3] -= A[:, 2] * 1.2
             kit.add(f"VANE-{k - 1}", "Yellow", D.vane("hook" if k == 2 else "cock").transform(A), P=inv34(A), key="VANE-hook" if k == 2 else "VANE-cock", group="towers")
     # ---- the hoist house, the ventilators
-    b, r, lip = D.hoist_house()
+    b, r = D.hoist_house()
     for k, y in enumerate((YC[0] + 1.0, YC[3] - 1.0)):
         kit.add(f"HOISTHOUSE-{k + 1}", "Brick", b.translate([XC, y, z]), key="HOISTHOUSE", group="roof")
-        kit.add(f"HOISTHOUSE-roof-{k + 1}", "Gray", (r + lip).translate([XC, y, z + 13.0]), P=print_flip(), key="HOISTHOUSE-roof", group="roof")
+        kit.add(f"HOISTHOUSE-roof-{k + 1}", "Gray", r.translate([XC, y, z + 12.6]), key="HOISTHOUSE-roof", group="roof")
     for k, (x, y) in enumerate(((99.0, 59.0), (151.0, 59.0), (99.0, 181.0), (151.0, 181.0))):
         kit.add(f"VENT-{k + 1}", "Iron", D.vent().translate([x, y, z]), key="VENT", group="roof")
     # ---- the signs
-    _sign(kit, "SIGN-front", D.sign_front(), _face(S, XC, Y0, ZO3 + 0.4), t=2.4)
-    _sign(kit, "SIGN-rear", D.sign_mark(), _face(N, XC, Y1, ZO3 + 0.4), t=2.4, c2="Stone")
+    _sign(kit, "SIGN-front", D.sign_front(), _face(S, XC, Y0, ZO3 + 0.4), t=1.6)
+    _sign(kit, "SIGN-rear", D.sign_mark(), _face(N, XC, Y1, ZO3 + 0.4), t=1.6, c2="Stone")
     _sign(kit, "SIGN-long", D.sign_long(LONG[0], LONG[1]), _face(E, X1, (Y0 + Y1) / 2, LONG[2]), t=2.0)
     A = _face(S, XOB["w"], Y0, ZF + 0.4 + D.OFFICE_V)
     A[:, 3] += A[:, 2] * 1.0
@@ -533,7 +533,7 @@ WD = (7.4, 31.0, 209.0)                              # the outside dock: its edg
 
 
 def _hollow(xa, xb, ya, yb, z0, z1, rib=1.8, cell=25.0):
-    """The hollow under a dock, open below: cells between cross ribs, their ceilings coming in at 45 degrees."""
+    """Cells between cross ribs, their corners closing in towards z1."""
     n = max(1, int(round((yb - ya + rib) / (cell + rib))))
     L = (yb - ya + rib) / n
     c = min(3.0, (xb - xa) / 2 - 1.0)
@@ -554,7 +554,7 @@ def docks(kit, keep):
     top = slab(rect(x0, y0, X0, y1), ZF + h - 0.01, DOCK)
     top = top - many([box([x0 - 1, y - 0.2, DOCK - 0.4], [X0 + 1, y + 0.2, DOCK + 1]) for y in np.arange(y0 + 7.4, y1 - 2, 7.4)]) - box([x0 + 2.0, y0 - 1, DOCK - 0.4], [x0 + 2.4, y1 + 1, DOCK + 1])
     st = many([box([x0 + 2.0, y0 - 3.0 * (k + 1), ZF], [X0 - 2.6, y0 + 0.1 - 3.0 * k, ZF + (DOCK - ZF) * (4 - k) / 5]) for k in range(4)])
-    m = m + top + st - slab(ft, 0, 99) - _hollow(x0 + 3.4, X0 - 3.4, y0 + 2.0, y1 - 2.0, ZF, DOCK - 1.8)
+    m = m + top + st - slab(ft, 0, 99)
     kit.add("DOCK", "Brick", m, group="yard", change=(h, "Stone"), render=[("Brick", _split(m, ZF + h, False)), ("Stone", _split(m, ZF + h))])
     cn = D.canopy()
     zc = ZO2 + 1.6
@@ -577,7 +577,7 @@ def docks(kit, keep):
         m = box([a, PLAT[0], ZF], [b, PLAT[1], DOCK])
         g = [box([a - 1, y - 0.2, DOCK - 0.4], [b + 1, y + 0.2, DOCK + 1]) for y in np.arange(PLAT[0] + 2.8, PLAT[1] - 1, 2.8)]
         fc = [box([min(ed + s, ed - s * 0.8), y, ZF + 1.4], [max(ed + s, ed - s * 0.8), y + 11.6, DOCK - 3.0]) for y in np.arange(PLAT[0] + 1.4, PLAT[1] - 11, 13.2)]
-        m = m - many(g + fc) - _hollow(a + (1.6 if s > 0 else 2.6), b - (2.6 if s > 0 else 1.6), PLAT[0] + 2.0, PLAT[1] - 2.0, ZF, DOCK - 1.8)
+        m = m - many(g + fc)
         kit.add("PLATFORM-" + h, "Brick", m, group="yard", change=(10.0, "Stone"), render=[("Brick", _split(m, ZF + 10.0, False)), ("Stone", _split(m, ZF + 10.0))])
     P = [("sacks", "west", 13.0), ("bales", "east", 12.0), ("casks", "west", 40.0), ("cases", "east", 52.0), ("bales", "west", PLAT[1] - PLAT[0] - 14.0), ("casks", "east", PLAT[1] - PLAT[0] - 14.0)]
     col = {"casks": "Walnut", "cases": "Walnut", "sacks": "Stone", "bales": "Stone"}
