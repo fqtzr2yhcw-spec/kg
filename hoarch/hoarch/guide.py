@@ -46,7 +46,7 @@ BUILDINGS = [
     ("whitmore", "The Whitmore"), ("pennock", "The Pennock"), ("oakhurst", "The Oakhurst"), ("vantassel", "The Van Tassel"), ("hathaway", "The Hathaway"), ("chatham", "The Chatham"), ("winthrop", "The Winthrop"), ("westbrook", "The Westbrook"), ("ellsworth", "The Ellsworth"), ("fairhaven", "The Fairhaven"),
     ("prescott", "The Prescott"), ("bellerive", "The Bellerive"), ("pinckney", "The Pinckney"), ("randolph", "The Randolph"), ("stauffer", "The Stauffer"), ("porter", "The Porter"), ("pingree", "The Pingree"), ("alvarado", "The Alvarado"), ("brenton", "The Brenton"), ("ridgely", "The Ridgely"), ("arroyo", "The Arroyo"), ("hollister", "The Hollister"), ("wrightwood", "The Wrightwood"), ("ashcombe", "The Ashcombe"), ("capistrano", "The Capistrano"), ("kittredge", "The Kittredge"), ("pullman", "The Pullman"), ("lindenwald", "The Lindenwald"), ("stickley", "The Stickley"), ("sandoval", "The Sandoval"), ("millbrook", "The Millbrook Depot"), ("brendan", "St. Brendan's Church"), ("harmon", "Harmon Town Hall"), ("engine3", "Engine Company No. 3"), ("lakeshore", "The Lakeshore Freight House"), ("pleasant", "Pleasant Valley School"), ("thorne", "The Thorne Livery"), ("mxtower", "MX Tower"), ("tank12", "Water Tank No. 12"), ("greenfield", "The Greenfield Bandstand"), ("blackwater", "The Blackwater Coaling Tower"), ("stonehaven", "The Stonehaven Tunnel Portals"), ("sandhouse", "The Blackwater Sand House"), ("enginehouse", "The Blackwater Engine House"), ("yardoffice", "The Blackwater Yard Office"), ("section4", "Section House No. 4"), ("shanty", "The Crossing Shanty and Oil House"), ("kilnridge", "The Kiln Ridge Tunnel Portals"), ("millcreek", "The Mill Creek Bridge"), ("beaverrun", "The Beaver Run Trestle"), ("montclair", "The Montclair"), ("lafayette", "The Lafayette"), ("delacroix", "The Delacroix"), ("belcourt", "The Belcourt"), ("valcour", "The Valcour"), ("chevalier", "The Chevalier"), ("marchand", "The Marchand"), ("rochambeau", "The Rochambeau"), ("beauvais", "The Beauvais"), ("fontaine", "The Fontaine"),
     ("wyndham", "The Wyndham"), ("evangeline", "The Evangeline"), ("bellosguardo", "The Bellosguardo"), ("chantilly", "The Chantilly"), ("vanderlyn", "The Vanderlyn"), ("zenobia", "The Zenobia"), ("thornbury", "The Thornbury"), ("foscari", "The Foscari"), ("carrington", "The Carrington"), ("ravenhurst", "The Ravenhurst"),
-    ("kenmore", "The Kenmore"), ("sakonnet", "The Sakonnet"), ("marisol", "The Marisol"), ("fevre", "The Fevre"), ("bethel", "The Bethel Grove Cottages"), ("piney", "The Piney"), ("marigny", "The Marigny"), ("paloma", "The Paloma"), ("severn", "The Severn"), ("raquette", "The Raquette"), ("sebago", "The Sebago"), ("prow", "The Prow"), ("laurel", "The Laurel"), ("ashgrove", "The Ashgrove"), ("ellery", "The Ellery Mills"), ("tannenbrook", "The Tannenbrook Brewery"), ("harkness", "The Harkness Foundry"), ("calloway", "The Calloway Machine Works"), ("aurelia", "The Aurelia Theatre"), ("halfway", "The Halfway Station and Cafe"), ("donnelly", "The Donnelly Tenements"), ("dockett", "The Dockett Terminal Stores"), ("thistledown", "The Thistledown"),
+    ("kenmore", "The Kenmore"), ("sakonnet", "The Sakonnet"), ("marisol", "The Marisol"), ("fevre", "The Fevre"), ("bethel", "The Bethel Grove Cottages"), ("piney", "The Piney"), ("marigny", "The Marigny"), ("paloma", "The Paloma"), ("severn", "The Severn"), ("raquette", "The Raquette"), ("sebago", "The Sebago"), ("prow", "The Prow"), ("laurel", "The Laurel"), ("ashgrove", "The Ashgrove"), ("ellery", "The Ellery Mills"), ("tannenbrook", "The Tannenbrook Brewery"), ("harkness", "The Harkness Foundry"), ("calloway", "The Calloway Machine Works"), ("lockridge", "Lockridge and Vane"), ("aurelia", "The Aurelia Theatre"), ("halfway", "The Halfway Station and Cafe"), ("donnelly", "The Donnelly Tenements"), ("dockett", "The Dockett Terminal Stores"), ("thistledown", "The Thistledown"),
 ]
 NAMES = dict(BUILDINGS)
 # what a colour is used for, where the general words don't fit the building
@@ -54,7 +54,7 @@ USED = {"dockett": {"Windows_Stone": "windows and the office door (printed with 
                     "Yellow": "vanes, lettering and badges"}}
 # building numbers: the place in the list, but for the city and factory batch, whose numbers were given in the plan
 # (BUILDINGS_BATCH_CITY.md) and which are finished out of order
-NUMBERS = {**{k: n for n, (k, _) in enumerate(BUILDINGS, 1)}, "ellery": 115, "tannenbrook": 116, "harkness": 117, "calloway": 118, "aurelia": 120, "halfway": 121, "donnelly": 122, "dockett": 123, "thistledown": 124}
+NUMBERS = {**{k: n for n, (k, _) in enumerate(BUILDINGS, 1)}, "ellery": 115, "tannenbrook": 116, "harkness": 117, "calloway": 118, "lockridge": 119, "aurelia": 120, "halfway": 121, "donnelly": 122, "dockett": 123, "thistledown": 124}
 HO = 87.1
 
 INK = colors.HexColor("#2B2B2B")
@@ -419,7 +419,14 @@ PLAIN = {
                ("; the door leaves in a darker shade of their colour or a wood tone", "; the door leaves in a darker shade of their colour"),
                ("at the foot of the walls and down the roof slopes, a darker wash in the porch floor's plank joints, and soot at the "
                 "chimney tops go", "at the foot of the walls and down the roofs, moss green on the stones along the water, and gloss varnish on the "
-                "river and the wet lower half of the wheel go")]}
+                "river and the wet lower half of the wheel go")],
+    "lockridge": [("windows, doors and shutters", "windows"),
+                  ("into brick and stone joints, wiped off the faces; a light dry-brush of the trim colour over cornices and brackets",
+                   "into the joints of the tile, wiped off the faces; a light dry-brush of gold over the leaves of the ironwork and the crown"),
+                  ("; the door leaves in a darker shade of their colour or a wood tone", ""),
+                  ("at the foot of the walls and down the roof slopes, a darker wash in the porch floor's plank joints, and soot at the "
+                   "chimney tops go", "at the foot of the rear walls and in the setts of the yard, and gloss varnish on the show windows, the glasshouse "
+                   "and the skylight go")]}
 
 
 # a brick building without shutters or porch (AS.SETS)
