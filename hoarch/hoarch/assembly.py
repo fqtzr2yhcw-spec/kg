@@ -32,7 +32,7 @@ finials, and the flat gable ornaments and lace. Windows and doors"""
 _NO_BRIM = """No part needs a brim: every tall part is wide enough at its foot, or has its own thin foot to
 snap off. Windows and doors"""
 # Buildings whose doors are on a plate of their own (green leaves under stone frames, say): two plates with supports.
-LEAVES = {"tannenbrook"}
+LEAVES = {"tannenbrook", "thistledown"}
 _SUPPORTS = """every plate except the Windows_Doors plate.
   SUPPORTS ON for the Windows_Doors plate only:"""
 _TWO_SUPPORTS = """every plate except the Windows_Doors and Windows_Leaves plates.
@@ -2025,6 +2025,29 @@ STOCK-walls-1 stone to brick at 8 mm (the rock-cut foot); both roof decks iron t
 parapet); TOP-, LANTERN-roof stone to iron; the ventilators green to iron; the signs green to
 stone (rim and letters); the cornice parts listed on their plates.
 """),
+    "thistledown": ("THE THISTLEDOWN - STORYBOOK COTTAGE", """  1. WATER on the layout; GROUND-garden behind it and GROUND-lane in front, up against its edges; SHORE-house and SHORE-lane
+     (the boulders) on the water along the two banks.
+  2. PLINTH into its seat in the garden; WALLS-1 over the plinth's lip (it fits one way: the climbing corner stones enter
+     their notches); from inside, the STONES plates into their holes; from outside the windows, doors, SHUTTERs and
+     TIMBER-kitchen, each into its own seat.
+  3. The cornices, into the bands cut for them: each EAVE beam, then its toadstools over it; the JOINT snails and log across
+     the front gable; the TURRET snails, then the log.
+  4. WALLS-2 (the upper floor with its gables and the stair turret) onto WALLS-1's pegs; its windows and TIMBER frames; the
+     TURRET wreath, then the toadstools, down over the drum.
+  5. The eaves, straight down over the pegs on the wall tops: ROOF-front-west-eave, ROOF-front-east-eave, ROOF-long-south-eave,
+     ROOF-long-north-slope, ROOF-wing; CHIMNEY-1 and CHIMNEY-2 against the end wall.
+  6. ROOF-front-top, then ROOF-long-top with its four dormer windows, then ROOF-hat over the drum's lip; the BARGE boards on
+     the rake ends, glued by their whole backs.
+  7. CHIMNEY-3, -4 and -5, each on the tenon of the one below.
+  8. The garden: steps, paths, beds, shrubs, table, skeps, cabbages and lanterns into their pockets; BRIDGE-deck into its two
+     seats and a BRIDGE-rail along each edge.
+""", """Peel off the thin feet first (the tall roofs, the chimney, the beams): bend the sheet down along its scored line. Roof
+tops, eaves, walls and chimney print upright; the toadstool strips and the turret's snails upside down; beams, timbers,
+boards, shutters and the bridge's rails on their backs; the bridge's deck on its side. Windows (Windows_Doors)
+and doors (Windows_Leaves: the plum leaves, then the timber) print face up with supports ON, which stand under their
+frames only. One change each: beams timber to green, toadstools caps to white, beds green to
+lilac, the ground earth to lawn, the water blue to lily pads, the top of the chimney to its pots.
+"""),
     "section4": ("SECTION HOUSE No. 4 - TOOL HOUSE AND SPEEDER SHED", """  1. TOOL-FOUNDATION on the layout, the door side toward the track; TOOL-WALLS onto it; the door and windows; TOOL-CORNICE-frieze, then TOOL-CORNICE-crown; TOOL-ROOF; STOVEPIPE down into the hole in the back slope.
   2. SPEEDER-FOUNDATION with its gable end to the speeder's spur; SPEEDER-WALLS onto it; the doors and window; SPEEDER-CORNICE-course, then SPEEDER-CORNICE-crown; SPEEDER-ROOF.
 """, """Walls and roofs print upright. Windows and doors print face up with supports under their frames only.
@@ -2086,6 +2109,7 @@ JOINERY = dict(
     sebago="four buildings on four footings in a row, each roof stopping against the wall it meets; the ell porch's columns, entablature and roof in one piece pegged into the planks; the barn's doors and the woodshed's arch casings glued flat by their whole backs; the cupola in a pocket on the ridge",
     prow="four storey shells and three belts stacked on a wedge plan, the turret one with them; the stone dormers seated in pockets in the slate; the cresting glued by its whole feet along the flat top; the spire on the turret's lip",
     laurel="the site one part with a seat cut for everything standing on it, the water cast to drop into the creek; the wheel in two halves on an axle carried by a pier and a bearing; the flume on its bents; the footbridge one piece",
+    thistledown="the roofs cut where their slopes flatten: hollow tops onto flat-soffited eaves that drop over pegs on the wall tops; every window, shutter, timber and cornice in its own crooked seat, so it fits one way; the chimney in five short tenoned lengths; built-in feet to peel off instead of a brim; every garden piece in a pocket in the ground",
     ashgrove="the passage a vaulted liner of its own, printed upside down, the ground storey lowered over it; the stone arch faces flush on its ends; the jettied upper storey on the joist cornice; the bargeboards glued by their whole backs; ridge and hip rolls printed with the tiles",
     tannenbrook="two modules that glue together on a flat face; four storey shells and three belts in the brewhouse, the great arched window tying two of them; each tower on a curb on the roof deck, its slated mansard on the walls' lip, the dormers in flat seats, the vanes in slots; the stepped gable's tongue in a slot in the deck; the stack in five lengths, tenon into socket; the dock, its canopy with the brackets, and the cask stacks one piece each",
 )
