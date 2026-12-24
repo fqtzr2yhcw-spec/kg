@@ -2117,7 +2117,7 @@ the great doors and yard doors blue to iron; the crane, hoist and skids walnut t
   9. WALLS-3 (the whole third floor) over the lips, the long blank panel on the street side. Its openings: eight WINDOW-store and four WINDOW-tower on the ends, DOOR-loft-1 and -2 and SHUTTER-one-1 to -4 on the dock side.
   10. The ROOF down inside, onto the lips. GABLE-front and GABLE-rear on the wall tops between the towers, brick inwards. SIGN-front and SIGN-rear flat against wall and gable, standing on the ledge over the arches.
   11. EAVE-sacks, EAVE-chain and PARAPET, west and east, one on the other on the wall tops.
-  12. On the roof: the three FIREWALLs in their grooves, their ends on the parapets, and a COPING on each, its lip over one face; a SKYLIGHT over each opening, two PANEs dropped into each, bars outwards; the two HOISTHOUSEs with their roofs; the four VENTs.
+  12. On the roof: the three FIREWALLs in their grooves, their ends on the parapets, and a COPING on each, its lip over one face; a SKYLIGHT over each opening, two PANEs dropped into each, bars outwards; the two HOISTHOUSEs, a HOISTHOUSE-roof on each; the four VENTs.
   13. The four TOWER heads on the towers. A DECK inside each, down onto its ledge, the one with the matching ring: TIMEBALL and LAMP (with LAMP-cap) on the two front towers, a VANE-base on each of the rear ones, VANE-1 (the hook) and VANE-2 (the rooster) in their slots.
   14. SIGN-long in the blank panel on the street side; SIGN-CHAIRS and SIGN-CLOTH below it; SIGN-COFFEE and SIGN-TEA over the dock.
   15. The gates stand open for good: each GATE flat on the front of its tower, hinge edge to the arch, yellow hooks outwards.
