@@ -135,6 +135,11 @@ uniqueness tables are in `hoarch/COLLECTION.md`.
 - Get a few pilot buildings right before rolling a change across the collection. Don't pile
   fix on fix across every model at once.
 - Mind usage limits and keep working between them.
+- Use other agents freely, and keep moving (the owner, December 2026: "feel free to spin up other agents to help
+  complete tasks. You dont need to wait or ask my permission. just get er done"):
+  - Start agents for parts of a job that can run side by side, without asking first.
+  - Don't stop for a go-ahead on work the owner has asked for. Show renders as they are ready and carry on; the
+    owner says so if something should change.
 
 ## References (private study only)
 - The MakerWorld kits are:
