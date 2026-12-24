@@ -650,7 +650,7 @@ def grounds(kit, keep):
     # the stack: its pedestal on the yard, the shaft in two lengths, its head; the flue
     xs, ys, zy = 127.0, 147.0, 2.0
     kit.add("STACK-pedestal", "Brick", T.pedestal_tb(23.0, 15.0).translate([xs, ys, zy]) - M.cylinder(3.0, 9.65, 9.65, 64).translate([xs, ys, zy + 13.0]), group="stack")
-    za, H, n = zy + 13.0, 185.6, 4                            # the shaft in four lengths, each no taller than three times its width
+    za, H, n = zy + 13.0, 184.0, 5                            # the shaft in five lengths, each under 2.5 times its foot's width: no brim needed
     rad = lambda z: 9.5 - 2.5 * z / H
     for k in range(n):
         z0, z1 = H * k / n, H * (k + 1) / n

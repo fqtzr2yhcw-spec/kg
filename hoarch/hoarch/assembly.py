@@ -1987,11 +1987,11 @@ from timber to stone (the vine).
   7. Boiler house: ROOF-boilerhouse between the brewhouse and the stepped gable; the VENTILATOR on the flat of its ridge.
   8. Stock house: STOCK-walls-1 onto BASE-stockhouse; STOCK-belt, STOCK-cornice-J (-frieze, then -crown), STOCK-walls-2, STOCK-cornice-E (-frieze, then -upper); its windows and doors (LOOP in the blind arches). STOCK-roof-deck onto the lip; STOCK-gable down into the slot along the front, STOCK-gable-coping round its steps, STOCK-coping along the parapet; STOCK-gable-sign and STOCK-track-sign glued by their whole backs. COOLHOUSE-walls onto the curb on the deck, COOLHOUSE-roof, COOLHOUSE-ventilator.
   9. Stand the two modules on something flat, dry-fit, and glue the stock house's bare west wall to the brewhouse's side, the fronts' cornices meeting at the corner.
-  10. Yard and track side: STACK-pedestal on the yard, STACK-1 to STACK-4 one on another (each tenon into the next), STACK-head; STACK-flue from the boiler house to the pedestal; DOCK along the stock house's track side, DOCK-steps at its front end, CANOPY glued by its wall board under the cornice; the two CASKS stacks on the dock and in the yard.
+  10. Yard and track side: STACK-pedestal on the yard, STACK-1 to STACK-5 one on another (each tenon into the next), STACK-head; STACK-flue from the boiler house to the pedestal; DOCK along the stock house's track side, DOCK-steps at its front end, CANOPY glued by its wall board under the cornice; the two CASKS stacks on the dock and in the yard.
 """, """Walls, roofs, towers and the stack print upright; -upper and -crown cornice parts, the DOCK and
 STACK-head upside down; the CANOPY standing on its wall board; the STOCK-gable, the signs, the vanes
 and CORNICE-J1-frieze-1 lying flat; the LUCARNEs on their backs; the CASKS standing on their heads.
-Give the STACK lengths a brim. Windows and doors print face up with supports under their frames
+No part needs a brim. Windows and doors print face up with supports under their frames
 only: the windows on the Windows_Doors plates, the doors (green leaves, then stone frames) on the
 Windows_Leaves plate (supports ON for that plate too). One change of filament each: WALLS-1 and
 STOCK-walls-1 stone to brick at 8 mm (the rock-cut foot); both roof decks iron to brick (the
@@ -2060,7 +2060,7 @@ JOINERY = dict(
     prow="four storey shells and three belts stacked on a wedge plan, the turret one with them; the stone dormers seated in pockets in the slate; the cresting glued by its whole feet along the flat top; the spire on the turret's lip",
     laurel="the site one part with a seat cut for everything standing on it, the water cast to drop into the creek; the wheel in two halves on an axle carried by a pier and a bearing; the flume on its bents; the footbridge one piece",
     ashgrove="the passage a vaulted liner of its own, printed upside down, the ground storey lowered over it; the stone arch faces flush on its ends; the jettied upper storey on the joist cornice; the bargeboards glued by their whole backs; ridge and hip rolls printed with the tiles",
-    tannenbrook="two modules that glue together on a flat face; four storey shells and three belts in the brewhouse, the great arched window tying two of them; each tower on a curb on the roof deck, its slated mansard on the walls' lip, the dormers in flat seats, the vanes in slots; the stepped gable's tongue in a slot in the deck; the stack in four lengths, tenon into socket; the dock, its canopy with the brackets, and the cask stacks one piece each",
+    tannenbrook="two modules that glue together on a flat face; four storey shells and three belts in the brewhouse, the great arched window tying two of them; each tower on a curb on the roof deck, its slated mansard on the walls' lip, the dormers in flat seats, the vanes in slots; the stepped gable's tongue in a slot in the deck; the stack in five lengths, tenon into socket; the dock, its canopy with the brackets, and the cask stacks one piece each",
 )
 
 ZIPNAME = {"villa": "Ashby_Villa", "beaumont": "Beaumont_Queen_Anne", "harcourt": "Harcourt_Second_Empire",
