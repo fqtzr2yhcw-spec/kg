@@ -2140,7 +2140,7 @@ sand to their bone kerbs, barrel cactus green to its flower.
   4. COURSE, painted storey, CORNICE over the pins of each building in turn: the river mill first (it is held between the
      others), then WEST, EAST and TOWER. The coverlet strips go into the cornices under the shelf, notches up over the
      brackets; the strip with ELLERY MILLS is the west mill's front.
-  5. The river: WEIR against the dam, RACE beside it, PIT-WALL between them. Glue WHEEL-RIM on the WHEEL, its slots over the
+  5. The river: WEIR against the dam, RACE beside it with RACE-WATER on it, PIT-WALL between them. Glue WHEEL-RIM on the WHEEL, its slots over the
      floats, and push the AXLE through. Put the axle's long end into the hole in the east mill's wall and lower the other
      into the notch on the PIT-WALL. RACE-GATE into its two pockets. FOOTBRIDGE between the steps, then its two panels.
   6. Roofs: GABLE front and rear and the FRAME half way along, on the cornice. MONITOR strips between the gables, bobbins
@@ -2150,11 +2150,11 @@ sand to their bone kerbs, barrel cactus green to its flower.
      TOWER-CORNICE-3, TOWER-ROOF and the VANE.
   8. HOIST through the hole over the top loading door, HOIST-BALE on the end of its strap. BLANKETs on the TENTER frames,
      everything else into the pocket of its own shape.
-""", """Peel off the thin feet first (cat and ducks): bend the sheet down along its scored line. Walls, arches, banks, steps,
+""", """Peel off the thin feet first (cat, ducks, barrels, bell and axle): bend the sheet down along its scored line. Walls, arches, banks, steps,
 belfry and tower roof print upright; string courses, cornices, ridges and the bell upside down; roofs, gables, signs, strips,
 dials, the gate and the vane on their backs; the footbridge and the white corner boards on one side; the weir on its back, so
 that its foam lies on top. Windows and doors (the Windows_ plates) print face up with supports ON, which stand under
-their frames only. One change each: water blue to white foam, race granite to blue, roofs slate to pale slate, gables yellow to
+their frames only. One change each: water blue to white foam, roofs slate to pale slate, gables yellow to
 white, strips, signs and bridge panels green to white, courses white to green, dials white to green, the office door green
 to white.
 """),

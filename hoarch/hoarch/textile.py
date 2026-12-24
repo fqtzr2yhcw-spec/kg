@@ -590,7 +590,7 @@ def door_office(w=9.6, h=22.0):
 
     def leaf_(plug):
         out = [ext(plug, -PL, -PL + 0.4)]
-        fan = (plug - plug.offset(-0.7, MIT, 4.0)) + rect(-w, zc - 0.7, w, zc + 0.7) + cs_union([line([(0, zc), (9 * math.cos(a), zc + 9 * math.sin(a))], 0.72) for a in np.radians([30, 60, 90, 120, 150])]) + (circle((0, zc), 1.6, 24) ^ rect(-9, zc, 9, 99))
+        fan = (plug - plug.offset(-0.7, MIT, 4.0)) + rect(-w, zc - 0.7, w, zc + 0.7) + cs_union([line([(0, zc), (9 * math.cos(a), zc + 9 * math.sin(a))], 0.72) for a in np.radians([45, 90, 135])]) + (circle((0, zc), 1.1, 24) ^ rect(-9, zc, 9, 99))
         out.append(ext((fan ^ plug) ^ rect(-9, zc - 0.7, 9, 99), -PL + 0.39, -PL + 1.6))
         lf = plug ^ rect(-9, 0, 9, zc - 0.6)
         out.append(ext(lf, -PL + 0.39, -PL + 1.2))
@@ -629,14 +629,14 @@ def door_office(w=9.6, h=22.0):
 
 
 def door_back(w=9.0, h=19.0, kind=0):
-    """The yard doors: battens on wide boards, a cat's hole at the foot; four small lights over it."""
+    """The yard doors: battens on wide boards, a cat's hole at the foot; three small lights over it."""
     op = rect(-w / 2, 0, w / 2, h)
     ins = _inside(op)
     zt = h - 3.8
 
     def leaf_(plug):
         out = [ext(plug, -PL, -PL + 0.4)]
-        fan = ((plug - plug.offset(-0.7, MIT, 4.0)) + rect(-w, zt - 0.9, w, zt) + cs_union([rect(-w / 2 + w * k / 4 - 0.36, zt, -w / 2 + w * k / 4 + 0.36, h) for k in (1, 2, 3)])) ^ plug ^ rect(-9, zt - 0.9, 9, 99)
+        fan = ((plug - plug.offset(-0.7, MIT, 4.0)) + rect(-w, zt - 0.9, w, zt) + cs_union([rect(-w / 2 + w * k / 3 - 0.36, zt, -w / 2 + w * k / 3 + 0.36, h) for k in (1, 2)])) ^ plug ^ rect(-9, zt - 0.9, 9, 99)
         out.append(ext(fan, -PL + 0.39, -PL + 1.6))
         lf = plug ^ rect(-9, 0, 9, zt - 0.5)
         jt = cs_union([rect(-w / 2 + w * k / 4 - 0.18, 0, -w / 2 + w * k / 4 + 0.18, zt) for k in (1, 2, 3)])
@@ -654,10 +654,11 @@ def door_back(w=9.0, h=19.0, kind=0):
 
 
 # ------------------------------------------------------------------ the water
-def stream(region, xs, y0, y1, seed=0, wake=(), hw=(1.15, 0.42), hold=0.45, cross=0.8, boil=None, lace=(0.0, 0.0)):
-    """(foam, hollows) on water that runs from ``y0`` down to ``y1``: long streaks drawn out with the current, thick at the top and
-    trailing off, joined by crescents; hollow ripples between them. ``xs``: where the streaks start; ``wake``: piers they part
-    round (x, y, half width); ``hold``: how far down the shortest one gets; ``boil``: (x0, x1, y, depth) a lace of foam."""
+def stream(region, xs, y0, y1, seed=0, wake=(), hw=(1.2, 0.42), hold=0.45, boil=None):
+    """(foam, hollows) on water that runs from ``y0`` down to ``y1``: streaks tapered at both ends, drawn out with the current and
+    curving gently, never crossing; hollow ripples between them. ``xs``: where the streaks start; ``wake``: piers they part round
+    (x, y, half width); ``hold``: how far down the shortest gets; ``boil``: (x0, x1, y, depth), foam at the foot of a fall, solid,
+    its lower edge broken into tongues."""
     rng = np.random.default_rng(seed)
     b = region.bounds()
     run = y0 - y1
@@ -666,44 +667,44 @@ def stream(region, xs, y0, y1, seed=0, wake=(), hw=(1.15, 0.42), hold=0.45, cros
         dx = 0.0
         for cx, cy, r in wake:
             k = (y - cy) / (9.0 if y > cy else 13.0)
-            dx += (1 if x >= cx else -1) * (r + 1.6) * math.exp(-((x - cx) / (r * 2.2)) ** 2) * math.exp(-k * k)
-        return x + dx + 0.9 * math.sin(y / 7.5 + x / 11.0) + 0.35 * math.sin(y / 3.1 + x)
-    F, H, ln = [], [], []
-    for x in xs:
-        L = run * min(1.06, rng.uniform(hold, 1.25))
-        T = np.linspace(0, 1, max(8, int(L / 4)))
+            dx += (1 if x >= cx else -1) * (r + 1.2) * math.exp(-((x - cx) / (r * 2.2)) ** 2) * math.exp(-k * k)
+        return x + dx + 1.1 * math.sin(y / 11.0 + 0.6) * (0.4 + 0.6 * math.sin(x / 17.0) ** 2)
+
+    def lens(x, ya, L, w):
+        """A streak from ``ya`` down ``L``: pointed at both ends, fullest a third of the way along."""
+        T = np.linspace(0, 1, max(8, int(L / 3.5)))
+        return band(np.array([(at(x, ya - L * t), ya - L * t) for t in T]), [hw[1] + (w - hw[1]) * math.sin(math.pi * t ** 0.6) for t in T], 3)
+    F, H = [], []
+    for k, x in enumerate(xs):
         w = hw[0] * rng.uniform(0.8, 1.15)
-        P = np.array([(at(x, y0 - L * t), y0 - L * t) for t in T])
-        F.append(band(P, [w * (1 - 0.35 * t) * (1 + 0.22 * math.sin(9 * t + x)) + (hw[1] - w * 0.65) * t ** 2 for t in T], 3))
-        ln.append((x, L))
-    for (xa, La), (xb, Lb) in zip(ln[:-1], ln[1:]):             # crescents between neighbours, bowed down the stream
-        y = y0 - rng.uniform(2.0, 5.0)
-        while y > y0 - min(La, Lb) + 2:
-            t = (y0 - y) / run
-            if rng.random() < cross * (1.1 - 2.2 * t):
-                p, q = at(xa, y), at(xb, y)
-                if abs(q - p) < 11:
-                    h = 0.30 * abs(q - p) + 0.7
-                    F.append(band([(p, y), ((p + q) / 2, y - h), (q, y)], (0.5, 0.42 + 0.5 * (1 - t), 0.5), 6))
-            y -= rng.uniform(4.6, 8.4)
+        L = run * rng.uniform(hold, 0.8)
+        ya = y0 + 1.5
+        F.append(lens(x, ya, L, w))
+        y = ya - L - rng.uniform(4.0, 7.0)                      # and a lesser one farther down
+        if y - y1 > 9:
+            F.append(lens(x + rng.uniform(-0.5, 0.5), y, min(y - y1, rng.uniform(9, 16)), max(0.55, w * 0.6)))
+    for xa, xb in zip(xs[:-1], xs[1:]):
         xm = (xa + xb) / 2
-        y = y0 - rng.uniform(5.0, 9.0)
-        while y > y1 - 2:                                       # and ripples in the water between
-            L = rng.uniform(5.0, 11.0)
-            H.append(band([(at(xm, y - L * t) + 0.5 * math.sin(6 * t + xm), y - L * t) for t in np.linspace(0, 1, 5)], (0.35, 0.6, 0.6, 0.35), 3))
-            y -= L + rng.uniform(1.0, 3.5)
+        y = y0 - rng.uniform(0.0, 5.0)
+        while y > y1 - 2:
+            L = rng.uniform(8.0, 15.0)
+            H.append(lens(xm, y, L, 0.6))
+            y -= L + rng.uniform(1.5, 4.0)
     f = cs_union(F)
-    for x0, x1, y, d in (boil or ()):                           # where it falls in: a broad lace of foam, holed, scalloped at its edge
-        n, q = _fit(x1 - x0, 3.6)
-        bl = [rect(x0, y - d * 0.45, x1, y)] + [circle((x0 + q * (k + 0.5) + rng.uniform(-0.5, 0.5), y - d * rng.uniform(0.38, 0.62)), q * rng.uniform(0.55, 0.8), 24) for k in range(n)]
-        ho = [_oval(rng.uniform(0.75, 1.1), rng.uniform(0.6, 0.85), (x0 + q * (k + 0.5 * (j % 2) + 0.35) + rng.uniform(-0.4, 0.4), y - 1.5 - 2.3 * j), 18) for k in range(n) for j in range(int(d / 2.3)) if rng.random() < 0.85]
-        f = f + (cs_union(bl) - cs_union(ho))
+    for x0, x1, y, d in (boil or ()):
+        n, q = _fit(x1 - x0, 2.7)
+        bl = [rect(x0, y - d * 0.5, x1, y)]
+        for k in range(n + 1):
+            r = q * rng.uniform(0.62, 0.95)
+            c = (x0 + q * k + rng.uniform(-0.4, 0.4), y - d * rng.uniform(0.42, 0.62))
+            bl.append(CS.hull_points([tuple(np.array(c) + r * np.array([math.cos(t), math.sin(t)])) for t in np.linspace(0, 2 * math.pi, 18)[:-1]] + [(c[0] + rng.uniform(-0.6, 0.6), c[1] - d * rng.uniform(0.25, 0.6))]))
+        f = f + cs_union(bl)
     for cx, cy, r in wake:                                      # a collar at each pier's nose
         f = f + (circle((cx, cy), r + 1.3, 30) ^ rect(cx - 9, cy - 2.0, cx + 9, cy + 9))
     inn = region.offset(-0.6, MIT, 4.0)
     f = open_(f ^ inn, 0.38)
     f = f + cs_union([c for c in (inn - f).decompose() if c.offset(-0.45, RND, 2.0, 12).is_empty()] or [CS()])
-    f = cs_union([c for c in f.decompose() if c.area() > 5.0])
+    f = cs_union([c for c in f.decompose() if c.area() > 4.0])
     h = open_((cs_union(H) ^ inn) - f.offset(0.7, MIT, 4.0), 0.38)
     return f, h
 

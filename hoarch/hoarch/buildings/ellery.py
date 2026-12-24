@@ -82,13 +82,13 @@ TV = rect(178.2, 0, 211.8, 36.05)                  # and here the tower does
 
 JOINT_W = dict(pitch=5.0, margin=0.0, layers=[dict(kind="course", h=2.4, orn="bobbinslaidinarow"), dict(kind="crown", h=1.6, orn="roundshelfa")])
 JOINT_E = dict(pitch=9.0, margin=0.0, layers=[dict(kind="course", h=2.4, orn="shuttleswiththread"), dict(kind="crown", h=1.6, orn="roundshelfb")])
-JOINT_M = dict(pitch=2.6, margin=0.0, layers=[dict(kind="course", h=1.8, orn="heddleeyes"), dict(kind="crown", h=1.2, orn="bevelshelf")])
+JOINT_M = dict(pitch=2.6, margin=0.0, layers=[dict(kind="course", h=1.4, orn="heddleeyes"), dict(kind="crown", h=1.6, orn="bevelshelf")])
 JOINT_T1 = dict(pitch=3.0, margin=0.0, layers=[dict(kind="course", h=2.4, orn="wovenbasketband"), dict(kind="crown", h=1.6, orn="towershelf")])
 JOINT_T2 = dict(pitch=4.0, margin=0.0, layers=[dict(kind="course", h=3.4, orn="fleececurls"), dict(kind="crown", h=1.6, orn="towershelf2")])
-JOINT_T3 = dict(pitch=4.6, margin=0.0, layers=[dict(kind="course", h=3.0, orn="hangingspindles"), dict(kind="crown", h=2.0, orn="belfryfloor")])
+JOINT_T3 = dict(pitch=4.6, margin=0.0, layers=[dict(kind="course", h=3.4, orn="hangingspindles"), dict(kind="crown", h=1.6, orn="belfryfloor")])
 EAVE_W = dict(pitch=11.05, margin=0.0, layers=[dict(kind="frieze", h=7.6, orn="coverletpines"), dict(kind="crown", h=3.4, orn="curlbracketsa")])
 EAVE_E = dict(pitch=11.05, margin=0.0, layers=[dict(kind="frieze", h=7.6, orn="coverletroses"), dict(kind="crown", h=3.4, orn="steppedbracketsa")])
-EAVE_M = dict(pitch=8.0, margin=0.0, layers=[dict(kind="frieze", h=4.2, orn="weaversdraftsteps"), dict(kind="crown", h=1.8, orn="riverledge")])
+EAVE_M = dict(pitch=8.0, margin=0.0, layers=[dict(kind="frieze", h=4.4, orn="weaversdraftsteps"), dict(kind="crown", h=1.6, orn="riverledge")])
 EAVE_T = dict(pitch=3.4, margin=0.0, layers=[dict(kind="course", h=2.4, orn="warpfringe"), dict(kind="crown", h=1.6, orn="belfrycap")])
 
 
@@ -465,7 +465,7 @@ class Mills:
         ya, yb = (36 - 9.0 if k == "W" else 37.0), 156 + 2.2
         n = int(round((yb - ya) / 6.0))
         q = (yb - ya) / n
-        cap = CS.hull_points([(-3.0, zt - 1.5 + 0.06), (3.0, zt - 1.5 + 0.06), (3.0, zt - 0.7), (1.1, zt + 1.1), (-1.1, zt + 1.1), (-3.0, zt - 0.7)]) - poly([(-9, zt - 9 * MP + 0.05), (0, zt + 0.05), (9, zt - 9 * MP + 0.05), (9, zt - 20), (-9, zt - 20)])
+        cap = CS.hull_points([(-3.0, zt - 1.5 + 0.06), (3.0, zt - 1.5 + 0.06), (3.0, zt - 0.7), (1.8, zt + 1.1), (-1.8, zt + 1.1), (-3.0, zt - 0.7)]) - poly([(-9, zt - 9 * MP + 0.05), (0, zt + 0.05), (9, zt - 9 * MP + 0.05), (9, zt - 20), (-9, zt - 20)])
         A = np.array([[1.0, 0, 0, xc], [0, 0, -1.0, 0], [0, 1.0, 0, 0]])
         m = ext(cap, -yb, -ya).transform(A)
         m = m + union([box([xc - 1.7, ya + q * (j + 0.5) - 0.9, zt - 0.2], [xc + 1.7, ya + q * (j + 0.5) + 0.9, zt + 1.1]) for j in range(n)])
@@ -545,16 +545,16 @@ class Mills:
         void = CS.square((400, 400), True).translate((120, 100)) - rect(82.1, 0, 157.9, 200)
 
         def hed(L, h):
-            o = X._oval(1.0, h / 2 - 0.05, (0, h / 2)) - X._oval(0.45, 0.42, (0, h / 2))
+            o = X._oval(1.0, h / 2 + 0.2, (0, h / 2)) - X._oval(0.42, 0.3, (0, h / 2))
             return _rep(o, L, 2.35)
-        self.course("RIVER-COURSE", p, z1, z2 - z1, 1.2, FF, hed, out=2.6, void=void, hole=False)
+        self.course("RIVER-COURSE", p, z1, z2 - z1, 1.6, FF, hed, out=2.6, void=void, hole=False)
         bare2 = {1: rect(-1, 0, 99, 99), 3: rect(-1, 0, 99, 99)}
         F_ = FAC["M"]
         self.storey("RIVER-2", "M", p, z2, z3, 0, 0, bare2, corner=0, pins=False)
 
         def stp(L, h):
             return X.draft(X.STEPS, L, 0.8, 0.2)[0].translate((0, 0.1))
-        self.course("RIVER-CORNICE", p, z3, z4 - z3, 1.8, FF, stp, out=3.0, void=void, hole=False, T=T2)
+        self.course("RIVER-CORNICE", p, z3, z4 - z3, 1.6, FF, stp, out=3.0, void=void, hole=False, T=T2)
         # the roof
         W, L = 58.0, 75.8
         pr = 0.58
@@ -571,7 +571,7 @@ class Mills:
             m = self.slate(0.05, L - 0.05, (3.2 + W / 2) * math.hypot(1, pr) - 0.06, t, "E").transform(A) - box([0, 0, 0], [240, 200, z4 + 0.02]) - box([81, 153.3, 0], [82.7, 160, 99]) - box([157.3, 153.3, 0], [159, 160, 99])
             self.flat(f"RIVER-ROOF-{sd}", A, _main(m).transform(inv34(A)), h=t + 0.4, c0="Roof", c1="Granite", group="roof")
         zt = zp + (t + 0.4) * math.hypot(1, pr)
-        cap = CS.hull_points([(-2.6, zt - 1.45), (2.6, zt - 1.45), (2.6, zt - 0.7), (1.0, zt + 0.9), (-1.0, zt + 0.9), (-2.6, zt - 0.7)]) - poly([(-9, zt - 9 * pr + 0.05), (0, zt + 0.05), (9, zt - 9 * pr + 0.05), (9, zt - 20), (-9, zt - 20)])
+        cap = CS.hull_points([(-2.6, zt - 1.45), (2.6, zt - 1.45), (2.6, zt - 0.7), (1.6, zt + 0.9), (-1.6, zt + 0.9), (-2.6, zt - 0.7)]) - poly([(-9, zt - 9 * pr + 0.05), (0, zt + 0.05), (9, zt - 9 * pr + 0.05), (9, zt - 20), (-9, zt - 20)])
         A = np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 121.0], [0, 1.0, 0, 0]])
         m = ext(cap, 82.2, 157.8).transform(A) + union([box([xx - 0.9, 121 - 1.5, zt - 0.2], [xx + 0.9, 121 + 1.5, zt + 0.9]) for xx in np.linspace(86, 154, 12)])
         self.add("RIVER-RIDGE", "Copper", _main(m), P=print_flip(), group="roof")
@@ -608,9 +608,9 @@ class Mills:
         self._clock(p, z[4], z[5], m0, zc, dl)
         A3 = [_at(f.A, u, zc, -0.8) for f, u in m0]
         for i, A in enumerate(A3):
-            self.flat(f"CLOCK-{i + 1}", A, ext(dl, 0.0, 1.4) + ext(dr, 1.39, 2.0), c0="Trim", c1="Green", group="walls")
+            self.flat(f"CLOCK-{i + 1}", A, ext(dl, 0.0, 1.6) + ext(dr, 1.59, 2.2), h=1.6, c0="Trim", c1="Green", group="walls")
         feet = union([box([195 + q * 7.3 - 1.25, 24 - 3.55, z[6] - 0.8], [195 + q * 7.3 + 1.25, 24 + 3.55, z[6] + 1]) for q in (-1, 1)])
-        self.course("TOWER-CORNICE-2", p, z[5], 5.0, 2.0, FF, spin, out=2.4, T=T2, full=True, void=back, less=feet)
+        self.course("TOWER-CORNICE-2", p, z[5], 5.0, 1.6, FF, spin, out=2.4, T=T2, full=True, void=back, less=feet)
         # the belfry: arches on all sides over a woven parapet
         T = 2.4
         m = slab(p - p.offset(-T, MIT, 4.0), z[6], z[7]) + slab((p - p.offset(-5.2, MIT, 4.0)) ^ cs_union([rect(x - 5.2, y - 5.2, x + 5.2, y + 5.2) for x in (181, 209) for y in (12, 36)]) - p.offset(-T, MIT, 4.0) + CS(), z[6], z[7])
@@ -632,7 +632,7 @@ class Mills:
         m = m - union(cuts) + union(rel)
         self.add("BELFRY", "Trim", _main(m), group="roof")
         b = X.bell(19.2, 5.2, 14.6).translate([195, 24, z[6] - 0.8])
-        self.add("BELL", "Copper", b, P=print_flip(), group="roof")
+        self.add("BELL", "Copper", b, P=print_flip(), group="roof", foot=True)
         self.course("TOWER-CORNICE-3", p, z[7], 4.0, 1.6, all4, fringe, out=2.8, T=2.2, hole=False, full=True)
         # the roof: a hollow-sided pyramid of copper sheets, a cop of yarn on it, the ram on a shuttle
         prof = [(0, 1.0), (1.0, 1.0), (2.0, 0.86), (4.0, 0.68), (7.0, 0.50), (11.0, 0.35), (16.0, 0.25), (21.0, 0.20), (23.0, 0.20)]
@@ -708,7 +708,7 @@ class Mills:
                 rib = rib + (PT - PT.offset(-1.6, MIT, 4.0))
             F = [Facade((x0, 0), (x1, 0)), Facade((x1, 0), (x1, SY)), Facade((x1, SY), (x0, SY)), Facade((x0, SY), (x0, 0))]
             m = X.rubble(m, F, 0.0, 16.0, seed=31 if w else 37, px=6.6, py=4.0)
-            m = m + slab(rib ^ lot.offset(-1.0, MIT, 4.0), 0, 16.0) - slab(notch, -1, 20)
+            m = m + slab(rib ^ lot.offset(-1.0, MIT, 4.0), 0, 16.0) + slab(lot.offset(-1.0, MIT, 4.0) - lot.offset(-7.0, MIT, 4.0), 0, 0.8) - slab(notch, -1, 20)
             tabs = cs_union([rect(X0 - 5.2, y - 5.2, X0 + 1, y + 5.2) if w else rect(X1 - 1, y - 5.2, X1 + 5.2, y + 5.2) for y in (30.0, 66.0)])
             m = m - slab(tabs, -1, 1.4)
             self.add(f"{nm}-BANK", "Granite", _main(m), group="foundation")
@@ -764,20 +764,15 @@ class Mills:
         under = cs_union([rect(x - r, 80, x + r, 200) for x, r, _ in ARCH])
         seat = (seat - under.offset(-0.2, MIT, 4.0)) + cw
         open_w = lot - seat.offset(0.5, MIT, 4.0)
-        lines, hol = [], []
-        rng = np.random.default_rng(7)
-        for x, r, _ in ARCH:                                    # long drift lines drawn together into each arch, ripples between
-            for k, q in enumerate(np.linspace(-0.82, 0.82, 5 if r > 9 else 3)):
+        lines, hol = [], []                                     # still water: a few long tapered lines drawn in toward the arches
+        for i, (x, r, _) in enumerate(ARCH):
+            for k, (q, y0, y1, up) in enumerate(((-0.62, 181.0, 158.0, 1), (0.05, 175.0, 153.5, 0), (0.66, 182.5, 162.0, 1)) if r > 9 else ((-0.3, 180.0, 160.0, 0), (0.45, 176.0, 156.0, 1))):
                 t = np.linspace(0, 1, 9)
-                y0, y1 = SY - 1.5 - rng.uniform(0, 11), 151.6 + rng.uniform(0, 6)
-                P = np.c_[x + q * r * (1.0 + 0.28 * (1 - t) ** 1.5) + 0.6 * np.sin(5 * t + x + k), y0 + (y1 - y0) * t]
-                (lines if k % 2 == 0 else hol).append(X.band(P, (0.42, 0.55, 0.85, 0.5), 3))
-                P2 = np.c_[x + q * r * 0.9 + 0.4 * np.sin(4 * t + k), 91.6 - 7.4 * t]
-                (lines if k % 2 == 0 else hol).append(X.band(P2, (0.5, 0.8), 3))
-        for x, y, r in ((111.0, 153.2, 3.6), (138.5, 153.2, 3.2)):      # the water heaped at the piers
-            c = X.band([(x - r - 1.6, y - 0.6), (x - r * 0.7, y + 2.0), (x, y + 2.9), (x + r * 0.7, y + 2.0), (x + r + 1.6, y - 0.6)], (0.42, 0.85, 0.42), 6)
-            lines.append(c)
-            hol.append(c.translate((0, 2.6)))
+                P = np.c_[x + q * r * (1.0 + 0.30 * (1 - t) ** 1.5) + 0.5 * np.sin(2.6 * t + x + k), y0 + (y1 - y0) * t]
+                (lines if up and (i, k) != (1, 0) else hol).append(X.band(P, (0.42, 0.62, 0.95, 0.7, 0.42), 3))
+            for q in (-0.5, 0.5):                               # quickening as it comes to the lip of the weir
+                t = np.linspace(0, 1, 5)
+                lines.append(X.band(np.c_[x + q * r * 0.95 + 0.3 * np.sin(3 * t), 91.0 - 6.8 * t], (0.42, 0.95), 3))
         fo = X.open_(cs_union(lines) ^ open_w.offset(-0.6, MIT, 4.0), 0.38)
         ho = X.open_((cs_union(hol) ^ open_w.offset(-0.6, MIT, 4.0)) - fo.offset(0.7, MIT, 4.0), 0.38)
         m = slab(lot, 0, 2.4) + slab(fo, 2.39, 3.0) - slab(ho, 2.0, 5)
@@ -794,9 +789,9 @@ class Mills:
         legs = rect(82.1, 4.5, 83.6, 16.5) + rect(156.4, 4.5, 157.9, 16.5) + rect(117.0, 4.5, 123.0, 16.5) + poly([(117.2, 5), (117.2, 4.4), (120, 1.4), (122.8, 4.4), (122.8, 5)])
         fixed = weir + pit + race + legs
         op = lot - fixed.offset(0.5, MIT, 4.0)
-        xs = np.linspace(84.6, 134.8, 11)
-        fo, ho = X.stream(op ^ rect(0, 0, 136.4, 99), xs, YW - 11.0, -1.0, 11, wake=[(120.0, 18.0, 3.4)], hw=(1.15, 0.45), hold=0.42, boil=[(82.6, 136.2, YW - 9.8, 8.5)])
-        f2, h2 = X.stream(op ^ rect(136.0, 0, 200, 99), (142.4, 146.6, 151.0, 155.6), WY - 1.0, -1.0, 12, wake=[(138.5, 38.6, 1.6)], hw=(1.1, 0.45), hold=0.6, boil=[(140.6, 157.6, WY - 0.4, 13.0)])
+        xs = np.linspace(85.0, 134.4, 10)
+        fo, ho = X.stream(op ^ rect(0, 0, 136.4, 99), xs, YW - 14.5, -1.0, 11, wake=[(120.0, 18.0, 3.4)], hw=(1.25, 0.42), boil=[(82.6, 136.2, YW - 9.8, 9.0)])
+        f2, h2 = X.stream(op ^ rect(136.0, 0, 200, 99), (143.0, 148.4, 154.0), WY - 13.5, -1.0, 12, wake=[(138.5, 38.6, 1.6)], hw=(1.2, 0.42), hold=0.5, boil=[(140.6, 157.6, WY - 0.4, 14.0)])
         fo, ho = fo + f2, ho + h2
         ho = ho - fo.offset(0.7, MIT, 4.0)
         tabs = cs_union([rect(X0 - 5, y - 5, X0 + 1, y + 5) + rect(X1 - 1, y - 5, X1 + 5, y + 5) for y in (30.0, 66.0)])
@@ -820,14 +815,20 @@ class Mills:
         self.flat("WEIR", A, w, h=5.0, c0="Water", c1="Trim", group="river")
         # -- the race: a curved granite breast close to the wheel, water on it, the gate in it
         rr = 16.2
-        t = np.linspace(math.asin(4.8 / rr), math.pi / 2, 24)
-        c = poly(np.vstack([[(WY, 1.8), (YW, 1.8), (YW, WU)], np.c_[WY + rr * np.cos(t), WZ - rr * np.sin(t)]]))
+        t = np.linspace(math.asin(7.2 / rr), math.pi / 2, 24)
+        c = poly(np.vstack([[(WY, 1.8), (YW, 1.8), (YW, WU - 2.4)], np.c_[WY + rr * np.cos(t), WZ - rr * np.sin(t)]]))
         m = ext(c, 140.1, 157.9).transform(np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]]))
-        fo, ho = CS(), cs_union([X.band([(x + 0.3, YW - 0.4), (x - 0.3, 79.5), (x + 0.2, 74.2)], 0.45) for x in (143.6, 147.0, 150.8, 154.4)])
         gx, gy = 149.0, 79.6
-        m = m - slab(ho, WU - 0.4, 40) - union([box([gx + s * 7.5 - 1.45, gy - 2.75, WU - 2.7], [gx + s * 7.5 + 1.45, gy + 0.15, 40]) for s in (-1, 1)])
-        hi, lo = m.split_by_plane([0, 0, 1.0], 12.8 + 0.004)
-        self.add("RACE", "Granite", _main(m), change=(11.0, "Water"), group="river", render=[("Granite", lo), ("Water", hi)])
+        pk = union([box([gx + q * 7.5 - 1.45, gy - 2.75, WU - 2.7], [gx + q * 7.5 + 1.45, gy + 0.15, 40]) for q in (-1, 1)])
+        self.add("RACE", "Granite", _main(m - pk), group="river")
+        y0 = WY + math.sqrt(rr * rr - (WZ - WU) ** 2)
+        g = rect(140.1, y0, 157.9, YW)
+        fo = X.open_(cs_union([X.band([(x, y0 + 0.7), (x + 0.3, y0 + 2.6), (x, y0 + 4.4)], (0.9, 0.7, 0.42), 4) for x in (142.0, 145.4, 149.0, 152.6, 156.0)] + [rect(140.7, y0 + 0.5, 157.3, y0 + 1.5)]) ^ g.offset(-0.5, MIT, 4.0), 0.3)
+        ho = cs_union([X.band([(x + 0.2, YW - 0.6), (x - 0.2, 81.0), (x, 80.0)], 0.45) for x in (143.6, 147.0, 150.8, 154.4)])
+        m = slab(g, 0, 2.4) + slab(fo, 2.39, 3.0) - slab(ho, 2.0, 5)
+        m = m.translate([0, 0, WU - 2.4]) - pk
+        hi, lo = m.split_by_plane([0, 0, 1.0], WU + 0.004)
+        self.add("RACE-WATER", "Water", _main(m), change=(2.4, "Trim"), group="river", render=[("Water", lo), ("Trim", hi)])
         A = np.array([[1.0, 0, 0, gx], [0, 0, -1.0, gy], [0, 1.0, 0, WU]])
         self.add("RACE-GATE", "Wood", X.gate().transform(A), A=A, group="river")
         # -- the pit's wall and the wheel
@@ -843,7 +844,7 @@ class Mills:
         self.add("WHEEL", "Wood", a.transform(np.array([[0, 0, 1.0, 143.2], [1.0, 0, 0, WY], [0, 1.0, 0, WZ]])), A=np.array([[0, 0, 1.0, 143.2], [1.0, 0, 0, WY], [0, 1.0, 0, WZ]]), group="river")
         B = np.array([[0, 0, -1.0, 154.8], [-1.0, 0, 0, WY], [0, 1.0, 0, WZ]])
         self.add("WHEEL-RIM", "Wood", b.transform(B), A=B, group="river")
-        self.add("AXLE", "Wood", self.axle(), group="river")
+        self.add("AXLE", "Wood", self.axle(), group="river", foot=True)
         # -- the footbridge: two low arches of granite printed on their side, woven iron panels let into it
         zd = 10.4
         ar = []
@@ -909,14 +910,14 @@ class Mills:
         self.item("BALES", "Trim", _main(bl(1) + bl(2).rotate([0, 0, 90]).translate([9.6, 1.0, 0]) + bl(3).rotate([0, 0, 8]).translate([1.6, 0.4, 6.9])), 18.0, 26.0, 0)
         self.item("BALE-1", "Trim", _main(bl(4)), 17.0, 11.0, 14)
         self.item("CAT", "Copper", X.cat().scale([1.15] * 3), 30.0, 12.0, -120, foot=True)
-        self.item("BARREL-1", "Wood", X.barrel(), 56.2, 8.0, foot=False)
-        self.item("BARREL-2", "Wood", X.barrel(3.2, 8.6), 48.6, 6.4, foot=False)
+        self.item("BARREL-1", "Wood", X.barrel(), 56.2, 8.0, foot=True)
+        self.item("BARREL-2", "Wood", X.barrel(3.2, 8.6), 48.6, 6.4, foot=True)
         cr = box([-6, -4, 0], [6, 4, 5.4]) - box([-5, -3, 3.4], [5, 3, 9])
         for x in (-3.7, -1.2, 1.3, 3.8):
             for y in (-1.6, 1.4):
                 cr = cr + M.cylinder(3.0, 0.85, 0.85, 16).translate([x, y, 3.3]) + M.cylinder(0.8, 1.15, 1.15, 16).translate([x, y, 6.0])
         self.item("BOBBIN-BOX", "Wood", cr, 222.0, 12.0, 18)
-        self.item("BARREL-3", "Wood", X.barrel(), 232.0, 22.0)
+        self.item("BARREL-3", "Wood", X.barrel(), 232.0, 22.0, foot=True)
         self.item("BALE-2", "Trim", _main(bl(6)), 220.0, 25.5, -6)
         # the hoist: a beam through the gable, a strap and a hanging bale
         A = np.array([[0, 0, 1.0, 43.6], [-1.0, 0, 0, 36.0], [0, 1.0, 0, 0]])
