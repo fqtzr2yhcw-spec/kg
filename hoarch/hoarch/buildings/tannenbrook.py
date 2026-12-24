@@ -6,16 +6,16 @@ roof, the malt tower in the middle breaking forward and rising highest under a l
 lantern; beside it stands the stock house for the lagering beer, lower and nearly windowless
 behind blind arches, a stepped gable to the street, a louvred cooling house on its roof and a
 dock with a canopy along the track; the boiler house and its stack close a paved yard behind.
-Front faces -y, the track is east (+x). Two modules that glue on a flat face at x = 158.
 
-- Walls: pressed brick, a dog-tooth course every sixth row, on a rock-cut stone foot (one
-  change of filament in the ground floor's part); the towers in matched boards.
-- One part per storey; the great arched window of the brewhouse ties the second and third.
-- Cornices: a different one at every level (the brewer's plants and tools, the fir trees and
-  the brook of the name), each of stacked rings in their own colours.
+The model builds as two modules, the brewhouse and the stock house, that glue together on a
+flat face. Every storey is one part: pressed brick with a dog-tooth course every sixth row on
+a rock-cut stone foot, the towers in matched boards. The great arched window ties the second
+and third storeys together. No two levels share a cornice: the brewer's plants and tools and
+the fir trees and the brook of the name run round them in stacked rings of their own colours.
 
 usage: python3 -m hoarch.buildings.tannenbrook [check] [export]
 """
+# The front faces -y, the track is east (+x), and the two modules meet at x = 158.
 import json
 import math
 import os
