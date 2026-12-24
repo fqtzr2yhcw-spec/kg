@@ -44,8 +44,8 @@ RENDER_MAT = {"Buff": "buff", "Green": "green", "Rust": "rust", "Gray": "concret
               "Windows_Green": "green", "Windows_Rust": "rust", "Glass": "glass"}
 PALETTE = {"buff": ["#E8DBB7", 0.45, 0.0], "green": ["#057748", 0.4, 0.0], "rust": ["#9D432C", 0.6, 0.0], "concrete": ["#D1D3D5", 0.85, 0.0], "walnut": ["#4F3F24", 0.8, 0.0],
            "yellow": ["#FEC600", 0.5, 0.0], "black": ["#1A1A1A", 0.35, 0.0]}
-VIEWS = {"hero": [-38, 20, 70, 0.6, [0, 0, -14]], "steps": [-38, 28, 70, 0.72, [0, 0, -16]], "front": [0, 10, 85, 0.6, [0, 0, -14]], "rear": [148, 24, 70, 0.62, [0, 0, -14]],
-         "corner": [-40, 8, 85, None, [172, 26, 58], 430], "roof": [-58, 24, 85, None, [70, 160, 60], 560], "yard": [-22, 22, 85, None, [68, 66, 22], 430]}
+VIEWS = {"hero": [-38, 20, 70, 0.56, [14, 6, -8]], "steps": [-38, 28, 70, 0.72, [0, 0, -16]], "front": [0, 10, 85, 0.52, [0, 0, -10]], "rear": [150, 24, 70, 0.52, [0, 0, -16]],
+         "corner": [-40, 8, 85, None, [174, 26, 66], 470], "roof": [-58, 24, 85, None, [72, 160, 56], 620], "yard": [-22, 22, 85, None, [66, 60, 26], 400]}
 
 
 def _q(z):
@@ -169,7 +169,7 @@ _P = lambda w, h: rect(-w / 2, 0, w / 2, h)
 def _two(kit, name, c1, c2, lo, hi, t, A, group, key=None, P=None):
     """A piece in two colours, one over the other at ``t``, drawn flat and set up with ``A``."""
     kit.add(name, c1, (lo + hi).transform(A), P=inv34(A) if P is None else P, key=key, group=group, change=(t, c2),
-            render=[(c1, (lo + hi).trim_by_plane([0, 0, -1.0], -t).transform(A)), (c2, (lo + hi).trim_by_plane([0, 0, 1.0], t).transform(A))])
+            render=[(c1, (lo + hi).trim_by_plane([0, 0, -1.0], -t).transform(A)), (c2, hi.trim_by_plane([0, 0, 1.0], t).transform(A))])
 
 
 def _sign(kit, name, board, relief, A, t=1.2, r=0.8, group="signs", key=None, c1="Green", c2="Buff"):
@@ -184,13 +184,13 @@ def _place(kit, wall, group="inserts"):
 
 
 # ================================================================== the walls
-TILES = [(o.facade, o.u) for o in OPENINGS if o.fam == "WINDOW-shop"]
+TILES = [(o.facade, o.u) for o in OPENINGS if o.fam == "WINDOW-shop" and abs(o.facade.n[0]) > 0.5]      # (docks stand before the others)
 TILEZ = ZF + HT + 0.4
 PLAQ = [("w", SX0, y) for y in YP] + [("e", SX1, y) for y in YP]
 CLOCKS = [("s", (TX0 + TX1) / 2, TY0), ("w", TX0, (TY0 + YB) / 2), ("n", (TX0 + TX1) / 2, YB)]
 ZCL = 94.2
 TIME = _face("s", 140.0, TY0, 32.2)
-BD_T = (31.0, 6.0)
+BD_T = (27.0, 13.0)
 PW, CHASE = 7.4, 3.9
 
 
@@ -258,7 +258,7 @@ def _strips(blk, corners, z0, z1, w=3.4, d=0.8):
 
 OCORN = [((0, -1), 0), ((0, -1), 1), (D45, 0), (D45, 1), ((-1, 0), 1), ((1, 0), 0)]
 SHEDB = box([SX0 - 9, SY0 - 0.001, 0], [SX1 + 9, SY1 + 9, 200])
-ONSHED = box([TX0 - 9, SY0 - 0.35, 0], [TX0 + 0.001, 300, 200])
+ONSHED = box([TX0 - 9, SY0 - 1.35, 0], [TX0 + 0.001, 300, 200])
 
 
 def walls(kit, keep):
@@ -305,7 +305,7 @@ def walls(kit, keep):
     tb, of = slab(off(TOWER.cs, 0.02), 0, ZB1), slab(off(OFFICE.cs, 0.02), 0, zz)
     m = m + ((st + _brick(OFFICE, ZO2, ZOF - 1.2, "W2", [(0, -1), D45, (-1, 0), (1, 0), (0, 1)], sk + tb)) - tb - box([TX0, 0, ZB1 - 0.01], [TX1 + 0.01, YB + 1, 99]))
     m = m + ((ts + _brick(TOWER, ZO2, ZB1, "W2", [(0, -1), (-1, 0), (0, 1)], tk + of)) - of)
-    m = m + (_shelf(OFFICE.cs, ZOF) - slab(OFFICE.cs, 0, zz) - slab(rect(0, TY0 - 0.6, TX1, 300), 0, zz))
+    m = m + (_shelf(OFFICE.cs, ZOF) - slab(OFFICE.cs, 0, zz) - slab(rect(0, TY0 - 1.0, TX1, 300), 0, zz))
     m = m - (many([ONSHED, box([TX0 - 9, YB + 0.31, 0], [SX1 + 9, 300, zz])]) ^ box([0, 0, 0], [300, 300, ZP]))
     m = m - _cuts("W2") + _lip(CTW, ZB1, HJ(TOWER_JOINT) + 1.2) + ledge(COF, ZOW - 3.0, 2.4)
     m = m + slab(off(COF, 0.05) - off(COF, -0.4), ZOW - 3.0, ZOW - 0.8)
@@ -335,11 +335,10 @@ def walls(kit, keep):
     for k, (n, x, y) in enumerate(CLOCKS):
         _sign(kit, f"CLOCK-{k + 1}", b, g, _face(n, x, y, ZCL), group="signs", key="CLOCK", c1="Buff", c2="Green")
     lo, hi, _ = F.portal(next(o.spec for o in OPENINGS if o.name == "DOOR-office"))
-    # (its opening is drawn from the door's foot, which stands on the step)
     _two(kit, "PORTAL", "Green", "Buff", lo, hi, 2.4, _face("c", *CM, ZF), "doors")
-    lo, hi = F.rain_head()
+    lo, hi = F.rain_head(40.4)
     for k, (n, x) in enumerate(RAIN):
-        _two(kit, f"RAINHEAD-{k + 1}", "Green", "Buff", lo, hi, 2.4, _face(n, x, SY0 if n == "s" else SY1, ZV + 4.0 - 42.8), "roof", key="RAINHEAD")
+        _two(kit, f"RAINHEAD-{k + 1}", "Green", "Buff", lo, hi, 2.4, _face(n, x, SY0 if n == "s" else SY1, ZV + 1.4 - 40.4), "roof", key="RAINHEAD")
 
 
 def OT_(g):
@@ -359,7 +358,8 @@ def _strip(kit, name, rl, blk, n, z, h, key, over=0.0, cut=None, group="bands", 
 
 def bands(kit, keep):
     pipes = many([box([x - CHASE / 2, SY0 - 9 if n == "s" else SY1, 0], [x + CHASE / 2, SY0 if n == "s" else SY1 + 9, 99]) for n, x in RAIN])
-    kit.add("COURSE-red", "Rust", ring(GP, CELLS, ZT, RC, F.rl_studs, base=0.4) - pipes, group="bands")
+    heads = many([box([x - 2.8, SY0 - 9 if n == "s" else SY1, 0], [x + 2.8, SY0 if n == "s" else SY1 + 9, 99]) for n, x in RAIN])
+    kit.add("COURSE-red", "Rust", ring(GP, CELLS, ZT, RC, F.rl_studs, base=0.4) - pipes - heads, group="bands")
     behind = box([0, YB, 0], [300, 300, 200]) + ONSHED
     kit.add("BAND-drill", "Green", ring(OT, COF + CTW, ZT + RC, 2.4, F.rl_drill, base=0.2) - behind, group="bands")
     kit.add("BAND-weathering", "Buff", ring(OT, COF + CTW, ZT + RC + 2.4, 1.6, cap=[1.4, 1.8, 1.8, 1.6, 1.4, 1.2, 0.9, 0.6]) - behind, group="bands")
@@ -368,9 +368,10 @@ def bands(kit, keep):
     kit.add("BAND-rack", "Green", ring(TOWER.cs, CTW, ZB1, 2.4, F.rl_rack, base=0.2) - tow, group="bands")
     kit.add("BAND-sill", "Rust", ring(TOWER.cs, CTW, ZB1 + 2.4, 1.6, cap=[0.4, 0.8, 1.2, 1.4, 1.4, 1.2, 0.8, 0.4]) - tow, group="bands")
     # ---- the office's eave
-    for n, tag, a, b, ov in (((0, -1), "front", 0.0, None, 0.4), (D45, "corner", 0.0, None, 0.0), ((-1, 0), "west", YB - TY0 + 0.4, None, 0.0), ((1, 0), "east", 0.0, None, 0.0), ((0, 1), "rear", 0.0, None, 1.2)):
-        _strip(kit, "FRIEZE-office-" + tag, F.frieze_office, OFFICE, n, ZOF, 6.0, "FRIEZE-office-" + tag, a=a, b=b, over=ov if n != (0, -1) else 0.0)
-    tb = slab(off(TOWER.cs, 0.15), 0, 200)
+    LF = {n: OFFICE.facades()[_edge(OFFICE, *n)].L for n in ((0, -1), (0, 1))}
+    for n, tag, a, b in (((0, -1), "front", 0.0, LF[(0, -1)] + 1.2), (D45, "corner", 0.0, None), ((-1, 0), "west", YB - TY0 + 1.0, None), ((1, 0), "east", 0.0, None), ((0, 1), "rear", -1.2, LF[(0, 1)] - 0.15)):
+        _strip(kit, "FRIEZE-office-" + tag, F.frieze_office, OFFICE, n, ZOF, 6.0, "FRIEZE-office-" + tag, a=a, b=b)
+    tb = slab(off(TOWER.cs, 0.15) + rect(TX0, TY0 - 1.0, TX1 + 0.1, TY0) + rect(TX0 - 9, YB - 0.1, TX1 + 0.15, YB + 9), 0, 200)
     kit.add("BAND-bolts", "Rust", ring(OFFICE.cs, off(COF, 0.2), ZOW, 2.4, F.rl_bolts, base=1.0) - tb, group="bands")
     cr = ring(OFFICE.cs, off(COF, 0.2), ZOW + 2.4, 2.6, cap=[2.0, 2.2, 2.4, 2.6, 2.6, 2.6, 2.6, 2.4, 2.0, 1.6, 1.2, 0.8, 0.2])
     cr = cr + slab(OFFICE.cs - off(COF, 0.2), ZOW + 4.9, ZPAR - 1.2) + many([slab(off(OFFICE.cs, e) - off(COF, 0.2), z, z + 0.201) for e, z in ((0.2, ZPAR - 1.6), (0.4, ZPAR - 1.4), (0.6, ZPAR - 1.2), (0.6, ZPAR - 1.0), (0.6, ZPAR - 0.8), (0.6, ZPAR - 0.6), (0.4, ZPAR - 0.4), (0.2, ZPAR - 0.2))])
@@ -380,8 +381,9 @@ def bands(kit, keep):
         n = max(2, int(round(f.L / 7.0)))
         fl += [f.place(ext(rect(f.L * (k + 0.5) / n - 2.2, ZOW + 5.6 - ZF, f.L * (k + 0.5) / n + 2.2, ZPAR - 2.2 - ZF), -0.6, 1.0)) for k in range(n)]
     cr = cr - (many(fl) - ext(_P(24.0, 20.0), -5, 5).transform(_face("c", *CM, ZOW)))
-    kit.add("CROWN-office", "Green", cr - tb, group="bands")
     b, g = F.emblem()
+    ec = ext(b.offset(0.25, JoinType.Miter, 3.0), 0.0, 5.0).transform(_face("c", *CM, ZOW + 5.0))
+    kit.add("CROWN-office", "Green", cr - tb - ec, group="bands")
     _sign(kit, "EMBLEM", b, g, _face("c", *CM, ZOW + 5.0), group="signs", t=1.2)
     # ---- the tower's eave
     for n, tag in (((0, -1), "end"), ((0, 1), "end"), ((-1, 0), "side"), ((1, 0), "side")):
@@ -468,7 +470,7 @@ def teeth(kit, keep):
     walls_.append(_along(ci, YI, YI + 2.4))
     ends = many(walls_)
     # ---- the rails along the two sides, belts on them
-    for tag, n, x, y0 in (("west", "w", SX0, YB + 0.15), ("east", "e", SX1, YB + 0.15)):
+    for tag, n, x, y0 in (("west", "w", SX0, YB + 0.15), ("east", "e", SX1, YB + 0.5)):
         y1 = SY1 - T - 0.15
         A = _face(n, x, y1 if n == "w" else y0, ZT + RC)
         L, H = y1 - y0, ZV - ZT - RC
@@ -510,7 +512,7 @@ def teeth(kit, keep):
         A = _light_frame(k, SY1)
         gl, ir = F.light(L, 30.6)
         top = lambda s: s.transform(A).trim_by_plane([0, 0, -1.0], -ZP)
-        kit.add(f"LIGHT-{k + 1}", "Black", top(gl + ir), P=inv34(A), key="LIGHT-" + tag, group="teeth", change=(0.4, "Green"), render=[("Black", top(gl)), ("Green", top(ir))])
+        kit.add(f"LIGHT-{k + 1}", "Gray", top(gl + ir), P=inv34(A), key="LIGHT-" + tag, group="teeth", change=(0.6, "Green"), render=[("Gray", top(gl)), ("Green", top(ir))])
         ys = SY0 - 2.0 if fr else YI
         A = _slope_frame(k, ys)
         s = F.slope(SY1 + 2.0 - ys, 40.4).transform(A).trim_by_plane([0, 0, -1.0], -ZP)
@@ -529,8 +531,9 @@ def _shift(A, w):
 
 
 # ================================================================== the office roof, the sign, the tank
-SGD = 27.5                                           # how far the sign stands behind the cut corner
+SGD = 29.0                                           # how far the sign stands behind the cut corner
 ZDK = ZOW - 3.0
+ZSG = 107.0                                          # the foot of the sign, clear over the crest on the parapet
 
 
 def roofs(kit, keep):
@@ -542,15 +545,15 @@ def roofs(kit, keep):
     m = m + slab(rect(221, 74, 235, 88), ZDK + 1.9, ZDK + 5.0) + slab(rect(220.4, 73.4, 235.6, 88.6), ZDK + 4.99, ZDK + 6.0) - slab(rect(222.4, 80.8, 233.6, 81.2), ZDK + 5.6, 200)
     m = m + many([F.drum(3.0, 7.0).translate([x, y, ZDK + 1.9]) for x, y in ((177, 84), (196, 88))])
     S = frame([CM[0] - D45[0] * SGD, CM[1] - D45[1] * SGD, 0], [-D45[1], D45[0], 0], [-D45[0], -D45[1], 0], [0, 0, 1])      # u along the board, v back into the roof
-    seat = rect(-30.2, -0.2, 30.2, 15.2)
+    seat = rect(-30.2, -1.5, 30.2, 15.2)
     sl = M.extrude(seat, 0.6).translate([0, 0, ZDK + 1.41]).transform(S)
     m = m - sl
     kit.add("ROOF-office", "Gray", m, group="roof")
-    st = F.sign_stand(60.0, 21.0, 15.0).translate([0, 0, ZDK + 1.42]).transform(S)
+    st = F.sign_stand(60.0, ZSG + 15.0 - ZDK - 1.42, 15.0, ZSG - 0.2 - ZDK - 1.42).translate([0, 0, ZDK + 1.42]).transform(S)
     kit.add("SIGN-stand", "Green", st, P=inv34(S), group="signs")
     b, g = F.roof_sign()
-    A = _face("c", CM[0] - D45[0] * SGD, CM[1] - D45[1] * SGD, ZPAR - 0.4)
-    _sign(kit, "SIGN-roof", b, g, A, t=2.0)
+    A = _face("c", CM[0] - D45[0] * SGD, CM[1] - D45[1] * SGD, ZSG)
+    _sign(kit, "SIGN-roof", b, g, A, t=2.4)
     # ---- the tower: a deck with a seat, the stand, the tank and its roof
     c = ((TX0 + TX1) / 2, (TY0 + YB) / 2)
     z = ZTW - 4.0
@@ -565,36 +568,49 @@ def roofs(kit, keep):
 def _signs(kit):
     b = _P(*BD_T)
     for sg in (-1, 1):
-        b = b - circle((sg * BD_T[0] / 2, BD_T[1] / 2), 1.3, 6)
-    g = (b - off(b, -0.6)) + F.text("TIME CLOCK", 3.8, 0.72, 0.8, 0.95).translate((0, 1.1))
+        b = b - circle((sg * BD_T[0] / 2, BD_T[1]), 1.6, 20) - circle((sg * BD_T[0] / 2, 0), 1.6, 20)
+    g = (b - off(b, -0.6)) + F.text("TIME", 4.6, 0.82, 0.85, 1.3).translate((0, 7.0)) + F.text("CLOCK", 4.6, 0.8, 0.85, 1.05).translate((0, 1.35))
     _sign(kit, "SIGN-time", b, g, TIME)
 
 
-def dock_solid(x0, y0, x1, y1, side, steps=None):
-    """A concrete loading dock with timber fenders on its open side and an iron nosing."""
-    z1 = DOCK
-    m = box([x0, y0, ZF], [x1, y1, z1])
+def dock(x0, y0, x1, y1, side, steps=None):
+    """A loading dock: a concrete wall, a deck of planks over it (the second colour), steps at the front or at the
+    far end. Returns (concrete, deck)."""
+    z1, zd = DOCK, ZF + DKC
+    m = box([x0, y0, ZF], [x1, y1, zd])
     y = y0 if side < 0 else y1
     fd = []
-    for x in np.arange(x0 + 7.0, x1 - 3, 14.0):
-        a, b = sorted((y + side * 1.4, y - side * 0.1))
-        fd.append(box([x - 1.3, a, ZF], [x + 1.3, b, z1 - 1.6]) + M.hull_points([(x + e, yy, zz) for e in (-1.3, 1.3) for yy, zz in ((a, z1 - 1.6), (b, z1 - 1.6), (b if side < 0 else a, z1 - 0.2))]))
-    j = [box([x - 0.2, y0 - 9, z1 - 0.4], [x + 0.2, y1 + 9, z1 + 1]) for x in np.arange(x0 + 14.0, x1 - 3, 14.0)]
-    a, b = sorted((y - side * 1.6, y - side * 1.2))
-    j.append(box([x0 - 1, a, z1 - 0.4], [x1 + 1, b, z1 + 1]))
-    m = m - many(j)
-    if steps:
-        n = 4
-        for k in range(n):
-            h = (z1 - ZF) * (n - k) / (n + 1)
-            fd.append(box([steps[0], y0 - 2.6 * (k + 1), ZF], [steps[1], y0 + 0.1 - 2.6 * k, ZF + h]))
-    return m + many(fd)
+    n = 4
+    for k in range(n) if steps else ():
+        h = (zd - ZF) * (n - k) / (n + 1)
+        if steps[0] == "front":
+            fd.append(box([steps[1], y0 - 2.6 * (k + 1), ZF], [steps[2], y0 + 0.1 - 2.6 * k, ZF + h]))
+        else:
+            fd.append(box([x1 - 0.1 + 2.6 * k, steps[1], ZF], [x1 + 2.6 * (k + 1), steps[2], ZF + h]))
+    a, b = sorted((y + side * 1.4, y0 if side > 0 else y1))
+    dk = box([x0, a, zd], [x1, b, z1])
+    g = [box([x - 0.2, y0 - 9, z1 - 0.4], [x + 0.2, y1 + 9, z1 + 1]) for x in np.arange(x0 + 3.0, x1 - 1, 3.0)]
+    a, b = sorted((y - side * 1.4, y - side * 1.0))                                       # the stringer along the edge
+    g = [q - box([-9, min(b, y + side * 9), 0], [300, max(b, y + side * 9), 99]) for q in g] + [box([x0 - 1, a, z1 - 0.4], [x1 + 1, b, z1 + 1])]
+    return m + many(fd), dk - many(g)
 
 
-GAN = dict(x=62.0, y=50.0, span=24.0)
-STACKP = (231.5, 237.4)
-POCKET = (209.0, 230.4)
-LOADS = [("lathe", 71.0, 50.0, 0.0, (36.0, 13.0)), ("press", 16.0, 62.0, 90.0, (17.0, 12.0)), ("screws", 18.0, 36.0, 90.0, (30.0, 13.0)), ("gears", 100.0, 26.0, 0.0, (33.0, 17.0))]
+def fender(L, bumps, h=11.0):
+    """The rub timbers on a dock's face, one flat piece: two long rails, posts between, a pair of thick bumpers at
+    every door (``bumps``: their places along it)."""
+    n = int(round(L / 14.0))
+    ps = [1.3 + (L - 2.6) * k / n for k in range(n + 1)]
+    m = ext(rect(0, 0, L, 2.0) + rect(0, h - 2.4, L, h), 0.0, 1.2) + ext(cs_union([rect(u - 1.3, 0, u + 1.3, h) for u in ps]), 0.0, 1.6)
+    bl = cs_union([rect(u - 1.9, 0, u + 1.9, h) for u in bumps])
+    bolts = cs_union([F.hexa((u, v), 0.8) for u in bumps for v in (1.8, h - 1.8)])
+    return m + ext(bl, 0.0, 2.4) + ext(bolts, 2.39, 3.0)
+
+
+DKC = 11.4                                           # the concrete's height, where the planks begin
+GAN = dict(x=62.0, y=50.0, span=24.0, h=34.0)
+STACKP = (231.6, 239.0)
+POCKET = (209.0, 246.2)
+LOADS = [("lathe", 60.0, 50.0, 0.0, (36.0, 13.0)), ("press", 16.0, 62.0, 90.0, (17.0, 12.0)), ("screws", 18.0, 36.0, 90.0, (30.0, 13.0)), ("gears", 100.0, 26.0, 0.0, (33.0, 17.0))]
 CRATES = [(0, 47.0, 90.4, 0.0), (1, 80.0, 90.2, 0.0), (1, 96.0, 235.6, 0.0), (0, 24.0, 235.6, 0.0)]
 DRUMS = (101.0, 70.0)
 WALLX = [(36.0, 78.0), (78.0, 118.0)]
@@ -603,24 +619,30 @@ WALLX = [(36.0, 78.0), (78.0, 118.0)]
 def yard(kit, keep):
     _signs(kit)
     foot = (keep[0] ^ box([0, 0, ZF - 1], [300, 300, DOCK + 0.6])).project().offset(0.2, JoinType.Miter, 3.0)
-    for tag, args, kw in (("front", (6.0, 84.0, 118.0, 99.0, -1), dict(steps=(8.0, 19.0))), ("rail", (10.0, 227.0, 186.0, 242.6, 1), {})):
-        kit.add("DOCK-" + tag, "Gray", dock_solid(*args, **kw) - slab(foot, 0, 99), group="yard")
+    for tag, args, st in (("front", (6.0, 84.0, 118.0, 99.0, -1), ("front", 8.0, 19.0)), ("rail", (10.0, 227.0, 184.0, 242.6, 1), ("end", 232.6, 242.6))):
+        lo, hi = (q - slab(foot, 0, 99) for q in dock(*args, st))
+        kit.add("DOCK-" + tag, "Gray", lo + hi, group="yard", change=(DKC, "Walnut"), render=[("Gray", lo), ("Walnut", hi)])
+        if tag == "front":
+            A, L, bs = _face("s", 20.0, 84.0, ZF + 0.2), 98.0, [q + d - 20.0 for q in (105.0,) for d in (-6.4, 6.4)] + [4.6]
+        else:
+            A, L, bs = _face("n", 184.0, 242.6, ZF + 0.2), 174.0, [184.0 - q + d for q in (145.0, 65.0) for d in (-6.4, 6.4)]
+        kit.add("FENDER-" + tag, "Walnut", fender(L, bs).transform(A), P=inv34(A), group="yard")
     at = lambda x, y, r=0.0, z=ZF: frame([x, y, z], [math.cos(math.radians(r)), math.sin(math.radians(r)), 0], [-math.sin(math.radians(r)), math.cos(math.radians(r)), 0], [0, 0, 1])
     for nm, x, y, r, (w, d) in LOADS:
         lo = F.skid(rect(-w / 2, -d / 2, w / 2, d / 2))
         hi = {"lathe": F.lathe, "press": F.press, "screws": F.screws,
               "gears": lambda: F.hobgear().translate([-7.6, 0, 0]) + F.hobgear(4.6, 5.0, 12).translate([6.6, 1.6, 0]) + F.hobgear(2.9, 3.4, 9).translate([13.0, -4.0, 0])}[nm]().translate([0, 0, 1.9])
-        _two(kit, "SKID-" + nm, "Walnut", "Green", lo, hi, 2.0, at(x, y, r), "extras")
+        _two(kit, "SKID-" + nm, "Walnut", "Rust" if nm in ("gears", "screws") else "Green", lo, hi, 2.0, at(x, y, r), "extras")
     for k, (i, x, y, r) in enumerate(CRATES):
         kit.add(f"CRATES-{k + 1}", "Walnut", F.crates(i).rotate([0, 0, r]).translate([x, y, DOCK]), key=f"CRATES-{i}", group="extras")
     kit.add("DRUMS", "Rust", F.drums().translate([*DRUMS, ZF]), group="extras")
     # ---- the gantry
-    side = ext(F.gantry_side(), 0.0, 3.0)
+    side = ext(F.gantry_side(GAN["h"]), 0.0, 3.0)
     for k, s in enumerate((-1, 1)):
         A = frame([GAN["x"] + s * GAN["span"] - 1.5, GAN["y"], ZF - 0.6], [0, 1, 0], [0, 0, 1], [1, 0, 0])
         kit.add(f"GANTRY-end-{k + 1}", "Yellow", side.transform(A), P=inv34(A), key="GANTRY-end", group="extras")
     b, u = F.gantry_beam(L=2 * GAN["span"] + 10.0, x=9.0)
-    A = frame([GAN["x"], GAN["y"] + 1.5, ZF - 0.6 + 27.45], [1, 0, 0], [0, 0, 1], [0, -1, 0])
+    A = frame([GAN["x"], GAN["y"] + 1.5, ZF - 0.6 + GAN["h"] - 2.55], [1, 0, 0], [0, 0, 1], [0, -1, 0])
     kit.add("GANTRY-beam", "Yellow", (ext(b, 0.0, 3.0) + ext(u - _slots(b), 2.99, 3.8)).transform(A), P=inv34(A), group="extras")
     # ---- the yard wall
     for k, (a, b_) in enumerate(WALLX):
@@ -635,8 +657,8 @@ def yard(kit, keep):
     # ---- behind: the stack, the coal pocket
     p = kit.add("STACK", "Buff", F.stack(112.0).translate([*STACKP, ZF]), group="extras")
     p.foot = peel_foot
-    kit.add("COAL-pocket", "Walnut", F.coal_pocket(24.0, 14.6, 30.0).translate([*POCKET, ZF]), group="extras")
-    kit.add("COAL", "Black", F.coal(19.7, 10.3).translate([POCKET[0], POCKET[1] + 7.3, ZF + 25.0]), group="extras")
+    kit.add("COAL-pocket", "Walnut", F.coal_pocket(24.0, 14.6, 30.0).rotate([0, 0, 180]).translate([*POCKET, ZF]), group="extras")
+    kit.add("COAL", "Black", F.coal(19.7, 10.3).translate([POCKET[0], POCKET[1] - 7.3, ZF + 25.0]), group="extras")
 
 
 def _slots(b):
@@ -646,7 +668,7 @@ def _slots(b):
 
 
 # ================================================================== the ground
-GX0, GX1, GY0, GY1 = 3.0, 247.0, 3.0, 246.0
+GX0, GX1, GY0, GY1 = 3.0, 247.0, 3.0, 248.0
 
 
 def base(kit, keep):
@@ -656,7 +678,7 @@ def base(kit, keep):
     under = [rect(12.0, 88.0, 112.0, 94.0)]                                                # beneath the front dock
     pl = land - cs_union(inn + under)
     m = slab(off(pl, -0.4), 0.0, 0.4) + slab(pl, 0.39, ZF)
-    out = land - off(GP, 1.4) - rect(5.0, 81.0, 119.0, 100.0) - rect(9.0, 226.0, 187.0, 250.0)
+    out = land - off(GP, 1.4) - rect(5.0, 81.0, 119.0, 100.0) - rect(9.0, 226.0, 197.0, 250.0)
     j = []
     yd = rect(GX0, 9.0, TX0 - 1.0, 84.0)
     for x in np.arange(GX0 + 13.0, 122.0, 13.0):
@@ -679,7 +701,7 @@ def base(kit, keep):
     m = m + ((lips - many(clr)) ^ slab(pl, 0, 9))
     # the step at the office door, the gantry's slots
     A = _face("c", *CM, ZF)
-    m = m + many([ext(rect(-7.4, -0.01, 7.4, 0.6), 1.1, 5.0).transform(A)])
+    m = m + many([ext(rect(-6.6, -0.01, 6.6, 0.6), 1.1, 5.0).transform(A)])
     for s in (-1, 1):
         x = GAN["x"] + s * GAN["span"]
         m = m - box([x - 1.65, GAN["y"] - 10.2, ZF - 0.6], [x + 1.65, GAN["y"] + 10.2, ZF + 1])

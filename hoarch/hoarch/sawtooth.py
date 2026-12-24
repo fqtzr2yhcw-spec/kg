@@ -2,7 +2,7 @@
 machinist's tools. Belts and pulleys, spanners, calipers, twist drills, hexagon nuts. Nothing here is used on
 another building; plain plan and insert helpers come from ``foundry`` and ``streamline``.
 
-The roof is the building: ``light`` is one tooth's north light (black glass on the bed, the iron frame over it),
+The roof is the building: ``light`` is one tooth's north light (pale glass on the bed, the iron frame over it),
 ``slope`` its corrugated back, ``gutter`` the valley both stand in, ``ridge`` the cap with its ventilators.
 """
 import math
@@ -302,7 +302,7 @@ def _grid(op, us=(), vs=(), w=0.7):
     return cs_union([rect(u - w / 2, b[1], u + w / 2, b[3]) for u in us] + [rect(b[0], v - w / 2, b[2], v + w / 2) for v in vs])
 
 
-def window_shop(w=11.6, h=22.0):
+def window_shop(w=11.0, h=22.0):
     """The shop floor: steel sash with a pivoted panel, under a bow that is a double-ended spanner bent over the
     head, each jaw closed on a hexagon nut; the sill a rack with its teeth down."""
     r = w / 2
@@ -463,12 +463,13 @@ def door_office(w=11.0, h=25.0):
 
 
 # ================================================================== the office corner's portal and the signs
-def portal(door, W=26.6):
+def portal(door, W=26.6, lift=0.6):
     """The terracotta round the office door, printed on its back: (green solid, buff solid). Lead screws for
     columns with hexagon nuts for caps, half a great gear for the arch, OFFICE on the lintel, the head stepping up
     to a gauge disc."""
-    vs = 19.5
-    land = door["landing"].offset(0.3, MIT, 4.0)
+    vs = 19.5 + lift                                 # (the door stands on a step)
+    land = door["landing"].offset(0.3, MIT, 4.0).translate((0.0, lift))
+    land = land + rect(land.bounds()[0], -1, land.bounds()[2], lift + 0.1)
     out = rect(-W / 2, 0, W / 2, 36.4) + rect(-W / 2 + 2.0, 36.3, W / 2 - 2.0, 38.2) + rect(-W / 2 + 5.4, 38.1, W / 2 - 5.4, 40.6) + (circle((0, 38.8), 4.8, 40) ^ _above(38.0))
     base = out - land
     a = W / 2 - 3.0
@@ -509,19 +510,21 @@ def roof_sign(W=68.0):
     return b, rl
 
 
-def sign_stand(W=60.0, H=16.0, D=15.0):
-    """What the roof sign is glued to: a solid back on a wide seat, four raking stays, printed standing. The back's
-    front face is y = 0, the seat behind it."""
+def sign_stand(W=60.0, H=32.0, D=15.0, foot=17.0):
+    """What the roof sign is glued to: a solid back on a wide seat, four raking stays behind, printed standing.
+    The back's front face is y = 0; up to ``foot`` it carries ribs, a rail over them, on which the sign rests."""
     out = [box([-W / 2, 0, 0], [W / 2, D, 2.0]), box([-W / 2, 0, 0], [W / 2, 2.4, H])]
     A = np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]])
     for x in (-W / 2 + 4.0, -W / 6, W / 6, W / 2 - 4.0):
         out.append(M.extrude(poly([(2.0, 1.9), (D - 0.6, 1.9), (D - 0.6, 3.0), (3.2, H - 0.8), (2.0, H - 0.8)]), 2.4).transform(A).translate([x - 1.2, 0, 0]))
+    out += [box([x - 0.8, -1.2, 0], [x + 0.8, 0.1, foot]) for x in np.linspace(-W / 2 + 0.8, W / 2 - 0.8, 13)]
+    out.append(M.hull_points([(x, y, z) for x in (-W / 2, W / 2) for y, z in ((0.1, foot - 3.2), (0.0, foot - 3.2), (-1.6, foot - 1.6), (-1.6, foot), (0.1, foot))]))
     return many(out)
 
 
 # ================================================================== the roof
 def light(L, H, seed=0):
-    """One tooth's north light, flat on its glass: (black glass, green iron). Five bays between lead-screw
+    """One tooth's north light, flat on its glass: (pale glass, green iron). Five bays between lead-screw
     mullions; along every bay runs a line shaft with a pulley, its belt going down to a countershaft on the sill;
     curved brackets in the upper corners. u from 0 to L, v from 0 (the foot) to H."""
     n = 5
@@ -533,7 +536,7 @@ def light(L, H, seed=0):
     vs = H * 0.66
     for a, b in bays:
         a, b = a + (mw / 2 if a > 2 else 0), b - (mw / 2 if b < L - 2 else 0)
-        m = max(3, int(round((b - a) / 3.7)))
+        m = max(3, int(round((b - a) / 5.0)))
         lo += [rect(a + (b - a) * i / m - 0.4, 3.0, a + (b - a) * i / m + 0.4, H - 2.0) for i in range(1, m)]
         lo += [rect(a, v - 0.4, b, v + 0.4) for v in (3.6 + (vs - 3.6) * 0.5,)]
         c = (a + b) / 2
@@ -552,10 +555,10 @@ def light(L, H, seed=0):
             orn.append(br)
     thr = cs_union([bar((b - 2.2, v), (b + 2.2, v + 1.1), 0.9) for _, b in bays[:-1] for v in np.arange(4.4, H - 4.0, 2.0)]) ^ mul
     bolts = cs_union([hexa((u, 1.8), 0.95) for u in _row(L, 5.2, 1.4)])
-    glass = ext(rect(0, 0, L, H), 0.0, 0.4)
-    ir = ext(fr + mul, 0.39, 2.0) + ext(cs_union(lo), 0.39, 1.2) + ext(cs_union(sh), 0.39, 1.6) + ext(cs_union(orn) ^ rect(0, 0, L, H), 0.39, 2.0)
-    ir = ir + ext(thr, 1.99, 2.4) + ext(rect(0, H - 1.4, L, H), 1.99, 2.4)
-    hubs = ext(cs_union([circle((c, vs), 1.35, 20) for c in mid]), 1.99, 2.8)
+    glass = ext(rect(0, 0, L, H), 0.0, 0.6)
+    ir = ext(fr + mul, 0.59, 2.2) + ext(cs_union(lo), 0.59, 1.4) + ext(cs_union(sh), 0.59, 1.8) + ext(cs_union(orn) ^ rect(0, 0, L, H), 0.59, 2.2)
+    ir = ir + ext(thr, 2.19, 2.6) + ext(rect(0, H - 1.4, L, H), 2.19, 2.6)
+    hubs = ext(cs_union([circle((c, vs), 1.35, 20) for c in mid]), 2.19, 3.0)
     return glass, ir + hubs
 
 
@@ -655,7 +658,7 @@ def crate(w, d, h, seed=0):
 def crates(kind=0):
     """Two piles of cases, each pile one piece."""
     if kind == 0:
-        L = [(15, 10, 9, 0, 0, 0, 0), (10, 8, 7, -1.6, 0.4, 9, 6), (8, 8, 6.4, 12.4, 0.4, 0, -8)]
+        L = [(15, 10, 9, 0, 0, 0, 0), (10, 8, 7, -1.6, 0.4, 9, 6), (8, 8, 6.4, 11.2, 0.4, 0, -8)]
     else:
         L = [(9, 9, 8, 0, 0, 0, 4), (9, 9, 8, 9.6, -0.2, 0, -3), (11, 7.4, 6, 4.6, 0, 8, 2)]
     return many([crate(w, d, h, i).rotate([0, 0, a]).translate([x, y, z - (0.05 if z else 0)]) for i, (w, d, h, x, y, z, a) in enumerate(L)])
@@ -744,13 +747,13 @@ def gantry_side(h=30.0, w=20.0, t=3.0):
 def gantry_beam(L=58.0, x=8.0):
     """The gantry's I-beam with its trolley, chain and hook block, one flat outline: (body, raised irons)."""
     b = rect(-L / 2, 0, L / 2, 5.2)
-    tro = rect(x - 4.2, -2.6, x + 4.2, 0.2) + rect(x - 1.5, -9.0, x + 1.5, -2.4)
-    blk = hull([((x, -11.0), 3.0), ((x, -9.0), 2.4)])
-    hk = curve(lambda a: (x + 2.0 * math.cos(a), -16.2 + 2.2 * math.sin(a)), math.pi / 2, -math.pi * 0.95, 1.7, 18) + bar((x, -11.0), (x, -14.0), 1.9)
+    tro = rect(x - 4.2, -2.6, x + 4.2, 0.2) + rect(x - 1.5, -6.0, x + 1.5, -2.4)
+    blk = hull([((x, -7.6), 3.0), ((x, -5.6), 2.4)])
+    hk = curve(lambda a: (x + 2.0 * math.cos(a), -12.6 + 2.2 * math.sin(a)), math.pi / 2, -math.pi * 0.95, 1.7, 18) + bar((x, -7.6), (x, -10.4), 1.9)
     body = b + tro + blk + hk
     fl = rect(-L / 2 + 5.0, 0.0, L / 2 - 5.0, 1.0) + rect(-L / 2 + 5.0, 4.2, L / 2 - 5.0, 5.2)
     webs = cs_union([rect(u - 0.5, 0, u + 0.5, 5.2) for u in np.linspace(-L / 2 + 9.0, L / 2 - 9.0, 7)])
-    wh = cs_union([circle((x + sg * 2.4, -0.2), 1.5, 20) for sg in (-1, 1)]) + (circle((x, -11.0), 1.9, 24) - circle((x, -11.0), 0.8, 14))
+    wh = cs_union([circle((x + sg * 2.4, -0.2), 1.5, 20) for sg in (-1, 1)]) + (circle((x, -7.6), 1.9, 24) - circle((x, -7.6), 0.8, 14))
     return body, fl + webs + wh
 
 
@@ -790,14 +793,20 @@ def coal(w, d, h=4.6, seed=5):
     return many(out) ^ box([-w / 2, -d / 2, 0], [w / 2, d / 2, 40])
 
 
-def stack(H=130.0, r=6.0):
-    """The boiler stack: a round shaft of glazed brick on a square foot, a corbelled head. Printed standing."""
+def stack(H=130.0, r=6.4):
+    """The boiler stack: a round shaft of glazed brick, thicker towards its foot, on a square base in two steps, a
+    corbelled head. Printed standing."""
     foot = 24.0
-    s = 2 * r + 3.0
-    m = box([-s / 2, -s / 2, 0], [s / 2, s / 2, foot])
+    s, s0 = 2 * r + 2.6, 2 * r + 4.2
+    m = box([-s0 / 2, -s0 / 2, 0], [s0 / 2, s0 / 2, 7.0]) + box([-s / 2, -s / 2, 0], [s / 2, s / 2, foot])
+    m = m + M.hull_points([(x * q, y * q, z) for x in (-1, 1) for y in (-1, 1) for q, z in ((s0 / 2, 6.99), (s / 2, 7.8))])
+    pan = [box([-s / 2 + 2.4, -99, 10.4], [s / 2 - 2.4, -s / 2 + 0.6, foot - 2.6]).rotate([0, 0, 90 * k]) for k in range(4)]
+    m = m - many(pan)
     m = m + M.hull_points([(x * s / 2, y * s / 2, foot - 0.01) for x in (-1, 1) for y in (-1, 1)] + [((r + 0.2) * math.cos(a), (r + 0.2) * math.sin(a), foot + 3.4) for a in np.linspace(0, 2 * math.pi, 24, endpoint=False)])
-    sh = M.revolve(poly([(0, foot), (r + 0.2, foot), (r - 0.8, H - 9.0), (r + 0.4, H - 7.6), (r + 0.4, H - 6.2), (r + 1.6, H - 5.0), (r + 1.6, H - 2.4), (r + 0.8, H - 1.6), (r + 0.8, H), (r - 1.6, H), (r - 1.6, H - 3.0), (0, H - 3.0)]), 48)
-    joints = [M.cylinder(0.2, 30, 30, 8).translate([0, 0, z]) - M.cylinder(3.0, r - 0.45 if z > foot + 3 else 0.1, r - 0.45 if z > foot + 3 else 0.1, 48).translate([0, 0, z - 1]) for z in np.arange(foot + 5.0, H - 10.0, 2.4)]
+    q = r - 1.4
+    sh = M.revolve(poly([(0, foot), (r + 0.2, foot), (q, H - 9.0), (q + 1.2, H - 7.6), (q + 1.2, H - 6.2), (q + 2.4, H - 5.0), (q + 2.4, H - 2.4), (q + 1.6, H - 1.6), (q + 1.6, H), (q - 0.8, H), (q - 0.8, H - 3.0), (0, H - 3.0)]), 48)
+    rad = lambda z: r + 0.2 - 1.6 * (z - foot) / (H - 9.0 - foot)
+    joints = [M.cylinder(0.2, 30, 30, 8).translate([0, 0, z]) - M.cylinder(3.0, rad(z) - 0.4, rad(z) - 0.4, 48).translate([0, 0, z - 1]) for z in np.arange(foot + 5.0, H - 10.0, 2.4)]
     return m + (sh - many(joints))
 
 
