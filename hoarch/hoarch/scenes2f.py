@@ -18,7 +18,7 @@ from .scenes2 import blob, loft, show_at, sq
 from .scenes2d import rod
 from .scenes2e import rail_fence  # noqa: F401  (the pumpkin patch's fence, for the render's edge only)
 
-WASH_Z = 1.0                 # clothes lines: posts, line and sheets below, the coloured clothes above
+WASH_Z = 1.2                 # clothes lines: posts, line and sheets below, the coloured clothes above
 SOIL_Z = 0.9                 # garden beds: soil below, plants above
 EAVE_Z = 7.4                 # the dog house: walls below, roof above
 PATIO_Z = 0.7                # the patio: flagstones below, chairs and table above
@@ -51,11 +51,11 @@ def _line(items):
     (kind, x) in colour, or ("sheet", x0, x1) in white."""
     H, L = 23.0, 26.0
     lines = []
-    m = [ext_z(cs_union([rrect(s * L - 0.95, 0, s * L + 0.95, H, 0.3), rrect(s * L - 2.3, 0, s * L + 2.3, 1.2, 0.3), poly([(s * L - 2.4, 0), (s * L + 2.4, 0), (s * L, 3.6)])]), 0, 1.9) for s in (-1, 1)]
-    m += [ext_z(cs_union([rrect(s * L - 2.4, H - 2.4, s * L + 2.4, H - 1.0, 0.2), bar((s * L - 2.0, H - 2.0), (s * L, H - 4.6), 0.8), bar((s * L + 2.0, H - 2.0), (s * L, H - 4.6), 0.8)]), 0, 1.7) for s in (-1, 1)]
+    m = [ext_z(cs_union([poly([(s * L - 1.05, 0.4), (s * L, -2.6), (s * L + 1.05, 0.4), (s * L + 0.95, H), (s * L - 0.95, H)]), rrect(s * L - 2.6, H - 2.4, s * L + 2.6, H - 1.0, 0.2),
+                         bar((s * L - 2.1, H - 1.8), (s * L, H - 5.0), 0.8), bar((s * L + 2.1, H - 1.8), (s * L, H - 5.0), 0.8)]), 0, WASH_Z) for s in (-1, 1)]      # pointed posts, their crossarms braced
     sag = lambda x: H - 1.7 - 0.7 * (1 - (x / L) ** 2)
     lines = stroke([(x, sag(x)) for x in np.linspace(-L, L, 27)], 0.95)
-    m.append(ext_z(lines, 0, 1.1))
+    m.append(ext_z(lines, 0, 1.0))
     prop = 3.0
     m.append(ext_z(cs_union([bar((prop + 2.2, 0.3), (prop, sag(prop) + 0.6), 1.0)]), 0, 0.95))                    # the clothes prop under the middle
     for it in items:
@@ -67,14 +67,14 @@ def _line(items):
             n = int((x1 - x0) / 1.7)
             for k in range(n):                                                   # soft folds
                 x = x0 + (x1 - x0) * (k + 0.5) / n
-                m.append(M.hull(ext_z(bar((x, z), (x + 0.2, z - 12.2), 1.1), 0.7, 0.75) + ext_z(bar((x, z - 0.4), (x + 0.2, z - 11.8), 0.3), 1.3, 1.35)))
+                m.append(M.hull(ext_z(bar((x, z), (x + 0.2, z - 12.2), 1.1), 0.7, 0.75) + ext_z(bar((x, z - 0.4), (x + 0.2, z - 11.8), 0.35), WASH_Z - 0.05, WASH_Z)))
             pegs = (x0 + 0.5, x1 - 0.5)
         else:
             s, g = _garment(it[0])
             x, z = it[1], sag(it[1])
-            m.append(ext_z(s.translate((x, z)), 0, 1.7) - ext_z(g.translate((x, z)), 1.35, 3))
+            m.append(ext_z(s.translate((x, z)), 0, WASH_Z + 0.5) - ext_z(g.translate((x, z)), WASH_Z + 0.2, 3))
             pegs = (x - 1.0, x + 1.0)
-        m += [ext_z(rrect(q - 0.32, sag(q) - 0.9, q + 0.32, sag(q) + 0.9, 0.1), 0, 1.95) for q in pegs]
+        m += [ext_z(rrect(q - 0.32, sag(q) - 0.9, q + 0.32, sag(q) + 0.9, 0.1), 0, WASH_Z) for q in pegs]
     return union(m)
 
 
@@ -422,8 +422,8 @@ def barbecue():
 @solid
 def martin_house():
     """A martin house on its post: two storeys of round doors, a gallery round each, a hipped roof with a ball on it."""
-    m = [M.hull(box([-5.0, -5.0, 0], [5.0, 5.0, 0.6]) + box([-4.4, -4.4, 1.1], [4.4, 4.4, 1.2])), sq([(0, 0.8), (1.75, 0.8), (1.55, 25.0), (0, 25.0)])]
-    m += [M.hull(box([-0.7, 1.0, 1.0], [0.7, 4.3, 1.1]) + box([-0.7, 1.0, 6.6], [0.7, 1.7, 6.7])).rotate([0, 0, 90 * k]) for k in range(4)]
+    m = [M.hull(box([-5.0, -5.0, 0], [5.0, 5.0, 0.6]) + box([-4.4, -4.4, 1.1], [4.4, 4.4, 1.2])), sq([(0, 0.8), (1.45, 0.8), (1.3, 25.0), (0, 25.0)])]
+    m += [M.hull(box([-0.7, 1.0, 1.0], [0.7, 4.3, 1.1]) + box([-0.7, 0.8, 5.4], [0.7, 1.4, 5.5])).rotate([0, 0, 90 * k]) for k in range(4)]
     z0 = 24.8
     m.append(sq([(0, z0 - 3.1), (1.5, z0 - 3.1), (4.6, z0), (4.6, z0 + 0.7), (0, z0 + 0.7)]))                     # first gallery on its cove
     m.append(sq([(0, z0 + 0.6), (3.4, z0 + 0.6), (3.4, z0 + 3.9), (4.5, z0 + 5.0), (4.5, z0 + 5.6), (0, z0 + 5.6)]))
@@ -447,15 +447,15 @@ def scene_backyard():
     show_at(s, bed_greens(), "Cocoa Brown", (SOIL_Z, "Mistletoe Green"), 0, 52, 0.1, 180)
     show_at(s, bed_beans(), "Cocoa Brown", (SOIL_Z, "Mistletoe Green"), -61, 46, 0.1, 0)
     p = privy()
-    show_at(s, p, "Gray", None, 60, 42, 0, -14)
-    F._put(s, "Dark Brown", privy_roof().rotate([math.degrees(math.atan2(-4.0, 16.0)), 0, 0]).translate([0, 0, 27.0]).rotate([0, 0, -14]).translate([60, 42, 0]))
-    show_at(s, wash_line_a(), "White", (WASH_Z, "Marine Blue"), 34, 0, 0, 8, stand=True)
-    show_at(s, wash_line_b(), "White", (WASH_Z, "Red"), 38, 17, 0, 8, stand=True)
+    show_at(s, p, "Gray", None, 68, 42, 0, -20)
+    F._put(s, "Dark Brown", privy_roof().rotate([math.degrees(math.atan2(-4.0, 16.0)), 0, 0]).translate([0, 0, 27.0]).rotate([0, 0, -20]).translate([68, 42, 0]))
+    show_at(s, wash_line_a(), "White", (WASH_Z, "Marine Blue"), 26, -6, 0, 8, stand=True)
+    show_at(s, wash_line_b(), "White", (WASH_Z, "Red"), 28, 10, 0, 8, stand=True)
     show_at(s, wash_bench(), "Gray", None, 74, 4, 0, -20)
     show_at(s, dog_house(), "Ivory White", (EAVE_Z, "Red"), -42, -16, 0, 20)
     for x, y, a in ((-14, 34, 4), (28, 54, 0)):
         show_at(s, wood_pile(), "Caramel", None, x if x > 0 else -14, y, 0, a)
-    show_at(s, rain_barrel(), "Dark Brown", None, 80, 26, 0, 0)
+    show_at(s, rain_barrel(), "Dark Brown", None, 86, 24, 0, 0)
     show_at(s, sand_box(), "Desert Tan", (SAND_Z, "Red"), 8, -36, 0, 12)
     show_at(s, barbecue(), "Brown", None, -72, -14, 0, 14)
     for x, y, a in ((-70, -38, 176), (48, -36, 8)):
