@@ -1,18 +1,20 @@
 # HO City and Factory Batch (Buildings 115-126): Pricing and Listings
 
-_So far: the Tannenbrook Brewery (116). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (this is about twice the plastic and print time of a house); they have not been checked against sold listings._
+_So far: the Tannenbrook Brewery (116) and the Thistledown (124). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets (the brewery is about twice the plastic and print time of a house); they have not been checked against sold listings._
 
 ## The short version
 
 | # | Building | Style | Kit | Built & painted | Your net, kit (eBay) | Your net, built (eBay) | Print time | Parts |
 |---|---|---|---|---|---|---|---|---|
 | 116 | The Tannenbrook Brewery | Tower brewery with stock house and rail dock | $149 | $329 | $102 | $253 | 40 h 19 m | 173 |
+| 124 | The Thistledown | Storybook cottage with moat, bridge and garden | $99 | $219 | $69 | $168 | 21 h 45 m | 119 |
 
 ## What each building costs you
 
 | Building | Filament (with ~12% waste) | Print time | Parts | Plates | Materials, kit / built | Size (W x D x H) |
 |---|---|---|---|---|---|---|
 | The Tannenbrook Brewery | 1100 g, $22.00 | 40 h 19 m | 173 | 26 | $25.30 / $29.30 | 9.9 x 8.1 x 12.7 in |
+| The Thistledown | 565 g, $11.29 | 21 h 45 m | 119 | 22 | $14.59 / $18.59 | 9.2 x 8.1 x 5.9 in |
 
 ---
 
@@ -68,6 +70,66 @@ SIZE
 
 MATERIAL
 - PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as brick courses and boards.
+
+Perfect for HO model railroads and dioramas.
+Not a toy: small parts, for ages 14+. Ships in a padded box.
+```
+
+---
+
+## The Thistledown: Storybook cottage with moat, bridge and garden (building 124)
+
+**Suggested price:** kit $99, built & painted $219.
+
+### eBay titles
+
+- **Kit** (80/80): `HO Scale Storybook Cottage Building Kit 1:87 Crooked House Bridge Garden Diorama`
+- **Built & painted** (78/80): `HO Scale Storybook Cottage Built Painted 1:87 Crooked House Moat Bridge Garden`
+
+### Etsy titles
+
+- **Kit** (138/140): `HO Scale Storybook Cottage Kit, 1:87 Crooked House with Leaning Turret, Swept Shingle Roofs, Moat, Bridge and Garden, Model Railroad House`
+- **Built & painted** (135/140): `HO Scale Storybook Cottage, Built and Painted, 1:87 Crooked House with Leaning Turret, Moat, Bridge and Garden, Model Railroad Building`
+
+### Etsy tags (13)
+
+`ho scale building, storybook cottage, ho scale house, crooked house, model railroad, train layout, 1:87 scale, diorama house, fantasy cottage, cottage garden, christmas village, miniature cottage, ho scale cottage`
+
+### Description (paste, then keep the Kit or Built paragraph)
+
+```
+THE THISTLEDOWN - HO SCALE (1:87) STORYBOOK COTTAGE
+
+Nothing on this cottage is straight, and all of it is on purpose. The ridges sag, the shingled roofs sweep down nearly to the ground, the field-stone chimney leans one way and then the other, and a little round stair turret wears a tall pointed hat that has never quite stood up. The plum front door is at its foot, over a humped bridge and a narrow moat. In the 1920s real builders put up real houses like this one, crooked by design; this is ours.
+
+An original design, drawn and 3D printed by us. The cottage and its name are made up, so it fits any town, wood or lane.
+
+FEATURES
+- Swept, sagging roofs in wandering courses of split shingles, with four dormers
+- A leaning stair turret under a pointed shingle hat, with a ring of toadstools round its eave
+- Rough trowelled plaster with odd field stones pushing through, and crooked half-timbering in the gables
+- A plank door hung between two old trunks grown together over it; windows framed in boughs, with crazy diamond panes
+- Snail shells, ivy and toadstools where another house has a plain cornice
+- A crooked field-stone chimney with two odd pots
+- Its own garden: moat, boulders, twig-railed bridge, lantern piers, flower beds, shrubs, a toadstool table and stools, bee skeps and a cabbage patch
+- Finished on every side, with a stable door and a kitchen wing at the back
+
+KIT VERSION
+- 119 parts, each printed in its own colours: it looks finished without painting.
+- Windows and doors are one piece each: the frame and glass push into the wall opening.
+- Supports removed, parts bagged by assembly step, with an illustrated build guide.
+- Every crooked part has its own shaped seat, peg or socket, so it fits one way. Assemble with CA (super) glue.
+
+BUILT & PAINTED VERSION
+- Fully assembled and glued, details hand-painted. Ready to set on your layout.
+
+SIZE
+- Footprint 9.2 x 8.1 in (233 x 205 mm) with its garden; 5.9 in (149 mm) tall.
+- Hollow inside, with room for LED lighting (not included).
+- [Only after an LED test: The printed window glass glows softly when lit from inside.]
+
+MATERIAL
+- PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as shingles, stone and rough plaster.
 
 Perfect for HO model railroads and dioramas.
 Not a toy: small parts, for ages 14+. Ships in a padded box.
