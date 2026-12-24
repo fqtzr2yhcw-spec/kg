@@ -1,6 +1,6 @@
 """Pack entries for the second batch of scenery packs (SCENERY_BATCH2.md), part c: city rooftops, the farmyard, the
 fishing wharf and the construction site (geometry in hoarch.scenes2c, scenes2c2 and scenes2c3). See hoarch.packs2."""
-from . import scenes2c as R, scenes2c2 as Y
+from . import scenes2c as R, scenes2c2 as Y, scenes2c3 as W, scenes2c4 as J
 from .loads2 import _p
 from .packs2 import TAIL, scene_pack
 
@@ -80,4 +80,84 @@ PACKS = dict([
                assembly=["Push the windmill wheel's shaft into the hole in the front of the gearbox, blades outward, with a drop of glue.",
                          "Drop the tail's tongue into the slot behind the gearbox, the vane pointing away from the wheel.",
                          "Glue the hen house's roof down onto its peaked top, the rooster over the pop door."]),
+    scene_pack("wharf", "Fishing Wharf", 1,
+               "A working fishing wharf, and the wharf to put it on: two planked sections on piles, each 88 x 56 mm, that butt "
+               "end to end into a pier 176 mm long. Lobster traps are stacked three high, laths, bows, net heads and all. There "
+               "are four banks dories: one with her oars and trawl tub aboard, two nested, and one to turn bottom up on the "
+               "trestles. Cod lie on ice in the fish boxes, herring in the bait barrels, and lobsters on their sorting trays. "
+               "Add the cleaning table with its knife and fillets, buoys on their racks, a life ring, nets heaped with their "
+               "corks on, a net hung out to dry that you can see through, a hand winch, a fisherman's anchor, bollards, coiled "
+               "hawsers, and gulls on the pilings.",
+               [_p("Wharf-section", W.wharf_section, "Gray", 2, None, "prints upside down, the deck on the plate"),
+                _p("Trap-stack", W.trap_stack, "Caramel", 1),
+                _p("Trap-row", W.trap_row, "Caramel", 1),
+                _p("Traps-on-end", W.trap_on_end, "Caramel", 1),
+                _p("Dory-with-oars", W.dory_oars, "Sunflower Yellow", 1),
+                _p("Dories-nested", W.dory_nested, "Mistletoe Green", 1),
+                _p("Dory-laid-up", W.dory_plain, "Red", 1, None, "goes bottom up on the trestles"),
+                _p("Trestle", W.trestle, "Caramel", 2),
+                _p("Fish-boxes", W.fish_boxes, "Caramel", 1, (W.WF_TOP, "Silver"), "the boxes tan, the fish and ice silver"),
+                _p("Bait-barrels", W.bait_barrels, "Caramel", 1, (W.WF_TOP, "Silver"), "the barrels tan, the herring silver"),
+                _p("Cleaning-table", W.cleaning_table, "Caramel", 1, (W.WF_TOP, "Silver"), "the table tan, the fish and tools silver"),
+                _p("Lobster-crate", W.lobster_crate, "Caramel", 2),
+                _p("Lobster-tray", W.lobster_tray, "Caramel", 2, (W.WF_BD, "Red"), "the tray tan, the lobsters red; sits on a crate"),
+                _stand(_p("Buoy-rack", W.buoy_rack, "Caramel", 1, (W.WF_BD, "Pumpkin Orange"), "the rack tan, the buoys orange")),
+                _stand(_p("Buoy-rack-tall", W.buoy_rack_tall, "Caramel", 1, (W.WF_BD, "Pumpkin Orange"), "the rack tan, the buoys orange")),
+                _stand(_p("Life-ring-rack", W.life_ring_rack, "Caramel", 1, (W.WF_BD, "Pumpkin Orange"), "the board tan, the ring orange")),
+                _p("Net-heap", W.net_heap, "Mistletoe Green", 1, (W.WF_NET, "Pumpkin Orange"), "the net green, the corks orange"),
+                _p("Net-flaked", W.net_flaked, "Mistletoe Green", 1, (W.WF_NET, "Pumpkin Orange"), "the net green, the corks orange"),
+                _p("Net-drying", W.net_drying, "Mistletoe Green", 1),
+                _p("Mooring-dolphin", W.dolphin, "Cocoa Brown", 1, (W.WF_PILE, "White"), "the piles brown, the caps and gull white"),
+                _p("Gull-piles", W.gull_piles, "Cocoa Brown", 1, (W.WF_PILE, "White"), "the piles brown, the gulls white"),
+                _p("Hand-winch", W.hand_winch, "Black", 1),
+                _p("Anchor-and-chain", W.anchor, "Black", 1),
+                _p("Bollard", W.bollard, "Black", 2),
+                _p("Rope-coils", W.rope_coils, "Caramel", 1)],
+               "36.99", "HO Scale Fishing Wharf Set 30 pc | Pier Sections, Dories, Lobster Traps, Nets, Buoys, Fish Boxes, Gulls | Color 1:87",
+               ["ho scale wharf", "ho scale dock", "ho lobster traps", "ho scale dory", "fishing pier ho", "harbor diorama",
+                "ho scale boat", "nautical miniature", "train layout scenery"] + TAIL,
+               dict(ebay="HO Scale Fishing Wharf Set 30 pc Pier Dories Lobster Traps Nets Buoys Gulls 1:87", era="1890s to modern"),
+               W.SCENES["wharf"], W.STANDINS, views=_views(0.72, 0.0),
+               assembly=["Butt the two wharf sections end to end, the sockets along the shore side.",
+                         "Drop the pegs under the buoy racks and the life ring's board into the pairs of sockets.",
+                         "Lay the red dory bottom up across the two trestles, and a lobster tray on each crate."]),
+    scene_pack("jobsite", "Construction Site", 1,
+               "Everything for a job in progress, and for closing the street in front of it. Two bays of tube scaffold, each two "
+               "lifts high with planked decks. A roll-off dumpster 58 mm long and a chain-lift skip, both heaped with broken "
+               "block, concrete and lath. An arched-spreader trench box, a towed mortar mixer with its grate and paddles, a "
+               "light tower on its trailer, two steel wheelbarrows and two portable toilets. Pallets of concrete block, "
+               "strapped brick and bagged mortar, a unit of plywood and framing lumber, a saw bench with the saw left in the "
+               "cut, and a gang box. For the street there are striped road barricades, folding A-frames with flashers, drums, "
+               "cones, and ROAD WORK AHEAD and DETOUR signs on their stands.",
+               [_stand(_p("Scaffold-bay", J.scaffold, "Sunflower Yellow", 2, None, "prints on its back")),
+                _p("Rolloff-dumpster", J.rolloff, "Mistletoe Green", 1, (J.JS_BIN, "Light Gray"), "the box green, the debris gray"),
+                _p("Skip", J.skip_bin, "Mistletoe Green", 1, (J.JS_BIN, "Light Gray"), "the skip green, the debris gray"),
+                _p("Trench-box", J.trench_box, "Sunflower Yellow", 1),
+                _p("Portable-toilet", J.toilet, "Marine Blue", 2, (J.JS_WC, "White"), "the walls blue, the roof and vent white"),
+                _p("Mortar-mixer", J.mixer, "Black", 1, (J.JS_RUN, "Sunflower Yellow"), "the running gear black, the machine yellow"),
+                _p("Light-tower-trailer", J.light_trailer, "Black", 1, (J.JS_RUN, "Sunflower Yellow"), "the running gear black, the housing yellow"),
+                _stand(_p("Light-tower-mast", J.light_mast, "Titan Gray", 1, None, "drops into the socket on the trailer")),
+                _p("Wheelbarrow", J.wheelbarrow, "Black", 2, (J.JS_RUN, "Sunflower Yellow"), "the frame and tyre black, the tray yellow"),
+                _p("Block-pallet", J.block_pallet, "Caramel", 1, (J.JS_PAL, "Light Gray"), "the pallet tan, the block gray"),
+                _p("Bag-pallet", J.bag_pallet, "Caramel", 1, (J.JS_PAL, "Light Gray"), "the pallet tan, the bags gray"),
+                _p("Brick-pallet", J.brick_pallet, "Caramel", 1, (J.JS_PAL, "Red"), "the pallet tan, the brick red"),
+                _p("Lumber-stack", J.lumber, "Caramel", 1),
+                _p("Saw-bench", J.saw_bench, "Caramel", 1),
+                _p("Gang-box", J.gang_box, "Titan Gray", 1),
+                _stand(_p("Road-barricade", J.barricade, "White", 2, (J.JS_BD, "Pumpkin Orange"), "the boards white, the stripes orange")),
+                _p("Barricade-feet", J.barricade_feet, "Titan Gray", 2),
+                _p("A-frame-barricade", J.aframe, "Black", 2, (J.JS_MAT, "Pumpkin Orange"), "the feet black, the barricade orange"),
+                _p("Drums", J.drums, "Black", 1, (J.JS_MAT, "Pumpkin Orange"), "the rubber rings black, the drums orange"),
+                _p("Cones", J.cones, "Black", 1, (J.JS_MAT, "Pumpkin Orange"), "the asphalt black, the cones orange"),
+                _stand(_p("Sign-road-work", J.sign_work, "Pumpkin Orange", 1, (J.JS_SIGN, "Black"), "the sign orange, the legend black")),
+                _stand(_p("Sign-detour", J.sign_detour, "Pumpkin Orange", 1, (J.JS_SIGN, "Black"), "the sign orange, the legend black")),
+                _p("Sign-stand", J.sign_foot, "Titan Gray", 2)],
+               "36.99", "HO Scale Construction Site Set 30 pc | Scaffold, Dumpsters, Mixer, Light Tower, Barricades, Cones, Signs | Color 1:87",
+               ["ho scale construction", "ho scaffolding", "ho scale dumpster", "ho traffic cones", "road work signs ho", "portable toilet ho",
+                "job site diorama", "ho street scene", "train layout scenery"] + TAIL,
+               dict(ebay="HO Scale Construction Site Set 30 pc Scaffold Dumpster Barricade Cone Signs 1:87", era="modern"),
+               J.SCENES["jobsite"], J.STANDINS, views=_views(0.72, 0.0),
+               assembly=["Drop the pegs under each road barricade into the two sockets of its feet, and each sign's peg into its stand.",
+                         "Drop the light tower's mast into the socket at the front of the trailer's housing, lamps facing the side you like.",
+                         "Stand the scaffold bays on their sills; set side by side, their decks make one run."]),
 ])
