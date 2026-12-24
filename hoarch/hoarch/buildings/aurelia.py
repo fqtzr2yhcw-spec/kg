@@ -226,6 +226,13 @@ PANELS = [   # name, face, middle, foot, width, height, relief
 PILE = [("e", y) for y in (AY + 2.6, YM - 50.7, YM + 50.7, Y1 - 2.6)] + [("n", x) for x in (AX + 2.6, AX + 31.2, X1 - 31.2, X1 - 2.6)] + [("n", x) for x in (XBD - 15.0, XBD + 15.0)]
 
 
+PIERW = (116.2, 146.2, 176.2, 206.2, Y1 - 2.6)          # and on the auditorium's west wall
+
+
+def _pierbox(piers):
+    return union([box([-2.1, 0, -2.0], [2.1, 200, 0.5]).transform(FACE[f](c, 0.0)) for f, c in piers])
+
+
 def _panels(z0, z1):
     return [p for p in PANELS if z0 <= p[3] < z1]
 
@@ -304,10 +311,10 @@ def walls(kit, keep):
     skin = skin - slab(SLOT, 0, 99)
     lands = _lands(ZF, Z1)
     speeds = S.speed(front, (42.2, 44.2, 46.2)) + S.speed(front, (12.0,), h=0.6)
-    stair = box([XBD - 70.0, Y1, 0.0], [XBD + 9.6, Y1 + 12, Z1 + 0.1])
+    stair = box([XBD - 70.0, Y1, 0.0], [XBD + 10.6, Y1 + 12, Z1 + 0.1])
     scen = box([XSC - 12.3, Y1 - 1, 0.0], [XSC + 12.3, Y1 + 9, 40.0])
-    signs = union([box([x - 13.5, 0, 38.0], [x + 13.5, FY + 0.01, 48.0]) for _, x in SHOPX] + [box([0, y - 13.5, 38.0], [FY + 0.01, y + 13.5, 48.0]) for _, y in SHOPY])
-    m = m - (speeds - signs - lands - scen - slab(off(ENTRY, 2.0), 0, 99) - slab(D50.offset(1.0) ^ S.fan(C, B0 - 1, B1 + 1, 90), 0, 99))
+    signs = union([box([x - 13.5, 0, 38.0], [x + 13.5, FY + 1.0, 48.0]) for _, x in SHOPX] + [box([0, y - 13.5, 38.0], [FY + 1.0, y + 13.5, 48.0]) for _, y in SHOPY])
+    m = m - (speeds - signs - lands - scen - _pierbox(PILE) - slab(off(ENTRY, 2.0), 0, 99) - slab(D50.offset(1.0) ^ S.fan(C, B0 - 1, B1 + 1, 90), 0, 99))
     m = m + (skin - joints - lands - stair - scen)
     # panels in their pockets, piers between them
     piers = []
@@ -336,9 +343,9 @@ def walls(kit, keep):
     inn = slab(off(UP, -1.0), 0, 200)
     sp = S.speed(AUD.cs, (88.6, 90.8, 93.0)) + (S.speed(DRUM.cs, (69.8,), h=0.6))
     zp = lambda f, c: FACE[f](c, ZU)
-    m = m - (sp - lands)
+    m = m - (sp - lands - _pierbox(PILE + [("a", y) for y in PIERW]))
     ribs = [_pilaster(4.0, ZE - ZU).transform(zp(f, c)) for f, c in PILE]
-    ribs += [_pilaster(4.0, ZE - ZU).transform(FACE["a"](y, ZU)) for y in (116.2, 146.2, 176.2, 206.2, Y1 - 2.6)]
+    ribs += [_pilaster(4.0, ZE - ZU).transform(FACE["a"](y, ZU)) for y in PIERW]
     m = m + union(ribs) - slab(AUDI, 0, 99)
     m = m - union([S.pocket(_P(w, h)).transform(FACE[f](c, z)) for _, f, c, z, w, h, _ in _panels(Z1, 200)])
     m = m - _cuts(ZU, 200.0) - union([box([x - 2.65, AY - 3, ZU - 1], [x + 2.65, AY, 140.0]) for x in (XM - 25, XM, XM + 25)])
@@ -550,7 +557,7 @@ def entry(kit, keep):
             render=[("Red", slab(off(region, -0.15), ZF - 1.2, ZF)), ("Beige", slab((rel ^ off(region, -0.15)) - seat, ZF, ZF + 0.4))])
     base = S.booth_base().translate([*bc, ZF])
     kit.add("BOOTH-foot", "Turquoise", base, group="marquee")
-    kit.add("BOOTH-glass", "Black", S.booth_glass(h=13.8).translate([*bc, ZF + 9.6 - 1.0]), group="marquee")
+    kit.add("BOOTH-glass", "Black", S.booth_glass(h=13.0).translate([*bc, ZF + 9.6 - 1.0]), group="marquee")
     kit.add("BOOTH-frame", "Silver", S.booth_frame(face=AZ).translate([*bc, ZF + 9.6]), P=print_flip(), group="marquee")
 
 

@@ -397,7 +397,7 @@ def _goods(kind, u, v):
     if kind == "sundae":
         return T(cs_union([rect(-1.3, 0, 1.3, 0.8), rect(-0.45, 0.7, 0.45, 2.0), poly([(-0.8, 1.9), (0.8, 1.9), (1.7, 4.0), (-1.7, 4.0)]), circle((-0.8, 4.4), 0.95, 16), circle((0.8, 4.4), 0.95, 16), circle((0, 5.3), 0.9, 16)]))
     if kind == "books":
-        return T(cs_union([rect(x, 0, x + 0.85, h) for x, h in ((-3.0, 3.4), (-1.9, 2.8), (-0.8, 3.6), (0.3, 3.0))] + [poly([(1.7, 0), (2.6, 0), (3.6, 3.0), (2.7, 3.3)])]))
+        return T(cs_union([rect(x, 0, x + 0.85, h) for x, h in ((-3.2, 3.4), (-1.85, 2.8), (-0.5, 3.6))] + [poly([(0.9, 0), (1.8, 0), (2.8, 3.0), (1.9, 3.3)])]))
     if kind == "flowers":
         return T(cs_union([poly([(-1.1, 0), (1.1, 0), (1.5, 1.9), (-1.5, 1.9)]), rect(-0.4, 1.8, 0.4, 4.0), circle((0, 4.7), 1.15, 14), circle((-1.6, 3.4), 0.95, 14), circle((1.6, 3.4), 0.95, 14),
                            stroke([(0, 1.9), (-1.6, 3.4)], 0.8), stroke([(0, 1.9), (1.6, 3.4)], 0.8)]))
@@ -721,10 +721,13 @@ def panel(cs, relief=None, plain=None):
     n = int(round(PD / 0.2))
     out = [ext(cs ^ rect(-999, -999, 999, b[3] - PD + 0.2 * (k + 1)), -PD + 0.2 * k, -PD + 0.2 * (k + 1) + 0.001) for k in range(n)]
     f, pr = brickwork(cs)
+    f = f.offset(-0.22, MIT, 4.0).offset(0.22, MIT, 4.0)
+    if relief is not None:                                  # a mortar's width of plain wall round the paint, no slivers of brick
+        f = (f - relief.offset(0.45, RND, 2.0, 12)).offset(-0.25, MIT, 4.0).offset(0.25, MIT, 4.0)
     if relief is None:
         out += [ext(f, -0.01, 0.4), ext(pr, 0.39, 0.8)]
     else:
-        out += [ext(f - relief, -0.01, 0.4), ext(relief, -0.01, 1.0)]
+        out += [ext(f, -0.01, 0.4), ext(relief, -0.01, 1.0)]
     return union(out), round(PD + 0.4, 1)
 
 
@@ -906,16 +909,16 @@ def booth_base(r=6.4, h=9.6):
     ribs = [box([r - 0.6, -0.55, 0.4], [r + 0.3, 0.55, h - 1.2]).rotate([0, 0, 360.0 * k / 22]) for k in range(22)]
     cap = union([M.cylinder(0.201, r - 0.2 + 0.2 * (k + 1), r - 0.2 + 0.2 * (k + 1), 64).translate([0, 0, h - 1.6 + 0.2 * k]) for k in range(5)]) + M.cylinder(0.6, r + 0.8, r + 0.8, 64).translate([0, 0, h - 0.6])
     m = m + union(ribs) + cap
-    return m - M.cylinder(1.21, r - 2.0, r - 2.0, 48).translate([0, 0, h - 1.2])     # the glass drum's foot stands in it
+    return m - M.cylinder(1.21, r - 1.6, r - 1.6, 48).translate([0, 0, h - 1.2])     # the glass drum's foot stands in it
 
 
 def booth_glass(r=5.0, h=14.0):
     """The box office's rounded glass, one drum: a foot peg, sunk joints between the bent panes."""
-    m = M.cylinder(1.1, r - 0.75, r - 0.75, 48) + M.cylinder(h, r, r, 64).translate([0, 0, 1.0])
+    m = M.cylinder(1.1, r - 0.35, r - 0.35, 48) + M.cylinder(h, r, r, 64).translate([0, 0, 1.0])
     return m
 
 
-def booth_frame(r=5.15, h=14.0, t=1.2, face=-90.0):
+def booth_frame(r=5.15, h=13.2, t=1.2, face=-90.0):
     """The box office's chromium frame: a sill ring, six mullions, a head ring, and the cap in three
     shrinking tubes, all one piece printed upside down on its cap. The pane toward ``face`` has the
     ticket window: a sunrise grille over a pay slot. z = 0 is the sill's foot."""
@@ -930,12 +933,15 @@ def booth_frame(r=5.15, h=14.0, t=1.2, face=-90.0):
         A = az_frame((0, 0), 0.0, face + 360.0 * k / n)
         cs = top
         if k == 0:
-            g = cs_union([rect(-9, 5.4, 9, 6.4)]) + (circle((0, 6.0), 2.2, 28) - circle((0, 6.0), 1.2, 28))
+            dia = poly([(-2.3, 6.4), (0.0, 4.1), (2.3, 6.4), (0.0, 8.7)])
+            g = cs_union([rect(-9, 5.9, 9, 6.9), rect(-0.5, 8.0, 0.5, h), dia]) - off(dia, -0.9)
             cs = top - g
         cut.append(ext(cs, 1.0, 20.0).transform(A))
     body = body - union(cut)
-    cap = M.cylinder(1.4, R + 1.3, R + 1.3, 72) + M.cylinder(0.41, R + 0.8, R + 0.8, 72).translate([0, 0, 1.39]) + M.cylinder(1.2, R + 0.1, R + 0.1, 72).translate([0, 0, 1.79]) + M.cylinder(1.4, R - 1.6, R - 1.6, 64).translate([0, 0, 2.98])
-    return body + cap.translate([0, 0, h - 0.01])
+    # the cap: every step sloped 45 degrees, for it prints head down
+    cap = M.revolve(poly([(0, 0), (R + 1.3, 0), (R + 1.3, 1.2), (R + 0.5, 2.0), (R + 0.5, 2.6), (R - 0.7, 3.8), (R - 0.7, 4.8), (0, 4.8)]), 72)
+    fl = M.revolve(poly([(R - 0.4, -1.31), (R, -1.31), (R + 1.3, 0.01), (R - 0.4, 0.01)]), 72)     # a flare under its edge
+    return body + (cap + fl).translate([0, 0, h - 0.01])
 
 
 # ================================================================== the paving
@@ -1034,7 +1040,9 @@ def exit_stair(x0, x1, L, z1, d=8.6, H=11.0):
     sl = poly([(x0 + 0.1, z1 + 0.8), (x0 + 0.1, z1 - 5.4), (x0 - L * (1 - 3.0 / z1) , 0.0), (x0 - L - 1.6, 0.0), (x0 - L - 1.6, 1.2)])
     V = np.array([[1.0, 0, 0, 0], [0, 0, 1.0, 0], [0, 1.0, 0, 0]])                   # (x, z) drawn, raised along y
     string = lambda y0, y1: (M.extrude(sl, y1 - y0).transform(V).translate([0, y0, 0]))
-    m = union(m) + st + string(0.0, 1.4) + string(d - 1.4, d)
+    (xa, za), (xb, zb) = (x0 + 0.1, z1 - 5.4), (x0 - L * (1 - 3.0 / z1), 0.0)       # a sloping soffit closes the flight below
+    sof = M.extrude(poly([(xa, za), (xb, zb), (xb - 1.6, zb), (xa, za + 1.7)]), d).transform(V)
+    m = union(m) + st + sof + string(0.0, 1.4) + string(d - 1.4, d)
     # the rail: two pipes on stout posts, a wide foot band glued to the outer string
     c0, c1 = (x0 - L - 1.0, 0.0), (x0, z1)
     line = lambda dv: [(c0[0], c0[1] + dv + 0.0), (c1[0], c1[1] + dv), (x1, z1 + dv)]
