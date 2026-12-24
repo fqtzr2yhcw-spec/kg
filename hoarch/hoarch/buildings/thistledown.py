@@ -1,20 +1,21 @@
 """The Thistledown: an original HO-scale (1:87.1) storybook cottage; building 124, the house pilot of the city and factory
-batch (its ornament is hoarch.storybook). Built as a film art director would have built it in 1921: nothing straight, and all
-of it on purpose.
+batch. Its ornament is hoarch.storybook.
 
-A tall thin front gable, a long low house whose back roof comes nearly to the ground, a leaning witch's-hat stair turret in the
-corner between them with the door at its foot, a crooked field-stone chimney and a kitchen wing, in a planted garden behind a
-moat with a humped bridge.
+A cottage of the 1920s storybook style, built so that nothing in it is straight, and all of it on purpose: a tall thin front
+gable, a long low house whose back roof comes nearly to the ground, a leaning stair turret under a tall pointed hat in the
+corner between them with the front door at its foot, a crooked field-stone chimney and a kitchen wing, in a planted garden
+behind a moat with a humped bridge.
 
-- Walls: rough trowelled plaster, one ring for the ground storey, one piece on its own floor for everything above it (three
-  gables and the turret). Odd field stones push out through holes in the plaster from plates glued behind it.
-- Roofs: cut where the slopes flatten out. The steep tops are hollow and print upright; the eaves have flat soffits, print on
-  them, and drop over pegs on the wall tops. The shingle courses wander, but run level at the cut, so the joint is a course.
-- Cornices: the joint, snail-shell joist ends under a crooked log; the eaves, a carved beam grown over with ivy (timber, then
-  green) under toadstool corbels (caps, then gills and stems); the turret has both as rings let into its wall.
+- Walls: rough trowelled plaster, one ring for the ground storey and one piece on its own floor for everything above it (three
+  gables and the turret). Odd field stones push out through the plaster and climb the corners.
+- Roofs: shingles in wandering courses on ridges that sag. They are cut where the slopes flatten out: the steep tops are hollow
+  and print upright; the eaves have flat soffits and drop over pegs on the wall tops. The courses run level at the cut, so the
+  joint is just another course.
+- Cornices: at the joint, snail-shell joist ends under a crooked log; at the eaves, a hewn beam grown over with ivy under
+  toadstool corbels; the turret has both as rings let into its wall.
 - Windows: frames of boughs with crazy diamond leads below, toadstool frames above, burdock leaves over the attic lights.
-- No part counts on the slicer's brim: the chimney is cut into short lengths with tenons, and what stands on a narrow foot has
-  a sheet of its own to peel off (storybook.peel_foot).
+- No part needs a brim: the chimney comes in short lengths with tenons, and what stands on a narrow foot has a thin sheet of its
+  own to peel off.
 
 usage: python3 -m hoarch.buildings.thistledown [check] [export]
 """
@@ -37,15 +38,15 @@ from hoarch.shell import Block
 NAME = "The Thistledown"
 COLORS = {"Plaster": "#E6DFCB", "Timber": "#4F3F24", "Shingle": "#6F5034", "Shutters": "#950051", "Stone": "#8C8D8F", "Caps": "#AE835B",
           "Ivy": "#057748", "Water": "#0078BF", "Lawn": "#3F8E43", "Earth": "#7D6556", "Path": "#A6A9AA", "Thistle": "#AE96D4", "Pots": "#9D432C",
-          "Windows_Timber": "#4F3F24", "Windows_Doors": "#950051"}
+          "Windows_Timber": "#4F3F24", "Windows_Leaves": "#950051"}
 RENDER_MAT = {"Plaster": "plaster", "Timber": "timber", "Shingle": "shingle", "Shutters": "shutters", "Stone": "fieldstone", "Caps": "caps", "Ivy": "ivy",
               "Water": "water", "Lawn": "lawngreen", "Earth": "earth", "Path": "path", "Thistle": "thistle", "Pots": "pots", "Windows_Timber": "timber",
-              "Windows_Doors": "shutters", "Glass": "glass"}
+              "Windows_Leaves": "shutters", "Glass": "glass"}
 PALETTE = {"plaster": ["#E6DFCB", 0.92, 0.0], "timber": ["#4F3F24", 0.8, 0.0], "shingle": ["#6F5034", 0.75, 0.0], "shutters": ["#950051", 0.8, 0.0],
            "fieldstone": ["#8C8D8F", 0.9, 0.0], "caps": ["#AE835B", 0.75, 0.0], "ivy": ["#057748", 0.8, 0.0], "water": ["#0078BF", 0.25, 0.0],
            "lawngreen": ["#3F8E43", 0.9, 0.0], "earth": ["#7D6556", 0.95, 0.0], "path": ["#A6A9AA", 0.9, 0.0], "thistle": ["#AE96D4", 0.8, 0.0],
            "pots": ["#9D432C", 0.8, 0.0]}
-VIEWS = {"hero": [-34, 15, 70, 0.66, [0, -6, -10]], "front": [0, 7, 85, 0.66, [0, 0, -8]], "rear": [152, 20, 70, 0.68, [0, 0, -10]],
+VIEWS = {"hero": [-34, 15, 70, 0.69, [0, -6, -14]], "front": [0, 7, 85, 0.66, [0, 0, -8]], "rear": [152, 20, 70, 0.68, [0, 0, -10]],
          "door": [-14, 10, 85, None, [112, 56, 40], 330], "aerial": [-28, 42, 60, 0.86, [0, 0, -10]], "right": [48, 16, 70, 0.80, [0, 0, -14]],
          "bridge": [-24, 20, 85, None, [122, 34, 20], 260], "table": [20, 24, 85, None, [196, 66, 22], 300], "back": [168, 16, 85, None, [150, 160, 40], 420],
          "gable": [-22, 8, 85, None, [72, 56, 92], 330], "west": [-70, 14, 85, None, [42, 90, 40], 420]}
@@ -376,7 +377,7 @@ class House:
                 self.w1 = self.w1 - cut
             else:
                 self.w2 = self.w2 - cut
-            col = "Windows_Doors" if kind == "door" else "Windows_Timber"
+            col = "Windows_Leaves" if kind == "door" else "Windows_Timber"
             zones = [("Glass", sp["glass"]), (col, sp["sash"]), ("Timber", sp["frame"])]
             kit.add(("DOOR-" if kind == "door" else "WIN-") + name, col, sp["insert"].transform(A), P=inv34(A), group="inserts",
                     render=[(c, m.transform(A)) for c, m in zones], change=(sp["change"], "Timber") if kind == "door" else None)
@@ -729,7 +730,7 @@ def _garden(kit, h):
             p = (r_.uniform(b[0], b[2]), r_.uniform(b[1], b[3]))
             for _ in range(3):
                 q = (p[0] + r_.uniform(-1.3, 1.3), p[1] + r_.uniform(-1.3, 1.3))
-                tuft.append(M.cylinder(1.6, 0.75, 0.4, 8).translate([q[0], q[1], G - 0.3 + 0.3 * r_.uniform(0, 1)]))
+                tuft.append(M.cylinder(1.6, 0.85, 0.62, 8).translate([q[0], q[1], G - 0.3 + 0.3 * r_.uniform(0, 1)]))
         m = (body + (union(tuft) ^ slab(cs, 0, 40))) ^ slab(cs, 0.0, 40.0)
         return m
     pockets = [slab(foot_house, G - 1.0, 60.0), slab(CS1.offset(-7.0, JoinType.Miter, 4.0), 1.6, 60.0)]

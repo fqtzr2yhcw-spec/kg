@@ -1996,8 +1996,9 @@ from timber to stone (the vine).
      seats and a BRIDGE-rail along each edge.
 """, """Peel off the thin feet first (the tall roofs, the chimney, the beams): bend the sheet down along its scored line. Roof
 tops, eaves, walls and chimney print upright; the toadstool strips and the turret's snails upside down; beams, timbers,
-boards, shutters and the bridge's rails on their backs; the bridge's deck on its side. Windows and doors print face up
-with supports under their frames only. One change each: beams timber to green, toadstools caps to white, beds green to
+boards, shutters and the bridge's rails on their backs; the bridge's deck on its side. Windows (Windows_Timber)
+and doors (Windows_Leaves: the plum leaves, then the timber) print face up with supports ON, which stand under their
+frames only. One change each: beams timber to green, toadstools caps to white, beds green to
 lilac, the ground earth to lawn, the water blue to lily pads, the top of the chimney to its pots.
 """),
     "section4": ("SECTION HOUSE No. 4 - TOOL HOUSE AND SPEEDER SHED", """  1. TOOL-FOUNDATION on the layout, the door side toward the track; TOOL-WALLS onto it; the door and windows; TOOL-CORNICE-frieze, then TOOL-CORNICE-crown; TOOL-ROOF; STOVEPIPE down into the hole in the back slope.

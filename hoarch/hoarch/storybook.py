@@ -844,7 +844,7 @@ def _window(op, leads, mull, parts, seat):
     chips = [c.offset(0.06, MIT, 4.0) for c in (cs_union(lights) - lead).decompose() if c.offset(-0.75, RND, 2.0, 16).area() < 1e-6]
     lead = lead + (cs_union(chips) ^ plug) if chips else lead      # (a corner too small to print open is lead)
     solid = plug - cs_union(lights)
-    sash = ext(solid + lead, -PL + GL - 0.01, -PL + GL + 1.0) + ext(solid, -PL + GL, 0.02)
+    sash = ext(solid + lead, -PL + GL - 0.01, -PL + GL + 1.2) + ext(solid, -PL + GL, 0.02)
     # the frame's own lining stands in the opening's edge and carries the surround
     lining = plug - plug.offset(-0.6, MIT, 4.0)
     frame = union([ext(lining, -0.9, 0.3)] + parts)
@@ -970,7 +970,7 @@ def door_storybook(w=12.4, h=24.0, seed=0):
     """The front door: round-topped, five split planks, three long strap hinges that fork and curl like fern tips, a ring on a
     leaf-shaped plate, a leaded eye at head height. Its frame is two old trunks rooted either side of the sill, leaning together
     and grafted over the door in a burr with a hollow in it, toadstools at one root, ivy up the other.
-    Planks print to 1.0 mm in their own colour, the ironwork and the trunks above (``change``)."""
+    Planks print to 1.4 mm in their own colour, the ironwork and the trunks above (``change``)."""
     r = w / 2
     vs = h - r
     a = np.linspace(0, math.pi, 26)
@@ -999,7 +999,7 @@ def door_storybook(w=12.4, h=24.0, seed=0):
     ringh = circle((3.65, h * 0.425), 1.15, 24) - circle((3.65, h * 0.425), 0.6, 18)
     iron = cs_union(iron) ^ plug.offset(-0.35, MIT, 4.0)
     studs = [circle((x, v), 0.32, 10) for v in (3.2, h * 0.47, h * 0.80) for x in (-w / 2 + 1.6, -w / 2 + 3.6)]
-    parts = [ext(iron, F - 0.5, F + 0.5), ext(cs_union(studs), F + 0.4, F + 0.8), ext(plate, F - 0.5, F + 0.5), ext(ringh, F + 0.4, F + 0.9)]
+    parts = [ext(iron, F - 0.5, F + 0.6), ext(cs_union(studs), F + 0.5, F + 0.8), ext(plate, F - 0.5, F + 0.6), ext(ringh, F + 0.5, F + 1.0)]
     eye_hole = ext(eye - ebar, F - 0.6, F + 1)
     # the trunks
     y = vs
@@ -1032,7 +1032,7 @@ def door_storybook(w=12.4, h=24.0, seed=0):
     glass = ext(eye, B, F - 0.6)
     m = planks + frame + glass
     seat = cs_union([whole, op] + [c for t in caps for c in t] + [_clean(cs_union(lv))]) ^ ground_
-    return dict(insert=max(m.decompose(), key=lambda q: q.volume()), n=len(m.decompose()), glass=M(), sash=planks, frame=frame - planks, cut=op, seat=seat, change=round((F - 0.4 - B) / 0.2) * 0.2)
+    return dict(insert=max(m.decompose(), key=lambda q: q.volume()), n=len(m.decompose()), glass=M(), sash=planks, frame=frame - planks, cut=op, seat=seat, change=1.4)
 
 
 def door_kitchen(w=9.0, h=18.6, seed=0):
@@ -1056,9 +1056,9 @@ def door_kitchen(w=9.0, h=18.6, seed=0):
     shoe = bough(np.c_[1.15 * np.sin(t), h + 1.35 - 1.2 * np.cos(t) * -1.0], 0.6, 0.6, 0, wob=0.0, n=3) ^ lintel.offset(1.0, RND, 2.0, 16)
     fr = _clean(cs_union(posts + [lintel])) ^ ground_
     casing = (op.offset(0.7, MIT, 4.0) - inside) ^ ground_
-    frame = union([ext(iron, F - 0.5, F + 0.5), ext(plug - plug.offset(-0.8, MIT, 4.0), F - 0.5, 0.3), ext((fr + casing) - inside, 0.0, 1.2), ext(fr.offset(-0.35, RND, 2.0, 16) - inside, 1.19, 1.8), ext(shoe - inside, 1.0, 2.2)])
+    frame = union([ext(iron, F - 0.5, F + 0.6), ext(plug - plug.offset(-0.8, MIT, 4.0), F - 0.5, 0.3), ext((fr + casing) - inside, 0.0, 1.2), ext(fr.offset(-0.35, RND, 2.0, 16) - inside, 1.19, 1.8), ext(shoe - inside, 1.0, 2.2)])
     m = planks + frame
-    return dict(insert=max(m.decompose(), key=lambda q: q.volume()), n=len(m.decompose()), glass=M(), sash=planks, frame=frame - planks, cut=op, seat=cs_union([fr, casing, op, shoe]), change=1.0)
+    return dict(insert=max(m.decompose(), key=lambda q: q.volume()), n=len(m.decompose()), glass=M(), sash=planks, frame=frame - planks, cut=op, seat=cs_union([fr, casing, op, shoe]), change=1.4)
 
 
 # ------------------------------------------------------------------ the chimney
@@ -1325,7 +1325,7 @@ def flower_bed(cs, z0, seed=0, hc=4.4, kind="thistle", density=0.055):
         if kind == "thistle" and i % 4 != 3:                      # a globe thistle: stalk, cup, a tuft that spreads
             prof = [(1.25, 0.5), (0.9, hc - 1.4 + k * 0.4), (1.0, hc - 1.0 + k * 0.5), (1.55, hc - 0.2 + k * 0.5), (1.6, hc + 0.4 + k * 0.5), (1.05, hc + 1.0 + k * 0.5), (1.35, hc + 1.7 + k * 0.5), (0.8, hc + 2.0 + k * 0.5)]
         else:                                                    # a foxglove: a spire of bells
-            prof = [(1.5, 0.5), (1.2, hc - 0.6), (1.45, hc), (1.0, hc + 0.8), (1.3, hc + 1.3), (0.85, hc + 2.1 + k * 0.4), (1.1, hc + 2.6 + k * 0.5), (0.55, hc + 3.6 + k)]
+            prof = [(1.5, 0.5), (1.2, hc - 0.6), (1.45, hc), (1.0, hc + 0.8), (1.3, hc + 1.3), (0.85, hc + 2.1 + k * 0.4), (1.1, hc + 2.6 + k * 0.5), (0.68, hc + 3.6 + k)]
         for (r0, a0), (r1, a1) in zip(prof[:-1], prof[1:]):
             out.append(M.cylinder(a1 - a0 + 0.01, r0, r1, 12).rotate([0, 0, float(rng.uniform(0, 30))]).translate([x, y, z0 + a0]))
     m = union(out) ^ slab(cs, z0, z0 + 30)

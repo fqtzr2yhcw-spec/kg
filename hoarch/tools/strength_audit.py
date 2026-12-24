@@ -20,6 +20,7 @@ base, the dunnage or the stand; a lamp's lantern on its shaft is the design, and
 by thin); or any floating region. Thin is listed for review.
 
 usage: python3 tools/strength_audit.py [pack ...]     (no packs: all of them)
+       python3 tools/strength_audit.py --buildings <building> ...     (windows and doors, printed on supports, left out)
 """
 import math
 import sys
@@ -112,5 +113,28 @@ def main(keys):
     return nflag
 
 
+def buildings(keys):
+    from _common import building
+    nflag = n = 0
+    for k in keys:
+        seen = set()
+        for p in building(k).build().parts:
+            if p.key in seen or p.color.startswith("Windows"):
+                continue
+            seen.add(p.key)
+            n += 1
+            a = audit(p.printed())
+            why = flagged(a)
+            nflag += bool(why)
+            if why or a["tall"] > 1.2:
+                print(f"{'!!' if why else '  '} {k:13s} {p.name:26s} H {a['H']:5.1f}  contact {a['contact']:7.1f} mm2 "
+                      f"({a['frac'] * 100:3.0f} %)  tall {a['tall']:4.2f}  neck {a['neck'] * 100:3.0f} % at {a['neck_z']}  "
+                      f"thin {a['thin']:6.1f}  float {a['floating']}  {' '.join(why)}", flush=True)
+    print(f"building pieces checked: {n}, flagged: {nflag}")
+    return nflag
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--buildings"]:
+        sys.exit(1 if buildings(sys.argv[2:]) else 0)
     sys.exit(1 if main(sys.argv[1:] or list(PACKS)) else 0)
