@@ -45,12 +45,12 @@ BUILDINGS = [
     ("whitmore", "The Whitmore"), ("pennock", "The Pennock"), ("oakhurst", "The Oakhurst"), ("vantassel", "The Van Tassel"), ("hathaway", "The Hathaway"), ("chatham", "The Chatham"), ("winthrop", "The Winthrop"), ("westbrook", "The Westbrook"), ("ellsworth", "The Ellsworth"), ("fairhaven", "The Fairhaven"),
     ("prescott", "The Prescott"), ("bellerive", "The Bellerive"), ("pinckney", "The Pinckney"), ("randolph", "The Randolph"), ("stauffer", "The Stauffer"), ("porter", "The Porter"), ("pingree", "The Pingree"), ("alvarado", "The Alvarado"), ("brenton", "The Brenton"), ("ridgely", "The Ridgely"), ("arroyo", "The Arroyo"), ("hollister", "The Hollister"), ("wrightwood", "The Wrightwood"), ("ashcombe", "The Ashcombe"), ("capistrano", "The Capistrano"), ("kittredge", "The Kittredge"), ("pullman", "The Pullman"), ("lindenwald", "The Lindenwald"), ("stickley", "The Stickley"), ("sandoval", "The Sandoval"), ("millbrook", "The Millbrook Depot"), ("brendan", "St. Brendan's Church"), ("harmon", "Harmon Town Hall"), ("engine3", "Engine Company No. 3"), ("lakeshore", "The Lakeshore Freight House"), ("pleasant", "Pleasant Valley School"), ("thorne", "The Thorne Livery"), ("mxtower", "MX Tower"), ("tank12", "Water Tank No. 12"), ("greenfield", "The Greenfield Bandstand"), ("blackwater", "The Blackwater Coaling Tower"), ("stonehaven", "The Stonehaven Tunnel Portals"), ("sandhouse", "The Blackwater Sand House"), ("enginehouse", "The Blackwater Engine House"), ("yardoffice", "The Blackwater Yard Office"), ("section4", "Section House No. 4"), ("shanty", "The Crossing Shanty and Oil House"), ("kilnridge", "The Kiln Ridge Tunnel Portals"), ("millcreek", "The Mill Creek Bridge"), ("beaverrun", "The Beaver Run Trestle"), ("montclair", "The Montclair"), ("lafayette", "The Lafayette"), ("delacroix", "The Delacroix"), ("belcourt", "The Belcourt"), ("valcour", "The Valcour"), ("chevalier", "The Chevalier"), ("marchand", "The Marchand"), ("rochambeau", "The Rochambeau"), ("beauvais", "The Beauvais"), ("fontaine", "The Fontaine"),
     ("wyndham", "The Wyndham"), ("evangeline", "The Evangeline"), ("bellosguardo", "The Bellosguardo"), ("chantilly", "The Chantilly"), ("vanderlyn", "The Vanderlyn"), ("zenobia", "The Zenobia"), ("thornbury", "The Thornbury"), ("foscari", "The Foscari"), ("carrington", "The Carrington"), ("ravenhurst", "The Ravenhurst"),
-    ("kenmore", "The Kenmore"), ("sakonnet", "The Sakonnet"), ("marisol", "The Marisol"), ("fevre", "The Fevre"), ("bethel", "The Bethel Grove Cottages"), ("piney", "The Piney"), ("marigny", "The Marigny"), ("paloma", "The Paloma"), ("severn", "The Severn"), ("raquette", "The Raquette"), ("sebago", "The Sebago"), ("prow", "The Prow"), ("laurel", "The Laurel"), ("ashgrove", "The Ashgrove"), ("tannenbrook", "The Tannenbrook Brewery"), ("aurelia", "The Aurelia Theatre"), ("halfway", "The Halfway Station and Cafe"), ("thistledown", "The Thistledown"),
+    ("kenmore", "The Kenmore"), ("sakonnet", "The Sakonnet"), ("marisol", "The Marisol"), ("fevre", "The Fevre"), ("bethel", "The Bethel Grove Cottages"), ("piney", "The Piney"), ("marigny", "The Marigny"), ("paloma", "The Paloma"), ("severn", "The Severn"), ("raquette", "The Raquette"), ("sebago", "The Sebago"), ("prow", "The Prow"), ("laurel", "The Laurel"), ("ashgrove", "The Ashgrove"), ("tannenbrook", "The Tannenbrook Brewery"), ("harkness", "The Harkness Foundry"), ("aurelia", "The Aurelia Theatre"), ("halfway", "The Halfway Station and Cafe"), ("thistledown", "The Thistledown"),
 ]
 NAMES = dict(BUILDINGS)
 # building numbers: the place in the list, but for the city and factory batch, whose numbers were given in the plan
 # (BUILDINGS_BATCH_CITY.md) and which are finished out of order
-NUMBERS = {**{k: n for n, (k, _) in enumerate(BUILDINGS, 1)}, "tannenbrook": 116, "aurelia": 120, "halfway": 121, "thistledown": 124}
+NUMBERS = {**{k: n for n, (k, _) in enumerate(BUILDINGS, 1)}, "tannenbrook": 116, "harkness": 117, "aurelia": 120, "halfway": 121, "thistledown": 124}
 HO = 87.1
 
 INK = colors.HexColor("#2B2B2B")
@@ -361,12 +361,20 @@ FINISH = [
 ]
 
 # a building without shutters, porch or chimneys (AS.FRAMES)
-PLAIN = [("windows, doors and shutters", "windows, doors and shop fronts"),
-         ("into brick and stone joints, wiped off the faces; a light dry-brush of the trim colour over cornices and brackets",
-          "into the brick panels, the tile foot and the speed lines, wiped off the faces"),
-         ("; the door leaves in a darker shade of their colour or a wood tone", "; the door leaves in a darker shade of their colour"),
-         ("at the foot of the walls and down the roof slopes, a darker wash in the porch floor's plank joints, and soot at the "
-          "chimney tops go", "down the roofs and round the ventilators, streaks under the bands and a darker wash in the paving's joints go")]
+PLAIN = {
+    "aurelia": [("windows, doors and shutters", "windows, doors and shop fronts"),
+                ("into brick and stone joints, wiped off the faces; a light dry-brush of the trim colour over cornices and brackets",
+                 "into the brick panels, the tile foot and the speed lines, wiped off the faces"),
+                ("; the door leaves in a darker shade of their colour or a wood tone", "; the door leaves in a darker shade of their colour"),
+                ("at the foot of the walls and down the roof slopes, a darker wash in the porch floor's plank joints, and soot at the "
+                 "chimney tops go", "down the roofs and round the ventilators, streaks under the bands and a darker wash in the paving's joints go")],
+    "harkness": [("windows, doors and shutters", "windows and doors"),
+                 ("into brick and stone joints, wiped off the faces; a light dry-brush of the trim colour over cornices and brackets",
+                  "into the stone joints, wiped off the faces; a light dry-brush of the stone's colour over its pitched faces"),
+                 ("; the door leaves in a darker shade of their colour or a wood tone", "; the door leaves in a darker shade of their colour"),
+                 ("at the foot of the walls and down the roof slopes, a darker wash in the porch floor's plank joints, and soot at the "
+                  "chimney tops go", "at the foot of the walls, rust down the boiler-plate roofs and under the iron bands, and plenty of soot round "
+                  "the stacks and the ventilator go")]}
 
 
 def build_story(G):
@@ -447,6 +455,9 @@ def build_story(G):
         t.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER")]))
         s.append(t)
         s.append(Spacer(1, 6))
+    intro = " ".join(re.split(r"(?m)^\s*(?:\d+\.|-)\s", G["steps"], maxsplit=1)[0].split())      # what to know before step 1
+    if intro:
+        s.append(Paragraph("<b>Before you start.</b> " + partname(intro), ST["body"]))
     s.append(Paragraph("Stacked construction: each shell, band and ring drops onto a locating lip or ledge on the one "
                        "below. Work in this order:", ST["body"]))
     for num, text in parse_steps(G["steps"]):
@@ -466,7 +477,7 @@ def build_story(G):
     for h, t_ in FINISH:
         if G["key"] in AS.FRAMES:
             t_ = t_.replace("print the Windows_Doors plate with its", "print the Windows_ plates with their")
-            for a, b in PLAIN:
+            for a, b in PLAIN.get(G["key"], ()):
                 t_ = t_.replace(a, b)
         s.append(Paragraph(f"<b>{h}.</b> {esc(t_)}", ST["body"]))
     rest = [(n, p) for n, p in G["renders"].items() if n not in ("hero",)]

@@ -25,7 +25,7 @@ back of the leaves, inside the house.
 
 # Buildings designed so that nothing relies on a brim (the owner's brims don't stick): their notes say so
 # in place of COMMON_TOP's brim sentence, and their Bambu projects have the brim off.
-NO_BRIM = {"aurelia", "halfway", "tannenbrook", "thistledown"}
+NO_BRIM = {"aurelia", "halfway", "harkness", "tannenbrook", "thistledown"}
 _BRIM = """Brim ON (Bambu 'Auto' is fine) for the tall or thin parts: wall shells, roof, the porch tops
 (they print upside down on the roof's flat top, the posts and railings standing up), chimneys,
 finials, and the flat gable ornaments and lace. Windows and doors"""
@@ -38,7 +38,7 @@ _SUPPORTS = """every plate except the Windows_Doors plate.
 _TWO_SUPPORTS = """every plate except the Windows_Doors and Windows_Leaves plates.
   SUPPORTS ON for those two plates only:"""
 # Buildings with no Windows_Doors plate, but framed inserts in several colours, a Windows_ plate of each.
-FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise")}
+FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise"), "harkness": ("Windows_White", "Windows_Blue")}
 assert _BRIM in COMMON_TOP and _SUPPORTS in COMMON_TOP
 
 
@@ -2055,6 +2055,28 @@ One change of filament each: WALLS-1 turquoise to beige at 8 mm (the tiled foot)
 yellow for the letters; the soffit beige to yellow; the terrazzo, boards, signs, posters, parapets,
 medallion and pylon to their second colour; the two brick signs to beige for the painted letters.
 """),
+    "harkness": ("THE HARKNESS FOUNDRY - SANDSTONE IRON FOUNDRY WITH A TRACK THROUGH ITS DOORS", """  Your track runs in at the great doors. The way through them is 54 mm wide and 75 mm high above the layout's surface, with no floor or sill in it, and stays open 190 mm into the building: a 40-foot car stands wholly inside, a 50-foot car just fits. Lay the track straight, its middle 127 mm from the ground plate's office side, and set the foundry down over it; check your tallest car on your own track and roadbed first.
+  1. BASE-west and BASE-east slide together on the dovetail behind (dry-fit WALLS-1 over both before the glue sets).
+  2. WALLS-1 (the aisles, the nave's arcades, the office's ground floor and the foot of the cupola house, one part) down over the lips of the base.
+  3. The lower openings, pushed in from outside: thirteen WINDOW-aisle; seven WINDOW-counting and DOOR-office in the office; WINDOW-cupola-low-1 to -3 in the cupola house; DOOR-castings under its sign at the front; the three DOOR-back behind. SIGN-office and SIGN-castings on the bare stone over their doors.
+  4. The aisles' eaves: COURSE-aisle- (the pig ends), then GUTTER-aisle- on it, west, east-front and east-rear, along the outer walls. Then ROOF-aisle-west and ROOF-aisle-east straight down onto the gutters, the sloping end walls and the ledge along the nave. They must go on before any upper wall.
+  5. Push the ten WINDOW-clerestory into WALLS-2 on the bench and glue a STAR on each star of bare stone between them, then set it over the nave's lip. The two FRIEZE-nave strips stand on the ledge under the eaves, ladles below, stars above. The five TRUSSes into their guides, the two pointed ones at the ends. CROWN-nave-west and -east on the wall tops, high edge inwards.
+  6. The office: BAND-office-strap, then BAND-office-billets over the lip; WALLS-office with its eight WINDOW-drawing already in; the four FRIEZE-office strips on their ledge, front and rear lapping the sides; CROWN-office. Push a WINDOW-gable into each GABLE-office and stand the gables on the crown. ROOF-office-west and -east; a VERGE-office over the slates' ends at each gable; CHIMNEY-office astride the ridge.
+  7. The cupola house. On the bench, since there is little room beside the nave: the seven WINDOW-cupola-up and DOOR-charging into WALLS-cupola, FRIEZE-cupola-west on its ledge and a STAR on each star of bare stone. Then BAND-cupola-crucibles and BAND-cupola-weathering over the lip, WALLS-cupola on them, the other three FRIEZE-cupola strips; ROOF-cupola down inside onto its ledge; BAND-cupola-corbels, then CROWN-cupola, its lip down inside the wall; the two STACKs in the roof's collars. The other STARs go on the bare stars in the office's walls and the cupola house's lower wall.
+  8. The great gables. Lay GABLE-rear flat to push in WINDOW-flywheel and WINDOW-cupola-low-4 and -5, and to glue IRONWORK-yard round the flywheel; then GABLE-front and GABLE-rear flat on the nave's end walls, standing on the base. DOORS-yard into the arch behind.
+  9. ROOF-nave-west and -east between the gables, on the crowns and trusses, meeting at the ridge; VENTILATOR down between them onto the three flat trusses, VENTILATOR-roof on it.
+  10. PORTAL-glass (the furnace's glow) on the back of the PORTAL's fan; when dry, the PORTAL flat on the front gable, standing on the base. Each LEAF drops its tongue into the slot in the base with its hinge edge in the portal's groove, the ironwork facing the track, the leaf with the small door on the right: the doors stand open for good.
+  11. The skip hoist behind: the two HOIST-side trestles into their slots, HOIST-deck on them, its top under the charging door.
+  12. The yard: BINS with HEAP-pigs, HEAP-coke and HEAP-sand dropped in; CRANE-block and the CRANE in it, the hook over the bins; the FLASKS; SKID-castings by the castings door, SKID-brass by the office, SKID-columns on the east side.
+""", """Walls, bands, trays, the ventilator and its roof, the stacks, flasks, bins, skids and the base print
+upright; the gables, portal, doors, friezes, signs, verges, trusses, hoist and the crane flat, face up;
+the roof slopes flat, slates up; CHIMNEY-office and CROWN-cupola upside down. The windows and doors print face up, on
+the two Windows_ plates, with supports under their frames only. Each STACK has a thin foot, one layer
+at the edge, to snap off.
+One change of filament each: WALLS-1 dark brown to caramel at 6 mm (the plinth); the two great gables
+caramel to dark brown for the dressed stone; the portal, friezes, signs, stars and verges iron to gold;
+the great doors and yard doors blue to iron; the crane, hoist and skids walnut to iron, one skid to gold.
+"""),
     "thistledown": ("THE THISTLEDOWN - STORYBOOK COTTAGE", """  1. WATER on the layout; GROUND-garden behind it and GROUND-lane in front, up against its edges; SHORE-house and SHORE-lane
      (the boulders) on the water along the two banks.
   2. PLINTH into its seat in the garden; WALLS-1 over the plinth's lip (it fits one way: the climbing corner stones enter
@@ -2169,6 +2191,7 @@ JOINERY = dict(
     halfway="each canopy in one piece with its two thick tapered piers, the feet in sockets under glazed collars, the other end on the belt and glued to the parapet and the tower; the tower's lifts on square lips with long sign panels let in across the joint; pegs on the wall tops and the belt; friezes, pilasters and signs in shallow beds; built-in feet to peel off instead of a brim; everything on the forecourt in a pocket",
     ashgrove="the passage a vaulted liner of its own, printed upside down, the ground storey lowered over it; the stone arch faces flush on its ends; the jettied upper storey on the joist cornice; the bargeboards glued by their whole backs; ridge and hip rolls printed with the tiles",
     tannenbrook="two modules that glue together on a flat face; four storey shells and three belts in the brewhouse, the great arched window tying two of them; each tower on a curb on the roof deck, its slated mansard on the walls' lip, the dormers in flat seats, the vanes in slots; the stepped gable's tongue in a slot in the deck; the stack in five lengths, tenon into socket; the dock, its canopy with the brackets, and the cask stacks one piece each",
+    harkness="aisles, arcades, office foot and cupola-house foot one part, with the upper walls standing on lips inside it; the aisle roofs dropped onto a ledge along the nave before the clerestory closes over them; the nave roof on five flat trusses in guides; the two gables stone facings glued flat over every joint of the nave's ends; the great arch one iron piece with a groove for each door's hinge edge and a slot in the base for its foot; no floor on the track's way in",
     aurelia="the ground floor one part and everything over it one part, the coloured bands between them threaded on tall lips; the marquee three curved layers that sit on the entry's walls and carry the drum; the shop fronts pushed in like windows with their entries glued behind; the sign tower's shaft one length from the pavement to the crown, in a slot through every stage, the fins glued flat to its flanks; the canopies on tongues in grooves; brick panels and signs in pockets",
 )
 
@@ -2178,7 +2201,7 @@ ZIPNAME = {"villa": "Ashby_Villa", "beaumont": "Beaumont_Queen_Anne", "harcourt"
            "thorne": "Thorne_Livery", "mxtower": "MX_Tower", "tank12": "Water_Tank_No12", "greenfield": "Greenfield_Bandstand",
            "blackwater": "Blackwater_Coaling_Tower", "stonehaven": "Stonehaven_Tunnel_Portals",
            "sandhouse": "Blackwater_Sand_House", "enginehouse": "Blackwater_Engine_House", "yardoffice": "Blackwater_Yard_Office", "section4": "Section_House_No4", "shanty": "Crossing_Shanty_Oil_House", "kilnridge": "Kiln_Ridge_Tunnel_Portals", "millcreek": "Mill_Creek_Bridge", "beaverrun": "Beaver_Run_Trestle",
-           "bethel": "Bethel_Grove_Cottages", "tannenbrook": "Tannenbrook_Brewery", "aurelia": "Aurelia_Theatre"}
+           "bethel": "Bethel_Grove_Cottages", "tannenbrook": "Tannenbrook_Brewery", "aurelia": "Aurelia_Theatre", "harkness": "Harkness_Foundry"}
 
 # the scenery and detail packs (hoarch.packs)
 ZIPNAME.update({"pallets": "Loaded_Pallets_Pack", "drums": "Oil_Drums_and_Barrels_Pack", "walls": "Retaining_Walls_Pack",
