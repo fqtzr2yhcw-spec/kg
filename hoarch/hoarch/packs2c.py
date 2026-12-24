@@ -1,6 +1,6 @@
 """Pack entries for the second batch of scenery packs (SCENERY_BATCH2.md), part c: city rooftops, the farmyard, the
 fishing wharf and the construction site (geometry in hoarch.scenes2c, scenes2c2 and scenes2c3). See hoarch.packs2."""
-from . import scenes2c as R
+from . import scenes2c as R, scenes2c2 as Y
 from .loads2 import _p
 from .packs2 import TAIL, scene_pack
 
@@ -42,4 +42,42 @@ PACKS = dict([
                          "the tank's ladder over the tower's ladder.",
                          "Glue each skylight lid, glass side down, onto the sloped top of its curb.",
                          "Glue the red door into the stair house's doorway, flat on the back of the recess, its bottom on the sill."]),
+    scene_pack("farmyard", "Farmyard", 1,
+               "A working barnyard. The wooden windmill stands 109 mm to the top of its wheel, braced on all four sides, with a "
+               "ladder, a platform, the pump rod running down the middle to its pump, and a 24-blade wheel and swallowtail "
+               "vane. The red hen house has a tin roof with a rooster on it, nest boxes and a ramp down to the wired run, and "
+               "hens to fill it. Two hogs root in the mud, a sow nurses six piglets beside the slop trough, and the crop is in: "
+               "corn shocks, a stack of square bales, round bales. Add the hand pump and bucket, box hives and straw skeps, "
+               "a plank stock tank, a feed bunk, a hay barrow with its fork, a milk cooler with cans, and a spike-tooth "
+               "harrow lying teeth up.",
+               [_p("Windmill-tower", Y.windmill_tower, "Caramel", 1),
+                _stand(_p("Windmill-wheel", Y.windmill_wheel, "Silver", 1, None, "its shaft pushes into the gearbox")),
+                _stand(_p("Windmill-tail", Y.windmill_tail, "Red", 1, None, "its tongue drops into the slot behind the gearbox")),
+                _p("Stock-tank", Y.stock_trough, "Caramel", 1),
+                _p("Hen-house", Y.hen_house, "Red", 1),
+                _p("Hen-house-roof", Y.hen_roof, "Silver", 1, None, "glues onto the hen house's peaked top"),
+                _p("Hen-run", Y.hen_run, "Caramel", 1),
+                _p("Hens-feeding", Y.hens_feeding, "Dark Brown", 1, (Y.FY_MUD, "White"), "the ground brown, the hens white"),
+                _p("Hens-scratching", Y.hens_scratching, "Dark Brown", 1, (Y.FY_MUD, "White"), "the ground brown, the hens white"),
+                _p("Hogs", Y.hogs_standing, "Dark Brown", 1, (Y.FY_MUD, "Sakura Pink"), "the mud brown, the hogs pink"),
+                _p("Sow-and-piglets", Y.sow_and_piglets, "Dark Brown", 1, (Y.FY_MUD, "Sakura Pink"), "the mud brown, the sow and piglets pink"),
+                _p("Hog-trough", Y.hog_trough, "Caramel", 1),
+                _p("Corn-shock", Y.corn_shock, "Gold", 3),
+                _p("Bale-stack", Y.bale_stack, "Gold", 1),
+                _stand(_p("Round-bale", Y.round_bale, "Gold", 2, None, "prints on its end; lies on its flat")),
+                _p("Box-hives", Y.hive_pair, "White", 2, (Y.FY_HIVE, "Silver"), "the hives white, their lids metal"),
+                _p("Skep-bench", Y.skep_bench, "Caramel", 1, (Y.FY_WOOD, "Gold"), "the bench tan, the skeps straw"),
+                _p("Hand-pump", Y.hand_pump, "Caramel", 1, (Y.FY_PUMP, "Mistletoe Green"), "the platform tan, the pump green"),
+                _p("Feed-bunk", Y.feed_bunk, "Caramel", 1, (Y.FY_WOOD, "Gold"), "the bunk tan, the feed gold"),
+                _p("Hay-barrow", Y.hay_barrow, "Caramel", 1, (Y.FY_WOOD, "Gold"), "the barrow tan, the hay gold"),
+                _p("Milk-cooler", Y.milk_cooler, "White", 1, (Y.FY_HIVE, "Silver"), "the tank white, the lid and cans metal"),
+                _p("Harrow", Y.harrow, "Copper Brown Metallic", 1)],
+               "36.99", "HO Scale Farmyard Set 26 pc | Wooden Windmill, Hen House, Hogs, Beehives, Corn Shocks, Hay Bales, Hand Pump | Color 1:87",
+               ["ho scale farm", "ho windmill", "ho scale chickens", "ho farm animals", "chicken coop ho", "hay bales ho scale",
+                "corn shocks", "farm diorama", "train layout scenery"] + TAIL,
+               dict(ebay="HO Scale Farmyard Set 26 pc Windmill Hen House Hogs Beehives Hay Bales 1:87", era="1890s to 1950s"),
+               Y.SCENES["farmyard"], Y.STANDINS, views=_views(0.72, -16.0),
+               assembly=["Push the windmill wheel's shaft into the hole in the front of the gearbox, blades outward, with a drop of glue.",
+                         "Drop the tail's tongue into the slot behind the gearbox, the vane pointing away from the wheel.",
+                         "Glue the hen house's roof down onto its peaked top, the rooster over the pop door."]),
 ])
