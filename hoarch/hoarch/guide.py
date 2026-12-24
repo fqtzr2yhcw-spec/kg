@@ -264,7 +264,10 @@ def filament_table(G):
     for c in sorted(grams, key=lambda c_: -grams[c_]):
         what = ", ".join(sorted(use.get(c, set()))) or "; ".join(sorted(set(notes[c])))
         if c == "Windows_Doors":
-            what = "windows and doors (the one plate printed with supports)"
+            what = ("windows (printed with supports)" if "Windows_Leaves" in grams else
+                    "windows and doors (the one plate printed with supports)")
+        elif c == "Windows_Leaves":
+            what = "doors (printed with supports)"
         rows.append([Paragraph(esc(c.replace("_", " ")), ST["small"]), "", Paragraph(esc(what), ST["small"]),
                      Paragraph(f"{grams[c]:.0f} g", ST["small"])])
         swatches.append(colors.HexColor(hexes[c]))
@@ -286,9 +289,9 @@ def plates_table(G):
             ch = p["change"]
             notes.append(f"change to {ch['to'].replace('_', ' ')} from {ch['at_mm']:.1f} mm (add it on the "
                          f"{ch['at_mm'] + 0.2:.1f} mm layer at 0.20)")
-        if p["colour"] == "Windows_Doors":
+        if p["colour"] in ("Windows_Doors", "Windows_Leaves"):
             notes.append("supports ON (tree, build plate only)")
-        if p["max_height_mm"] > 25:
+        if p["max_height_mm"] > 25 and G["key"] not in AS.NO_BRIM:
             notes.append("brim on")
         rows.append([Paragraph(esc(os.path.basename(p["file"])[:-4]), ST["small"]),
                      Paragraph(esc(p["colour"].replace("_", " ")), ST["small"]), Paragraph(str(p["objects"]), ST["small"]),
@@ -391,7 +394,7 @@ def build_story(G):
     s.append(Paragraph("Filament", ST["h2"]))
     s.append(filament_table(G))
     s.append(Paragraph("Printer settings", ST["h2"]))
-    for p in paragraphs(AS.COMMON_TOP):
+    for p in paragraphs(AS.common_top(G["key"])):
         s.append(Paragraph(partname(p), ST["body"]))
     chg = [p for p in man["plates"] if p.get("change")]
     if chg or any(p["colour"] == "PorchDeck" for p in man["plates"]):

@@ -1,8 +1,8 @@
 """Assembly and print notes for every building in the collection: the text of each kit's
 PRINT_NOTES.txt and build guide. ``NOTES[key]`` (the houses) and ``SHOPS[key]`` (the Main
 Street shops) are (title, assembly steps, optional extra notes); the shared paragraphs are
-COMMON_TOP (printer settings), DECK (planked porch decks) and CORNICE_NOTE (built-up
-cornices)."""
+COMMON_TOP (printer settings; common_top(key) gives a building's own), DECK (planked porch
+decks) and CORNICE_NOTE (built-up cornices)."""
 
 COMMON_TOP = """Printer settings (all plates): 0.4 mm nozzle, PLA, 0.20 mm layers (0.16 is the finest these
 were designed for). These 3MF files carry geometry only, so Bambu Studio uses your current
@@ -22,6 +22,33 @@ Studio swaps before the layer you pick). The glass comes out dark, two layers th
 everything above it (sash, frame) in the frame colour. On the doors those two layers are the
 back of the leaves, inside the house.
 """
+
+# Buildings designed so that nothing relies on a brim (the owner's brims don't stick): their notes say so
+# in place of COMMON_TOP's brim sentence, and their Bambu projects have the brim off.
+NO_BRIM = {"tannenbrook", "thistledown"}
+_BRIM = """Brim ON (Bambu 'Auto' is fine) for the tall or thin parts: wall shells, roof, the porch tops
+(they print upside down on the roof's flat top, the posts and railings standing up), chimneys,
+finials, and the flat gable ornaments and lace. Windows and doors"""
+_NO_BRIM = """No part needs a brim: every tall part is wide enough at its foot, or has its own thin foot to
+snap off. Windows and doors"""
+# Buildings whose doors are on a plate of their own (green leaves under stone frames, say): two plates with supports.
+LEAVES = {"tannenbrook"}
+_SUPPORTS = """every plate except the Windows_Doors plate.
+  SUPPORTS ON for the Windows_Doors plate only:"""
+_TWO_SUPPORTS = """every plate except the Windows_Doors and Windows_Leaves plates.
+  SUPPORTS ON for those two plates only:"""
+assert _BRIM in COMMON_TOP and _SUPPORTS in COMMON_TOP
+
+
+def common_top(key):
+    """The printer settings paragraph for building ``key``."""
+    t = COMMON_TOP
+    if key in NO_BRIM:
+        t = t.replace(_BRIM, _NO_BRIM)
+    if key in LEAVES:
+        t = t.replace(_SUPPORTS, _TWO_SUPPORTS)
+    return t
+
 
 WALLS = """  1. FOUNDATION.
   2. WALLS-1 (the whole first floor) onto the foundation's locating lip.
