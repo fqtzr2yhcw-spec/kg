@@ -7,7 +7,7 @@ behind. Iron gates stand folded back against the towers.
 
 Round the tunnel is a warehouse of hard red brick, three storeys high and nearly without glass. Its openings are
 closed by iron shutters in stone surrounds, and its walls carry the painted signs of the trade: DOCKETT TERMINAL
-STORES in letters a storey tall, COFFEE, TEA AND SPICE, DRY GOODS and FURNITURE. Fire walls step over the roof
+STORES in letters a storey tall, COFFEE, TEA AND SPICE, CLOTH and CHAIRS. Fire walls step over the roof
 between skylights. On one side a dock runs the length of the building, under iron canopies and hoist beams.
 
 usage: python3 -m hoarch.buildings.dockett [check] [export]
@@ -37,25 +37,26 @@ COLORS = {"Brick": "#9D432C", "Stone": "#D3B7A7", "Iron": "#000000", "Yellow": "
 RENDER_MAT = {"Brick": "brick", "Stone": "stone", "Iron": "iron", "Yellow": "yellow", "Walnut": "walnut", "Gray": "gray", "Windows_Stone": "stone", "Windows_Leaves": "stone",
               "Glass": "glass"}
 PALETTE = {"brick": ["#9D432C", 0.85, 0.0], "stone": ["#D3B7A7", 0.8, 0.0], "iron": ["#141414", 0.5, 0.0], "yellow": ["#FEC600", 0.5, 0.0], "walnut": ["#4F3F24", 0.8, 0.0], "gray": ["#8C8D8F", 0.9, 0.0]}
-VIEWS = {"hero": [-36, 16, 70, 0.72, [0, 0, -10]], "steps": [-38, 28, 70, 0.72, [0, 0, -10]], "front": [0, 8, 85, 0.72, [0, 0, -6]], "rear": [146, 20, 70, 0.72, [0, 0, -10]],
-         "arch": [-9, 5, 85, None, [125, 22, 44], 400], "roof": [-28, 34, 85, None, [122, 90, 138], 640], "dock": [-62, 12, 85, None, [20, 90, 62], 480]}
+VIEWS = {"hero": [-36, 20, 70, 0.72, [0, 0, -10], None, {"key": [-26, 36]}], "steps": [-38, 28, 70, 0.72, [0, 0, -10]], "front": [0, 8, 85, 0.72, [0, 0, -6]], "rear": [146, 20, 70, 0.72, [0, 0, -10]],
+         "arch": [-9, 6, 85, None, [125, 22, 48], 420, {"key": [-14, 20]}], "roof": [-28, 34, 85, None, [122, 90, 138], 640], "dock": [-62, 12, 85, None, [20, 90, 62], 480]}
 
 # ================================================================== the plan and the heights
 T = 3.0
 XC, X0, X1, Y0, Y1 = 125.0, 23.0, 227.0, 26.0, 214.0
-TW0, TW1, TF = 35.0, 62.0, 7.0                       # the towers: from the middle, inner and outer edge; how far they stand out
+TW0, TW1, TF = 38.0, 64.0, 7.0                       # the towers: from the middle, inner and outer edge; how far they stand out
 TN = 39.5                                            # the tunnel: half width between its walls
 CLR_ = 27.0                                          # half the clear way for the track
 ZF = 1.6                                             # the paving
-ZT1, HJ1, ZO2, ZT2 = 38.0, 6.4, 44.4, 86.0           # first floor wall top, the joint, second floor's foot and top
-ZTIE, ZO3, ZT3 = 90.0, 94.0, 122.0                   # the tie deck's top, third floor's foot and top
-ZE1, ZE2, ZPAR = 128.0, 130.4, 138.4                 # corbel table, chain, parapet
+ZT1, HJ1, ZO2, ZT2 = 38.0, 6.4, 44.4, 89.0           # first floor wall top, the joint, second floor's foot and top
+ZTIE, ZO3, ZT3 = 93.0, 97.0, 125.0                   # the tie deck's top, third floor's foot and top
+ZE1, ZE2, ZPAR = 131.0, 133.4, 139.8                 # corbel table, chain, parapet
+ZR = 134.2                                           # the roof deck
 FOOT = 6.0                                           # the stone foot of the walls
 DOCK = 13.2
 BAY = (Y1 - Y0) / 4
 YP = [Y0 + BAY * k for k in range(5)]                # the piers
 YC = [Y0 + BAY * (k + 0.5) for k in range(4)]        # the bays' middles
-XO = 45.6                                          # the middle of an outer bay on the front
+XO = 44.7                                          # the middle of an outer bay on the front
 FX = lambda x: 2 * XC - x
 
 
@@ -85,7 +86,7 @@ GP, TP = WEST.cs + EAST.cs, TOP.cs
 CEL = {k: off(v, -T) for k, v in HALF.items()}
 CT = off(TP, -T)
 PIER = 1.6
-FWX, ZFW = 104.2, ZE2 + 2.4                           # the fire walls: half their length, where they cross the parapet
+FWX, ZFW = 104.2, ZE2 + 2.0                           # the fire walls: half their length, where they cross the parapet
 
 
 def _pier_plan(d=PIER, w=7.0, corners=True):
@@ -146,27 +147,27 @@ def _ops():
     k = 0
     for n, y in ((S, Y0), (N, Y1)):
         for s in "we":
-            for d in (-8.0, 8.0):
+            for d in (-7.95, 7.95):
                 k += 1
-                add(TOP, n, (XOB[s] + d, y), 99.6, ws, f"WINDOW-store-{k}", "WINDOW-store", "W3")
+                add(TOP, n, (XOB[s] + d, y), 102.6, ws, f"WINDOW-store-{k}", "WINDOW-store", "W3")
     k = 0
     for n, y in ((S, Y0 - TF), (N, Y1 + TF)):
         for s in "we":
             k += 1
-            add(TOP, n, (XTW[s], y), 97.4, wh, f"WINDOW-tower-{k}", "WINDOW-tower", "W3")
-            add(B[s], n, (XTW[s], y), 73.4, wc, f"WINDOW-cask-{k}", "WINDOW-cask", "W2")
+            add(TOP, n, (XTW[s], y), 100.4, wh, f"WINDOW-tower-{k}", "WINDOW-tower", "W3")
+            add(B[s], n, (XTW[s], y), 76.4, wc, f"WINDOW-cask-{k}", "WINDOW-cask", "W2")
     # the dock side
     for k, y in enumerate(YC):
         add(WEST, W, (X0, y), DOCK + 0.2, D.door_dock(name=str((1, 8, 9, 1)[k]) if k != 3 else "81"), f"DOOR-dock-{k + 1}", f"DOOR-dock-{k + 1}", "W1", "door")
     for k, i in enumerate((1, 3)):
         add(WEST, W, (X0, YC[i]), 51.4, D.door_load(h=22.0), f"DOOR-load-{k + 1}", "DOOR-load", "W2", "door")
-        add(TOP, W, (X0, YC[i]), 96.0, D.door_load(h=15.4, ajar=0 if i == 1 else 1), f"DOOR-loft-{k + 1}", f"DOOR-loft-{k + 1}", "W3", "door")
+        add(TOP, W, (X0, YC[i]), 99.0, D.door_load(h=15.4, ajar=0 if i == 1 else 1), f"DOOR-loft-{k + 1}", f"DOOR-loft-{k + 1}", "W3", "door")
     s1, s2 = D.shutter_one(h=15.0), D.shutter_one(h=15.0, side=-1, ajar=True)
     k = 0
     for i in (0, 2):
         for d, q, t in ((-9.0, s1, ""), (9.0, s2, "-ajar")):
             k += 1
-            add(TOP, W, (X0, YC[i] + d), 99.6, q, f"SHUTTER-one-{k}", "SHUTTER-one" + t, "W3")
+            add(TOP, W, (X0, YC[i] + d), 102.6, q, f"SHUTTER-one-{k}", "SHUTTER-one" + t, "W3")
     # the street side
     sl = D.shutter_low()
     for k, y in enumerate(YC):
@@ -225,10 +226,10 @@ def _place(kit, wall, group="inserts"):
 
 
 # ================================================================== the walls
-SIGNS = [("COFFEE", D.sign_coffee, W, YC[0], "Iron", "Yellow"), ("TEA", D.sign_tea, W, YC[2], "Stone", "Iron"), ("FURNITURE", D.sign_furniture, E, YC[0], "Iron", "Yellow"), ("DRYGOODS", D.sign_drygoods, E, YC[2], "Stone", "Iron")]
-ZSG = 49.4                                           # the foot of the goods signs
-LONG = (177.0, 15.0, 100.6)                          # the long sign: length, height, foot
-ZLB = 116.6                                          # the hoist beams' underside
+SIGNS = [("COFFEE", D.sign_coffee, W, YC[0] + 0.95, "Iron", "Yellow"), ("TEA", D.sign_tea, W, YC[2], "Stone", "Iron"), ("CHAIRS", D.sign_chairs, E, YC[0] + 0.95, "Iron", "Yellow"), ("CLOTH", D.sign_cloth, E, YC[2], "Stone", "Iron")]
+ZSG = 51.4                                           # the foot of the goods signs
+LONG = (177.0, 15.0, 103.6)                          # the long sign: length, height, foot
+ZLB = 119.6                                          # the hoist beams' underside
 HOISTS = (YC[1], YC[3])
 SLOT = (20.6 + 0.2, 28.8)                            # the grooves for the arch panel, from and to (y at the front)
 GATEZ = ZF + 1.0
@@ -279,13 +280,14 @@ def _doorways(half, z0, w, h, ys):
 
 
 PLAT = (Y0 + 9.6, Y1 - 9.6)
+TOWF = lambda f: abs(f.n[1]) > 0.9 and (f.p0[1] < Y0 - 1 or f.p0[1] > Y1 + 1)      # a tower's front
 
 
 def walls(kit, keep):
     pk = slab(off(PP, 0.25), 0, 200)
     flat = []
     for nm, fn, n, y, c1, c2 in SIGNS:
-        flat.append(ext(rect(-18.4, -0.4, 18.4, 31.4), 0.0, 9.0).transform(_face(n, X0 if n == W else X1, y, ZSG)))
+        flat.append(ext(rect(-18.7, -0.4, 18.7, 34.4), 0.0, 9.0).transform(_face(n, X0 if n == W else X1, y, ZSG)))
     flat = many(flat)
     # ---- the first floor, a half either side of the track
     for h, blk in (("west", WEST), ("east", EAST)):
@@ -315,7 +317,7 @@ def walls(kit, keep):
         cs, cel = HALF[h], CEL[h]
         side = box([0, 0, 0], [XC, 300, 300]) if h == "west" else box([XC, 0, 0], [300, 300, 300])
         m = slab(cs - cel, ZO2, ZT2) + ((_piers(ZO2, ZT2) ^ side) - slab(cel, 0, 99))
-        cb = many([box([X0 - 5, YC[i] - 26.2, 0], [X0 + 0.0, YC[i] + 26.2, ZO2 + 1.8]) for i in (0, 2)])                    # (the canopies' backs)
+        cb = many([box([X0 - 5, YC[i] - 26.2, 0], [X0 + 0.0, YC[i] + 26.2, ZO2 + 2.0]) for i in (0, 2)])                    # (the canopies' backs)
         m = m + _brick(blk, ZO2, ZT2, pk + _lands("W2") + flat + cb, _inner)
         m = m - _cuts("W2") - _grooves(ZO2 - 1, ZT2 + 1)
         m = m - _doorways(h, ZO2 + 5.0, 22.0, 29.0, [PLAT[0] + 16 + 34.2 * k for k in range(5)])
@@ -323,13 +325,16 @@ def walls(kit, keep):
         kit.add("WALLS-2-" + h, "Brick", m, group="walls")
     # ---- the third floor, one part over the track and all
     lg = ext(rect(-LONG[0] / 2 - 0.4, -0.4, LONG[0] / 2 + 0.4, LONG[1] + 0.4), 0.0, 9.0).transform(_face(E, X1, (Y0 + Y1) / 2, LONG[2]))
-    mid = many([box([XC - 34.0, a, ZO3 - 1], [XC + 34.0, b, 200]) for a, b in ((0, Y0), (Y1, 300))])
+    mid = many([box([XC - 37.0, a, ZO3 - 1], [XC + 37.0, b, 200]) for a, b in ((0, Y0), (Y1, 300))])
     pr = _piers(ZO3 + 0.0, ZT3, True)
     pe = pr ^ box([X1 - 1, YP[0] + 7, 0], [300, YP[4] - 7, 300])
     m = slab(TP - CT, ZO3, ZT3) + (pr - pe - slab(CT, 0, 200)) + _brick(TOP, ZO3, ZT3, pk + _lands("W3") + lg + mid)
-    m = m - _cuts("W3") + ledge(CT, ZT3 - 1.6, 2.4)
+    # an upstand inside the wall's top: the eave stones close round it and the roof deck lies on it; the towers' walls go up to the deck
+    tz = many([box([a, b0, ZT3 - 0.01], [b, b1, ZR]) for a, b in ((XC - TW1, XC - TW0), (XC + TW0, XC + TW1)) for b0, b1 in ((0, Y0 + 0.001), (Y1 - 0.001, 300))])
+    up = slab(off(CT, -0.15) - off(CT, -2.2), ZT3 - 0.01, ZR - 1.6)
+    m = m - _cuts("W3") + ledge(CT, ZT3, 2.4) + up + (slab(TP - CT, ZT3 - 0.01, ZR) ^ tz) + (_brick(TOP, ZT3, ZR, many([]), lambda f: not TOWF(f)))
     for y in HOISTS:
-        m = m - box([X0 - 0.01, y - 1.8, ZLB - 0.1], [X0 - T - 9, y + 1.8, ZLB + 3.2]) - box([X0 - 1, y - 1.8, ZLB - 0.1], [X0 + 7, y + 1.8, ZLB + 3.2])
+        m = m - box([X0 - 0.01, y - 1.8, ZLB - 0.1], [X0 - T - 9, y + 1.8, ZLB + 3.2]) - box([X0 - 1, y - 1.8, ZLB - 0.1], [X0 + 8, y + 1.8, ZLB + 3.2])
         m = m - box([X0 - 3, y - 1.8, ZLB - 1.4], [X0 + 0.001, y + 1.8, ZLB + 3.6])
     kit.add("WALLS-3", "Brick", m, group="walls")
     for w in ("W1", "W2", "W3"):
@@ -355,7 +360,6 @@ def _reliefs(fn, lo=5.0):
     return lambda f: f.L > 9.0 and not _inner(f)
 
 
-TOWF = lambda f: abs(f.n[1]) > 0.9 and (f.p0[1] < Y0 - 1 or f.p0[1] > Y1 + 1)
 
 
 def _hug(cs, d):
@@ -419,7 +423,7 @@ def bands(kit, keep):
     for nm, y0, y1 in (("front", Y0, Y0 + T), ("rear", Y1 - T, Y1)):
         q = box([XC - TW0 + 0.75, y0, ZT3], [XC + TW0 - 0.75, y1, ZPAR + 1.0])
         for f in (Facade((XC + TW0 - 0.75, y1), (XC - TW0 + 0.75, y1), ZT3) if nm == "front" else Facade((XC - TW0 + 0.75, y0), (XC + TW0 - 0.75, y0), ZT3),):
-            q = q + f.place(D.brick(rect(0.4, 0.4, f.L - 0.4, ZPAR + 0.6 - ZT3), 0.0, 0.3))
+            q = q + f.place(D.brick(rect(0.4, ZR - ZT3 + 0.4, f.L - 0.4, ZPAR + 0.6 - ZT3), 0.0, 0.3))
         kit.add("GABLE-" + nm, "Brick", q, key="GABLE", group="bands")
 
 
@@ -428,17 +432,20 @@ def bands(kit, keep):
 
 def roofs(kit, keep):
     d = off(CT, -0.35)
-    z = ZT3
+    z = ZR
     m = slab(d, z - 1.6, z)
     m = m - slab(cs_union([poly([(a, 0), (a + 0.4, 0), (a + 300.4, 300), (a + 300, 300)]) + poly([(a + 300, 0), (a + 300.4, 0), (a + 0.4, 300), (a, 300)]) for a in np.arange(-300, 300, 11.0)]) ^ off(d, -1.0), z - 0.4, z + 1)
     m = m - many([box([X0, y - 1.65, z - 0.6], [X1, y + 1.65, z + 1]) for y in YP[1:-1]])
     sk = [(XC + sx * 50.0, y) for sx in (-1, 1) for y in (YC[1], YC[2])]
     m = m - many([box([x - 21, y - 8, 0], [x + 21, y + 8, 300]) for x, y in sk])
+    for x, y in ((40.0, 58.0), (210.0, 58.0), (40.0, 182.0), (210.0, 182.0)):                 # hatches
+        m = m + slab(rect(x - 7, y - 5, x + 7, y + 5), z - 0.01, z + 2.0) + slab(rect(x - 7.8, y - 5.8, x + 7.8, y + 5.8), z + 1.99, z + 3.0) - many([box([x - 6, y + q - 0.2, z + 2.6], [x + 6, y + q + 0.2, z + 9]) for q in (-3, 0, 3)])
     kit.add("ROOF", "Gray", m, group="roof")
     for k, (x, y) in enumerate(sk):
         kit.add(f"SKYLIGHT-{k + 1}", "Iron", D.skylight().translate([x, y, z]), key="SKYLIGHT", group="roof")
-    fw, cs = D.firewall(L=FWX * 2, end=ZFW - ZT3, foot=X1 - XC - T - 0.4, hs=(ZPAR + 1.2 - ZT3, ZPAR + 5.8 - ZT3, ZPAR + 10.4 - ZT3))
-    cp = D.coping(L=FWX * 2, hs=(ZPAR + 1.2 - ZT3, ZPAR + 5.8 - ZT3, ZPAR + 10.4 - ZT3))
+    HS = (ZPAR + 1.2 - ZR, ZPAR + 4.2 - ZR, ZPAR + 7.2 - ZR)
+    fw, cs = D.firewall(L=FWX * 2, end=ZFW - ZR, foot=X1 - XC - T - 0.4, hs=HS)
+    cp = D.coping(L=FWX * 2, hs=HS)
     for k, y in enumerate(YP[1:-1]):
         A = _face(S, XC, y + 1.5, z)
         kit.add(f"FIREWALL-{k + 1}", "Brick", fw.transform(A), P=inv34(A), key="FIREWALL", group="roof")
@@ -447,18 +454,18 @@ def roofs(kit, keep):
         kit.add(f"COPING-{k + 1}", "Stone", cp.transform(B), P=inv34(B), key="COPING", group="roof")
     # ---- the four tower heads and what stands on them
     hd, st = D.tower_head()
-    zd = 27.0 - 0.8
+    zd = 24.0 - 0.8
     for k, (sx, sy) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
         x0 = XC - TW1 if sx < 0 else XC + TW0
-        y0 = Y0 - TF if sy < 0 else Y1 + TF - 27.0
-        A = [x0, y0, ZT3]
-        kit.add(f"TOWER-{k + 1}", "Brick", hd.translate(A), key="TOWER", group="towers", change=(20.0, "Stone"), render=[("Brick", _split(hd, 20.0, False).translate(A)), ("Stone", st.translate(A))])
-        c = (x0 + 13.5, y0 + 13.5)
-        q = rect(-10.65, -10.65, 10.65, 10.65)
-        seat = {0: circle((0, 0), 6.8, 8), 1: circle((0, 0), 7.8, 8).rotate(22.5)}.get(k, circle((0, 0), 6.6, 8).rotate(22.5))
+        y0 = Y0 - TF if sy < 0 else Y1 + TF - 26.0
+        A = [x0, y0, ZR]
+        kit.add(f"TOWER-{k + 1}", "Brick", hd.translate(A), key="TOWER", group="towers", change=(17.0, "Stone"), render=[("Brick", _split(hd, 17.0, False).translate(A)), ("Stone", st.translate(A))])
+        c = (x0 + 13.0, y0 + 13.0)
+        q = rect(-10.15, -10.15, 10.15, 10.15)
+        seat = {0: circle((0, 0), 6.8, 8), 1: circle((0, 0), 7.8, 8).rotate(22.5)}.get(k, circle((0, 0), 6.7, 40))
         dk = slab(q, 0, 1.6) - slab(seat, 1.0, 9)
         dk = dk - many([box([x - 0.2, -20, 1.2], [x + 0.2, 20, 9]) for x in np.arange(-8.4, 9, 2.8)]) + slab(seat, 0, 1.0)
-        zt = ZT3 + zd
+        zt = ZR + zd
         kit.add(f"DECK-{k + 1}", "Gray", dk.translate([*c, zt]), key=("DECK-ball", "DECK-lamp", "DECK-vane", "DECK-vane")[k], group="towers")
         zt += 1.0
         if k == 0:
@@ -472,22 +479,25 @@ def roofs(kit, keep):
             kit.add("LAMP", "Iron", m.translate([*c, zt]), group="towers", change=(zg, "Yellow"), render=[("Iron", _split(m, zg, False).translate([*c, zt])), ("Yellow", _split(m, zg).translate([*c, zt]))])
             kit.add("LAMP-cap", "Iron", cap.translate([*c, zt + zc]), group="towers")
         else:
-            a = math.radians(-20 if k == 2 else 25)
+            a = math.radians(-32)
             kit.add(f"VANE-base-{k - 1}", "Iron", D.vane_base().rotate([0, 0, math.degrees(a)]).translate([*c, zt]), P=np.hstack([frame([0, 0, 0], [math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1])]), key="VANE-base", group="towers")
             A = frame([c[0], c[1], zt + 2.6], [math.cos(a), math.sin(a), 0], [0, 0, 1], [math.sin(a), -math.cos(a), 0])
             A[:, 3] -= A[:, 2] * 1.2
-            kit.add(f"VANE-{k - 1}", "Yellow", D.hook_vane().transform(A), P=inv34(A), key="VANE", group="towers")
+            kit.add(f"VANE-{k - 1}", "Yellow", D.vane("hook" if k == 2 else "cock").transform(A), P=inv34(A), key="VANE-hook" if k == 2 else "VANE-cock", group="towers")
     # ---- the hoist house, the ventilators
     b, r, lip = D.hoist_house()
     for k, y in enumerate((YC[0] + 1.0, YC[3] - 1.0)):
         kit.add(f"HOISTHOUSE-{k + 1}", "Brick", b.translate([XC, y, z]), key="HOISTHOUSE", group="roof")
         kit.add(f"HOISTHOUSE-roof-{k + 1}", "Gray", (r + lip).translate([XC, y, z + 13.0]), P=print_flip(), key="HOISTHOUSE-roof", group="roof")
-    for k, (x, y) in enumerate(((44.0, YC[0] + 8), (206.0, YC[0] + 8), (44.0, YC[3] - 8), (206.0, YC[3] - 8))):
+    for k, (x, y) in enumerate(((99.0, 59.0), (151.0, 59.0), (99.0, 181.0), (151.0, 181.0))):
         kit.add(f"VENT-{k + 1}", "Iron", D.vent().translate([x, y, z]), key="VENT", group="roof")
     # ---- the signs
     _sign(kit, "SIGN-front", D.sign_front(), _face(S, XC, Y0, ZO3 + 0.4), t=2.4)
     _sign(kit, "SIGN-rear", D.sign_mark(), _face(N, XC, Y1, ZO3 + 0.4), t=2.4, c2="Stone")
     _sign(kit, "SIGN-long", D.sign_long(LONG[0], LONG[1]), _face(E, X1, (Y0 + Y1) / 2, LONG[2]), t=2.0)
+    A = _face(S, XOB["w"], Y0, ZF + 0.4 + D.OFFICE_V)
+    A[:, 3] += A[:, 2] * 1.0
+    _sign(kit, "SIGN-office", D.sign_office(), A, t=1.0)
     for nm, fn, n, y, c1, c2 in SIGNS:
         _sign(kit, "SIGN-" + nm, fn(), _face(n, X0 if n == W else X1, y, ZSG), c1, c2, t=1.6)
 
@@ -533,14 +543,15 @@ def docks(kit, keep):
         m = box([a, PLAT[0], ZF], [b, PLAT[1], DOCK])
         g = [box([a - 1, y - 0.2, DOCK - 0.4], [b + 1, y + 0.2, DOCK + 1]) for y in np.arange(PLAT[0] + 2.8, PLAT[1] - 1, 2.8)]
         fc = [box([min(ed + s, ed - s * 0.8), y, ZF + 1.4], [max(ed + s, ed - s * 0.8), y + 11.6, DOCK - 3.0]) for y in np.arange(PLAT[0] + 1.4, PLAT[1] - 11, 13.2)]
-        kit.add("PLATFORM-" + h, "Walnut", m - many(g + fc), group="yard")
-    P = [("casks", "west", 14.0), ("cases", "east", 14.0), ("sacks", "west", 44.0), ("bales", "east", 46.0), ("bales", "west", PLAT[1] - PLAT[0] - 14.0), ("casks", "east", PLAT[1] - PLAT[0] - 14.0)]
+        m = m - many(g + fc)
+        kit.add("PLATFORM-" + h, "Brick", m, group="yard", change=(10.0, "Stone"), render=[("Brick", _split(m, ZF + 10.0, False)), ("Stone", _split(m, ZF + 10.0))])
+    P = [("sacks", "west", 13.0), ("bales", "east", 12.0), ("casks", "west", 40.0), ("cases", "east", 38.0), ("bales", "west", PLAT[1] - PLAT[0] - 14.0), ("casks", "east", PLAT[1] - PLAT[0] - 14.0)]
     col = {"casks": "Walnut", "cases": "Walnut", "sacks": "Stone", "bales": "Stone"}
     cg = {k: D.cargo(k) for k in col}
     for k, (kd, h, v) in enumerate(P):
         x = XC - TN + 6.0 if h == "west" else XC + TN - 6.0
         kit.add(f"FREIGHT-{k + 1}-{kd}", col[kd], cg[kd].rotate([0, 0, 90 if h == "west" else -90]).translate([x, PLAT[0] + v, DOCK]), key="FREIGHT-" + kd, group="freight")
-    for k, (kd, y) in enumerate((("sacks", YC[0] + 19.0), ("cases", YC[1] + 22.0), ("casks", YC[2] + 23.0))):
+    for k, (kd, y) in enumerate((("sacks", YC[0] + 21.0), ("cases", YC[1] + 22.0), ("casks", YC[2] + 23.0))):
         kit.add(f"FREIGHT-{k + 7}-{kd}", col[kd], cg[kd].rotate([0, 0, 90]).translate([X0 - 8.0, y, DOCK]), key="FREIGHT-" + kd, group="freight")
 
 

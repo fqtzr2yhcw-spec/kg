@@ -201,8 +201,10 @@ def set_camera(lo, hi, view):
     co.rotation_euler = (Vector(center) - co.location).to_track_quat("-Z", "Y").to_euler()
     sc.camera = co
     # key light from camera-left and above; fill from camera-right
-    ka = a - math.radians(45)
-    L = Vector((math.sin(ka) * math.cos(math.radians(48)), -math.cos(ka) * math.cos(math.radians(48)), math.sin(math.radians(48))))
+    ka, ke = a - math.radians(45), math.radians(48)
+    if len(spec) > 6 and spec[6].get("key"):           # a view may set its own sun: [azimuth, height] in degrees, as for the camera
+        ka, ke = (math.radians(q) for q in spec[6]["key"])
+    L = Vector((math.sin(ka) * math.cos(ke), -math.cos(ka) * math.cos(ke), math.sin(ke)))
     sun = bpy.data.objects["sun"]
     sun.rotation_euler = L.to_track_quat("Z", "Y").to_euler()
     fo = bpy.data.objects["fill"]
