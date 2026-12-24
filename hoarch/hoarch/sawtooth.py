@@ -241,7 +241,7 @@ def tile_panel(w=13.6, h=6.2):
     squares either side. (board, relief)"""
     b = rect(-w / 2, 0, w / 2, h)
     c = h / 2
-    out = [band(b, -0.6, 0.0), circle((0, c), 2.0, 28) - circle((0, c), 1.15, 24)]
+    out = [band(b, -0.6, 0.0), circle((0, c), 1.75, 28) - circle((0, c), 0.9, 24)]
     for sg in (-1, 1):
         u = sg * w * 0.33
         sq = poly([(u - 2.0, c), (u, c - 2.0), (u + 2.0, c), (u, c + 2.0)])
@@ -253,7 +253,7 @@ def plaque_drill(w=3.6, h=9.6):
     """A pier's tile: a twist drill standing on its point, a hexagon collar at its head."""
     b = poly([(-w / 2, 0.8), (-w / 2 + 0.8, 0), (w / 2 - 0.8, 0), (w / 2, 0.8), (w / 2, h - 0.8), (w / 2 - 0.8, h), (-w / 2 + 0.8, h), (-w / 2, h - 0.8)])
     body = poly([(0, 0.7), (0.95, 1.8), (0.95, h - 2.6), (-0.95, h - 2.6), (-0.95, 1.8)])
-    fl = cs_union([bar((-1.6, v), (1.6, v + 1.5), 0.45) for v in np.arange(0.8, h - 4.4, 1.55)])
+    fl = cs_union([bar((-1.6, v), (1.6, v + 1.5), 0.8) for v in np.arange(1.0, h - 4.2, 2.1)])
     return b, (body - fl) + hexa((0, h - 1.9), 1.3)
 
 
@@ -496,7 +496,7 @@ def portal(door, W=26.6, lift=0.6):
 def emblem(w=22.0, h=13.4):
     """The parapet's crest on the corner: a stepped tile with the date under half a gear: (board, relief)."""
     b = rect(-w / 2, 0, w / 2, 7.4) + rect(-w / 2 + 3.2, 0, w / 2 - 3.2, 10.0) + (circle((0, 8.0), 5.6, 40) ^ _above(5.0))
-    out = [band(b, -0.75, 0.0) - rect(-3.9, 7.0, 3.9, 9.0), text("1912", 4.8, 0.66, 0.85, 1.3).translate((0, 1.4))]
+    out = [band(b, -0.75, 0.0) - rect(-3.9, 7.0, 3.9, 9.0), text("1912", 4.8, 0.66, 0.85, 1.3).translate((0, 1.6))]
     g = spur_cs((0, 8.0), 2.7, 12, 0.9) ^ _above(7.6)
     return b, cs_union(out + [g - circle((0, 8.0), 1.2, 18)])
 
