@@ -238,7 +238,7 @@ def propeller(r, n=3, a0=90.0):
 def ct_props(L, h, pitch=5.8):
     def one(k, p):
         w, hub = propeller(h / 2 + 0.30, 3, 90.0)
-        w = cs_union([q if q.bounds()[1] > -0.35 * h else ((q ^ rect(-99, -99, 0, 99)) + hub).hull() + ((q ^ rect(0, -99, 99, 99)) + hub).hull() for q in (w - hub).decompose()])
+        w = cs_union([q if q.bounds()[3] > 0.36 * h else ((q ^ rect(-99, -99, 0, 99)) + hub).hull() + ((q ^ rect(0, -99, 99, 99)) + hub).hull() for q in (w - hub).decompose()])
         return (w + hub).translate((0, h / 2 - 0.25))
     return _repeat(L, pitch, one)
 
