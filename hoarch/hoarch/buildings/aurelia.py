@@ -598,6 +598,8 @@ def tower(kit, keep):
     A = frame([TX, yf, ZF], [1, 0, 0], [0, 0, 1], [0, -1, 0])
     H = zt - ZF
     body = ext(rect(-6.0, 0, 6.0, H), -(yb - yf), -0.8) + union([ext(rect(-6.0 + c, 0, 6.0 - c, H - c), -0.81 + 0.2 * k, -0.6 + 0.2 * k + 0.001 * (k < 3)) for k, c in enumerate((0.1, 0.2, 0.4, 0.7))])
+    # the back, clear of the stages: three sunk speed lines, the middle one tallest
+    body = body - union([ext(rect(u - 0.4, 162.0, u + 0.4, t), -(yb - yf) - 1.0, -(yb - yf) + 0.4) for u, t in ((-2.6, 199.0), (0.0, 204.0), (2.6, 199.0))])
     rel = S.tower_face(H) ^ rect(-5.2, 0, 5.2, H - 1.0)
     P = inv34(A)
     m = body + ext(rel, -0.01, 0.8)
