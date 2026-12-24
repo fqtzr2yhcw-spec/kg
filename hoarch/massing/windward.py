@@ -50,7 +50,7 @@ pool = circle((118, 46), 26.0, 128) ^ rect(80, 0, 160, 46)
 m.add("trim", slab(off(pool, 3.0), 2.5, G) - slab(pool, 3.4, G + 1))
 m.add("water", slab(off(pool, 0.3), 2.8, 4.2))
 
-for cs, z0, z1 in ((L1, G - 1, Z1), (L2, Z1 - 1, Z2), (L3, Z2 - 1, Z3), (GAR, 2.0, 40.0)):
+for cs, z0, z1 in ((L1, 2.0, Z1), (L2, Z1 - 1, Z2), (L3, Z2 - 1, Z3), (GAR, 2.0, 40.0)):
     m.add("wall", slab(cs, z0, z1))
     m.add("trim", slab(off(cs, 1.6), z1 - 0.4, z1 + 2.6))                       # the thin roof slab
     m.add("roof", slab(off(cs, -1.2), z1 + 2.0, z1 + 3.0))

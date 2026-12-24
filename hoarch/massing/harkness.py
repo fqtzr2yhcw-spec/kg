@@ -54,7 +54,7 @@ band(m, rect(N0, Y0, N1, Y1), ZN - 4.0, ZN - 0.6, 1.0)
 
 # the street gable: the great arch for the track, tall windows beside it, a wheel window over it
 for out, y in ((-1, Y0), (1, Y1)):
-    win(m, "x", out, y, xc - 19, xc + 19, -1.0, 62, head="round", bars=(2, 1), sill=False, pane="leaf", d=2.4)
+    win(m, "x", out, y, xc - 19, xc + 19, 0.0, 62, head="round", bars=(2, 1), sill=False, pane="leaf", d=2.4)
     grid(m, "x", out, y, (xc - 29, xc + 29), 9.0, [(16, 52)], head="round", bars=(2, 5))
     ring = CS.circle(9.0, 48).translate((xc, 82))
     m.cut("wall", face_panel("x", out, y, ring, -1.6, 3))

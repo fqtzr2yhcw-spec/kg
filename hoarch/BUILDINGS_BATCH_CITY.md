@@ -111,6 +111,20 @@ one again before drawing.
 Next after those: Halfway (the smallest, and a Route 66 favourite) and Dockett (the one the layout's own
 trains run through).
 
+## Weak points to settle when detailing
+
+- **Halloran** is the plainest massing and the closest to a box; its bow, porches and three sidings have to
+  carry it. At 162 mm wide it also fills the least of the bed.
+- **Halfway** is a small building on a big apron: about half the footprint is bare paving. It needs its
+  pumps, sign and paving pattern, or a smaller apron.
+- **Aurelia** has two blank sides and a plain back. True to the type, but they need brick panels, a painted
+  sign or posters, since a finished model is seen from all four sides.
+- **Windward** has almost no ornament, so it can look bland: the metal windows, glass block and railings must be crisp.
+- **Lockridge & Vane** repeats one window many times, so it is a long print and slow to assemble.
+- **Donnelly**'s notches show from the side and above, hardly from the front.
+- **Ellery**'s mill pool is narrow and dark behind the footbridge; the arches show best from the front.
+- **Thistledown**'s house covers only part of its base; the garden must be planted and paved, not left flat.
+
 ## Kept in reserve
 
 A country grain elevator with its annex; a waterfront cannery in two buildings joined by a conveyor
@@ -124,5 +138,6 @@ two smaller temples; a U-shaped Chicago courtyard apartment block.
   measurements are compressions made for a 256 mm bed, not surveyed dimensions, and details the summaries
   did not cover (the arrangement of Ellery's mills in a U, Tannenbrook's window pattern and stock house,
   Halloran's bow, Windward's stair tower) are our own.
-- Checked by script for every model: nothing floats, and the whole plan is inside 256 x 256 mm.
+- Checked by script for every model: no piece is loose, and the whole plan is inside 256 x 256 mm. All four
+  views of each were looked at. The size counts the whole model; only context (track, boxcar, figures) is left out.
 - Not checked: print time, plastic weight, overhangs and strength. That belongs to the detailed pilots.
