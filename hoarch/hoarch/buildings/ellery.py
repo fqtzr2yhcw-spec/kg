@@ -770,9 +770,6 @@ class Mills:
                 t = np.linspace(0, 1, 9)
                 P = np.c_[x + q * r * (1.0 + 0.30 * (1 - t) ** 1.5) + 0.5 * np.sin(2.6 * t + x + k), y0 + (y1 - y0) * t]
                 (lines if up and (i, k) != (1, 0) else hol).append(X.band(P, (0.42, 0.62, 0.95, 0.7, 0.42), 3))
-            for q in (-0.5, 0.5):                               # quickening as it comes to the lip of the weir
-                t = np.linspace(0, 1, 5)
-                lines.append(X.band(np.c_[x + q * r * 0.95 + 0.3 * np.sin(3 * t), 91.0 - 6.8 * t], (0.42, 0.95), 3))
         fo = X.open_(cs_union(lines) ^ open_w.offset(-0.6, MIT, 4.0), 0.38)
         ho = X.open_((cs_union(hol) ^ open_w.offset(-0.6, MIT, 4.0)) - fo.offset(0.7, MIT, 4.0), 0.38)
         m = slab(lot, 0, 2.4) + slab(fo, 2.39, 3.0) - slab(ho, 2.0, 5)

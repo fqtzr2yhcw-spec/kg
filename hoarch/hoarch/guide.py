@@ -391,7 +391,14 @@ PLAIN = {
                  ("; the door leaves in a darker shade of their colour or a wood tone", "; the door leaves in a darker shade of their colour"),
                  ("at the foot of the walls and down the roof slopes, a darker wash in the porch floor's plank joints, and soot at the "
                   "chimney tops go", "at the foot of the walls, rust down the boiler-plate roofs and under the iron bands, and plenty of soot round "
-                  "the stacks and the ventilator go")]}
+                  "the stacks and the ventilator go")],
+    "ellery": [("windows, doors and shutters", "windows and doors"),
+               ("into brick and stone joints, wiped off the faces; a light dry-brush of the trim colour over cornices and brackets",
+                "into the joints of the granite and between the clapboards, wiped off the faces; a light dry-brush of white over the foam"),
+               ("; the door leaves in a darker shade of their colour or a wood tone", "; the door leaves in a darker shade of their colour"),
+               ("at the foot of the walls and down the roof slopes, a darker wash in the porch floor's plank joints, and soot at the "
+                "chimney tops go", "at the foot of the walls and down the roofs, moss green on the stones along the water, and gloss varnish on the "
+                "river and the wet lower half of the wheel go")]}
 
 
 # a brick building without shutters or porch (AS.SETS)

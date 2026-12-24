@@ -698,7 +698,8 @@ def stream(region, xs, y0, y1, seed=0, wake=(), hw=(1.2, 0.42), hold=0.45, boil=
         for k in range(n + 1):
             r = q * rng.uniform(0.62, 0.95)
             c = (x0 + q * k + rng.uniform(-0.4, 0.4), y - d * rng.uniform(0.42, 0.62))
-            bl.append(CS.hull_points([tuple(np.array(c) + r * np.array([math.cos(t), math.sin(t)])) for t in np.linspace(0, 2 * math.pi, 18)[:-1]] + [(c[0] + rng.uniform(-0.6, 0.6), c[1] - d * rng.uniform(0.25, 0.6))]))
+            e = (c[0] + rng.uniform(-0.5, 0.5), c[1] - d * rng.uniform(0.12, 0.34))
+            bl.append(CS.batch_hull([circle(c, r, 26), circle(e, r * rng.uniform(0.42, 0.62), 20)]))
         f = f + cs_union(bl)
     for cx, cy, r in wake:                                      # a collar at each pier's nose
         f = f + (circle((cx, cy), r + 1.3, 30) ^ rect(cx - 9, cy - 2.0, cx + 9, cy + 9))
