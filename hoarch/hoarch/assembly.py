@@ -2238,8 +2238,8 @@ to white.
      under the HOIST; SIGN-WALL on the blind wall. CRATES and HAT-BOXES on the dock, CARPETS and CRATE-OF-CLOTH in the yard, four
      PLANTERs on the pavement between the show windows.
 """, """Peel off the thin feet first (the two DRUMs, the three BOWs and the CROWN-MAST): bend the sheet down along its scored line.
-Walls, belt, parapet, drums, curved glass, crown leaves, bud, skylight, stair head and yard pieces print upright; COURSE-1,
-COURSE-3, CONSOLES, ROOF-SLAB, CROWN-DRUM, COURT-PARAPET and DOCK-CANOPY upside down; ironwork, show windows, doors,
+Walls, belt, parapet, DRUM-2, curved glass, crown leaves, bud, skylight, stair head and yard pieces print upright; DRUM-1,
+COURSE-1, COURSE-3, CONSOLES, ROOF-SLAB, CROWN-DRUM, COURT-PARAPET and DOCK-CANOPY upside down; ironwork, show windows, doors,
 signs and the tea room's sides on their backs; the hoist on its back too. The windows (the Windows_ plate) print face up
 with supports ON, which stand under their frames only. One change each: ironwork, doors and tea room dark iron to
 bronze, show windows and signs purple to cream, windows dark iron to cream, canopy purple to bronze, planters

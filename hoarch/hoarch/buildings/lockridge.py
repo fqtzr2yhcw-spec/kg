@@ -281,7 +281,8 @@ class Store:
             rel.append(X.oval(1.4, 2.0, (x, 32.0)) + X.both(X.blade((1.3, 31.8), 14, 5.0, 1.8, -30)).translate((x, 0)))
         rel = X.open_(cs_union(rel) ^ (g - ops), 0.34)
         m = ext(g - ops, 0.06, 1.6) + X.soft(rel, 1.6, 2.4)
-        self.add("DRUM-1", "Bronze", _main(WR(m)).translate([0, 0, ZF]), group="walls", foot=True)
+        # printed upside down: it starts on its whole top edge, and the slim piers between the doors rise from the lintel
+        self.add("DRUM-1", "Bronze", _main(WR(m)).translate([0, 0, ZF]), P=print_flip(), group="walls", foot=True)
         for i, q in enumerate((-28, 0, 28)):
             self.flat(f"DOOR-{i + 1}", _at(self.tangent(q, 32.2), 0, ZF), X.entry_door(), h=1.6, c0="Iron", c1="Bronze", group="inserts")
         # the second floor: panes, bars and ground in one bent plate
