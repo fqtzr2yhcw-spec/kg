@@ -50,7 +50,8 @@ BUILDINGS = [
 ]
 NAMES = dict(BUILDINGS)
 # what a colour is used for, where the general words don't fit the building
-USED = {"dockett": {"Windows_Stone": "windows and the office door (printed with supports)", "Windows_Leaves": "shutters and iron doors, black over stone (printed with supports)",
+USED = {"halloran": {"Windows_Cream": "windows, and the frames of the doors (printed with supports)", "Windows_Blue": "the leaves of the six doors (printed with supports)"},
+        "dockett": {"Windows_Stone": "windows and the office door (printed with supports)", "Windows_Leaves": "shutters and iron doors, black over stone (printed with supports)",
                     "Yellow": "vanes, lettering and badges"}}
 # building numbers: the place in the list, but for the city and factory batch, whose numbers were given in the plan
 # (BUILDINGS_BATCH_CITY.md) and which are finished out of order

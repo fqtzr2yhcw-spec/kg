@@ -41,7 +41,7 @@ _TWO_SUPPORTS = """every plate except the Windows_Doors and Windows_Leaves plate
 FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise"), "harkness": ("Windows_White", "Windows_Blue"),
           "calloway": ("Windows_Green", "Windows_Rust"), "dockett": ("Windows_Stone", "Windows_Leaves"),
           "ellery": ("Windows_White", "Windows_Green"),
-          "halloran": ("Windows_Cream", "Windows_Door"),
+          "halloran": ("Windows_Cream", "Windows_Blue"),
           "lockridge": ("Windows_Iron",),
           "donnelly": ("Windows_Donnelly", "Windows_Donnelly_Shops", "Windows_Brandt", "Windows_Brandt_Shops")}
 # Buildings whose windows are printed dark, glass and sashes together, and change to the frame's colour: no painting of glass.
@@ -2165,8 +2165,9 @@ lilac, the ground earth to lawn, the water blue to lily pads, the top of the chi
 """),
     "halloran": ("THE HALLORAN - A NEW ENGLAND THREE-DECKER", """  1. LOT on the layout, FOUNDATION into its seat. The three WALKs into their beds. PORCH-FLOOR round the front corner and
      BACK-FLOOR behind, skirts on the ground and tight against the granite; FRONT-STEPS and BACK-STEPS.
-  2. At the bench: press every window and door into its wall ring from outside. Glue four CARVINGs into the round front of
-     each floor: shamrock, harp, shamrock, harp in BOW-1; the leaf, the horse, the leaf, the horse in BOW-2; maple leaf,
+  2. At the bench: press every window and door into its wall ring from outside: on each floor seven single ones, a triple one
+     in the bay and one on the porch, the stair light, two doors (the number in the name is the floor). Glue four CARVINGs into the round front of
+     each floor: shamrock, harp, shamrock, harp in BOW-1; gourd, horse, gourd, horse in BOW-2; maple leaf,
      ship, snowshoes, maple leaf in BOW-3 (from left to right as you face it).
   3. WALLS-1 over the pins of the foundation. BOW-GLASS-1, the dark curved pane, against the round corner, then BOW-1 over it.
      FRIEZE-1 (the plait) down over the pins on the walls: its corner boards hang outside the corners. SHELF-1 on top.
@@ -2185,7 +2186,7 @@ lilac, the ground earth to lawn, the water blue to lily pads, the top of the chi
 """, """Nothing needs a brim. The porch tiers print upside down: the floor boards on the bed, posts and railings
 standing up from them; so do the friezes with their corner boards, the shelves, EAVE and ARBOR. Walls, bow fronts, curved glass, roof, turret, cap, chimneys and the
 garden print upright; the stairs on their outer face; carvings, gable, washing, woodpile and the workshop's front on their
-backs; the rug on its edge. Windows (Windows_Cream) and doors (Windows_Door: blue leaves, cream frames) print face up with supports ON, which stand
+backs; the rug on its edge. Windows (Windows_Cream) and doors (Windows_Blue: blue leaves, cream frames) print face up with supports ON, which stand
 under their frames only. One change each: porch floors wood to cream, bow fronts the floor's colour to cream, roof and
 cap cream to slate, carvings and gable to cream, washing cream to a colour, flower boxes green to red, the lot
 stone to grass, garden bed and tomato tubs wood to green.
