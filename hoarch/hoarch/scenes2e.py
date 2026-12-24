@@ -321,9 +321,9 @@ def stand_sign():
 @solid
 def field_sign():
     """A roadside board on two stakes: HAYRIDES, with an arrow. It prints on its back."""
-    b = poly([(-11.0, 11.6), (9.0, 11.6), (12.6, 16.0), (9.0, 20.4), (-11.0, 20.4)])
+    b = poly([(-14.0, 11.6), (11.0, 11.6), (14.6, 16.0), (11.0, 20.4), (-14.0, 20.4)])
     m = [ext_z(b, 0, BOARD_Z)] + [ext_z(poly([(x - 0.9, 0.6), (x, -2.4), (x + 0.9, 0.6), (x + 0.9, 20.0), (x - 0.9, 20.0)]), 0, BOARD_Z) for x in (-7.5, 5.5)] + [ext_z(CS.square((14.0, 1.4)).translate((-8.0, 6.0)), 0, BOARD_Z)]
-    ink = cs_union([text_cs("HAYRIDES", 2.4, "roman", 0.1, 0.2).translate((-1.2, 16.3)), text_cs("CIDER", 2.0, "roman", 0.1, 0.4).translate((-1.2, 13.2)), b - b.offset(-0.45, JoinType.Miter)])
+    ink = cs_union([text_cs("HAYRIDES", 2.4, "roman", 0.1, 0.2).translate((-1.0, 16.4)), text_cs("CIDER", 2.0, "roman", 0.1, 0.4).translate((-1.0, 13.0)), b - b.offset(-0.45, JoinType.Miter)])
     return union(m) + ext_z(ink, BOARD_Z - 0.01, BOARD_Z + 0.4)
 
 
@@ -396,9 +396,9 @@ def scene_pumpkins():
     zt = g.bounding_box()[5]
     F._put(s, "Mistletoe Green", g.rotate([180, 0, 0]).rotate([0, 0, 186]).translate([-38, -28, zt + 0.1]))
     show_at(s, wagon_bed(), "Mistletoe Green", (WAGON_Z, "Desert Tan"), -38, -28, zt + 0.1, 186)
-    show_at(s, bale_stack(), "Desert Tan", None, 4, -24, 0.1, 20)
+    show_at(s, bale_stack(), "Desert Tan", None, 12, -40, 0.1, 20)
     show_at(s, bale_stack(), "Desert Tan", None, 78, -22, 0.1, -30)
-    for x, y, a in ((24, -30, 10), (42, -22, 70), (54, -31, -12), (62, -16, 20)):
+    for x, y, a in ((30, -40, 10), (42, -24, 70), (54, -31, -12), (62, -16, 20)):
         show_at(s, bale(), "Desert Tan", None, x, y, 0.1, a)
     show_at(s, field_sign(), "Ivory White", (BOARD_Z, "Pumpkin Orange"), -78, -8, 0.0, 6, stand=True)
     return s

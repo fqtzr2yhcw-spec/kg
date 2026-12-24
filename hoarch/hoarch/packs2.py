@@ -81,7 +81,7 @@ PACKS = dict([
                "The farm at the end of October. Four stretches of field where ribbed pumpkins of every size lie in their "
                "vines, a scarecrow in a ragged coat with straw at its cuffs, and a hay wagon dressed for rides, bales round "
                "its deck and spoked wheels under it. The farm stand has its board counter, shelves of jugs and jars, a "
-               "striped canvas roof with a scalloped edge and a PUMPKINS sign; round it stand three slatted bins and three "
+               "ribbed red canvas roof with a scalloped edge and a PUMPKINS sign; round it stand three slatted bins and three "
                "bushel baskets heaped full, four boxes of mums and three carved jack-o'-lanterns on straw bales, each with its own face. Four "
                "corn shocks, two stepped stacks of bales, six single bales, four lengths of split-rail fence and a HAYRIDES "
                "sign finish the set.",
