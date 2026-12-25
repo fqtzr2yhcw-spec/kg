@@ -337,7 +337,8 @@ class Court:
                     b = b + ext((circle((u, h * 0.5), 1.35, 20) - circle((u, h * 0.5), 0.5, 10)), 2.7, 3.2)
                 bl.append(r.lay(b, z0))
         m = m + union(bl)
-        # in its top: beds for the turrets and piers, a slot for the foot of every gable
+        # in its top: beds for the turrets and piers, closed under them, a slot for the foot of every gable
+        m = m + slab(four(circle(DC, DR - 0.5, 96) + PIER.offset(-0.3, MIT, 4.0)), z1, Z4)
         m = m - slab(four(circle(DC, DR + 0.15, 96) + PIER.offset(0.15, MIT, 4.0)), Z4 - 0.8, Z4 + 1) - slab(four(rect(-26.0, -A - 0.15, 27.6, -A + 2.35)), Z4 - 1.2, Z4 + 1)
         self.rise("CORNICE-2", _main(m), Z4 - 1.4, "Slate", "Buff", group="cornice", flip=True)
         self.say("cornices")
@@ -491,6 +492,7 @@ class Court:
             q = q + union([M.cylinder(1.0, 2.1, 2.1, 24).rotate([90, 0, 0]).translate([0, y, HR - 0.2]) for y in np.arange(yb + 1.2, -yb, 7.4)])
             m = m + ((q ^ box([-9, yb, HR - 3], [9, -yb, 200])) - slab(hole, 0, 300)).rotate([0, 0, 90.0 * k])
         for k in range(4):                                      # the turrets and piers pass its corners; the gables' lights need room
+            m = m + (slab(circle(DC, DR + 3.2, 72) + PIER.offset(3.4, MIT, 4.0), 0, 300) ^ body(0.0, 0.0) ^ box([-60, yb, 0], [60, -40, 300])).rotate([0, 0, 90.0 * k])
             z = slab(circle(DC, DR + 1.45, 72) + PIER.offset(1.7, MIT, 4.0), 0, 300) + box([-11.0, yb - 0.1, Z4 + 8.4], [11.0, yb + 1.5, Z4 + 24.0])
             m = m - z.rotate([0, 0, 90.0 * k])
         m = m.trim_by_plane([0, 0, 1.0], Z4)
@@ -523,13 +525,13 @@ class Court:
         inn = p.offset(-T - 1.0, MIT, 4.0)
         m = union([slab(p.offset(o, MIT if o < 9 else RND, 4.0) - inn, z0 + a, z0 + b) for o, a, b in layers])
         if floor:
-            m = m + slab(p.offset(-0.5, MIT, 4.0), z1 - 0.8 - floor, z1 - 0.8)
+            m = m + slab(p.offset(-0.5, MIT, 4.0) - p.offset(-11.0, MIT, 4.0), z1 - floor, z1)      # flush with the top, so that it prints on the plate
         q = (below or p).offset(-T - 0.15, MIT, 4.0)
         m = m + slab(q - q.offset(-1.6, MIT, 4.0), z0 - rim, z0 + 0.6)
         if orn is not None:
             m = m + orn
         if bed is not None:
-            m = m - slab(bed.offset(0.15, MIT, 4.0) - (bed.offset(-T - 0.15, MIT, 4.0) if floor else CS()), z1 - 0.8, z1 + 1)
+            m = m - slab(bed.offset(0.15, MIT, 4.0) - (bed.offset(-2.75, MIT, 4.0) if floor else CS()), z1 - 0.8, z1 + 1)
         return _main(m)
 
     def tower(self):
@@ -544,7 +546,7 @@ class Court:
         f = lambda q: poly([(-q / 2 + 0.3, 1.61), (q / 2 - 0.3, 1.61), (q / 2 - 0.3, 1.1), (0.45, 0.0), (-0.45, 0.0), (-q / 2 + 0.3, 1.1)])
         rs = K.runs(sq(TH))
         orn = union([r.lay(ext(X.rep(f, r.L, 1.61, 3.0), 0.6, 1.5), ZT1) for r in rs])
-        m = self.ring(sq(TH), ZT1, ZB, [(0.7, 0, 1.6), (1.9, 1.59, 2.2), (2.6, 2.19, 2.8), (3.2, 2.79, 4.0), (2.6, 3.99, 4.4)], T, floor=1.2, bed=belf, orn=orn)
+        m = self.ring(sq(TH), ZT1, ZB, [(0.7, 0, 1.6), (1.9, 1.59, 2.2), (2.6, 2.19, 2.8), (3.2, 2.79, 4.0), (2.6, 3.99, 4.4)], T, floor=2.0, bed=belf, orn=orn)
         self.rise("TOWER-BELT-1", m, ZT1 + 1.6, "Buff", "Red", group="tower", flip=True)
         # the belfry: three open arches a side
         h, z0 = ZB1 - ZB, ZB
@@ -579,8 +581,8 @@ class Court:
         m = union([slab(q - sq(B4 - bz - 1.0), ZB1 + a, ZB1 + b) for q, a, b in ((sq(B4 + 0.5), 0, 1.6), (sq(B4 + 1.2) + four(circle((23.6, -23.6), 4.8, 48)), 1.59, 2.0), (sq(B4 + 1.7) + four(circle((23.6, -23.6), 5.8, 48)), 1.99, 2.4),
                                                                       (sq(B4 + 2.2) + four(circle((23.6, -23.6), 6.8, 48)), 2.39, 2.8), (sq(B4 + 2.6) + four(circle((23.6, -23.6), 7.6, 48)), 2.79, 4.0), (sq(B4 + 2.0) + four(circle((23.6, -23.6), 7.0, 48)), 3.99, 4.4))])
         q = sq(B4 - bz - 0.15)
-        m = m + slab(q - sq(B4 - bz - 1.75), ZB1 - 1.4, ZB1 + 0.6) + orn - slab(CK.offset(0.15, MIT, 4.0), ZC - 0.8, ZC + 1)
-        m = m + slab(sq(B4 - 2.0), ZC - 2.4, ZC - 0.8)
+        m = m + slab(q - sq(B4 - bz - 1.75), ZB1 - 1.4, ZB1 + 0.6) + orn 
+        m = m + slab(sq(B4 - 2.0) - sq(12.0), ZC - 2.2, ZC) - slab(CK.offset(0.15, MIT, 4.0) - sq(24.0 - 2.6 - 0.15), ZC - 0.8, ZC + 1)      # a groove for the walls above
         self.rise("TOWER-BELT-2", _main(m), ZB1 + 1.6, "Buff", "Red", group="tower", flip=True)
         T = 2.6
         m = slab(CK - sq(24.0 - T), ZC - 0.8, ZC1)
@@ -623,8 +625,7 @@ class Court:
                 dr.append(r.lay(b, z1 - 2.8))
         m = m + union(dr)
         base = 25.2
-        m = m - slab(sq(base).offset(0.15, MIT, 4.0) + cn(7.2), ZT - 0.8, ZT + 1)
-        self.one("TOWER-CORNICE-2", "Buff", _main(m), flip=True, group="tower")
+        cor = m + slab(cn(7.9), z1 + 1.2, z1 + 2.8)
         # the roof: ribbed tiles, a louvred dormer on each slope
         zb, zt, top = ZT - 0.8, ZTOP, 4.6
         hw = lambda zz: base - (base - top) * max(0.0, zz - ZT) / (zt - ZT)
@@ -660,8 +661,12 @@ class Court:
         m = m - hollow - M.cylinder(4.4, 2.75, 2.75, 32).translate([0, 0, zt - 4.3]) - M.cylinder(1.4, 2.75, 4.15, 32).translate([0, 0, zt - 1.35])
         cap = lambda e: revolve([(0, 0), (7.5 + e, 0), (7.5 + e, 2.4), (1.6 + e, 18.6), (1.9 + e, 30), (0, 30)], 48)
         for k in range(4):
-            m = m - cap(0.45).translate([23.6, -23.6, zb]).rotate([0, 0, 90.0 * k])
-        self.one("TOWER-ROOF", "Red", _main(m), group="tower")
+            at = lambda q: q.translate([23.6, -23.6, zb]).rotate([0, 0, 90.0 * k])
+            m = (m + (at(cap(2.05)) ^ sm(0.0))) - at(cap(0.45))
+        m = _main(m)
+        self.one("TOWER-ROOF", "Red", m, group="tower")
+        cor = cor - slab(m.slice(zb + 0.2).offset(0.15, MIT, 4.0) + cn(7.2), ZT - 0.8, ZT + 1)
+        self.one("TOWER-CORNICE-2", "Buff", _main(cor), flip=True, group="tower")
         fr = poly([(-5.0, 0.3), (5.0, 0.3), (5.0, 11.7), (0, 17.6), (-5.0, 11.7)])
         lv = K.arch(6.2, 8.4, 40).translate((0, 2.2))
         pl = ext(fr, 0, 1.0) - ext(lv, 0.6, 2)
