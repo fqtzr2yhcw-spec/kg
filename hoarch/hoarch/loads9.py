@@ -32,6 +32,7 @@ PACKS9 = dict([
         "dinosaur gift", "flatcar load", "ho scale load"] + _TAIL,
        dict(ebay="HO Scale T Rex Dinosaur Skeleton Skull Ribs Museum Fossil Flatcar Load 1:87",
             car="a 50 ft flatcar, or a museum or dig scene", era="Any (steam to modern)", colors="Desert Tan, Brown", ship=6.5, pack=1.75),
+       views=dict(hero=[-22, 17, 60, 0.66, [0, 0, 0]], rear=[156, 20, 60, 0.7, [0, 0, 0]], close=[-18, 14, 60, 0.33, [58, 0, 5]]),
        base_note="Everything prints upright or flat on its skid.",
        assembly=["Glue the skids down in order: the legs, the tail, the ribs with their front end forward, then the skull, so the animal lies "
                  "nose to tail along the car."]),
@@ -56,6 +57,7 @@ PACKS9 = dict([
         "train under tree", "flatcar load", "ho scale load"] + _TAIL,
        dict(ebay="HO Scale Christmas Train Load Giant Nutcrackers Sleigh Ornaments Flatcar 1:87",
             car="a 40 ft flatcar, or a Christmas village square", era="Any (steam to modern)", colors="Red, Green, Gold, Ivory, Black, Blue, Brown", ship=6.5, pack=1.75),
+       views=dict(hero=[-22, 14, 60, 0.72, [0, 0, 0]], rear=[158, 16, 60, 0.74, [0, 0, 0]], close=[-10, 9, 60, 0.38, [-50, 0, 9]]),
        base_note="The star and the wreath print flat on their backs; everything else prints upright.",
        assembly=["Snap the paper-thin foot off each head along its scored line, then glue the head on the peg at its body's collar, looking the same way as the boots.",
                  "Glue the star to one face of the easel and the wreath to the other, each standing on the ledge.",
@@ -80,6 +82,7 @@ PACKS9 = dict([
         "ho scale load"] + _TAIL,
        dict(ebay="HO Scale Ski Lift Load Gondola Cabins Chairlift Bullwheel Resort Flatcar 1:87",
             car="a 50 ft flatcar, or a ski resort scene", era="Modern (1980s-present)", colors="Red, Blue, Yellow, Black, Silver, Brown", ship=6.5, pack=1.75),
+       views=dict(hero=[-26, 16, 60, 0.66, [0, 0, 0]], rear=[154, 18, 60, 0.7, [0, 0, 0]], close=[-26, 15, 60, 0.36, [-45, 0, 6]]),
        base_note="The bullwheel prints flat; everything else prints upright.",
        assembly=["Glue each roof over the two pegs on its cabin, then stand the cabins in the seats of their skid.",
                  "Stand the bullwheel in the slot of its cradle, bolted face out.",
