@@ -11,7 +11,7 @@ from . import flatloads as F
 from .flatloads2 import _place, along_x, along_y, keel, solid
 from .flatloads3b import cyl_y
 from .flatloads5b import _plank_skid, polar
-from .flatloads10 import chain_flat, over_chain
+from .flatloads10 import chain_flat, square_chain
 from .locoengine import bolt_z, cyl_x, ext_z, rrect
 
 RT_Z = 2.4                   # ties brown, then steel
@@ -89,7 +89,7 @@ def retarder_panel():
 
 @solid
 def panel_chain():
-    return over_chain(26.0, RT_Z + 4.9, 33.2)
+    return square_chain(16.35, RT_Z + 4.9)
 
 
 # ------------------------------------------------------------------ air receivers

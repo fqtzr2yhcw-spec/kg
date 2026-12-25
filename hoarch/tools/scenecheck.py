@@ -10,7 +10,10 @@ from hoarch import flatloads as F
 module, key = sys.argv[1:3]
 scene = importlib.import_module("hoarch." + module).SCENES[key]()
 zd = F.deck()
-own = [(c, p) for c, l in scene.items() for p in l if hasattr(p, "volume") and p.bounding_box()[2] >= zd - 1e-3]
+own = [(c, p) for c, l in scene.items() for p in l if hasattr(p, "volume") and p.bounding_box()[2] >= zd - 0.3 and p.bounding_box()[5] > zd + 0.5]
+for c, p in own:
+    if p.bounding_box()[2] < zd - 0.01:
+        print(f"  sunk {zd - p.bounding_box()[2]:.2f} into the deck: {c}")
 print(key, len(own), "solids on the deck")
 
 

@@ -263,6 +263,23 @@ def over_chain(top, h, foot, t=1.1):
     return union(q)
 
 
+def square_chain(half, h, t=1.1):
+    """A chain round a load as wide as the deck: straight up both sides, clear of a load ``half`` wide each way, over square corner irons and
+    across the top at ``h``, its binder lying along the top. Prints flat; the feet stand at the deck's edges and glue to the load's sides."""
+    x = half + 0.85
+    q = [chain_flat([(-x, 0.4), (-x, h + 0.6), (x, h + 0.6), (x, 0.4)], t=t)]
+    for s in (-1, 1):
+        a, b = sorted((s * (x - 0.75), s * (x + 0.85)))
+        q.append(ext_z(rrect(a, 0.0, b, 1.5, 0.3), 0, t + 0.5))
+        c, d = sorted((s * (half - 1.6), s * (x + 0.75)))
+        e, f = sorted((s * (half + 0.1), s * (x + 0.75)))
+        q += [ext_z(rrect(c, h + 0.02, d, h + 1.35, 0.25), 0, t + 0.3), ext_z(rrect(e, h - 1.6, f, h + 1.35, 0.25), 0, t + 0.3)]      # corner irons
+    b = binder(0.0, h + 0.75, 0.0, t + 0.25)
+    lo = b.bounding_box()[1]
+    q.append(b if lo >= h + 0.02 else b.translate([0, h + 0.02 - lo, 0]))
+    return union(q)
+
+
 def tie_chain(ya, yb, h, foot=32.6, t=1.1):
     """A chain over a load that is not in the middle of the car: across its top from ya to yb at h, down to the plates ``foot`` apart."""
     def side(y):                                                          # the left side, its top at y < 0 or not

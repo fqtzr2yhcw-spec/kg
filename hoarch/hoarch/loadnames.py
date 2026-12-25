@@ -177,6 +177,15 @@ ZIPNAMES = {
     "rotary": "Rotary_Snowplow_Wheel_Load",
     "loccab": "Locomotive_Cab_Load",
     "retarder": "Car_Retarder_Load",
+    "boxends": "Boxcar_End_and_Door_Load",
+    "frames": "Truck_Frame_Load",
+    "tankshell": "Tank_Car_Tank_Load",
+    "newwheels": "New_Car_Wheel_Load",
+    "catenary": "Catenary_Load",
+    "tamper": "Track_Tamper_Workhead_Load",
+    "watermain": "Water_Main_Load",
+    "wreck": "Wreck_Cleanup_Load",
+    "fuselage": "Airliner_Fuselage_Load",
     "signals": "Signals_and_Crossing_Gates_Load",
     "interlocking": "Interlocking_Tower_Load",
     "turntable": "Water_Column_and_Turntable_Load",
@@ -199,7 +208,8 @@ FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack"
         "carousel", "ferris", "coaster", "lens", "buoys", "diving", "bandmill", "logcarriage", "donkey", "telescope", "radar", "cyclotron",
         "museum", "christmas", "skilift", "monument", "egypt", "toys", "halloween", "zoo", "windmill", "signals", "interlocking", "turntable",
         "dumpbody", "dozer", "craneboom", "dipper", "dragline", "exboom", "towercrane", "fabsteel", "segments", "culvert", "cornhead", "rail",
-        "rotary", "loccab", "retarder")
+        "rotary", "loccab", "retarder", "boxends", "frames",
+        "tankshell", "newwheels", "catenary", "tamper", "watermain", "wreck")
 
 # The second batch of scenery packs (SCENERY_BATCH2.md), made for the same nozzle and layer.
 SCENE_ZIPNAMES = {
