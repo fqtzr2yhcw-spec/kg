@@ -4,11 +4,13 @@ Titles, prices, descriptions and pieces come from the pack registry (hoarch/pack
 grams and sizes from each load's export (python3 -m hoarch.packs <key> export); the eBay titles,
 eras, colours and the car each load suits are below.
 
-usage: python3 tools/loads_listings.py
+usage: python3 tools/loads_listings.py                          every load
+       python3 tools/loads_listings.py <name> <key> [<key>...]  only these, as out/listings/<name>_Pricing_and_Listings.md
 """
 import json
 import os
 import re
+import sys
 import time
 
 from _common import OUT
@@ -118,12 +120,13 @@ def check(key, d):
     assert len(ex["tags"]) == 13 and all(len(t) <= 20 for t in ex["tags"]), (key, "tags")
 
 
-def sheet():
-    D = {k: data(k) for k in LOADS}
+def sheet(name="HO_Flatcar_Loads", keys=None):
+    """The whole sheet, or only ``keys`` (a new batch, whose sheet goes out with it) under its own name."""
+    D = {k: data(k) for k in keys or LOADS}
     for k, d in D.items():
         check(k, d)
-    L = ["# HO Flatcar Loads: Pricing and Listings", "",
-         f"_All {len(D)} flatcar loads. Updated {time.strftime('%d %B %Y').lstrip('0')}. Prices are the ones in each load's "
+    L = [f"# {name.replace('_', ' ')}: Pricing and Listings", "",
+         f"_{'These' if keys else 'All'} {len(D)} flatcar loads. Updated {time.strftime('%d %B %Y').lstrip('0')}. Prices are the ones in each load's "
          "LISTING.txt; costs use the houses' sheets' assumptions, scaled to a small parcel. The loads made for the 0.2 mm "
          "nozzle print at 0.1 mm layers on the H2C; the rest at 0.2 mm._", "",
          "## The short version", "",
@@ -223,9 +226,14 @@ def sheet():
               "with chalks or washes if you like.",
               "Not a toy: small parts, for ages 14+.",
               "```", ""]
-    path = os.path.join(OUT, "listings", "HO_Flatcar_Loads_Pricing_and_Listings.md")
+    path = os.path.join(OUT, "listings", f"{name}_Pricing_and_Listings.md")
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, "w").write("\n".join(L))
+    if keys:                                                                     # advice about loads not in this sheet
+        L = [q for q in L if not q.startswith("- **List first:**")]
+    text = "\n".join(L)
+    for a, b in (("colour", "color"), ("Colour", "Color"), ("centre", "center"), ("Centre", "Center")):      # the shop sells in the US
+        text = text.replace(a, b)
+    open(path, "w").write(text)
     print(path)
     for k, d in D.items():
         print(f"  {k:12s} ${d['price']:.2f}  net eBay ${d['net_e']:.2f} Etsy ${d['net_y']:.2f}  {hm(d['mins'])}  "
@@ -234,4 +242,7 @@ def sheet():
 
 
 if __name__ == "__main__":
-    sheet()
+    if len(sys.argv) > 2:
+        sheet(sys.argv[1], sys.argv[2:])
+    else:
+        sheet()

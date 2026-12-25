@@ -153,6 +153,9 @@ ZIPNAMES = {
     "telescope": "Observatory_Telescope_Load",
     "radar": "Radar_Station_Load",
     "cyclotron": "Cyclotron_Load",
+    "museum": "T_Rex_Skeleton_Load",
+    "christmas": "Nutcrackers_and_Christmas_Load",
+    "skilift": "Ski_Lift_and_Gondola_Load",
 }
 
 # Loads made for the 0.2 mm nozzle (0.10 mm layers): finer detail than a 0.4 nozzle can draw.
@@ -169,7 +172,8 @@ FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack"
         "machinetools", "wheellathe", "forging", "planer", "radials", "jets", "landinggear", "helirotor", "windlass", "marinediesel",
         "rudder", "deckwinch",
         "stills", "brewhouse", "columnstill", "bottling", "vault", "bells", "press", "organ", "minehoist", "stampmill", "ballmill", "conecrusher",
-        "carousel", "ferris", "coaster", "lens", "buoys", "diving", "bandmill", "logcarriage", "donkey", "telescope", "radar", "cyclotron")
+        "carousel", "ferris", "coaster", "lens", "buoys", "diving", "bandmill", "logcarriage", "donkey", "telescope", "radar", "cyclotron",
+        "museum", "christmas", "skilift")
 
 # The second batch of scenery packs (SCENERY_BATCH2.md), made for the same nozzle and layer.
 SCENE_ZIPNAMES = {
