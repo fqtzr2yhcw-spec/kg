@@ -334,7 +334,7 @@ def axle_pile():
             x = (i - (n - 1) / 2) * p
             m.append(A.translate([x, 0, z]))
             b = (h - 0.01) if t == 0 else z - dz                               # filled below, back from the ends, so no axle starts in the air
-            for ya, yb, r in ((-9.4, 9.4, 0.95), (-AXL / 2 + 3.9, -9.3, 1.2), (9.3, AXL / 2 - 3.9, 1.2), (-AXL / 2 + 0.35, -AXL / 2 + 3.9, 0.85), (AXL / 2 - 3.9, AXL / 2 - 0.35, 0.85)):
+            for ya, yb, r in ((-9.4, 9.4, 0.95), (-AXL / 2 + 3.9, -AXL / 2 + 6.2, 1.2), (AXL / 2 - 6.2, AXL / 2 - 3.9, 1.2), (-AXL / 2 + 0.35, -AXL / 2 + 3.9, 0.85), (AXL / 2 - 3.9, AXL / 2 - 0.35, 0.85)):
                 m.append(along_y(poly([(x - r * 0.72, z - r * 0.68), (x + r * 0.72, z - r * 0.68), (x + 0.35, z - r * 0.68 - r * 0.72 + 0.35), (x + 0.35, b), (x - 0.35, b), (x - 0.35, z - r * 0.68 - r * 0.72 + 0.35)]) if z - r * 1.4 > b + 0.1 else poly([(x - r * 0.72, z - r * 0.68), (x + r * 0.72, z - r * 0.68), (x + r * 0.72, b), (x - r * 0.72, b)]), ya, yb))
     for s in (-1, 1):
         m += [M.hull_points([(s * x, y + d, z) for d in (-1.2, 1.2) for x, z in ((9.6, h - 0.01), (11.9, h - 0.01), (10.6, h + 2.4), (11.9, h + 2.4))]) for y in (-7.0, 7.0)]

@@ -90,7 +90,7 @@ PACKS11 = dict([
        views=dict(hero=[-26, 28, 60, 0.66, [0, 0, 0]], rear=[152, 28, 60, 0.7, [0, 0, 0]], close=[-30, 32, 60, 0.32, [-52, 0, 2]], tanks=[-28, 28, 60, 0.32, [66, 0, 4]]),
        base_note="The chains print flat; everything else prints as it rides.",
        assembly=["Glue the two panels to the deck end to end, turning one round so the junction boxes are at the outer ends.",
-                 "Stand two chains over each panel between the cylinders and glue their plates to the deck's edges.",
+                 "Slip two chains over each panel between the cylinders. Glue the corner irons to the load and the feet to the deck's edges.",
                  "Glue the air receivers and the valve cabinet skid to the deck behind the panels."]),
     _L("boxends", "Boxcar End and Door Load", 1,
        "Pressed steel for the car shop. Two stacks of ten boxcar ends lie nested on their skids, the top ones showing two rows of tapered ribs with the darts "
@@ -108,7 +108,7 @@ PACKS11 = dict([
             car="a 50 ft flatcar", era="Transition / Modern (1940s-present)", colors="Red oxide brown, Light gray, Black, Brown", ship=6.5, pack=1.75),
        views=dict(hero=[-28, 26, 60, 0.66, [0, 0, 4]], rear=[150, 26, 60, 0.7, [0, 0, 2]], close=[-30, 40, 60, 0.36, [-52, 0, 4]], doors=[-24, 22, 60, 0.34, [18, 0, 10]], parts=[-24, 36, 60, 0.34, [66, 0, 4]]),
        base_note="The door sets print on their backs and the chains flat; everything else prints as it rides.",
-       assembly=["Glue the two stacks of car ends to the deck and stand two chains over each, their plates on the deck's edges.",
+       assembly=["Glue the two stacks of car ends to the deck and slip two chains over each. Glue the corner irons to the load and the feet to the deck's edges.",
                  "Glue the A frame to the deck behind them, then stand a set of doors on the ledge at each side, leaning on the frame, and glue it along the posts.",
                  "Glue the roof panel skid to the deck behind the frame."]),
     _L("frames", "Truck Frame Load", 1,
@@ -187,7 +187,7 @@ PACKS11 = dict([
        views=dict(hero=[-28, 26, 60, 0.7, [0, 0, 4]], rear=[150, 26, 60, 0.74, [0, 0, 2]], close=[-30, 28, 60, 0.38, [-58, 0, 6]], parts=[-28, 34, 60, 0.38, [66, 0, 4]]),
        base_note="The reel halves print flange down and the chains flat; everything else prints as it rides.",
        assembly=["Glue the reel halves together in pairs, wire to wire.",
-                 "Glue the mast pile to the deck and stand its three chains over it.",
+                 "Glue the mast pile to the deck and slip its three chains over it. Glue the corner irons to the load and the feet to the deck's edges.",
                  "Glue the reel cradle to the deck behind it and set the three reels in the cradle's hollows.",
                  "Glue the arm skid and the weight skid to the deck behind the reels."]),
     _L("tamper", "Track Tamper Workhead Load", 1,
@@ -242,7 +242,7 @@ PACKS11 = dict([
        views=dict(hero=[-28, 28, 60, 0.7, [0, 0, 2]], rear=[150, 28, 60, 0.74, [0, 0, 2]], close=[-30, 38, 60, 0.4, [-60, 0, 2]], parts=[-28, 34, 60, 0.42, [62, 0, 2]]),
        base_note="The chains print flat; everything else prints as it rides.",
        assembly=["Glue the pieces to the deck in the order shown: boxcar side, truck parts, boxcar end, bent rail, scrap tub.",
-                 "Stand the two chains over the boxcar side and glue their plates to the deck's edges."]),
+                 "Slip the two chains over the boxcar side. Glue the corner irons to the load and the feet to the deck's edges."]),
     _L("fuselage", "Airliner Fuselage Load", 1,
        "A narrow-body airliner's fuselage in green primer, on its way whole from the factory that builds it to the plant that puts the wings on. It is 100 ft long and rides "
        "in two yellow shipping fixtures, its tail out over the next car the way the real ones travel. The skin has its frame and lap joints, passenger and "
