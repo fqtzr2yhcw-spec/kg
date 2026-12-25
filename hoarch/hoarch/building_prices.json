@@ -251,6 +251,15 @@
 "net_kit": 70,
 "style": "Second Empire with canted bays"
 },
+"corrigan": {
+"built": 329,
+"kit": 149,
+"minutes": 1958,
+"name": "The Corrigan Breaker",
+"net_built": 256,
+"net_kit": 105,
+"style": "Anthracite coal breaker over a loading track, with an incline, a boiler house and a culm bank"
+},
 "delacroix": {
 "built": 209,
 "kit": 99,

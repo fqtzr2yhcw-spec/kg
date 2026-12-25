@@ -25,7 +25,7 @@ back of the leaves, inside the house.
 
 # Buildings designed so that nothing relies on a brim (the owner's brims don't stick): their notes say so
 # in place of COMMON_TOP's brim sentence, and their Bambu projects have the brim off.
-NO_BRIM = {"aurelia", "bowdry", "calloway", "dockett", "donnelly", "ellery", "halfway", "halloran", "harkness", "ingersoll", "lockridge", "tannenbrook", "thistledown", "windward"}
+NO_BRIM = {"aurelia", "bowdry", "calloway", "corrigan", "dockett", "donnelly", "ellery", "halfway", "halloran", "harkness", "ingersoll", "lockridge", "tannenbrook", "thistledown", "windward"}
 _BRIM = """Brim ON (Bambu 'Auto' is fine) for the tall or thin parts: wall shells, roof, the porch tops
 (they print upside down on the roof's flat top, the posts and railings standing up), chimneys,
 finials, and the flat gable ornaments and lace. Windows and doors"""
@@ -43,10 +43,15 @@ FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise"), "ha
           "ellery": ("Windows_White", "Windows_Green"),
           "halloran": ("Windows_Cream", "Windows_Blue"),
           "ingersoll": ("Windows_Cream", "Windows_Leaves"),
-          "lockridge": ("Windows_Iron",), "bowdry": ("Windows_Green",),
+          "lockridge": ("Windows_Iron",), "bowdry": ("Windows_Green",), "corrigan": ("Windows_Tan",),
           "donnelly": ("Windows_Donnelly", "Windows_Donnelly_Shops", "Windows_Brandt", "Windows_Brandt_Shops")}
 # Buildings whose windows are printed dark, glass and sashes together, and change to the frame's colour: no painting of glass.
-DARK_GLASS = {"bowdry": """The windows and doors
+DARK_GLASS = {"corrigan": """The windows are tan with
+dark glass: the first 0.4 mm (two layers) of each is its glass, so start that plate in black or dark
+grey and change filament once to tan on the first layer above 0.4 mm (the slider's 0.6 mm layer at
+0.20 mm layers: Bambu Studio swaps before the layer you pick; the Bambu project does it by itself).
+Some panes are blank or boarded on purpose. The doors are flat plates and need no supports.
+""", "bowdry": """The windows and doors
 start in green, their sashes and leaves, and change once to buff, their stone frames, at 2.2 mm.
 Dark glass, as in the pictures: start those plates in black or dark grey instead and go to green on
 the first layer above 0.8 mm (the Bambu project does this by itself), or paint the panes from
@@ -2328,6 +2333,44 @@ their frames only. One change each: water blue to white foam, roofs slate to pal
 white, strips, signs and bridge panels green to white, courses white to green, dials white to green, the office door green
 to white.
 """),
+    "corrigan": ("THE CORRIGAN BREAKER - AN ANTHRACITE COAL BREAKER OVER YOUR TRACK", """  Your own HO track runs along the front, between the two rows of the pockets' legs. The way through is
+  57 mm wide between the legs, for straight track, and the base is flat there. The chutes hang 84 mm over the railhead of track on
+  3 mm cork, 87 mm with the track right on the base. It is sized to clear the HO gauge for steam-era and transition-era cars; check
+  with your own longest car. The dashes cut in the base mark the track's centre line: keep to it, and nothing along the base stands
+  within 28.5 mm on either side. Lay the track on the base after step 2. The base is 2.4 mm thick: bring the track up to it on a sheet as thick.
+  1. At the bench: press every window into its wall from outside; the names say which wall (WIN-A-front, WIN-B-rear). The
+     doors, the loose SHEETs of iron and SIGN-scale glue into their bare places. SHEETs 1 to 4 go on WALLS-A, 5 and 6 on WALLS-B, 7 on
+     WALLS-C, 8 to 10 on WALLS-D, always in the bare patch of their own size.
+  2. BASE-track and BASE-yard slide together on their dovetails, flat on the bench. FOUNDATION into its groove: it ties the two.
+  3. WALLS-A into the groove on top of the FOUNDATION. BAND-A over its pins, then WALLS-B, BAND-B, WALLS-C, BAND-C and
+     WALLS-D, each over the pins of the one below. The bands sit with their plain edge toward the roofs.
+  4. The four stepped roofs. Each is an EAVE, pale board up, on the wall top, its tails, purlins or boxing hanging outside, and a ROOF on
+     that: 1 the lowest, 2, 3, then head-west and head-east. TRUSS-front under the front gable of the head house.
+     HEAD-CURB astride the ridge on the bare iron, HEAD-BOX in its groove, HEAD-BOX-roof. RIDGE-front and RIDGE-rear.
+  5. On the roofs, in the bare beds: CONVEYOR-low on roof 1, CONVEYOR-high on roof 3, each against the wall above. CYCLONE-curb
+     and CYCLONE on roof 2, the PIPE from its inlet to the wall.
+  6. The loading pockets. Glue the four CHUTEs up under the throats of POCKETS, coal upward, mouths to the track; WEIGHTs on the front
+     beam, long and short by turns. Lower the ten legs into their ten sockets. WALLS-pocket in the groove of the floor, the LEVERs in
+     the four slots, SIGN-RAIL along the front edge, its groove over the edge of the floor. EAVE-pocket and ROOF-pocket.
+  7. The incline. BENT-1, BENT-2 and BENT-3 (the tallest) between TRESTLE-front and TRESTLE-rear, tenons in the slots; both frames down into the long
+     slots of the yard. DUMP-floor on their level tops, CRIB in its bed at the foot. TRACK-foot on the crib, GALLERY up the slope
+     with the frames in its two grooves, WALLS-dump in the groove of the floor against the head house, GALLERY-roof, ROOF-dump.
+     SHEAVE-saddle on the ridge; SHEAVE-frame-front, the SHEAVE on its pin, SHEAVE-frame-rear.
+     One MINE-CAR on the open track at the foot, one on the block in the dump house, seen through its open end.
+  8. The boiler house: BOILERS in its groove, BOILERS-floor inside up to the eaves, the two ROOFs, a COLLAR on the ridge over each hole, and
+     the STACKs down through the collars into their sockets, 6 mm deep. Turn their eyes to the corners.
+  9. STAIR-east against the right-hand end, its five posts in their holes. The scale house and the shanty, each with its
+     roof. STOOP at the front door, STEPS-boilers behind; CULM, COAL-PILE, PROPS, ROLL, GEARS, BARRELS and SAND-BOX
+     in the shallow beds cut to their shapes.
+""", """Peel off the thin feet first (the STACKs, the CYCLONE, the PIPE, SCALE-HOUSE, the folded roofs and the ridge caps): bend the sheet down along
+its scored line. Walls, head box, foundation, base, crib, boiler house, stacks and yard pieces print upright; POCKETS, the three
+BANDs, the EAVEs, CYCLONE, both curbs, SHEAVE-saddle and collars upside down; GALLERY-roof lies on its flat side; the folded roofs
+(dump house, head box, shanty) and the ridge caps stand on one end; TRESTLEs, BENTs, stair, truss, chutes, doors, sheets
+and signs on their backs. The windows (the Windows_ plate) print face up with supports ON, which stand under their frames
+only. One change each: WALLS-A timber sill to red; roofs rust to gray, their new sheets (the boiler house gray to rust);
+conveyors gray to rust; eaves and bands to the colour that hangs or shows below; chutes and mine cars to coal; the base
+brown to black, the coal underfoot; signs black to tan; doors to their frames.
+"""),
     "bowdry": ("THE BOWDRY COUNTY COURTHOUSE - FOUR FRONTS UNDER A CLOCK TOWER", """  The four fronts are alike but for their carving, so nothing here has a back. Parts numbered 1 to 4 go round the building:
   1 on the front, 2 on the right, 3 behind, 4 on the left; a porch and its balcony stand at the right hand of their front.
   1. At the bench: press every window and door into its wall ring from outside. The twelve lintels of the
@@ -2483,6 +2526,7 @@ JOINERY = dict(
     ingersoll="wall rings stacked on square pins through every cornice; each frieze one ring with the corner posts of the floor below hanging from it; porch and carriage porch each one piece from the roof to the feet of the posts, on square pegs; the kitchen wing and the tower stacks of their own on four pins each; the roof in one piece of slate courses, its gables, bargeboards and chimneys each on a full flat face; the glasshouse one frame of ribs with flat glass behind it; railings in slots, garden in pockets",
     halloran="wall rings stacked on square pins through every cornice; each frieze one ring with the corner boards of the floor below hanging from it; the round corner a carved screen a floor high over a curved dark pane; six porch tiers, each one piece from its posts and railings to the floor above, on square pegs; two stair flights each one flat piece with treads, strings and railings, meeting at one newel; washing lines in notches across the posts; the roof in one piece of slate courses with its gable and dormer; chimneys, loft and garden in pockets",
     lockridge="wall rings stacked on square pins through every course; each street's ironwork one flat plate a floor, glued by its whole back; the show windows flat pictures glued inside; the round corner's bronze in two curved shells over curved glass; the canopy in one piece in a groove; the skylight's ribs a star of walls that drops into slots in the glass; tea room, stair head and planters in pockets in the roof; built-in feet to peel off instead of a brim",
+    corrigan="wall rings stacked on square-blocked pins through a band at every floor; every roof an eave board and an iron sheet glued face to face; the loading pockets one piece from their floor to ten thick braced legs in sockets in the base; the incline on two flat lattice frames tied by three tenoned bents, standing in slots; stacks 6 mm deep in sockets under the boiler house roof; conveyors, curbs and sheets on bare beds cut to their shapes; yard pieces in shallow beds; built-in feet to peel off instead of a brim",
     bowdry="wall rings stacked on corner pins through every cornice; each porch one piece from its columns to its deck, on six pegs in the floor; gables in slots in the cornice, turrets and piers in round and square beds beside them; the tower's shaft standing on a ledge deep inside the roof, every stage above it over a lip on the one below; the bell's headstock in the saddles of two solid trestles on a floor that fills the belfry; caps in sockets round the tower's roof, the eagle on a plug; lamps on pegs, lawns, benches and guns in beds; built-in feet to peel off instead of a brim",
     donnelly="each fire escape landing one piece with its rails and the flight above it, on two brackets of the string course, three tongues locked under the wall of the next floor; wall rings stacked on pins through every string course; each crest in a slot in the crown with a buttressed back; frieze, wall signs and shopfronts in shallow beds; fences, stoops and everything in the yards and on the roofs in a groove or a pocket; two hidden keys under the pavement to join the pair",
     halfway="each canopy in one piece with its two thick tapered piers, the feet in sockets under glazed collars, the other end on the belt and glued to the parapet and the tower; the tower's lifts on square lips with long sign panels let in across the joint; pegs on the wall tops and the belt; friezes, pilasters and signs in shallow beds; built-in feet to peel off instead of a brim; everything on the forecourt in a pocket",
@@ -2517,6 +2561,7 @@ ZIPNAME["halfway"] = "Halfway_Station_and_Cafe"
 ZIPNAME["ellery"] = "Ellery_Mills"
 ZIPNAME["lockridge"] = "Lockridge_and_Vane"
 ZIPNAME["bowdry"] = "Bowdry_County_Courthouse"
+ZIPNAME["corrigan"] = "Corrigan_Breaker"
 ZIPNAME["halloran"] = "Halloran_Three_Decker"
 ZIPNAME["ingersoll"] = "Ingersoll_Mansion"
 ZIPNAME["donnelly"] = "Donnelly_Tenements"
