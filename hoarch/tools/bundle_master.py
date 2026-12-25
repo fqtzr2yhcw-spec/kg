@@ -31,7 +31,7 @@ from hoarch.versions import version
 
 LIMIT = 390 * 2 ** 20
 SHEETS = [os.path.join(OUT, "listings", f"HO_{x}.md") for x in ("Building_Price_List", "Buildings_Pricing_and_Listings", "City_and_Factory_Buildings_Pricing_and_Listings",
-                                                                       "Flatcar_Loads_Pricing_and_Listings", "Attractions_Loads_Pricing_and_Listings", "Heavy_Equipment_Loads_Pricing_and_Listings", "Scenery_Packs_Pricing_and_Listings")]
+                                                                       "Flatcar_Loads_Pricing_and_Listings", "Attractions_Loads_Pricing_and_Listings", "Heavy_Equipment_Loads_Pricing_and_Listings", "Railroad_Freight_Loads_Pricing_and_Listings", "Scenery_Packs_Pricing_and_Listings")]
 PRICES = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "hoarch", "building_prices.json")))
 HELD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "hoarch", "master.json")
 SERIES = ((1, 10, "Houses"), (11, 20, "Main_Street"), (21, 30, "Houses"), (31, 50, "Colonials"), (51, 60, "Craftsman"),

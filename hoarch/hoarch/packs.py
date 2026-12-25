@@ -395,6 +395,9 @@ _add(_PACKS9)
 from .loads10 import PACKS10 as _PACKS10   # heavy equipment and construction: real freight only (hoarch.flatloads10 to 10c)
 assert not set(_PACKS10) & set(PACKS)
 _add(_PACKS10)
+from .loads11 import PACKS11 as _PACKS11   # railroad freight (hoarch.flatloads11 to 11c)
+assert not set(_PACKS11) & set(PACKS)
+_add(_PACKS11)
 from . import packs2 as _s2, packs2b as _s2b, packs2c as _s2c      # scenery packs, second batch (SCENERY_BATCH2.md): fine nozzle
 for _m in (_s2, _s2b, _s2c):
     assert not set(_m.PACKS) & set(PACKS)

@@ -174,6 +174,9 @@ ZIPNAMES = {
     "culvert": "Corrugated_Culvert_Load",
     "cornhead": "Combine_Corn_Head_Load",
     "rail": "Bundled_Rail_Load",
+    "rotary": "Rotary_Snowplow_Wheel_Load",
+    "loccab": "Locomotive_Cab_Load",
+    "retarder": "Car_Retarder_Load",
     "signals": "Signals_and_Crossing_Gates_Load",
     "interlocking": "Interlocking_Tower_Load",
     "turntable": "Water_Column_and_Turntable_Load",
@@ -195,7 +198,8 @@ FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack"
         "stills", "brewhouse", "columnstill", "bottling", "vault", "bells", "press", "organ", "minehoist", "stampmill", "ballmill", "conecrusher",
         "carousel", "ferris", "coaster", "lens", "buoys", "diving", "bandmill", "logcarriage", "donkey", "telescope", "radar", "cyclotron",
         "museum", "christmas", "skilift", "monument", "egypt", "toys", "halloween", "zoo", "windmill", "signals", "interlocking", "turntable",
-        "dumpbody", "dozer", "craneboom", "dipper", "dragline", "exboom", "towercrane", "fabsteel", "segments", "culvert", "cornhead", "rail")
+        "dumpbody", "dozer", "craneboom", "dipper", "dragline", "exboom", "towercrane", "fabsteel", "segments", "culvert", "cornhead", "rail",
+        "rotary", "loccab", "retarder")
 
 # The second batch of scenery packs (SCENERY_BATCH2.md), made for the same nozzle and layer.
 SCENE_ZIPNAMES = {
