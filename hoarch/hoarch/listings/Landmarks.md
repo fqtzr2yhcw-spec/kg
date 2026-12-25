@@ -1,18 +1,20 @@
 # HO City, Railroad and Landmark Batch (Buildings 127-138): Pricing and Listings
 
-_The first of the batch: the Bowdry County Courthouse (131). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets; they have not been checked against sold listings._
+_The first two of the batch: the Bowdry County Courthouse (131) and The Ingersoll (136). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets; they have not been checked against sold listings._
 
 ## The short version
 
 | # | Building | Style | Kit | Built & painted | Your net, kit (eBay) | Your net, built (eBay) | Print time | Parts |
 |---|---|---|---|---|---|---|---|---|
 | 131 | The Bowdry County Courthouse | Texan Romanesque county courthouse with four fronts, a clock tower and its square | $149 | $329 | $107 | $258 | 33 h 59 m | 133 |
+| 136 | The Ingersoll | Lumber baron's Victorian mansion with a bell-roofed tower, round bay, carriage porch and conservatory | $149 | $339 | $109 | $268 | 31 h 18 m | 154 |
 
 ## What each building costs you
 
 | Building | Filament (with ~12% waste) | Print time | Parts | Plates | Materials, kit / built | Size (W x D x H) |
 |---|---|---|---|---|---|---|
 | The Bowdry County Courthouse | 838 g, $16.75 | 33 h 59 m | 133 | 29 | $20.05 / $24.05 | 9.3 x 9.3 x 12.3 in |
+| The Ingersoll | 765 g, $15.30 | 31 h 18 m | 154 | 32 | $18.60 / $22.60 | 9.4 x 9.1 x 10.9 in |
 
 ---
 
@@ -83,6 +85,86 @@ SIZE
 
 MATERIAL
 - PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as stone, slate and tile.
+
+Perfect for HO model railroads and dioramas.
+Not a toy: small parts, for ages 14+. Ships in a padded box.
+```
+
+---
+
+## The Ingersoll: lumber baron's Victorian mansion with a bell tower, carriage porch and conservatory (building 136)
+
+**Suggested price:** kit $149, built & painted $339. Print time 31 h 18 m, 683 g of filament without waste, 154 parts on 32 plates. Your net on eBay: $109 kit, $268 built.
+
+Photo tip: shoot from the front left, a little above the porch roof, so the tower, the round bay, the conservatory and the porch all show. Take a second one from the right for the carriage porch, and a close one of the porch posts: every cap has an owl's face on each side.
+
+### eBay titles
+
+- **Kit** (77/80): `HO Scale Victorian Mansion Kit 1:87 Queen Anne Tower House Porch Conservatory`
+- **Built & painted** (80/80): `HO Scale Victorian Mansion Built Painted 1:87 Queen Anne Painted Lady Tower Home`
+
+### Etsy titles
+
+- **Kit** (133/140): `HO Scale Victorian Mansion Kit, 1:87 Queen Anne House with Bell Tower, Wraparound Porch, Carriage Porch, Conservatory, Model Railroad`
+- **Built & painted** (135/140): `HO Scale Victorian Mansion, Built and Painted, 1:87 Queen Anne House with Bell Tower, Wraparound Porch and Conservatory, Model Railroad`
+
+### Etsy tags (13)
+
+`ho scale building, ho scale house, victorian mansion, painted lady, queen anne house, model railroad, train layout, 1:87 scale, tower house model, miniature mansion, dollhouse miniature, train diorama, ho scale kit`
+
+### Description (paste, then keep the Kit or Built paragraph)
+
+```
+THE INGERSOLL - HO SCALE (1:87) LUMBER BARON'S MANSION OF 1886
+
+He made his money in redwood, and when the time came to build he let his carvers off the leash. There is hardly a plain board on the place. Redwood cones hang from the gables, a crosscut saw runs up the eaves, ferns climb round the windows and an owl looks out from every side of every porch post. The town laughed for a year, and then everybody wanted a porch like it.
+
+An original design, drawn and 3D printed by us. The name is made up, so the mansion fits any town.
+
+THE FRONT
+- A square tower with an open belvedere and a slated bell roof, 10.9 inches to the tip of the spear
+- A round corner bay under a witch's hat of its own
+- A deep porch of flat arches across the front and round the corner, with a plank floor and fern-cut railings
+- A front door with redwoods against the sunset in stained-glass colours, under a carved bear
+
+THE SIDES
+- A carriage porch on roped columns, with the paved drive running through it and a balcony on top
+- A glass conservatory with ferns behind the ribs
+- Three gables of three widths, each with different carving and a different bargeboard
+
+THE BACK
+- A kitchen wing with its own windows and a porch of peeled logs
+- Washing on the line, a pump, stacked cordwood and a coal hatch
+- A paved court with a round bed
+
+THE CARVING
+- Four kinds of lined siding, one to a floor, with redwood friezes between them
+- Fiddleheads, cones, saw teeth, falling wedges and stickered lumber: a different cornice at every level
+- Different windows on each floor and in the tower
+
+THE LOT
+- Fountain with rose beds, clipped hedges, young redwoods, a stone garden wall, a carriage block with a hitching post
+- An iron-railed deck on the roof and four patterned brick chimneys
+- Every side is finished
+- Vehicles and figures in photos, if any, are not included
+
+KIT VERSION
+- 154 parts, each printed in its own colours: it looks finished without painting.
+- Windows and doors are one piece each: the frame and glass push into the wall opening.
+- The porch is one piece from its roof to the feet of its posts, and pegs into the floor.
+- Supports removed, parts bagged by assembly step, with an illustrated build guide.
+- Walls, cornices and tower stack on pins. Assemble with CA (super) glue.
+
+BUILT & PAINTED VERSION
+- Fully assembled and glued, details hand-painted. Ready to set on your layout.
+
+SIZE
+- 9.4 x 9.1 in (240 x 230 mm), 10.9 in (278 mm) tall to the tip of the finial, with its garden.
+- Hollow rooms with space for LED lighting (not included).
+- [Only after an LED test: The printed window glass glows softly when lit from inside.]
+
+MATERIAL
+- PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as clapboard, slate and stone.
 
 Perfect for HO model railroads and dioramas.
 Not a toy: small parts, for ages 14+. Ships in a padded box.

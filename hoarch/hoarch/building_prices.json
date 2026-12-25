@@ -503,6 +503,15 @@
 "net_kit": 50,
 "style": "Three-storey false-front hotel and saloon, 1883"
 },
+"ingersoll": {
+"built": 339,
+"kit": 149,
+"minutes": 1878,
+"name": "The Ingersoll",
+"net_built": 268,
+"net_kit": 109,
+"style": "Lumber baron's Victorian mansion with a bell-roofed tower, round bay, carriage porch and conservatory"
+},
 "jeweler": {
 "built": 109,
 "kit": 54,

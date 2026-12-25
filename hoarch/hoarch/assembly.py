@@ -25,7 +25,7 @@ back of the leaves, inside the house.
 
 # Buildings designed so that nothing relies on a brim (the owner's brims don't stick): their notes say so
 # in place of COMMON_TOP's brim sentence, and their Bambu projects have the brim off.
-NO_BRIM = {"aurelia", "bowdry", "calloway", "dockett", "donnelly", "ellery", "halfway", "halloran", "harkness", "lockridge", "tannenbrook", "thistledown", "windward"}
+NO_BRIM = {"aurelia", "bowdry", "calloway", "dockett", "donnelly", "ellery", "halfway", "halloran", "harkness", "ingersoll", "lockridge", "tannenbrook", "thistledown", "windward"}
 _BRIM = """Brim ON (Bambu 'Auto' is fine) for the tall or thin parts: wall shells, roof, the porch tops
 (they print upside down on the roof's flat top, the posts and railings standing up), chimneys,
 finials, and the flat gable ornaments and lace. Windows and doors"""
@@ -42,6 +42,7 @@ FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise"), "ha
           "calloway": ("Windows_Green", "Windows_Rust"), "dockett": ("Windows_Stone", "Windows_Leaves"), "windward": ("Windows_Silver", "Windows_Wood"),
           "ellery": ("Windows_White", "Windows_Green"),
           "halloran": ("Windows_Cream", "Windows_Blue"),
+          "ingersoll": ("Windows_Cream", "Windows_Leaves"),
           "lockridge": ("Windows_Iron",), "bowdry": ("Windows_Green",),
           "donnelly": ("Windows_Donnelly", "Windows_Donnelly_Shops", "Windows_Brandt", "Windows_Brandt_Shops")}
 # Buildings whose windows are printed dark, glass and sashes together, and change to the frame's colour: no painting of glass.
@@ -57,6 +58,11 @@ dark glass: the first 0.4 mm (two layers) of each is its glass, so start that pl
 grey and change filament once to cream on the first layer above 0.4 mm (the slider's 0.6 mm layer at
 0.20 mm layers: Bambu Studio swaps before the layer you pick). The doors start in dark blue, their
 leaves, and change once to cream, their frames, at 2.2 mm. Nothing on them needs painting.
+""", "ingersoll": """The windows are cream with
+dark glass: the first 0.4 mm (two layers) of each is its glass, so start that plate in black or dark
+grey and change filament once to cream on the first layer above 0.4 mm (the slider's 0.6 mm layer at
+0.20 mm layers: Bambu Studio swaps before the layer you pick). The doors start in amber, their
+glass, and change once to redwood at 0.8 mm. Nothing on them needs painting.
 """}
 # Several complete models in one set of files: the name each one's plates and parts start with (the guide lists them apart).
 SETS = {"donnelly": ("Donnelly", "Brandt")}
@@ -2204,6 +2210,42 @@ and doors (Windows_Leaves: the plum leaves, then the timber) print face up with 
 frames only. One change each: beams timber to green, toadstools caps to white, beds green to
 lilac, the ground earth to lawn, the water blue to lily pads, the top of the chimney to its pots.
 """),
+    "ingersoll": ("THE INGERSOLL - A LUMBER BARON'S MANSION", """  1. LOT on the layout, FOUNDATION into its seat, the kitchen's end to the back. GLASSHOUSE-BASE against its left side, PORCH-FLOOR
+     round the front and the right corner, KITCHEN-PORCH-FLOOR behind. STEPS-FRONT into the gap in the porch, STEPS-SIDE and STEPS-KITCHEN.
+  2. At the bench: press every window and door into its wall from outside. The number in a name is the floor or the order round the
+     house: WIN-fern are the big ones of the first floor (WIN-fern-side, a little narrower, beside the round bay), WIN-trillium the
+     second floor's, WIN-round-1 and WIN-round-2 the round bay's, WIN-plain the two narrow ones behind the library, WIN-triple under
+     the porch, WIN-bear above it, on the library and on the right wing, WIN-arcade in the tower over the front door. DOOR-front in the tower,
+     DOOR-side in the right wall, DOOR-kitchen behind.
+  3. WALLS-1 over the pins of the foundation. JOINT-FRIEZE (the fiddleheads) down over the pins on the walls: its corner posts hang
+     outside the corners. JOINT-LEDGE on top. The same again with WALLS-2, EAVE-FRIEZE (the cones) and EAVE-KNEES (the brackets).
+  4. KITCHEN-WALLS onto its own four pins, its plain side against the house; KITCHEN-FRIEZE, KITCHEN-LEDGE, KITCHEN-ROOF, CHIMNEY-4.
+  5. ROOF over the pins of the EAVE-KNEES. The three GABLE boards against it, each with its window, then the BARGEBOARDs over them, their
+     feet on the eave: 1 the cones, beside the round bay; 2 the saw, on the right; 3 the croziers, on the library. BAY-CAP over the
+     round bay, BAY-FINIAL on its peg. BALCONY on the square bay. DECK on the top of the roof, CHIMNEY-1 to -3 round it: each is cut to
+     its own slope and stands only in its own place.
+  6. The tower at the bench: windows into TOWER-ROOM (the big one in front, the small one behind), TOWER-FRIEZE over it, TOWER-FLOOR,
+     BELVEDERE, BELVEDERE-CORNICE, BELL-SKIRT, BELL and BELL-FINIAL; a BELL-LIGHT against the flat of every side of the bell. Then set the tower
+     down on the four pins behind the front eave.
+  7. RAILs into the slots in the porch floor (one length fits one place), then PORCH-ROOF straight down: its pegs go into the floor.
+     PEDIMENT-ROOF and PEDIMENT over the steps, a NEWEL cone on either side.
+  8. The four PEDESTALs into their seats in the drive, CARRIAGE-ROOF down into them, CARRIAGE-RAIL on top. The two KITCHEN-RAILs and
+     KITCHEN-PORCH behind.
+  9. FERNS-1 to -5 inside GLASSHOUSE, the ferns outward, against the backs of the ribs; GLASSHOUSE on its base with its back to the
+     library, GLASSHOUSE-ROOF on it and GLASSHOUSE-RIBS over that.
+ 10. The garden: GARDEN-WALLs, FOUNTAIN with FOUNTAIN-WATER and FOUNTAIN-CONE, ROSES round it, HEDGEs, the three REDWOODs, COURT-BED,
+     CARRIAGE-BLOCK, PUMP, CORDWOOD, COAL-HATCH and WASHING, each into its own shape in the grass.
+""", """Nothing needs a brim. The porch roof prints upside down with its posts standing up from it; so do the carriage
+porch, the kitchen porch, every frieze with its corner posts, the ledges, the porch floors (boards on the bed) and the chimneys (caps on the
+bed). Walls, tower, belvedere, roofs, bell, glasshouse, foundation and garden print upright; gables, bargeboards, railings, pediment, bell
+lights, ferns and the washing on their backs. Windows (Windows_Cream) and doors (Windows_Leaves: the amber glass, then redwood) print face up
+with supports ON, which stand under their frames only. One change each: friezes redwood to cream, roofs and bell skirt cream to slate, the
+bell redwood to slate, porch roofs slate to cream, porch floors planks to stone, gables and railings redwood to cream, bargeboards
+cream to gold, ferns glass to green, rose beds green to gold, the kitchen's walls dark to light, the belvedere light to cream, bell lights
+slate to cream, the glasshouse ribs cream to gold (their crest), the washing cream to planks, the pump stone to slate, the lot stone to grass.
+The lot (plate 23, 240 x 230 mm) fits a P2S or an H2C as it lies. On a P1S give it a quarter turn and push it to the right edge, clear of the
+corner that printer keeps free at the front left.
+"""),
     "halloran": ("THE HALLORAN - A NEW ENGLAND THREE-DECKER", """  1. LOT on the layout, FOUNDATION into its seat. The three WALKs into their beds. PORCH-FLOOR round the front corner and
      BACK-FLOOR behind, skirts on the ground and tight against the granite; FRONT-STEPS and BACK-STEPS.
   2. At the bench: press every window and door into its wall ring from outside: on each floor eight single ones, a triple one
@@ -2438,6 +2480,7 @@ JOINERY = dict(
     laurel="the site one part with a seat cut for everything standing on it, the water cast to drop into the creek; the wheel in two halves on an axle carried by a pier and a bearing; the flume on its bents; the footbridge one piece",
     thistledown="the roofs cut where their slopes flatten: hollow tops onto flat-soffited eaves that drop over pegs on the wall tops; every window, shutter, timber and cornice in its own crooked seat, so it fits one way; the chimney in five short tenoned lengths; built-in feet to peel off instead of a brim; every garden piece in a pocket in the ground",
     ellery="wall rings stacked on corner pins through every string course; the mill over the water held between the other two; the coverlet strips under a shelf and up round its brackets; the wheel on a six-sided axle that lies in a notch on the pit wall and a hole in the mill; monitor strips between the gables; the bell cast in one with its frame, in two pockets; the footbridge's panels and everything in the yards in a groove or a pocket",
+    ingersoll="wall rings stacked on square pins through every cornice; each frieze one ring with the corner posts of the floor below hanging from it; porch and carriage porch each one piece from the roof to the feet of the posts, on square pegs; the kitchen wing and the tower stacks of their own on four pins each; the roof in one piece of slate courses, its gables, bargeboards and chimneys each on a full flat face; the glasshouse one frame of ribs with flat glass behind it; railings in slots, garden in pockets",
     halloran="wall rings stacked on square pins through every cornice; each frieze one ring with the corner boards of the floor below hanging from it; the round corner a carved screen a floor high over a curved dark pane; six porch tiers, each one piece from its posts and railings to the floor above, on square pegs; two stair flights each one flat piece with treads, strings and railings, meeting at one newel; washing lines in notches across the posts; the roof in one piece of slate courses with its gable and dormer; chimneys, loft and garden in pockets",
     lockridge="wall rings stacked on square pins through every course; each street's ironwork one flat plate a floor, glued by its whole back; the show windows flat pictures glued inside; the round corner's bronze in two curved shells over curved glass; the canopy in one piece in a groove; the skylight's ribs a star of walls that drops into slots in the glass; tea room, stair head and planters in pockets in the roof; built-in feet to peel off instead of a brim",
     bowdry="wall rings stacked on corner pins through every cornice; each porch one piece from its columns to its deck, on six pegs in the floor; gables in slots in the cornice, turrets and piers in round and square beds beside them; the tower's shaft standing on a ledge deep inside the roof, every stage above it over a lip on the one below; the bell's headstock in the saddles of two solid trestles on a floor that fills the belfry; caps in sockets round the tower's roof, the eagle on a plug; lamps on pegs, lawns, benches and guns in beds; built-in feet to peel off instead of a brim",
@@ -2475,6 +2518,7 @@ ZIPNAME["ellery"] = "Ellery_Mills"
 ZIPNAME["lockridge"] = "Lockridge_and_Vane"
 ZIPNAME["bowdry"] = "Bowdry_County_Courthouse"
 ZIPNAME["halloran"] = "Halloran_Three_Decker"
+ZIPNAME["ingersoll"] = "Ingersoll_Mansion"
 ZIPNAME["donnelly"] = "Donnelly_Tenements"
 from .loadnames import ZIPNAMES as _LOADS2       # the second series (hoarch.flatloads2)
 ZIPNAME.update(_LOADS2)
