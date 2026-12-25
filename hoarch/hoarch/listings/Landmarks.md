@@ -6,21 +6,21 @@ _So far: the Corrigan Breaker (127) and the Bowdry County Courthouse (131). Prep
 
 | # | Building | Style | Kit | Built & painted | Your net, kit (eBay) | Your net, built (eBay) | Print time | Parts |
 |---|---|---|---|---|---|---|---|---|
-| 127 | The Corrigan Breaker | Anthracite coal breaker over a loading track, with an incline, a boiler house and a culm bank | $149 | $329 | $105 | $256 | 32 h 26 m | 152 |
+| 127 | The Corrigan Breaker | Anthracite coal breaker over a loading track, with an incline, a boiler house and a culm bank | $149 | $329 | $105 | $256 | 32 h 25 m | 152 |
 | 131 | The Bowdry County Courthouse | Texan Romanesque county courthouse with four fronts, a clock tower and its square | $149 | $329 | $107 | $258 | 33 h 59 m | 133 |
 
 ## What each building costs you
 
 | Building | Filament (with ~12% waste) | Print time | Parts | Plates | Materials, kit / built | Size (W x D x H) |
 |---|---|---|---|---|---|---|
-| The Corrigan Breaker | 930 g, $18.60 | 32 h 26 m | 152 | 28 | $21.90 / $25.90 | 9.2 x 9.2 x 9.8 in |
+| The Corrigan Breaker | 930 g, $18.60 | 32 h 25 m | 152 | 28 | $21.90 / $25.90 | 9.2 x 9.2 x 9.8 in |
 | The Bowdry County Courthouse | 838 g, $16.75 | 33 h 59 m | 133 | 29 | $20.05 / $24.05 | 9.3 x 9.3 x 12.3 in |
 
 ---
 
 ## The Corrigan Breaker: anthracite coal breaker over a loading track, with an incline, a boiler house and a culm bank (building 127)
 
-**Suggested price:** kit $149, built & painted $329. Print time 32 h 26 m, 830 g of filament without waste, 152 parts on 28 plates. Your net on eBay: $105 kit, $256 built.
+**Suggested price:** kit $149, built & painted $329. Print time 32 h 25 m, 830 g of filament without waste, 152 parts on 28 plates. Your net on eBay: $105 kit, $256 built.
 
 Photo tip: put a string of hoppers on a piece of track under the pockets and shoot from the scale house corner, low, so the roofs climb away like stairs to the head house. Then the back: the incline, the trestle and the two stacks. Go in close on the mule.
 

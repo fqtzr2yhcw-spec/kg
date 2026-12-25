@@ -2296,7 +2296,7 @@ to white.
   on 3 mm cork, so any car on the layout passes. The dashes cut in the base mark the track's centre line, 28 mm behind the front row of legs.
   Lay the track on the base after step 2. The base is 2.4 mm thick: bring the track up to it on a sheet as thick.
   1. At the bench: press every window into its wall from outside; the names say which wall (WIN-A-front, WIN-B-rear). The
-     doors, the loose SHEETs of iron and the two SIGNs glue into their bare places. SHEETs 1 to 4 go on WALLS-A, 5 and 6 on WALLS-B, 7 on
+     doors, the loose SHEETs of iron and SIGN-scale glue into their bare places. SHEETs 1 to 4 go on WALLS-A, 5 and 6 on WALLS-B, 7 on
      WALLS-C, 8 to 10 on WALLS-D, always in the bare patch of their own size.
   2. BASE-track and BASE-yard slide together on their dovetails, flat on the bench. FOUNDATION into its groove: it ties the two.
   3. WALLS-A into the groove on top of the FOUNDATION. BAND-A over its pins, then WALLS-B, BAND-B, WALLS-C, BAND-C and
