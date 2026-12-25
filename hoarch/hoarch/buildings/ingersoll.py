@@ -363,7 +363,11 @@ class House:
                     if w > 0:
                         r = rect(G["c"] - w, 0, G["c"] + w, G["wall"] + 1.4) if G["ax"] == "y" else rect(-99, G["c"] - w, G["wall"] + 1.4, G["c"] + w)
                         hol = hol + r
-                layers.append(slab(whole - hol, z1 - (0.01 if k + i else 0.0), z1 + 0.4))
+                c = X.open_(whole - hol, 0.25)
+                if k:                                            # nothing starts in the air beside the tower and the round bay's cap
+                    c = X.open_(c ^ below.offset(0.6, MIT, 4.0), 0.2)
+                below = c
+                layers.append(slab(c, z1 - (0.01 if k + i else 0.0), z1 + 0.4))
         m = union(layers) + slab(hip(S * N).offset(-0.9, MIT, 4.0) - hip(S * N).offset(-2.0, MIT, 4.0), ZR + S * N - 0.05, ZR + S * N + 1.0)
         m = m - slab(BAL, 0, ZR + 1.6) - union([slab(circle(BC, bay_r(S * k) + 0.2, 96), ZR + S * k - 0.02, ZR + S * k + S) for k in range(35)])
         # the chimneys stand over square bosses
@@ -397,7 +401,7 @@ class House:
             if k == 1:                                           # where the round bay's cap leans against it
                 out = []
                 for h in np.arange(0, 24, 0.4):
-                    q = (bay_r(h) + 0.9) ** 2 - (BC[1] - g["wall"] - 1.4) ** 2
+                    q = (bay_r(max(0.0, h - 1.2)) + 0.9) ** 2 - (BC[1] - g["wall"] - 1.4) ** 2
                     if q > 0:
                         out.append(rect(-60, h - 0.01, BC[0] - g["c"] + math.sqrt(q), h + 0.41))
                 tri = tri - cs_union(out) - rect(23.3, -9, 60, 60)
@@ -415,7 +419,7 @@ class House:
             if k == 1:
                 out = []
                 for h in np.arange(0, 24, 0.4):
-                    q = (bay_r(h) + 0.9) ** 2 - (BC[1] - g["wall"] + 5.05) ** 2
+                    q = (bay_r(max(0.0, h - 1.2)) + 0.9) ** 2 - (BC[1] - g["wall"] + 5.05) ** 2
                     if q > 0:
                         out.append(rect(-60, h - 0.01, BC[0] - g["c"] + math.sqrt(q), h + 0.41))
                 b = b - cs_union(out)
@@ -475,6 +479,8 @@ class House:
         for n, x, y, w, d, zt in self.stacks:
             z0 = 132.0
             c = X.chimney(w, d, zt - z0).translate([x, y, z0]) - solid.translate([0, 0, 0.12]) - solid
+            zl = c.bounding_box()[2] + 2.4                       # its foot, cut to the slope, is plain
+            c = c - box((x - 20, y - 20, 0), (x + 20, y + 20, zl)) + (box((x - w / 2 + 0.25, y - d / 2 + 0.25, z0), (x + w / 2 - 0.25, y + d / 2 - 0.25, zl + 0.05)) - solid.translate([0, 0, 0.12]) - solid)
             self.add(n, "Redwood", _main(c), P=print_flip(), group="roof", key=n)
 
     def balcony(self):
@@ -669,11 +675,10 @@ class House:
         # the way in: six steps between cheeks with a cone on either
         st = union([slab(rect(-13.0, 7.2 + 2.25 * i, 13.0, 20.8) + rect(-14.0, max(12.2, 7.2 + 2.25 * i), 14.0, 20.8), 1.6 + 2.07 * i, 1.6 + 2.07 * (i + 1) + (0.01 if i < 5 else -0.02)) for i in range(6)])
         for sx in (-1, 1):
-            c = rect(min(sx * 12.6, sx * 17.2), 6.6, max(sx * 12.6, sx * 17.2), 11.0)
-            st = st + slab(c, 1.6, 10.4) + slab(c.offset(0.4, MIT, 4.0), 10.4, 11.0) + slab(c.offset(0.7, MIT, 4.0) ^ rect(-99, 0, 99, 11.0), 11.0, 12.0)
-            f = X.cone_finial(9.4, 2.1)
-            self.add(f"NEWEL-{1 if sx < 0 else 2}", "Gold", _main(f + slab(rect(-1, -1, 1, 1), -1.2, 0.3)).translate([sx * 14.9, 8.7, 12.0]), group="porches", key="NEWEL")
-        st = st - slab(cs_union([rect(sx * 14.9 - 1.2, 7.5, sx * 14.9 + 1.2, 9.9) for sx in (-1, 1)]), 10.6, 13)
+            c = rect(min(sx * 12.4, sx * 17.8), 5.8, max(sx * 12.4, sx * 17.8), 11.1)
+            st = st + slab(c, 1.6, 10.4) + slab(c.offset(0.4, MIT, 4.0), 10.4, 11.0) + slab(c.offset(0.7, MIT, 4.0), 11.0, 12.0)
+            f = X.cone_finial(9.0, 2.3).translate([0, 0, 0.9]) + slab(rect(-2.7, -2.7, 2.7, 2.7), 0, 1.0)
+            self.add(f"NEWEL-{1 if sx < 0 else 2}", "Gold", _main(f).translate([sx * 15.1, 8.45, 12.0]), group="porches", key="NEWEL")
         self.add("STEPS-FRONT", "Stone", _main(st), group="porches")
         # a pediment over it, against the tower
         hw, ph = 14.6, 10.6
@@ -988,7 +993,7 @@ class House:
         pave = drive + walk + ring
         ho = {}
         parts = self.garden(ho)
-        foot = fo + (PORCH - rect(-14.3, 0, 14.3, 21)).offset(-0.9, MIT, 4.0) + rect(-17.7, 6.4, 17.7, 21) + rect(-27.2, 210, 15.2, 222.2) + CONS.offset(1.0, MIT, 4.0) + rect(67, 101, 84.8, 121) + rect(16, 212.2, 30.3, 221.8)
+        foot = fo + (PORCH - rect(-14.3, 0, 14.3, 21)).offset(-0.9, MIT, 4.0) + rect(-18.0, 5.6, 18.0, 21) + rect(-27.2, 210, 15.2, 222.2) + CONS.offset(1.0, MIT, 4.0) + rect(67, 101, 84.8, 121) + rect(16, 212.2, 30.3, 221.8)
         foot = foot + cs_union([rect(x - 4.1, y - 4.1, x + 4.1, y + 4.1) for x, y in ((80.5, 95.0), (115.0, 95.0), (80.5, 129.0), (115.0, 129.0))])
         lawn = LOT - pave.offset(0.0) - foot.offset(0.25, MIT, 4.0) - cs_union(list(ho.values()))
         void = P.offset(-6.0, MIT, 4.0) + KIT.offset(-6.0, MIT, 4.0) + (PORCH - rect(-20, 0, 20, 22)).offset(-6.0, MIT, 4.0) + CONS.offset(-6.5, MIT, 4.0)
@@ -1037,12 +1042,12 @@ class House:
         # the fountain
         c = (-99.0, 27.0)
         lob = lambda r: cs_union([circle((c[0] + r * 0.42 * math.cos(a), c[1] + r * 0.42 * math.sin(a)), r * 0.58, 48) for a in np.radians([0, 60, 120, 180, 240, 300])])
-        m = slab(lob(8.2), G, G + 0.8) + slab(lob(8.2) - lob(6.5), G, G + 4.6) + slab(lob(8.6) - lob(6.3), G + 4.59, G + 5.6) + slab(circle(c, 2.6, 32), G, G + 3.0)
+        m = slab(lob(8.2), G, G + 0.8) + slab(lob(8.2) - lob(6.5), G, G + 4.6) + slab(lob(8.6) - lob(6.3), G + 4.59, G + 5.6) + slab(circle(c, 3.9, 40), G, G + 3.0)
         self.add("FOUNTAIN", "Stone", _main(m), group="garden")
-        wt = lob(6.15) - circle(c, 2.75, 32)
-        w = slab(wt, G + 0.8, G + 3.2) + slab(cs_union([(circle(c, r + 0.5, 48) - circle(c, r - 0.3, 48)) for r in (3.9, 5.4)]) ^ wt, G + 3.19, G + 3.6)
+        wt = lob(6.15) - circle(c, 4.05, 40)
+        w = slab(wt, G + 0.8, G + 3.2) + slab(cs_union([(circle(c, r + 0.5, 48) - circle(c, r - 0.3, 48)) for r in (5.3,)]) ^ wt, G + 3.19, G + 3.6)
         self.add("FOUNTAIN-WATER", "Glass_Sky", _main(w), group="garden")
-        jet = revolve([(0, 0), (2.3, 0), (2.3, 1.2), (1.6, 2.4), (1.6, 6.0), (2.4, 7.0), (4.6, 9.2), (5.0, 9.8), (5.0, 10.8), (4.2, 10.8), (4.2, 10.2), (1.4, 10.2), (0, 10.2)], 36) - union([box((3.9, -0.5, 10.3), (6, 0.5, 11.2)).rotate([0, 0, 60 * i]) for i in range(6)])
+        jet = revolve([(0, 0), (3.7, 0), (3.7, 1.0), (2.9, 1.8), (2.3, 3.0), (2.2, 5.6), (2.7, 6.8), (4.6, 9.2), (5.0, 9.8), (5.0, 10.8), (4.2, 10.8), (4.2, 10.2), (1.4, 10.2), (0, 10.2)], 36) - union([box((3.9, -0.5, 10.3), (6, 0.5, 11.2)).rotate([0, 0, 60 * i]) for i in range(6)])
         jet = jet + X.cone_finial(8.6, 2.3).translate([0, 0, 10.0])
         self.add("FOUNTAIN-CONE", "Gold", _main(jet).translate([*c, G + 3.0]), group="garden")
         # roses round it, beds by the porch: leaf below, blooms on top
@@ -1078,7 +1083,8 @@ class House:
         hedge("HEDGE-4", rr_(-118.4, 146.0, -113.6, 170.0), 8.0)
         # young redwoods, clipped into tiers
         def tree(n, p, h, r):
-            pr = [(0, 0), (2.6, 0), (2.6, 1.4), (1.9, 2.2), (1.9, 3.6)]
+            q0, q1 = 0.61 * r, max(2.6, 0.34 * r)
+            pr = [(0, 0), (q0, 0), (q0, 0.8), (q1, 1.8), (q1, 3.6)]
             k = max(4, round(h / 7.5))
             z = 3.6
             q = (h - 3.6) / k
@@ -1090,17 +1096,16 @@ class House:
                 z += q
             pr += [(0, z)]
             m = revolve(pr, 40)
-            sl = [M.extrude(poly([(1.3, -0.45), (r + 3, -0.75), (r + 3, 0.75), (1.3, 0.45)]), h).rotate([0, 0, 360 / 14 * i]) for i in range(14)]
+            sl = [M.extrude(poly([(1.3, -0.45), (r + 3, -0.75), (r + 3, 0.75), (1.3, 0.45)]), h - 0.02).rotate([0, 0, 360 / 14 * i]) for i in range(14)]
             lim = revolve([(0, 0), (r * 0.80, 4.0), (1.0, h - 1.5), (0, h)], 40)
             m = m - (union(sl) - lim - M.cylinder(3.7, 99, 99, 12))
-            m = m + slab(circle((0, 0), 4.4, 32), 0, 0.8)
-            ho[n] = circle(p, 4.6, 32)
+            ho[n] = circle(p, q0 + 0.2, 40)
             self.add(n, "Leaves", _main(m).translate([*p, G]), group="garden")
-        tree("REDWOOD-1", (-109.0, 208.0), 58.0, 10.4)
+        tree("REDWOOD-1", (-109.0, 208.0), 54.0, 10.0)
         tree("REDWOOD-2", (-95.0, 220.5), 44.0, 9.0)
         # the court's round bed
         cc = (90.0, 194.0)
-        bed("COURT-BED", circle(cc, 9.6, 64) - circle(cc, 4.9, 48))
+        bed("COURT-BED", circle(cc, 9.6, 64) - circle(cc, 5.0, 48))
         tree("REDWOOD-3", cc, 36.0, 7.4)
         # the carriage block, a hitching post on it
         x, y = 78.6, 141.0
@@ -1112,12 +1117,11 @@ class House:
         x, y = -50.0, 199.0
         tr = rect(x - 4.0, y - 6.5, x + 4.0, y + 6.5)
         m = slab(tr, G, G + 5.0) - slab(rect(x - 2.6, y - 5.1, x + 2.6, y + 0.6), G + 2.4, 99) + slab(rect(x - 2.6, y - 5.1, x + 2.6, y + 0.6) - rect(x - 2.0, y - 4.4, x + 2.0, y), G + 2.39, G + 2.6)
-        self.add("TROUGH", "Stone", _main(m - slab(circle((x, y + 3.4), 1.9, 24), G + 3.0, 99)), group="garden")
-        ho["TROUGH"] = tr.offset(0.2, MIT, 4.0)
+        ho["PUMP"] = tr.offset(0.2, MIT, 4.0)
         pm = revolve([(0, 0), (1.75, 0), (1.75, 9.6), (2.3, 10.4), (2.3, 12.4), (1.6, 13.2), (1.6, 14.0), (0.9, 15.4), (0, 15.4)], 24)
         pm = pm + M.hull_points([(sx * 0.9, yy, zz) for sx in (-1, 1) for yy, zz in ((-0.5, 5.6), (-0.5, 9.2), (-4.2, 9.2), (-4.2, 8.2))])
         pm = pm + M.hull_points([(sx * 0.8, yy, zz) for sx in (-1, 1) for yy, zz in ((1.0, 8.2), (1.0, 12.8), (4.6, 12.8), (4.6, 11.6))])
-        self.add("PUMP", "Slate", _main(pm).translate([x, y + 3.4, G + 3.0]), group="garden")
+        self.rise("PUMP", _main(m + pm.translate([x, y + 3.4, G + 4.9])), G + 5.0, "Stone", "Slate", group="garden")
         # cordwood by the back wall
         x, y = 51.0, 171.5
         cs = cs_union([X.grow(X.logend((-7.6 + 3.8 * i + 1.9 * j, 1.7 + 3.25 * j), 1.95), 0.0) for j, n_ in enumerate((5, 4, 3)) for i in range(n_)])

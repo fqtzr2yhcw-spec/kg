@@ -2229,7 +2229,7 @@ lilac, the ground earth to lawn, the water blue to lily pads, the top of the chi
   9. FERNS-1 to -5 inside GLASSHOUSE, the ferns outward, against the backs of the ribs; GLASSHOUSE on its base with its back to the
      library, GLASSHOUSE-ROOF on it and GLASSHOUSE-RIBS over that.
  10. The garden: GARDEN-WALLs, FOUNTAIN with FOUNTAIN-WATER and FOUNTAIN-CONE, ROSES round it, HEDGEs, the three REDWOODs, COURT-BED,
-     CARRIAGE-BLOCK, TROUGH with its PUMP, CORDWOOD, COAL-HATCH and WASHING, each into its own shape in the grass.
+     CARRIAGE-BLOCK, PUMP, CORDWOOD, COAL-HATCH and WASHING, each into its own shape in the grass.
 """, """Nothing needs a brim. The porch roof prints upside down with its posts standing up from it; so do the carriage
 porch, the kitchen porch, every frieze with its corner posts, the ledges, the porch floors (boards on the bed) and the chimneys (caps on the
 bed). Walls, tower, belvedere, roofs, bell, glasshouse, foundation and garden print upright; gables, bargeboards, railings, pediment, bell

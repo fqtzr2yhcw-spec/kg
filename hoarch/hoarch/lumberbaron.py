@@ -783,7 +783,7 @@ def cone_finial(h=9.0, r=2.6):
     """A cone standing on a turned stem."""
     t = np.linspace(-math.pi / 2 + 0.35, math.pi / 2 - 0.18, 16)
     e = [(r * math.cos(a) * (1 - 0.1 * math.sin(a)), h * 0.62 + h * 0.36 * math.sin(a)) for a in t]
-    m = revolve([(0, 0), (r * 0.95, 0), (r * 0.95, 0.8), (r * 0.62, h * 0.14), (r * 0.62, h * 0.24)] + e + [(0, e[-1][1])], 30)
+    m = revolve([(0, 0), (r * 1.12, 0), (r * 1.12, 0.8), (r * 0.62, h * 0.14), (r * 0.62, h * 0.24)] + e + [(0, e[-1][1])], 30)
     cut = []
     for i in range(6):
         for sg in (1, -1):
