@@ -20,7 +20,7 @@ _The first of the batch: the Bowdry County Courthouse (131). Prepared December 2
 
 **Suggested price:** kit $149, built & painted $329. Print time 33 h 59 m, 748 g of filament without waste, 133 parts on 29 plates. Your net on eBay: $107 kit, $258 built.
 
-Photo tip: shoot from a corner, a little above the balcony, so one round porch with its steps, two gables and the clock tower up to the eagle all show. Then go in close on the capitals; every one is different.
+Photo tip: shoot from a corner, a little above the balcony, so one round porch with its steps, two gables and the clock tower up to the eagle all show. Then go in close on the capitals: there are twelve different carvings.
 
 ### eBay titles
 

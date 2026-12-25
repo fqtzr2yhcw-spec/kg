@@ -4,7 +4,7 @@ and landmark batch. Its ornament is hoarch.courthouse.
 A Greek cross under steep slate gables, no back to it: in every corner between the arms a round porch, five arches on granite columns, no two
 of its capitals carved alike, a balcony over it; at every gable a round stair turret and a square pier. Red quarry-faced stone banded with
 buff, two courses to a band, the arches springing out of the buff. Out of the crossing a clock tower with a bell you can see through the
-arches, four dials, corner turrets, a steep tile roof with louvred dormers and an eagle on top. It stands on a square with lawns, a gun,
+arches, four dials, corner turrets, a steep tile roof with louvred dormers and an eagle on top. It stands on a square with lawns, two old guns,
 a fountain and a settlers' stone.
 
 usage: python3 -m hoarch.buildings.bowdry [check] [export]

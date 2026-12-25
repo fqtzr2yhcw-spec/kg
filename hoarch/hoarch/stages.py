@@ -29,6 +29,7 @@ OPEN = {"porch": "porch", "porches": "porches and the back stair", "portico": "p
         "signtower": "sign tower", "river": "weir, race, wheel and footbridge"}
 EARLY = {"harkness": ("ROOF-aisle",), "calloway": ("RAINHEAD", "ROOF-office", "SIGN-roof"), "lockridge": ("COURT-ROOF",)}      # roofs that go on before the upper walls: shown with the storeys
 EARLY_WORD = {"calloway": "the saw-tooth roof and the docks", "lockridge": "the light court's roof"}
+LATE = {"bowdry": ("tower",)}      # a tower that stands in the finished roof: left out until then
 TOPS = re.compile(r"roof|finial|crest|spire|chimney|weathervane", re.I)
 
 
@@ -62,6 +63,8 @@ def stage_sets(kit, key=None):
     s2 = set(s1)
     for p in parts:
         g = base(p.group)
+        if g in LATE.get(key, ()):
+            continue
         if (g not in LATER and g not in OPEN and not TOPS.search(p.name)) or p.name.startswith(EARLY.get(key, ("\0",))):
             s2.add(p.name)
     s3 = s2 | {p.name for p in parts if base(p.group) in OPEN}
