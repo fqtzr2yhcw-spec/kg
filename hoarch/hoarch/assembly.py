@@ -2238,6 +2238,8 @@ with supports ON, which stand under their frames only. One change each: friezes 
 bell redwood to slate, porch roofs slate to cream, porch floors planks to stone, gables and railings redwood to cream, bargeboards
 cream to gold, ferns glass to green, rose beds green to gold, the kitchen's walls dark to light, the belvedere light to cream, bell lights
 slate to cream, the glasshouse ribs cream to gold (their crest), the washing cream to planks, the pump stone to slate, the lot stone to grass.
+The lot (plate 23, 240 x 230 mm) fits a P2S or an H2C as it lies. On a P1S give it a quarter turn and push it to the right edge, clear of the
+corner that printer keeps free at the front left.
 """),
     "halloran": ("THE HALLORAN - A NEW ENGLAND THREE-DECKER", """  1. LOT on the layout, FOUNDATION into its seat. The three WALKs into their beds. PORCH-FLOOR round the front corner and
      BACK-FLOOR behind, skirts on the ground and tight against the granite; FRONT-STEPS and BACK-STEPS.
