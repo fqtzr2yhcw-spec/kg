@@ -3,7 +3,7 @@ import json
 import math
 
 import numpy as np
-from manifold3d import Manifold as M, CrossSection as CS, JoinType
+from manifold3d import Manifold as M, CrossSection as CS, JoinType, FillRule
 
 from hoarch.core import poly, slab, union
 
@@ -618,3 +618,54 @@ def finish(m, out, bed=256.0):
     print("bbox", np.round(lo, 1), np.round(hi, 1), "size", np.round(size, 1),
           "| plan fits one bed" if max(size[:2]) <= bed else "| PLAN OVER THE BED", "| floating:", fl or "none")
     return lo, hi
+
+
+# ---------------------------------------------------------------- city batch two (127 on)
+def merge(m, sub, rot=0.0, at=(0.0, 0.0, 0.0)):
+    """Put another Model into ``m``, turned about z and moved: a wing standing at an angle."""
+    for mat in list(sub.parts):
+        m.add(mat, sub.solid(mat).rotate([0, 0, rot]).translate(list(at)))
+
+
+def tube(m, mat, p, q, r=1.0, seg=20, r2=None):
+    """A round bar from p to q (a pile, a brace, a pipe)."""
+    p, q = np.asarray(p, float), np.asarray(q, float)
+    d = q - p
+    L = float(np.linalg.norm(d))
+    az, el = math.degrees(math.atan2(d[1], d[0])), math.degrees(math.acos(max(-1.0, min(1.0, d[2] / L))))
+    m.add(mat, M.cylinder(L, r, r if r2 is None else r2, seg).rotate([0, el, az]).translate(p.tolist()))
+
+
+def gallery(m, mat, p, q, w, h, roofmat="roof", slope=0.35, over=1.6):
+    """A covered conveyor bridge from p to q (centre of its floor): a box with a gable roof."""
+    p, q = np.asarray(p, float), np.asarray(q, float)
+    d = q - p
+    n = np.array([-d[1], d[0], 0.0]) / np.hypot(d[0], d[1]) * w / 2
+    up = np.array([0, 0, 1.0])
+    m.add(mat, M.hull_points([tuple(e + s * n + k * h * up) for e in (p, q) for s in (-1, 1) for k in (0, 1)]))
+    k = 1 + 2 * over / w
+    rise = slope * w / 2
+    m.add(roofmat, M.hull_points([tuple(e + s * n * k + (h + z) * up) for e in (p, q) for s in (-1, 1) for z in (-0.4, 1.0)] +
+                                 [tuple(e + (h + rise + 1.0) * up) for e in (p, q)]))
+
+
+def curl_roof(m, x0, y0, x1, y1, ze, zr, over=6.0, lift=5.0, th=2.4, flat=0.0, mat="roof", power=1.7, n=36):
+    """A temple roof: hipped, hollow in the slope, its corners swept up. flat: the half width of
+    the level top (for a tier that carries another)."""
+    cx, cy, hx, hy = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2 + over, (y1 - y0) / 2 + over
+    r = min(hx, hy) - flat
+
+    def w(v):
+        x, y = (v[:, 0] * 2 - 1) * hx, (v[:, 1] * 2 - 1) * hy
+        d = np.minimum(hx - np.abs(x), hy - np.abs(y))
+        k = np.clip(d / r, 0, 1)
+        cor = (np.clip(np.abs(x) / hx, 0, 1) * np.clip(np.abs(y) / hy, 0, 1)) ** 9
+        top = ze + (zr - ze) * k ** power + lift * cor
+        return np.c_[x + cx, y + cy, top - th * (1 - v[:, 2]) * np.where(k > 0.98, 1.6, 1.0)]
+    m.add(mat, bx(0, 0, 0, 1, 1, 1).refine(n).warp_batch(w))
+
+
+def round_roof(m, c, prof, mat="roof", th=2.6, seg=128):
+    """A roof turned about c from its outline [(radius, z), ...], eave first, ``th`` thick."""
+    lo = [(r, z - th) for r, z in prof]
+    m.add(mat, M.revolve(CS([[(p[0], p[1]) for p in prof] + [(p[0], p[1]) for p in lo[::-1]]], FillRule.NonZero), seg).translate([c[0], c[1], 0]))

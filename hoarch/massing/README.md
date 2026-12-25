@@ -44,6 +44,23 @@ City and factory batch, buildings 115 to 126 (the plan is `BUILDINGS_BATCH_CITY.
 - `halloran.py`: a three-decker with stacked porches (Worcester, Massachusetts).
 - `windward.py`: a Streamline Moderne house in three decks (Earl Butler House, Des Moines).
 
+City, railroad and landmark batch, buildings 127 to 138 (the plan is `BUILDINGS_BATCH_TWO.md`):
+
+- `corrigan.py`: a coal breaker stepping down over its loading track (Huber Breaker).
+- `barlow.py`: a country grain elevator with its annex, tanks and drive shed (Penfield, Illinois).
+- `merriam.py`: a streetcar powerhouse, two halls and two stacks (St. Louis, West Allis).
+- `kestrel.py`: a salmon cannery on pilings (Kake, Alaska).
+- `bowdry.py`: a county courthouse, a Greek cross with round corner porches and a clock tower (Waxahachie).
+- `halcyon.py`: a stepped Art Deco company tower (Niagara Hudson Building, Syracuse).
+- `jade.py`: a Chinatown corner bazaar with a pagoda tower (Sing Fat and Sing Chong, San Francisco).
+- `toulouse.py`: a French Quarter corner with two storeys of iron gallery (LaBranche buildings).
+- `tilden.py`: a wedge-plan junction station (Point of Rocks, Maryland).
+- `ingersoll.py`: a lumber baron's mansion (Carson house, Eureka).
+- `widgeon.py`: a six-sided lighthouse on iron legs (Thomas Point Shoal).
+- `amberly.py`: a round barn with its bank, silo and milk house (Fulton County, Indiana).
+
+They add `merge`, `tube`, `gallery`, `curl_roof` and `round_roof` to `mk.py`.
+
 These use the "city batch helpers" at the end of `mk.py`: sunk windows with bars, cornices, flat roofs,
 fire escapes, tanks, sagging roofs, strip windows. `finish()` prints the size and checks that nothing
 floats and that the plan fits one bed. Anything added as `context` (a track, a boxcar, 20 mm figures)
