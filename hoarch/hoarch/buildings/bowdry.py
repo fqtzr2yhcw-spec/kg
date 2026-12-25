@@ -29,13 +29,13 @@ from hoarch.storybook import peel_foot
 
 MIT, RND = JoinType.Miter, JoinType.Round
 NAME = "The Bowdry County Courthouse"
-COLORS = {"Red": "#9D432C", "Buff": "#E8DBB7", "Granite": "#939393", "Slate": "#5F6367", "Iron": "#43403D", "Gold": "#E4BD68", "Lawn": "#3F8E43", "Walk": "#D1D3D5", "Windows_Oxblood": "#9D2235"}
-RENDER_MAT = {"Red": "bored", "Buff": "bobuff", "Granite": "bogranite", "Slate": "boslate", "Iron": "boiron", "Gold": "bogold", "Lawn": "bolawn", "Walk": "bowalk", "Windows_Oxblood": "bosash", "Glass": "glass"}
-_R = {"Red": (0.9, 0.0), "Buff": (0.85, 0.0), "Granite": (0.6, 0.0), "Slate": (0.7, 0.0), "Iron": (0.5, 0.35), "Gold": (0.35, 0.5), "Lawn": (1.0, 0.0), "Walk": (0.95, 0.0), "Windows_Oxblood": (0.5, 0.0)}
+COLORS = {"Red": "#9D432C", "Buff": "#E8DBB7", "Granite": "#898989", "Slate": "#5F6367", "Iron": "#43403D", "Gold": "#E4BD68", "Lawn": "#3F8E43", "Walk": "#D1D3D5", "Windows_Green": "#057748"}
+RENDER_MAT = {"Red": "bored", "Buff": "bobuff", "Granite": "bogranite", "Slate": "boslate", "Iron": "boiron", "Gold": "bogold", "Lawn": "bolawn", "Walk": "bowalk", "Windows_Green": "bosash", "Glass": "glass"}
+_R = {"Red": (0.9, 0.0), "Buff": (0.85, 0.0), "Granite": (0.6, 0.0), "Slate": (0.7, 0.0), "Iron": (0.5, 0.35), "Gold": (0.35, 0.5), "Lawn": (1.0, 0.0), "Walk": (0.95, 0.0), "Windows_Green": (0.5, 0.0)}
 PALETTE = {RENDER_MAT[k]: [COLORS[k], r, m] for k, (r, m) in _R.items()}
-SASH = "Windows_Oxblood"
-VIEWS = {"hero": [-36, 15, 70, 0.98, [0, 0, 0]], "front": [0, 6, 85, 0.96, [0, 0, 0]], "rear": [146, 17, 70, 0.98, [0, 0, 0]], "porch": [45, 9, 85, None, [62, -62, 34], 330], "tower": [-34, 6, 85, None, [0, 0, 232], 420],
-         "gable": [8, 6, 85, None, [0, -96, 112], 330], "capitals": [38, 2, 85, None, [80, -80, 32], 170], "aerial": [-30, 42, 70, 0.98, [0, 0, 0]], "grounds": [-12, 22, 85, None, [0, -104, 14], 330], "windows": [0, 4, 85, None, [0, -96, 56], 300]}
+SASH = "Windows_Green"
+VIEWS = {"hero": [-36, 13, 70, 0.62, [0, 0, 6]], "front": [0, 6, 85, 0.70, [0, 0, 0]], "rear": [146, 15, 70, 0.62, [0, 0, 6]], "porch": [45, 9, 85, None, [62, -62, 34], 330], "tower": [-34, 6, 85, None, [0, 0, 232], 420],
+         "gable": [8, 6, 85, None, [0, -96, 112], 330], "capitals": [38, 2, 85, None, [80, -80, 32], 170], "aerial": [-30, 40, 70, 0.66, [0, 0, 0]], "grounds": [-12, 22, 85, None, [0, -104, 14], 330], "windows": [0, 4, 85, None, [0, -96, 56], 300]}
 
 # ------------------------------------------------------------------ the plan and the heights
 A, W, C = 96.0, 34.0, 64.0                         # an arm's length and half width, half the square between the arms
@@ -46,13 +46,13 @@ ZG, ZF = 2.4, 14.4                                 # the square, the first floor
 Z1, Z2 = 54.4, 59.2                                # the first storey's top (and the balconies' floor), the second's foot
 Z3, Z4 = 97.2, 106.2                               # the walls' top, the cornice's
 S1, RJ, ZE = Z1, Z2 - Z1, Z3
-T1, T2 = 2.4, 2.2
+T1, T2 = 2.2, 2.0
 ZR, HR = 107.0, 148.1                              # where the roofs start to rise, the ridges
-TH, ZS, ZT1 = 26.0, 126.0, 158.0                   # the tower: half its width, where its shaft stands in the roof, the shaft's top
+TH, ZS, ZT1 = 26.0, 132.0, 158.0                   # the tower: half its width, where its shaft stands in the roof, the shaft's top
 ZB, ZB1 = 162.4, 196.0                             # the belfry
 ZC, ZC1 = 200.4, 234.0                             # the clocks
 ZT, ZTOP = 241.0, 286.4                            # the tower's roof
-ZD = 217.6                                         # the dials' middle
+ZD = 216.6                                         # the dials' middle
 
 
 def four(cs):
@@ -208,7 +208,7 @@ class Court:
             m = slab(PL - PL.offset(-T, MIT, 4.0), zb, z1) + slab(_sq(POSTS, 2.3) ^ PL.offset(-0.6, MIT, 4.0), zb, z1)
             assert abs(sum(h for h, _ in courses) - (z1 - z0)) < 1e-6
             st_ = union([K.rockface(r.at, r.L, z0, courses, seed=100 * st + i) for i, r in enumerate(K.runs(PL))])
-            keep = slab(four((circle(Q, R + 1.4, 96) - circle(Q, R - 7.0, 96))), z0, Z1 + 0.1) if st == 1 else slab(four(circle(Q, R + 0.3, 96) - circle(Q, R - 3.0, 96)), z0, Z1 + 12.0)
+            keep = slab(four(circle(Q, R + 2.5, 96) - circle(Q, R - 8.4, 96)), z0, Z1 + 0.1) + slab(PZ, Z1 - 2.6, Z1 + 0.1) if st == 1 else slab(four(circle(Q, R + 0.3, 96) - circle(Q, R - 3.0, 96)), z0, Z1 + 12.0)
             m = m + (st_ - seat - keep - slab(PL.offset(-0.6, MIT, 4.0), 0, 200))
             m = m - cut - seat
             if st == 2:
@@ -256,7 +256,7 @@ class Court:
         g, rel = self.arcade()
         ring = X.wrap(ext(g, -4.6, 0.0) + union([(X.soft(c, a, b) if a == 0 else ext(c, a, b)) for c, a, b in rel]), Q, R, a0)
         wall = PL.offset(0.2, MIT, 4.0)
-        fl = slab(circle(Q, R - 0.5, 128), Z1 - 2.4, Z1)
+        fl = slab(circle(Q, R - 0.5, 128), Z1 - 2.0, Z1)
         gr = []                                                 # the balcony's flags
         for i, r in enumerate(np.arange(4.0, R - 3, 6.0)):
             gr.append(circle(Q, r + 0.25, 72) - circle(Q, r - 0.25, 72))
@@ -284,7 +284,8 @@ class Court:
             w, _ = K.centred(WORDS[k], 4.8, (0, 2.0), t=0.95, gap=0.95)
             hole = [rect(u - 1.05, 2.0, u + 1.05, 5.0) + circle((u, 5.0), 1.05, 20) for s in (-1, 1) for u in np.arange(t + 5.4, L - 2, 4.3) * s]
             cop = [(rect(-L, h - 1.4, L, h), -2.6, 0.2), (rect(-L, h - 1.0, L, h), 0.15, 0.6)]
-            mm = ext(body - cs_union(hole), -2.4, 0.0) + X.soft(rect(-L, 0, L, 1.2), 0.0, 0.4) + X.soft(w, 0.0, 0.8) + union([ext(*q) for q in cop])
+            tab = rect(-t + 0.6, 1.6, t - 0.6, 7.3)
+            mm = ext(body - cs_union(hole), -2.4, 0.0) - ext(tab, -0.6, 1.0) + X.soft(rect(-L, 0, L, 1.2), 0.0, 0.4) + ext(w, -0.7, -0.2) + ext(w, -0.21, 0.3) + X.soft(tab.offset(0.7, MIT, 4.0) - tab, 0.0, 0.4) + union([ext(*q) for q in cop])
             mm = mm + ext(rect(-L, h - 1.0, L, h), -3.0, -2.5)
             for s in (-1, 1):
                 mm = mm + ext(rect(s * (t + 1.6) - 1.7, 0, s * (t + 1.6) + 1.7, h), -2.9, 0.7)
@@ -355,33 +356,33 @@ class Court:
             q = poly(half + [(-x, y) for x, y in half[::-1]]) + circle((0, top), 5.2, 48) ^ rect(-60, 0, 60, 60)
             q = q.offset(d, MIT, 4.0) if d else q
             return q
-        g = outline() ^ rect(-24.85, 0, 27.2, 80)
+        g = outline() ^ rect(-23.6, 0, 26.0, 80)
         wh = [K.arch(4.8, 7.2 + e, 32).translate((x, 10.4)) for x, e in ((-7.0, 0.0), (0.0, 3.0), (7.0, 0.0))]
         ops = cs_union(wh)
         cop = (outline() - outline(-1.7)) ^ g ^ rect(-60, 7, 60, 80)
         ring = ops.offset(1.2, RND, 2.0, 24) - ops
         hood = (ops.offset(2.0, RND, 2.0, 24) - ops.offset(1.3, RND, 2.0, 24)) ^ rect(-60, 17.0, 60, 80)
         sill = rect(-11.2, 9.0, 11.2, 10.5)
-        name, _ = K.centred("BOWDRY COUNTY", 4.7, (1.2, 2.2), t=0.85, gap=0.8, space=0.40)
-        lines = rect(-24.85, 0.0, 27.2, 1.2) + rect(-24.85, 7.9, 27.2, 8.7)
+        name, _ = K.centred("BOWDRY COUNTY", 4.5, (1.2, 2.3), t=0.82, gap=0.72, space=0.26, wide=0.82)
+        lines = rect(-23.6, 0.0, 26.3, 1.2) + rect(-23.6, 7.9, 26.3, 8.7)
         yr = K.centred("18", 5.0, (-16.6, 11.2))[0] + K.centred("95", 5.0, (16.6, 11.2))[0]
         mc = (0.0, 31.6)
         med = circle(mc, 6.4, 64)
-        busy = cs_union([ops.offset(2.5, RND, 2.0, 24), sill.offset(0.5, MIT, 4.0), yr.offset(0.1).offset(0.9, MIT, 4.0) + rect(-20.2, 10.2, -13.0, 17.2) + rect(13.0, 10.2, 20.2, 17.2), med.offset(0.7, RND, 2.0, 48), rect(-60, -9, 60, 8.7)])
+        busy = cs_union([ops.offset(2.5, RND, 2.0, 24), sill.offset(0.5, MIT, 4.0), yr.offset(0.1).offset(0.9, MIT, 4.0) + rect(-20.2, 10.2, -13.0, 17.2) + rect(13.0, 10.2, 20.2, 17.2), med.offset(0.7, RND, 2.0, 48), rect(-60, -9, 60, 8.7), rect(-60, 39.6, 60, 90)])
         ck = []
         s = 2.4
         for i in range(-15, 16):
             for j in range(0, 22):
                 if (i + j) % 2 == 0:
                     ck.append(rect(i * s - s / 2 + 0.04, 9.4 + j * s + 0.04, i * s + s / 2 - 0.04, 9.4 + j * s + s - 0.04))
-        ck = X.open_((cs_union(ck) ^ (outline(-2.3) ^ rect(-24.2, 0, 26.6, 80))) - busy, 0.45)
+        ck = X.open_((cs_union(ck) ^ (outline(-2.3) ^ rect(-23.0, 0, 25.7, 80))) - busy, 0.45)
         box_ = (rect(-20.2, 10.2, -13.0, 17.2) - rect(-19.6, 10.8, -13.6, 16.6)) + (rect(13.0, 10.2, 20.2, 17.2) - rect(13.6, 10.8, 19.6, 16.6))
         t = 2.2
-        m0 = ext(g - ops, 0, t) + ext(rect(-24.85, -1.0, 27.2, 0.1), 0, t)
+        m0 = ext(g - ops, 0, t) + ext(rect(-23.6, -1.0, 26.3, 0.1), 0, t)
         rel = cs_union([ring, hood, sill, name, lines, ck, box_])
         m0 = m0 + ext((rel + yr) ^ g - ops, t - 0.05, t + 0.8) + ext(cop, t - 0.05, t + 1.2) + ext((med - circle(mc, 5.6, 64)), t - 0.05, t + 1.2) + ext(circle(mc, 5.2, 48), t - 0.05, t + 0.4)
         top = (0.0, rake(5.2) + 6.0)
-        m0 = m0 + ext(K.star((top[0], top[1] + 0.2), 3.2, 0.5), t - 0.05, t + 1.2)
+        m0 = m0 + ext(K.star((top[0], top[1] - 0.2), 3.3, 0.5), t - 0.05, t + 1.2)
         glass = rect(-10.4, 8.8, 10.4, 23.4)
         bars = glass - ops.offset(-0.2, MIT, 4.0) + cs_union([rect(x - 0.4, 10, x + 0.4, 25) for x in (-7.0, 0, 7.0)]) + rect(-10, 15.0, 10, 15.9)
         gl = ext(glass, 0, 0.4)
@@ -403,13 +404,10 @@ class Court:
         col = cs_union([rect(q * i - 1.05, 4.2, q * i + 1.05, 13.8) for i in range(n + 1)]) ^ rect(0, 0, Lc, 40)
         rl = [(ar + col, 0.0, 1.0), (rect(0, 0, Lc, 1.6), 0.0, 0.7), (rect(0, 3.0, Lc, 4.4), 0.0, 1.0), (rect(0, 16.6, Lc, h), 0.0, 0.6), (rect(0, 17.8, Lc, h), 0.5, 1.2)]
         d = d + union([X.wrap(X.soft(c, a, b), (0, 0), DR, 0.0) for c, a, b in rl])
-        cn = [(0, h - 0.1), (DR + 1.2, h - 0.1), (DR + 1.8, h + 0.6), (DR + 1.8, h + 1.2)]
-        zz, rr = h + 1.2, DR + 1.5
-        while rr > 2.2:                                         # courses of slate, each stepping back
-            cn += [(rr, zz), (rr - 0.55, zz + 2.0)]
-            zz, rr = zz + 2.0, rr - 0.70
-        cn += [(1.7, zz), (1.4, zz + 1.4), (0, zz + 1.4)]
-        cone = revolve(cn, 72) + M.sphere(2.1, 28).translate([0, 0, zz + 2.6])
+        sp, zz = K.spire(DR + 1.6, 1.9, 2.0, step=0.75)
+        cone = revolve([(0, h - 0.1), (DR + 1.2, h - 0.1), (DR + 1.8, h + 0.6), (DR + 1.8, h + 1.2), (0, h + 1.2)], 72) + sp.translate([0, 0, h + 1.19])
+        zz += h + 1.2
+        cone = cone + M.cylinder(1.6, 1.7, 1.4, 24).translate([0, 0, zz - 0.1]) + M.sphere(2.1, 28).translate([0, 0, zz + 2.8])
         tur = _main(d + cone)
         for k in range(4):
             self.rise(f"TURRET-{k + 1}", tur.translate([DC[0], DC[1], Z4]), Z4 + h, "Red", "Slate", group="gable", k=k, key="TURRET")
@@ -471,9 +469,17 @@ class Court:
         comb_y = _pos(ext(jc.translate((-20.0, 0)), 0, 75).transform(np.array([[1.0, 0, 0, 0], [0, 0, -1.0, 0], [0, 1.0, 0, 0]])))   # for the square's faces to the front
         one = (comb_x ^ slab(arm_, 100, 200)) + ((comb_y + comb_y.mirror((1, 0, 0))) ^ slab(core_ + core_.mirror((1, 0)), 100, 200))
         m = m - (union([one.rotate([0, 0, 90.0 * k]) for k in range(4)]) - smooth)
+        # a lucarne on either slope of every arm
+        lp = poly([(-3.9, 0), (3.9, 0), (3.9, 8.0), (0, 12.6), (-3.9, 8.0)])
+        lr = poly([(-4.9, 7.6), (-3.8, 7.6), (0, 12.0), (3.8, 7.6), (4.9, 7.6), (4.9, 8.6), (0, 14.4), (-4.9, 8.6)])
+        for k in range(4):
+            for sx in (-1, 1):
+                q = _mul(RZ(k), self.luc(sx))
+                m = m + _pos(ext(lp, -16.0, 0.0).transform(q)) + _pos(ext(lr, -17.0, 1.0).transform(q)) - _pos(ext(lp, 0.0, 4.0).transform(q))
+                self.flat(f"LUCARNE-{k + 1}{'ab'[sx > 0]}", q, self.louvre(3.5, 7.8, 11.8, 4.2, 4.4), 1.0, "Iron", "Buff", group="roof", key="LUCARNE")
         # hollow, its ends closed, a square well down its middle for the tower
-        inner = body(0.0, 2.2) ^ (M.hull_points(quad4(37.4 - 1.9, -yb - 1.4, Z4 - 1) + quad4(37.4 - 1.9, -yb - 1.4, 200)) + M.hull_points(quad4(-yb - 1.4, 37.4 - 1.9, Z4 - 1) + quad4(-yb - 1.4, 37.4 - 1.9, 200)) + slab(rect(-65.5, -65.5, 65.5, 65.5), 0, 200))
-        well = rect(-TH - 1.9, -TH - 1.9, TH + 1.9, TH + 1.9)
+        inner = body(0.0, 1.8) ^ (M.hull_points(quad4(37.4 - 1.9, -yb - 1.4, Z4 - 1) + quad4(37.4 - 1.9, -yb - 1.4, 200)) + M.hull_points(quad4(-yb - 1.4, 37.4 - 1.9, Z4 - 1) + quad4(-yb - 1.4, 37.4 - 1.9, 200)) + slab(rect(-65.5, -65.5, 65.5, 65.5), 0, 200))
+        well = rect(-TH - 1.6, -TH - 1.6, TH + 1.6, TH + 1.6)
         hole = rect(-TH - 0.2, -TH - 0.2, TH + 0.2, TH + 0.2)
         m = m - (inner - slab(well, 0, 300))
         led = 3.4
@@ -485,11 +491,24 @@ class Court:
             q = q + union([M.cylinder(1.0, 2.1, 2.1, 24).rotate([90, 0, 0]).translate([0, y, HR - 0.2]) for y in np.arange(yb + 1.2, -yb, 7.4)])
             m = m + ((q ^ box([-9, yb, HR - 3], [9, -yb, 200])) - slab(hole, 0, 300)).rotate([0, 0, 90.0 * k])
         for k in range(4):                                      # the turrets and piers pass its corners; the gables' lights need room
-            z = slab(circle(DC, DR + 1.45, 72) + PIER.offset(0.8, MIT, 4.0), 0, 300) + box([-11.0, yb - 0.1, Z4 + 8.4], [11.0, yb + 1.5, Z4 + 24.0])
+            z = slab(circle(DC, DR + 1.45, 72) + PIER.offset(1.7, MIT, 4.0), 0, 300) + box([-11.0, yb - 0.1, Z4 + 8.4], [11.0, yb + 1.5, Z4 + 24.0])
             m = m - z.rotate([0, 0, 90.0 * k])
         m = m.trim_by_plane([0, 0, 1.0], Z4)
         self.rise("ROOF", _main(m), Z4 + 41.0, "Slate", "Red", group="roof")
         self.say("roof")
+
+    @staticmethod
+    def luc(sx):
+        """The plane of a lucarne's face on the front arm's slope to the side ``sx``."""
+        return _at(Facade((sx * 30.6, -77.0), (sx * 30.6, -77.0 + sx)).A, 0, ZR + 7.6)
+
+    @staticmethod
+    def louvre(a, h, top, w, sp):
+        """A gabled face plate, dark slats in a pale frame: half width, shoulder, peak; the light ``w`` wide springing ``sp`` up."""
+        fr = poly([(-a, 0.3), (a, 0.3), (a, h), (0, top), (-a, h)])
+        lv = K.arch(w, sp, 40).translate((0, 1.8))
+        sl = cs_union([rect(-9, v, 9, v + 0.8) for v in np.arange(2.4, 14, 1.6)]) ^ lv
+        return ext(fr, 0, 1.0) - ext(lv, 0.6, 2) + ext(sl, 0.55, 1.0) + ext(fr - lv, 0.95, 1.6) + ext(((lv.offset(0.8, RND, 2.0, 24) - lv) + rect(-a, 0.3, a, 1.4)) ^ fr, 1.55, 2.2)
 
     @staticmethod
     def funnel(h, led, z):
@@ -575,6 +594,8 @@ class Court:
             T_ = _mul(RZ(k), _at(Facade((0, -24.0), (24.0, -24.0)).A, 0, ZD))
             stn = stn - ext(clear, -0.5, 3).transform(T_)
             m = m - ext(circle((0, 0), rd + 0.2, 96), -0.8, 5).transform(T_) + union([X.soft(c, a, b) for c, a, b in lab]).transform(T_)
+        e = 24.0 - T                                            # a lip for the cornice, on a ledge that grows out of the wall
+        m = m + ((slab(sq(e + 0.1), ZC1 - 4.6, ZC1) - self.funnel(e, 2.8, ZC1 - 4.6)) + slab(sq(e - 1.15) - sq(e - 2.8), ZC1 - 0.1, ZC1 + 1.6))
         self.rise("CLOCK-STAGE", _main(m + (stn - slab(sq(23.0), 0, 300))), ZD + 0.4, "Red", "Buff", group="tower")
         d = K.dial(rd)
         for k in range(4):
@@ -589,8 +610,6 @@ class Court:
         T = 2.6
         in_ = sq(24.0 - T - 1.0)
         m = slab((sq(24.6) + cn(6.4)) - in_, z, z + 4.2) + slab((sq(25.0) + cn(6.8)) - in_, z, z + 1.2) + slab((sq(25.4) + cn(7.2)) - in_, z + 0.4, z + 0.81)
-        q = sq(24.0 - T - 0.15)
-        m = m + slab(sq(24.0 - T - 1.2) - sq(24.0 - T - 3.0), z, z + 4.2)
         self.rise("TOWER-CORNICE-1", _main(m), z + 1.2, "Buff", "Red", group="tower")
         p = sq(24.0) + cn(5.8)
         z1 = z + 4.2
@@ -605,7 +624,7 @@ class Court:
         m = m + union(dr)
         base = 25.2
         m = m - slab(sq(base).offset(0.15, MIT, 4.0) + cn(7.2), ZT - 0.8, ZT + 1)
-        self.rise("TOWER-CORNICE-2", _main(m), ZT - 1.4, "Buff", "Buff", group="tower", flip=True) if False else self.one("TOWER-CORNICE-2", "Buff", _main(m), flip=True, group="tower")
+        self.one("TOWER-CORNICE-2", "Buff", _main(m), flip=True, group="tower")
         # the roof: ribbed tiles, a louvred dormer on each slope
         zb, zt, top = ZT - 0.8, ZTOP, 4.6
         hw = lambda zz: base - (base - top) * max(0.0, zz - ZT) / (zt - ZT)
@@ -636,10 +655,10 @@ class Court:
         to = np.array([[1.0, 0, 0, 0], [0, 0, -1.0, 0], [0, 1.0, 0, z0]])
         dorm = _pos(ext(prof, 6.0, yf).transform(to)) + _pos(ext(rf, 6.0, yf + 1.2).transform(to))
         for k in range(4):
-            m = m + dorm.rotate([0, 0, 90.0 * k])
+            m = m + dorm.rotate([0, 0, 90.0 * k]) - _pos(ext(prof, yf, yf + 3).transform(to)).rotate([0, 0, 90.0 * k])
         hollow = M.hull_points(quad4(base - 1.9, zb - 1) + quad4(base - 1.9, ZT) + quad4(1.0, zt - 9.0)) + slab(sq(base - 1.9), zb - 1, ZT)
         m = m - hollow - M.cylinder(4.4, 2.75, 2.75, 32).translate([0, 0, zt - 4.3])
-        cap = lambda e: revolve([(0, 0), (7.0 + e, 0), (7.0 + e, 2.2), (6.6 + e, 2.4), (1.5 + e, 20.0), (1.5 + e, 30), (0, 30)], 48)
+        cap = lambda e: revolve([(0, 0), (7.5 + e, 0), (7.5 + e, 2.4), (1.6 + e, 18.6), (1.9 + e, 30), (0, 30)], 48)
         for k in range(4):
             m = m - cap(0.45).translate([23.6, -23.6, zb]).rotate([0, 0, 90.0 * k])
         self.one("TOWER-ROOF", "Red", _main(m), group="tower")
@@ -650,15 +669,9 @@ class Court:
         face = pl + ext(sl, 0.55, 1.0) + ext(fr - lv, 0.95, 1.6) + ext(lv.offset(1.0, RND, 2.0, 24) - lv, 1.55, 2.2) + ext(rect(-4.6, 0.3, 4.6, 1.5) + circle((0, 14.4), 1.0, 18), 1.55, 2.2)
         for k in range(4):
             self.flat(f"DORMER-{k + 1}", _mul(RZ(k), _at(Facade((0, -yf), (9, -yf)).A, 0, z0)), face, 1.0, "Iron", "Buff", group="tower", key="DORMER")
-        prf = [(0, 0), (7.0, 0), (7.0, 0.8)]
-        zz, rr = 0.8, 7.6
-        prf += [(7.6, 1.4)]
-        zz = 1.4
-        while rr > 2.0:
-            prf += [(rr, zz), (rr - 0.5, zz + 1.8)]
-            zz, rr = zz + 1.8, rr - 0.62
-        prf += [(1.5, zz), (1.3, zz + 1.6), (0, zz + 1.6)]
-        c = revolve(prf, 56) + M.sphere(1.9, 24).translate([0, 0, zz + 2.8])
+        sp, zz = K.spire(7.3, 1.8, 1.8, step=0.7)
+        zz += 1.4
+        c = revolve([(0, 0), (7.0, 0), (7.0, 0.8), (7.5, 1.4), (0, 1.4)], 56) + sp.translate([0, 0, 1.39]) + M.cylinder(1.8, 1.5, 1.3, 24).translate([0, 0, zz - 0.1]) + M.sphere(1.9, 24).translate([0, 0, zz + 2.8])
         zg = zb + round((zz + 0.8) / 0.2) * 0.2
         for k in range(4):
             self.rise(f"TOWER-CAP-{k + 1}", c.translate([23.6, -23.6, zb]), zg, "Red", "Gold", group="tower", k=k, key="TOWER-CAP")
@@ -667,9 +680,9 @@ class Court:
 
     # -------------------------------------------------------------- the ground
     def ground(self):
-        inn = FP.offset(-2.6, MIT, 4.0)
+        inn = FP.offset(-2.2, MIT, 4.0)
         z0, z1 = ZG - 0.6, ZF
-        m = slab(FP - inn, z0, z1) + slab(PL.offset(1.4, MIT, 4.0) - PL.offset(-T1 - 2.0, MIT, 4.0), z1 - 2.4, z1) + slab(four(circle(Q, R + 1.6, 128)) - PL.offset(-4.4, MIT, 4.0), z1 - 2.4, z1)
+        m = slab(FP - inn, z0, z1) + slab(PL.offset(1.4, MIT, 4.0) - PL.offset(-T1 - 2.0, MIT, 4.0), z1 - 2.2, z1) + slab(four(circle(Q, R + 1.6, 128)) - PL.offset(-4.2, MIT, 4.0), z1 - 2.2, z1)
         stn = union([K.rockface(r.at, r.L, ZG, [(4.8, "r"), (4.8, "r"), (2.4, "b")], seed=700 + i, size=(7.0, 12.0), proud=0.75) for i, r in enumerate(K.runs(FP)) if r.L > 2])
         sec = lambda deg, r0, r1: poly([(Q[0] + r * math.cos(t), Q[1] + r * math.sin(t)) for r, tt in ((r1, np.radians(np.linspace(-45 - deg, -45 + deg, 25))), (r0, np.radians(np.linspace(-45 + deg, -45 - deg, 25)))) for t in tt])
         rs = R + 1.6
@@ -724,9 +737,9 @@ class Court:
         G = sqr(H, 34.0)
         d = np.array([1.0, -1.0]) / math.sqrt(2)
         walk = cs_union([sec(37.0, 10, 52.5), poly([(Q[0] + d[0] * t - d[1] * w * -1, Q[1] + d[1] * t + d[0] * w * -1) for t, w in ((20, -25), (120, -25), (120, 25), (20, 25))])])
-        pan = sqr(H - 7.4, 30.0) - four(walk) - FP.offset(1.0, MIT, 4.0)
+        pan = sqr(H - 7.0, 30.0) - four(walk) - FP.offset(1.0, MIT, 4.0)
         pan = cs_union([c for c in pan.offset(-1.5, RND, 2.0, 24).offset(1.5, RND, 2.0, 24).decompose() if c.area() > 200])
-        m = slab(G - FP.offset(-7.0, MIT, 4.0), 0, ZG)
+        m = slab(G - FP.offset(-5.0, MIT, 4.0), 0, ZG)
         kerb = (pan.offset(1.3, MIT, 4.0) - pan) - FP.offset(1.0, MIT, 4.0)
         j = []
         for i, v in enumerate(np.arange(-H, H, 6.0)):
@@ -735,7 +748,7 @@ class Court:
         flag = cs_union(j) ^ G.offset(-1.2, MIT, 4.0)
         m = m - slab(flag - pan.offset(1.3, MIT, 4.0) - FP.offset(1.4, MIT, 4.0), ZG - 0.4, ZG + 1)
         m = m + slab(kerb, ZG - 0.1, ZG + 1.0) - slab(pan, 1.0, 9)
-        m = m - slab(FP.offset(0.15, MIT, 4.0) - FP.offset(-2.75, MIT, 4.0), ZG - 0.6, ZG + 1)
+        m = m - slab(FP.offset(0.15, MIT, 4.0) - FP.offset(-2.35, MIT, 4.0), ZG - 0.6, ZG + 1)
         self.one("SQUARE", "Walk", _main(m), group="foundation")
         self.pan = pan
         self.lawns(pan)
@@ -748,54 +761,52 @@ class Court:
         for k in range(4):
             c = max((c.rotate(-90.0 * k) for c in cs), key=lambda c: -(c.bounds()[1] + c.bounds()[3]))
             m = slab(c, zp, zt)
-            tuft = [box([-0.35, -0.35, zt - 0.1], [0.35, 0.35, zt + 0.4]).rotate([0, 0, rng.uniform(0, 90)]).translate([rng.uniform(-80, 80), rng.uniform(-112, -80), 0]) for _ in range(420)]
+            blade = lambda: rect(-0.8, -0.25, 0.8, 0.25).rotate(rng.uniform(0, 180)).translate((rng.uniform(-80, 80), rng.uniform(-112, -80)))
+            tuft = [slab(cs_union([blade() for _ in range(520)]), zt - 0.1, zt + 0.2)]
             m = m + (union(tuft) ^ slab(c.offset(-0.6, MIT, 4.0), 0, 20))
-            by = -A - 9.2
+            by = -A - 8.4
             it = ("stone", "gun", "font", "gun")[k]
-            spots = []
-            for x in (-58.0, -20.0, 20.0, 44.0):
-                spots.append((x, -104.6 if abs(x) < 40 else -97.0))
             for x, y, r, h in ((49.0, -95.5, 4.6, 24.0), (-51.5, -103.0, 4.4, 21.0)):
                 if (circle((x, y), r + 0.4, 24) - c).area() < 0.5:
                     m = m + self.cedar(r, h, 11 + k).translate([x, y, zt - 0.2])
-            hed = []
-            for x in (-9.5, 9.5):
-                hed.append(self.shrub(2.9, 6.0, 31 + k + int(x)).translate([x, -A - 1.4 - 4.4, zt - 0.2]))
             if it == "stone":
                 p, col, ob = rect(-6.15, by - 6.15, 6.15, by + 6.15), "Granite", [("SETTLERS-STONE", "Granite", K.obelisk().translate([0, by, zt - 0.8]))]
-                hed = []
             elif it == "gun":
                 p = rect(-9.15, by - 5.15, 9.15, by + 5.15)
                 a, b = K.cannon()
                 ob = [("GUN-BLOCK", "Granite", a.rotate([0, 0, 90]).translate([0, by, zt - 0.8])), ("GUN", "Iron", b.rotate([0, 0, 90]).translate([0, by, zt - 0.8]))]
-                hed = []
             else:
                 p, ob = circle((0, by), 6.15, 48), [("FOUNTAIN", "Granite", K.fountain().translate([0, by, zt - 0.8]))]
-                hed = []
             m = m - slab(p, zt - 0.8, zt + 9)
             for x in (-19.0, 19.0):
                 bb = K.bench()
-                m = m - slab(rect(x - 7.8, -108.2, x + 7.8, -101.9), zt - 0.4, zt + 9)
-                self.one(f"BENCH-{k + 1}{'a' if x < 0 else 'b'}", "Iron", bb.translate([x - 7.5, -102.6, zt - 0.4]), k=k, group="square", key="BENCH")
+                m = m - slab(rect(x - 7.8, -109.0, x + 7.8, -102.6), zt - 0.4, zt + 9)
+                self.one(f"BENCH-{k + 1}{'a' if x < 0 else 'b'}", "Iron", bb.translate([x - 7.5, -103.4, zt - 0.4]), k=k, group="square", key="BENCH")
             self.one(f"LAWN-{k + 1}", "Lawn", _main(m), k=k, group="square")
             for n, col, q in ob:
                 self.one(f"{n}-{k + 1}" if n.startswith("GUN") else n, col, q, k=k, group="square", key=n)
 
     @staticmethod
     def cedar(r, h, seed):
+        """A red cedar in overlapping sprays, solid, as wide at the foot as anywhere; no spray leans out over 45 degrees."""
         rng = np.random.default_rng(seed)
-        out = [revolve([(0, 0), (r * 0.86, 0), (r * 0.95, h * 0.2), (r * 0.7, h * 0.55), (r * 0.3, h * 0.86), (0.8, h - 1.0), (0, h)], 24)]
-        for i in range(34):
-            t = (i + 0.5) / 34 * 0.86
-            a = i * 2.4
-            q = r * (0.80 - 0.62 * t)
-            s = r * (0.36 - 0.16 * t)
-            out.append(M.sphere(s, 10).scale((1, 1, 1.5)).translate([q * math.cos(a), q * math.sin(a), 1.4 + t * h]))
-        return union(out) ^ box([-20, -20, 0], [20, 20, 99])
-
-    @staticmethod
-    def shrub(r, h, seed):
-        return M.sphere(r, 16).scale((1, 1, 1.2)).translate([0, 0, h * 0.4]) ^ box([-20, -20, 0], [20, 20, 99])
+        n, st = 72, 0.4
+        th = np.arange(n) * math.tau / n
+        ph = [rng.uniform(0, 1, 9) for _ in range(2)]
+        lobe = lambda t, q: np.interp((t * 9 / math.tau) % 9, np.arange(10), np.append(q, q[0]))
+        out, was = [], None
+        for k in range(int(h / st)):
+            z = k * st
+            f = z / h
+            body = r * min(1.0, 1.18 * math.sqrt(max(0.0, 1 - f ** 1.5)) * (1 - 0.42 * f))
+            s1 = (z / 3.4 + lobe(th, ph[0]) * 1.7 + 0.12 * np.sin(5 * th)) % 1.0
+            s2 = (z / 2.1 + lobe(th + 0.4, ph[1]) * 1.3) % 1.0
+            q = np.maximum(body * (1.0 - 0.24 * s1 - 0.10 * s2) + 0.25, 0.7)
+            q = (np.roll(q, 1) + 2 * q + np.roll(q, -1)) / 4
+            q = np.maximum(q, 0.92 * r) if k == 0 else np.minimum(q, was + 0.34)
+            was = q
+            out.append(slab(poly([(a * math.cos(b), a * math.sin(b)) for a, b in zip(q, th)]), z, z + st + 0.01))
+        return union(out)
 
 
 def _pos(m):

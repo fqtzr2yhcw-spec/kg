@@ -137,7 +137,7 @@ def motif(k, s=1.0, d=0.5, w0=0.0, at=(0.0, 0.0)):
 
 # ------------------------------------------------------------------ letters: one stroke, corners cut
 _G = {"A": (.80, [[(0, 0), (0, .72), (.28, 1), (.72, 1), (1, .72), (1, 0)], [(0, .42), (1, .42)]]), "B": (.74, [[(0, 0), (0, 1), (.74, 1), (1, .80), (1, .68), (.78, .53), (1, .36), (1, .20), (.74, 0), (0, 0)], [(0, .53), (.78, .53)]]),
-      "C": (.74, [[(1, .74), (.72, 1), (.28, 1), (0, .74), (0, .26), (.28, 0), (.72, 0), (1, .26)]]), "D": (.76, [[(0, 0), (0, 1), (.66, 1), (1, .72), (1, .28), (.66, 0), (0, 0)]]),
+      "C": (.76, [[(1, .66), (1, .76), (.72, 1), (.28, 1), (0, .74), (0, .26), (.28, 0), (.72, 0), (1, .24), (1, .34)]]), "D": (.76, [[(0, 0), (0, 1), (.66, 1), (1, .72), (1, .28), (.66, 0), (0, 0)]]),
       "E": (.64, [[(1, 1), (0, 1), (0, 0), (1, 0)], [(0, .52), (.80, .52)]]), "F": (.62, [[(1, 1), (0, 1), (0, 0)], [(0, .50), (.80, .50)]]),
       "G": (.78, [[(1, .76), (.72, 1), (.28, 1), (0, .74), (0, .26), (.28, 0), (.72, 0), (1, .24), (1, .48), (.58, .48)]]), "H": (.76, [[(0, 0), (0, 1)], [(1, 0), (1, 1)], [(0, .52), (1, .52)]]),
       "I": (.10, [[(.5, 0), (.5, 1)]]), "J": (.62, [[(1, 1), (1, .26), (.70, 0), (.28, 0), (0, .26)]]), "K": (.74, [[(0, 0), (0, 1)], [(1, 1), (.08, .46)], [(.30, .60), (1, 0)]]),
@@ -473,26 +473,42 @@ def bell_frame(half=22.0, zs=16.6):
 
 
 def eagle():
-    """An eagle with its wings half open on a ball, a drum and a plug that goes down into the roof; solid throughout."""
+    """An eagle on a ball, a drum and a plug that goes down into the roof, wings lifted and spread; solid throughout."""
     post = revolve([(0, -4.0), (2.6, -4.0), (2.6, 0.0), (4.6, 0.0), (4.6, 1.0), (3.4, 2.2), (2.9, 4.2), (4.0, 5.4), (4.0, 6.0), (2.6, 6.8), (0, 6.8)], 48) + M.sphere(3.4, 40).translate([0, 0, 8.6])
     bl = lambda p, r, s=(1, 1, 1): M.sphere(r, 24).scale(s).translate(list(p))
     H = lambda *q: M.hull_points(np.vstack([np.asarray(m.to_mesh().vert_properties)[:, :3] for m in q]).tolist())
-    body = H(bl((0, 0.6, 12.0), 2.3), bl((0, -0.6, 16.4), 2.4), bl((0, -0.8, 18.4), 1.7))
-    head = H(bl((0, -0.9, 18.6), 1.6), bl((0, -1.5, 20.4), 1.5)) + H(bl((0, -2.2, 20.4), 0.95), bl((0, -3.5, 19.7), 0.5))
-    tail = H(bl((0, 1.2, 12.4), 1.7), bl((0, 2.6, 10.4), 1.0), bl((1.4, 2.4, 10.4), 0.8), bl((-1.4, 2.4, 10.4), 0.8))
-    legs = H(bl((1.2, -0.2, 12.6), 1.2), bl((1.3, -0.3, 10.8), 1.1)) + H(bl((-1.2, -0.2, 12.6), 1.2), bl((-1.3, -0.3, 10.8), 1.1))
-    wing = []
-    for s in (-1, 1):
-        root, wrist = (s * 1.4, 0.2, 13.4), (s * 5.0, 0.8, 19.6)
-        wing.append(H(bl(root, 1.5), bl((s * 1.6, 0, 17.0), 1.3), bl(wrist, 1.2)))
-        for q, (dx, z) in enumerate(((8.4, 24.4), (8.2, 21.8), (7.2, 19.4), (5.6, 17.0))):
-            wing.append(H(bl((s * (4.6 - 0.8 * q), 0.7, 19.0 - 1.4 * q), 1.05), bl((s * dx, 1.1, z), 0.85, (1, 1, 1.1))))
-    return main_(post + union([body, head, tail, legs] + wing))
+    body = H(bl((0, 0.6, 12.4), 2.1), bl((0, -0.7, 16.6), 2.6), bl((0, -1.0, 18.6), 1.7))
+    head = H(bl((0, -1.0, 18.8), 1.6), bl((0, -1.7, 20.8), 1.6)) + H(bl((0, -2.6, 20.9), 1.05), bl((0, -4.1, 20.0), 0.55))
+    tail = H(bl((0, 1.0, 13.0), 1.7), bl((1.9, 2.4, 10.8), 0.85), bl((-1.9, 2.4, 10.8), 0.85))
+    legs = H(bl((1.3, -0.3, 13.0), 1.35), bl((1.4, -0.4, 10.9), 1.1)) + H(bl((-1.3, -0.3, 13.0), 1.35), bl((-1.4, -0.4, 10.9), 1.1))
+    # each wing one plate drawn in outline, its quills scalloped along the trailing edge, thickest at the shoulder
+    out = [(0.0, 13.0), (1.6, 14.2), (4.4, 16.4), (6.6, 19.0), (7.6, 18.9), (7.7, 20.4), (9.0, 20.6), (8.9, 22.2), (10.2, 22.8), (9.9, 24.4), (11.0, 25.6), (10.4, 26.6), (8.4, 26.2), (6.0, 24.4), (3.6, 21.4), (1.6, 19.4), (0.0, 18.8)]
+    wing = ext(poly(out), -1.1, 1.1) + ext(poly([(0.0, 14.6), (4.2, 18.4), (7.4, 22.6), (9.4, 25.6), (8.2, 25.6), (5.8, 23.8), (3.6, 21.0), (0.0, 18.4)]), -1.6, 1.6)
+    wing = wing - ext(cs_union([line([(4.0 + 1.5 * k, 16.4 + 1.9 * k), (3.4 + 1.5 * k, 19.4 + 1.5 * k)], 0.45) for k in range(4)]), 1.0, 3.0) - ext(cs_union([line([(4.0 + 1.5 * k, 16.4 + 1.9 * k), (3.4 + 1.5 * k, 19.4 + 1.5 * k)], 0.45) for k in range(4)]), -3.0, -1.0)
+    T = np.array([[1.0, 0, 0, 0], [0, 0, -1.0, 0.6], [0, 1.0, 0, 0]])
+    w = _pos(wing.transform(T))
+    return main_(post + union([body, head, tail, legs, w, w.mirror((1, 0, 0))]))
+
+
+def spire(r0, r1, pitch, seed=0, step=0.6, joint=0.5):
+    """A round spire in courses that each stand out over the next, every slate cut from its neighbours: (solid, height). ``r0`` at its eave."""
+    out, cut, z, r, i = [], [], 0.0, r0, 0
+    dr = 0.62
+    while r > r1:
+        out.append(M.cylinder(pitch + 0.02, r, r - step, 72).translate([0, 0, z]))
+        n = max(8, int(round(math.tau * r / 3.3)))
+        for j in range(n):
+            a = 360.0 * (j + 0.5 * (i % 2) + 0.15 * (i % 3)) / n
+            if r > 3.0:
+                cut.append((box([r - step - 0.25, -joint / 2, 0.0], [r + 1.0, joint / 2, pitch])).rotate([0, 0, a]).translate([0, 0, z]))
+        z, r, i = z + pitch, r - dr, i + 1
+    core = union([M.cylinder(pitch + 0.02, max(0.6, r0 - dr * k - step - 0.25), max(0.5, r0 - dr * k - step - 0.45), 72).translate([0, 0, pitch * k]) for k in range(i)])
+    return (union(out) - union(cut)) + core, z
 
 
 # ------------------------------------------------------------------ out on the square
 def lamp():
-    """A lamp for the foot of the steps: a fluted standard on a wide base, four globes in one ring round a fifth."""
+    """A lamp for the head of the steps: a turned standard on a wide base, four globes in one ring round a fifth."""
     m = revolve([(0, -2.4), (1.4, -2.4), (1.4, 0), (2.7, 0), (2.7, 0.8), (1.9, 1.8), (1.5, 3.2), (1.3, 11.0), (1.9, 11.8), (1.9, 12.4), (2.7, 13.4), (2.7, 14.0), (0, 14.0)], 32)
     return m
 
@@ -502,7 +518,7 @@ def globes():
 
 
 def bench():
-    """A settee on two solid scrolled ends, 15 long; it prints standing on its back's edge... no: on its feet, every gap bridged end to end."""
+    """A settee on two solid scrolled ends, 15 long; it prints on its feet, the seat and the back bridging from end to end."""
     e = poly([(0, 0), (5.2, 0), (5.2, 0.9), (4.6, 2.4), (5.4, 4.0), (5.4, 5.0), (2.2, 5.0), (0.9, 9.2), (-0.6, 9.2), (-0.3, 5.0), (0.6, 2.4)])
     T = np.array([[0, 0, 1.0, 0], [-1.0, 0, 0, 0], [0, 1.0, 0, 0]])
     f = lambda cs, x0, x1: _pos(ext(cs, x0, x1).transform(T))
