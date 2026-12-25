@@ -162,6 +162,9 @@ ZIPNAMES = {
     "halloween": "Halloween_Load",
     "zoo": "Zoo_Animal_Load",
     "windmill": "Farm_Windmill_Load",
+    "dumpbody": "Haul_Truck_Dump_Body_Load",
+    "dozer": "Dozer_Blade_and_Tracks_Load",
+    "craneboom": "Crane_Boom_Load",
     "signals": "Signals_and_Crossing_Gates_Load",
     "interlocking": "Interlocking_Tower_Load",
     "turntable": "Water_Column_and_Turntable_Load",
@@ -182,7 +185,8 @@ FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack"
         "rudder", "deckwinch",
         "stills", "brewhouse", "columnstill", "bottling", "vault", "bells", "press", "organ", "minehoist", "stampmill", "ballmill", "conecrusher",
         "carousel", "ferris", "coaster", "lens", "buoys", "diving", "bandmill", "logcarriage", "donkey", "telescope", "radar", "cyclotron",
-        "museum", "christmas", "skilift", "monument", "egypt", "toys", "halloween", "zoo", "windmill", "signals", "interlocking", "turntable")
+        "museum", "christmas", "skilift", "monument", "egypt", "toys", "halloween", "zoo", "windmill", "signals", "interlocking", "turntable",
+        "dumpbody", "dozer", "craneboom")
 
 # The second batch of scenery packs (SCENERY_BATCH2.md), made for the same nozzle and layer.
 SCENE_ZIPNAMES = {
