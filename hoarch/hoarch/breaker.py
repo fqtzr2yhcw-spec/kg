@@ -584,7 +584,7 @@ def heap(f, x0, y0, x1, y1, seed=0, big=2.2, n=None, step=1.6, base=0.0, dens=1.
         z = f(x, y)
         if z > 1.0:
             r = big * rng.choice([0.34, 0.42, 0.52, 0.66, 0.9], p=[0.28, 0.3, 0.22, 0.14, 0.06])
-            out.append(lump(rng, r).translate([x, y, base + z - 0.15 * r]))
+            out.append(M.hull_points([tuple(p) for p in np.asarray(lump(rng, r).to_mesh().vert_properties)[:, :3]] + [(0.0, 0.0, -1.7 * r)]).translate([x, y, base + z - 0.15 * r]))
     return union(out).trim_by_plane([0, 0, 1.0], base)
 
 
@@ -635,8 +635,10 @@ def cyclone(r=7.2, hc=11.0, hk=17.0, ht=38.0, leg=2.5):
     for z in (zc + 1.0, zc + hc - 1.8):
         m = m + _band(r, r + 0.55, z, 1.2)
     m = m + _band(4.6, 5.1, zc - 6.0, 1.0, 0.0)
-    m = m + M.cylinder(3.0, 3.6, 3.6, 48).translate([0, 0, zc + hc - 0.1]) + M.cylinder(1.8, 5.4, 5.4, 48).translate([0, 0, ht - 1.8]) + M.cylinder(1.6, 3.6, 5.2, 48).translate([0, 0, ht - 3.35])
-    m = m + box([-0.2, 0.6, zc + 3.2], [r + 3.4, r - 0.2, zc + hc - 1.6]) + box([r + 2.4, 0.0, zc + 2.6], [r + 3.6, r + 0.4, zc + hc - 1.0])      # the inlet, on the east
+    zt = zc + hc                                                 # the drum's shoulder, its neck and the hat
+    m = m + revolve([(0, zt - 0.1), (r, zt - 0.1), (r, zt), (4.6, zt + 2.6), (4.6, zt + 2.8), (5.7, zt + 3.6), (5.7, ht - 0.4), (5.3, ht), (0, ht)], 72)
+    duct = _pos(ext(poly([(-0.2, zc + 1.2), (r + 2.4, zc + 1.2), (r + 2.4, zt), (-0.2, zt)]), 0.6, r - 0.2).transform(np.array([[1.0, 0, 0, 0], [0, 0, 1.0, 0], [0, 1.0, 0, 0]])))
+    m = m + duct + box([r + 2.3, 0.4, zc + 1.0], [r + 3.6, r + 0.0, zc + 6.9])      # the inlet, on the east, and its flange
     g = r + 0.15
     for k in range(4):
         a = math.pi / 4 + k * math.pi / 2
@@ -647,7 +649,8 @@ def cyclone(r=7.2, hc=11.0, hk=17.0, ht=38.0, leg=2.5):
         d = math.hypot(x1 - x0, y1 - y0)
         for (a, b), (c, e) in (((x0, y0), (x1, y1)), ((x1, y1), (x0, y0))):
             m = m + _strut((a, b, zc - 2.0), (c, e, zc - 2.0 - d * 1.05), 1.5)
-    return main_(m)
+    lim = revolve([(0, -1), (r + 9, -1), (r + 9, zt - 9), (r, zt), (r, zt + 0.01), (r, ht + 1), (0, ht + 1)], 72)
+    return main_(m ^ lim)
 
 
 def _band(r0, r1, z, h, w=None):
@@ -688,7 +691,7 @@ def stack(H=124.0, r0=5.4, r1=4.5):
     zg = 8.0 + 9.2 * 8 + 3.0
     m = m + revolve([(0, zg - 1.4), (R(zg), zg - 1.4), (R(zg) + 1.2, zg), (R(zg) + 1.2, zg + 1.8), (0, zg + 1.8)], 72)
     for k in range(4):
-        m = m + M.hull_points([(R(zg) + 0.6, -0.9, zg - 0.8), (R(zg) + 0.6, 0.9, zg - 0.8), (R(zg) + 0.6, -0.9, zg + 1.8), (R(zg) + 0.6, 0.9, zg + 1.8), (R(zg) + 2.8, -0.9, zg + 0.9), (R(zg) + 2.8, 0.9, zg + 0.9), (R(zg) + 2.8, -0.9, zg + 1.8), (R(zg) + 2.8, 0.9, zg + 1.8)]).rotate([0, 0, 45 + 90 * k])
+        m = m + M.hull_points([(R(zg) + 0.6, -0.9, zg - 1.8), (R(zg) + 0.6, 0.9, zg - 1.8), (R(zg) + 0.6, -0.9, zg + 1.8), (R(zg) + 0.6, 0.9, zg + 1.8), (R(zg) + 2.8, -0.9, zg + 0.9), (R(zg) + 2.8, 0.9, zg + 0.9), (R(zg) + 2.8, -0.9, zg + 1.8), (R(zg) + 2.8, 0.9, zg + 1.8)]).rotate([0, 0, 45 + 90 * k])
     return m - M.cylinder(12.0, r1 - 1.7, r1 - 0.6, 48).translate([0, 0, H - 11.9])
 
 
@@ -846,5 +849,5 @@ def sand_box():
     lid = _pos(ext(poly([(-5.2, 9.55), (5.2, 6.5), (5.2, 7.9), (-5.2, 10.95)]) + poly([(-4.4, 9), (4.4, 6.4), (4.4, 7), (-4.4, 9.6)]), -8.2, 8.2).transform(np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]])))
     lid = lid ^ (m + box([-8.2, -5.2, 5.0], [8.2, 5.2, 12]))
     b = [box([s * 7.4 - 0.7, -4.8, 0], [s * 7.4 + 0.7, 4.8, 9.0]) for s in (-1, 1)]
-    under = M.hull_points([(x, y, z) for x in (-7.4, 7.4) for y, z in ((-4.3, 5.6), (4.3, 5.6), (-5.1, 6.45), (5.1, 6.45))])
+    under = M.hull_points([(x, y, z) for q, y, z in ((7.4, 4.3, 5.4), (8.2, 5.2, 6.5)) for x in (-q, q) for y in (-y, y)])
     return main_(m + lid + (union(b) ^ box([-9, -5, 0], [9, 5, 6.4])) + under)
