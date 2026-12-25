@@ -34,8 +34,8 @@ RENDER_MAT = {"Red": "cored", "Gray": "cogray", "Rust": "corust", "Tan": "cotan"
 _R = {"Red": (0.85, 0.0), "Gray": (0.55, 0.15), "Rust": (0.8, 0.0), "Tan": (0.8, 0.0), "Walnut": (0.9, 0.0), "Iron": (0.5, 0.3), "Coal": (0.45, 0.0), "Cinder": (1.0, 0.0)}
 PALETTE = {RENDER_MAT[k]: [COLORS[k], r, m] for k, (r, m) in _R.items()}
 SASH = "Windows_Tan"
-VIEWS = {"hero": [-36, 15, 70, 0.72, [0, 0, -8]], "steps": [-36, 15, 70, 1.0, [0, 0, -8]], "front": [0, 7, 85, 0.72, [0, 0, -4]], "rear": [152, 14, 70, 0.66, [0, 0, -2], None, {"key": [172, 38]}], "pockets": [-48, 1, 85, None, [168, 34, 98], 430], "east": [62, 12, 85, None, [205, 110, 110], 800],
-         "roofs": [-52, 26, 85, None, [96, 110, 120], 520], "plane": [165, 14, 85, None, [110, 178, 80], 620], "aerial": [-30, 42, 70, 0.72, [0, 0, 0]], "west": [-88, 10, 85, None, [20, 116, 70], 620], "windows": [-10, 6, 85, None, [90, 77, 62], 260]}
+VIEWS = {"hero": [-36, 15, 70, 0.64, [4, 0, -6]], "steps": [-36, 15, 70, 1.0, [0, 0, -8]], "front": [0, 7, 85, 0.62, [0, 0, -2]], "rear": [152, 14, 70, 0.69, [0, 0, -10], None, {"key": [172, 38]}],
+         "pockets": [-48, 1, 85, None, [168, 34, 98], 430], "roofs": [-52, 26, 85, None, [96, 110, 120], 520], "mule": [-66, 7, 85, None, [12, 122, 32], 330], "east": [62, 12, 85, None, [205, 110, 110], 800], "aerial": [-30, 42, 70, 0.72, [0, 0, 0]]}
 
 # ------------------------------------------------------------------ the plan and the heights
 ZG, ZF = 2.4, 10.0
@@ -1036,8 +1036,8 @@ class Breaker:
         for x in (x0 + 0.4, x1 - 1.8):
             m = m + M.extrude(gb, 1.8).translate([0, 0, x]).transform(TO)
         sk = []
-        op_e = rect(yo - 9.0, zf - 2, yo + 9.0, zf + 17.0) + poly([(yo - 9, zf + 16.9), (yo + 9, zf + 16.9), (yo + 5, zf + 21.0), (yo - 5, zf + 21.0)])
-        op_w = rect(yo - 9.6, zf - 2, yo + 9.6, zf + 15.0) + poly([(yo - 9.6, zf + 14.9), (yo + 9.6, zf + 14.9), (yo + 4, zf + 20.4), (yo - 4, zf + 20.4)])
+        gate = lambda w, h, t, k: rect(yo - w, zf - 2, yo + w, zf + h) + poly([(yo - w, zf + h - 0.1), (yo + w, zf + h - 0.1), (yo + k, zf + t), (yo - k, zf + t)])
+        op_e, op_w = gate(7.7, 14.6, 19.0, 4.2), gate(7.7, 12.6, 17.0, 4.2)       # no wider than a car needs, so the corners stand broad
         for side, pl, L, o in (("R", y1, x1 - x0 - 0.4, x1), ("E", x1, y1 - y0, y0), ("W", x0 + 0.4, y1 - y0, y1)):
             f = wall_frame(side, pl, o, zf)
             s = 1.0 if side == "E" else -1.0
