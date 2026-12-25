@@ -79,16 +79,16 @@ def elephant():
     P = [(12.6, 0, h + 6.0, 3.2), (14.0, 0, h + 5.6, 2.6), (15.4, 0, h + 7.2, 2.15), (16.0, 0, h + 9.8, 1.85), (15.6, 0, h + 12.6, 1.6), (15.8, 0, h + 15.2, 1.4), (17.0, 0, h + 17.2, 1.35)]
     b.append(chain(P, 26))
     b.append(chain([(10.8, 0, h - 1.0, 2.6), (12.8, 0, h + 3.0, 2.6), (13.6, 0, h + 5.0, 2.4)], 24))
-    for i in range(16):                                                          # rings of the trunk
+    for i in range(13):                                                          # rings of the trunk
         t = i / 15 * 4 + 1.6
         k = min(int(t), 5); f = t - k
         q = [P[k][j] * (1 - f) + P[k + 1][j] * f for j in range(4)]
         d = np.subtract(P[k + 1][:3], P[k][:3]); d = d / np.linalg.norm(d)
         b.append((ball(*q[:3], q[3] + 0.18, 22)) ^ M.cylinder(0.32, 5, 5, 16).rotate([0, math.degrees(math.atan2(d[0], d[2])), 0]).translate(q[:3]))
     for s in both:
-        ear = [(8.4, 4.0, h + 10.4), (4.6, 7.0, h + 11.2), (1.8, 8.3, h + 8.4), (2.2, 7.9, h + 4.4), (4.8, 6.6, h + 0.6), (7.6, 4.4, h + 3.0)]
+        ear = [(8.4, 4.0, h + 10.4), (4.6, 7.0, h + 11.2), (1.8, 8.3, h + 8.4), (2.2, 7.9, h + 4.4), (4.8, 5.9, h + 0.5), (7.6, 4.4, h + 3.0)]
         b.append(M.hull(union([ball(x, s * y, q, 0.62, 10) for x, y, q in ear] + [ball(7.6, s * 3.2, h + 7.0, 1.0, 10)])))
-        b += [chain([(8.0, s * 4.3, h + 8.6, 0.45), (4.0, s * 7.8, h + 9.2, 0.35)], 8), chain([(7.8, s * 4.6, h + 6.4, 0.45), (3.2, s * 8.3, h + 5.8, 0.35)], 8)]
+        b += [chain([(8.0, s * 4.3, h + 8.6, 0.45), (4.0, s * 7.6, h + 9.4, 0.35)], 8), chain([(7.8, s * 4.6, h + 5.6, 0.45), (3.2, s * 8.0, h + 6.6, 0.35)], 8)]
         b += [chain([(12.4, s * 2.0, h + 4.4, 0.95), (15.2, s * 2.7, h + 4.6, 0.75), (17.6, s * 2.9, h + 6.4, 0.55), (18.4, s * 2.8, h + 7.8, 0.3)], 14)]
         b += [ball(12.9, s * 3.1, h + 8.6, 0.55, 14), chain([(12.2, s * 3.6, h + 9.3, 0.4), (13.6, s * 2.9, h + 9.2, 0.35)], 10)]
         b.append(M.hull(union([ball(12.4, s * 1.9, h + 3.6, 0.7, 10), ball(11.6, s * 2.2, h - 0.6, 1.1, 12)])))
@@ -368,7 +368,7 @@ def vane_head():
     m.append(M.batch_hull([ext_z(rrect(x0 - 2.6, y0 - 2.0, x0 + 3.4, y0 + 2.0, 0.8), z + 5.5, z + 8.4), ext_z(rrect(x0 - 1.8, y0 - 1.2, x0 + 2.4, y0 + 1.2, 0.8), z + 9.8, z + 10.0)]))
     m += [ext_z(rrect(x0 - 2.9, y0 - 2.3, x0 + 3.7, y0 + 2.3, 0.9), z + 5.7, z + 6.3), M.cylinder(0.9, 0.6, 0.5, 16).translate([x0 + 0.4, y0, z + 9.9]), M.cylinder(0.4, 0.85, 0.85, 16).translate([x0 + 0.4, y0, z + 10.6])]
     m += [bolt_z(x0 + dx, y0 + s * 1.95, z + 6.28, 0.3, 0.3) for dx in (-1.6, 0.4, 2.4) for s in both]
-    m += [M.batch_hull([cyl_x(x0 - 4.6, x0 - 2.5, y0, z + 6.9, 1.0, 26), cyl_x(x0 - 2.6, x0 - 2.5, y0, z + 5.0, 0.8, 16)]), cyl_x(x0 - 5.6, x0 - 4.5, y0, z + 6.9, 0.62, 18), M.hull_points([(x, y0 + d, q) for d in (-0.42, 0.42) for x, q in ((x0 - 5.6, z + 6.3), (x0 - 4.5, z + 6.0), (x0 - 2.5, z + 4.4), (x0 - 2.5, z + 6.4))])]
+    m += [M.batch_hull([cyl_x(x0 - 4.6, x0 - 2.5, y0, z + 6.9, 1.0, 26), cyl_x(x0 - 2.6, x0 - 2.5, y0, z + 5.3, 0.6, 16)]), cyl_x(x0 - 5.6, x0 - 4.5, y0, z + 6.9, 0.62, 18), M.hull_points([(x, y0 + d, q) for d in (-0.42, 0.42) for x, q in ((x0 - 5.6, z + 6.3), (x0 - 4.5, z + 6.0), (x0 - 2.0, z + 4.0), (x0 - 2.0, z + 6.4))])]
     m += [M.batch_hull([box([x0 + 3.3, y0 - 0.4, z + 5.4], [x0 + 3.4, y0 + 0.4, z + 8.6]), box([x0 + 5.4, y0 - 0.4, z + 7.6], [x0 + 5.5, y0 + 0.4, z + 8.6])]) - cyl_y(y0 - 2, y0 + 2, x0 + 4.6, z + 7.8, 0.3, 14)]
     # spare rings and a drum of chain beside it
     m += [rev_z([(1.4, z - 0.9), (2.5, z - 0.9), (2.5, z + 0.6), (1.4, z + 0.6)], 30).translate([3.0, -2.6, 0]), box([0.2, -4.9, z - 0.9], [14.2, -0.4, z - 0.35]), M.cylinder(4.6, 1.9, 1.9, 30).translate([10.6, -2.6, z - 0.9])]
@@ -376,17 +376,17 @@ def vane_head():
     return union(m)
 
 
-def _tower(w0, w1, H, bays, feet):
+def _tower(w0, w1, H, bays, t):
     """A section of four-legged angle-iron tower standing up, w0 across at the foot and w1 at the top, cross-braced, with a
     ladder up one side; its foot ring spreads it on the deck."""
-    a, b = w0 / 2, w1 / 2
+    a, b, w = w0 / 2, w1 / 2, t + 0.7
     at = lambda z: a + (b - a) * z / H
     bar = lambda p, q, r=0.5: M.batch_hull([M.sphere(r, 8).translate(list(p)), M.sphere(r, 8).translate(list(q))])
     m = [ext_z(rrect(-a - 1.0, -a - 1.0, a + 1.0, a + 1.0, 0.4) - rrect(-a + 1.0, -a + 1.0, a - 1.0, a - 1.0, 0.3), 0, 0.8)]
     for sx in both:
         for sy in both:
-            m.append(M.batch_hull([box([min(sx * a, sx * (a - 1.5)), min(sy * a, sy * (a - 1.5)), 0], [max(sx * a, sx * (a - 1.5)), max(sy * a, sy * (a - 1.5)), 0.01]), box([min(sx * b, sx * (b - 1.5)), min(sy * b, sy * (b - 1.5)), H - 0.01], [max(sx * b, sx * (b - 1.5)), max(sy * b, sy * (b - 1.5)), H])])
-                     - M.batch_hull([box([min(0, sx * (a - 0.62)), min(0, sy * (a - 0.62)), -0.1], [max(0, sx * (a - 0.62)), max(0, sy * (a - 0.62)), 0.0]), box([min(0, sx * (b - 0.62)), min(0, sy * (b - 0.62)), H], [max(0, sx * (b - 0.62)), max(0, sy * (b - 0.62)), H + 0.1])]))
+            m.append(M.batch_hull([box([min(sx * a, sx * (a - w)), min(sy * a, sy * (a - w)), 0], [max(sx * a, sx * (a - w)), max(sy * a, sy * (a - w)), 0.01]), box([min(sx * b, sx * (b - w)), min(sy * b, sy * (b - w)), H - 0.01], [max(sx * b, sx * (b - w)), max(sy * b, sy * (b - w)), H])])
+                     - M.batch_hull([box([min(0, sx * (a - t)), min(0, sy * (a - t)), -0.1], [max(0, sx * (a - t)), max(0, sy * (a - t)), 0.0]), box([min(0, sx * (b - t)), min(0, sy * (b - t)), H], [max(0, sx * (b - t)), max(0, sy * (b - t)), H + 0.1])]))
     zs = [0.4]
     k = H / bays
     zs = [0.4 + (H - 1.2) * i / bays for i in range(bays + 1)]
@@ -411,15 +411,15 @@ def _tower(w0, w1, H, bays, feet):
 @solid
 def tower_base():
     """The tower's bottom section."""
-    return _tower(15.0, 11.6, 25.0, 3, True)
+    return _tower(15.0, 11.6, 25.0, 3, 0.9)
 
 
 @solid
 def tower_top():
     """The next section up, with its square platform for the oiler."""
-    m = [_tower(11.4, 8.4, 24.0, 3, False)]
-    pl = [ext_z(rrect(-6.2, -6.2, 6.2, 6.2, 0.2), 24.6, 25.4) - union([box([-9, y, 25.1], [9, y + 0.24, 30]) for y in np.arange(-5.2, 6.0, 1.45)]) - box([-1.5, -5.6, 0], [1.5, -2.8, 40])]
-    pl.append(M.batch_hull([ext_z(rrect(-4.2, -4.2, 4.2, 4.2, 0.2), 22.6, 22.61), ext_z(rrect(-6.2, -6.2, 6.2, 6.2, 0.2), 24.6, 24.7)]) - M.batch_hull([ext_z(rrect(-3.0, -3.0, 3.0, 3.0, 0.2), 22.0, 22.6), ext_z(rrect(-1.2, -1.2, 1.2, 1.2, 0.2), 24.4, 24.41)]) - box([-1.5, -5.6, 0], [1.5, -2.8, 40]))
+    m = [_tower(11.4, 8.4, 24.0, 3, 1.5)]
+    pl = [ext_z(rrect(-5.6, -5.6, 5.6, 5.6, 0.2), 24.6, 25.4) - union([box([-9, y, 25.1], [9, y + 0.24, 30]) for y in np.arange(-5.0, 5.6, 1.45)]) - box([-1.5, -5.6, 0], [1.5, -2.8, 40])]
+    pl.append(M.batch_hull([ext_z(rrect(-4.2, -4.2, 4.2, 4.2, 0.2), 22.6, 22.61), ext_z(rrect(-5.6, -5.6, 5.6, 5.6, 0.2), 24.6, 24.7)]) - M.batch_hull([ext_z(rrect(-3.0, -3.0, 3.0, 3.0, 0.2), 22.0, 22.6), ext_z(rrect(-1.2, -1.2, 1.2, 1.2, 0.2), 24.4, 24.41)]) - box([-1.5, -5.6, 0], [1.5, -2.8, 40]))
     return union(m + pl)
 
 
@@ -458,7 +458,7 @@ def pump_skid():
     x0 = -11.0                                                                   # the pump
     m += [rev_z([(0, z - 0.01), (2.7, z - 0.01), (2.7, z + 0.6), (1.7, z + 1.4), (1.35, z + 2.4), (1.35, z + 7.6), (2.1, z + 8.6), (2.3, z + 9.2), (2.3, z + 11.6), (1.9, z + 12.2), (1.2, z + 12.8), (0.6, z + 13.2), (0.6, z + 15.2), (0, z + 15.2)], 40).translate([x0, 0, 0])]
     m += [bolt_z(x0 + p[0], p[1], z + 0.55, 0.4, 0.4) for p in (polar(2.15, 45 + 90 * k) for k in range(4))] + [rev_z([(0, z + q), (1.62, z + q), (1.62, z + q + 0.42), (0, z + q + 0.42)], 32).translate([x0, 0, 0]) for q in (3.2, 6.6)]
-    m += [chain([(x0 - 1.4, 0, z + 8.4, 0.95), (x0 - 3.0, 0, z + 9.6, 0.95), (x0 - 4.2, 0, z + 9.9, 1.0)], 20), chain([(x0 - 4.2, 0, z + 9.4, 0.9), (x0 - 4.4, 0, z + 9.0, 0.8)], 16), M.hull_points([(x, y, q) for y in (-0.42, 0.42) for x, q in ((x0 - 1.2, z + 5.4), (x0 - 1.2, z + 8.8), (x0 - 4.9, z + 9.0), (x0 - 3.8, z + 8.4))])]
+    m += [chain([(x0 - 1.4, 0, z + 8.4, 0.95), (x0 - 3.0, 0, z + 9.6, 0.95), (x0 - 4.2, 0, z + 9.9, 1.0)], 20), chain([(x0 - 4.2, 0, z + 9.5, 0.9), (x0 - 4.3, 0, z + 9.3, 0.8)], 16), M.hull_points([(x, y, q) for y in (-0.42, 0.42) for x, q in ((x0 - 1.2, z + 5.4), (x0 - 1.2, z + 8.8), (x0 - 4.9, z + 9.1), (x0 - 4.3, z + 8.45))])]
     H = smooth([(x0 + 0.2, z + 14.6), (x0 + 2.6, z + 14.2), (x0 + 4.4, z + 11.4), (x0 + 4.9, z + 7.4), (x0 + 4.4, z + 3.4), (x0 + 5.4, z + 0.8)], 6)
     m += [along_y(stroke(H, 1.1), -0.55, 0.55), M.hull_points([(x, y, q) for y in (-0.42, 0.42) for x, q in ((x0 + 2.0, z + 9.6), (x0 + 2.0, z + 12.2), (x0 + 4.0, z + 11.8), (x0 + 4.3, z + 11.2))])]
     m += [box([x0 + 4.2, -1.4, z - 0.01], [x0 + 6.6, 1.4, z + 0.9])]

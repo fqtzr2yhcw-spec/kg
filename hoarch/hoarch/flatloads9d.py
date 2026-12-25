@@ -16,6 +16,7 @@ from .flatloads7 import smooth
 from .flatloads8 import chain, stroke, volute
 from .flatloads9 import loft_x
 from .locoengine import bolt_z, ext_z, rrect
+from .storybook import peel_foot
 from .storefront import text_cs
 
 ball = lambda x, y, z, r, seg=20: M.sphere(r, seg).translate([x, y, z])
@@ -148,7 +149,7 @@ def basin():
     m = [ext_z(out(0.9), 0, 1.0), ext_z(out(0.0), 0.9, 6.4)]
     m += [M.batch_hull([ext_z(circle(polar(ap - 8.0, 0), 9.4 + e, 60) ^ poly([(0, 0), polar(30, -20), polar(30, 20)]), z, z + 0.01) for z, e in ((5.0, 0.0), (5.9, 0.85), (6.6, 0.85), (7.0, 0.45))]).rotate([0, 0, 45 * k]) for k in range(8)]
     solid_ = union(m) - ext_z(out(-1.5), 1.6, 20)
-    solid_ += rev_z([(0, 1.0), (4.9, 1.0), (4.9, 2.6), (4.4, 3.0), (0, 3.0)], 60) - M.cylinder(9, 3.15, 3.15, 48).translate([0, 0, 1.8])
+    solid_ += rev_z([(0, 1.0), (4.9, 1.0), (4.9, 2.6), (4.4, 3.0), (0, 3.0)], 60) - M.cylinder(9, 3.75, 3.75, 48).translate([0, 0, 1.8])
     parts = [solid_]
     for k in range(8):
         c = polar(ap / math.cos(math.pi / 8) - 0.35, 22.5 + 45 * k)
@@ -164,25 +165,31 @@ def tiers():
     pineapple finial. Its peg drops in the pool's floor."""
     lob = lambda r, n, d: CS([np.array([polar(r * (1 + d * abs(math.sin(math.radians(n * a / 2)))), a) for a in np.arange(0, 360, 2.5)])])
     bowl = lambda z0, r0, z1, r1, n: M.batch_hull([ext_z(lob(r0, n, 0.0), z0, z0 + 0.01), ext_z(lob(r1 * 0.8, n, 0.05), z1 - r1 * 0.22, z1 - r1 * 0.22 + 0.01), ext_z(lob(r1, n, 0.0), z1, z1 + 0.01)])
-    m = [rev_z([(0, 0), (3.0, 0), (3.0, 1.2), (2.6, 1.6), (2.2, 2.4), (1.9, 3.4), (1.7, 8.4), (2.2, 9.0), (2.2, 9.6), (1.8, 10.1), (0, 10.1)], 48)]
-    m += [box([1.4, -0.24, 2.6], [2.05, 0.24, 8.4]).rotate([0, 0, 30 * k]) for k in range(12)]
+    m = [rev_z([(0, 0), (3.6, 0), (3.6, 1.4), (4.1, 1.9), (4.1, 2.5), (3.6, 3.0), (3.5, 4.1), (2.7, 5.2), (2.45, 8.4), (2.8, 9.0), (2.8, 9.6), (2.4, 10.1), (0, 10.1)], 48)]
+    m += [box([2.0, -0.24, 4.4], [2.72, 0.24, 8.4]).rotate([0, 0, 30 * k]) for k in range(12)]
     for k in range(4):                                                           # dolphins, noses down on the foot, tails up the stem
         a = 45 + 90 * k
-        P = [(2.4, 1.8, 0.9), (2.7, 3.0, 1.0), (2.75, 4.4, 0.85), (2.3, 6.0, 0.6), (1.9, 7.4, 0.42)]
+        P = [(3.2, 2.4, 0.8), (3.7, 3.4, 1.0), (3.6, 4.7, 0.9), (3.1, 6.2, 0.7), (2.7, 7.4, 0.5), (3.0, 9.4, 0.5), (3.6, 11.2, 0.45)]
         m.append(chain([(*polar(r, a), z, q) for r, z, q in P], 16))
-        m += [chain([(*polar(2.0, a), 7.2, 0.35), (*polar(2.5, a + s * 16), 8.3, 0.3)], 10) for s in both] + [ball(*polar(3.2, a + s * 14), 2.6, 0.24, 8) for s in both]
-    for z0, r0, z1, r1, n in ((9.9, 1.7, 17.0, 8.8, 16), (22.0, 1.15, 25.6, 4.7, 12)):
+        m += [chain([(*polar(2.0, a), 7.2, 0.35), (*polar(2.5, a + s * 16), 8.3, 0.3)], 10) for s in both] + [ball(*polar(4.4, a + s * 10), 3.7, 0.26, 8) for s in both]
+    for z0, r0, z1, r1, n in ((9.9, 2.4, 17.0, 8.8, 16), (22.0, 1.6, 25.6, 4.7, 12)):
         b = bowl(z0, r0, z1, r1, n)
         rim = M.batch_hull([ext_z(circle((0, 0), r1 + e, 96), z, z + 0.01) for z, e in ((z1 - 0.2, 0.0), (z1 + 0.25, 0.35), (z1 + 0.6, 0.35), (z1 + 0.9, 0.0))])
         ribs = [M.batch_hull([M.sphere(0.36, 8).translate([*polar(r0 + 0.2, 360 * k / n), z0 + 0.5]), M.sphere(0.5, 8).translate([*polar(r1 * 0.78, 360 * k / n), z1 - r1 * 0.22 - 0.2]), M.sphere(0.4, 8).translate([*polar(r1 - 0.1, 360 * k / n), z1 - 0.1])]) for k in range(n)]
         hol = rev_z([(0, z1 - r1 * 0.12), (r1 * 0.5, z1 - r1 * 0.1), (r1 - 0.75, z1 + 0.5), (r1 - 0.75, z1 + 9), (0, z1 + 9)], 72)
         m.append(union([b, rim] + ribs) - hol)
-    m.append(rev_z([(0, 15.0), (1.9, 15.0), (1.9, 17.6), (1.3, 18.2), (1.1, 19.6), (1.5, 20.2), (1.5, 20.7), (1.05, 21.2), (1.05, 22.6), (0, 22.6)], 40))
+    m.append(rev_z([(0, 15.0), (1.9, 15.0), (1.9, 17.6), (1.7, 18.2), (1.55, 19.6), (1.95, 20.2), (1.95, 20.7), (1.55, 21.2), (1.55, 22.6), (0, 22.6)], 40))
     pine = [(0, 24.6), (1.1, 24.6), (0.8, 26.4), (0.7, 26.8), (1.35, 27.6), (1.5, 28.6), (1.3, 29.7), (0.7, 30.6), (0, 30.8)]
     m.append(rev_z(pine, 36))
     m += [ball(*polar(1.36 - 0.14 * abs(j - 1.4), 45 * k + 22.5 * (j % 2)), 27.8 + 0.72 * j, 0.34, 8) for j in range(4) for k in range(8)]
     m += [chain([(*polar(0.35, 60 * k), 30.5, 0.3), (*polar(0.75, 60 * k), 31.6, 0.16)], 8) for k in range(6)] + [chain([(0, 0, 30.6, 0.4), (0, 0, 32.0, 0.18)], 10)]
     return union(m)
+
+
+@solid
+def tiers_print():
+    """The tiers as they print: on a paper-thin foot that is part of the piece, scored round the peg to snap off."""
+    return peel_foot(tiers(), reach=4.5, t=0.2, join=0.1, score=0.5)
 
 
 @solid
@@ -220,7 +227,7 @@ def _lion(mouth):
     m += [M.hull(union([ball(H[0] + 3.3, y, H[1] - 0.1, 0.3, 10) for y in (-0.4, 0.4)] + [ball(H[0] + 3.35, 0, H[1] - 0.45, 0.22, 10)]))]
     for s in both:
         m += [ball(H[0] + 2.0, s * 0.85, H[1] + 0.42, 0.34, 12), chain([(H[0] + 2.1, s * 0.35, H[1] + 0.85, 0.3), (H[0] + 1.75, s * 1.25, H[1] + 0.9, 0.28)], 10), M.sphere(1.0, 14).scale([0.4, 0.6, 0.7]).translate([H[0] - 0.3, s * 1.75, H[1] + 1.7])]
-    rng = np.random.default_rng(3 + mouth)
+    rng = np.random.default_rng(3 + 2 * mouth)
     for ring, (r0, dx, n, L) in enumerate(((1.75, 0.2, 13, 1.6), (2.25, -1.0, 14, 2.2), (2.6, -2.2, 14, 2.6), (2.6, -3.2, 11, 2.6))):      # the mane, in locks
         for k in range(n):
             a = 360 * k / n + 8 * ring + rng.uniform(-4, 4)
@@ -314,7 +321,7 @@ def sphinx():
         lap = M.hull_points([(x, s * y, q) for x, q in ((5.6, 4.0), (6.9, 4.6), (5.0, 8.8), (6.3, 8.6)) for y in (1.25, 2.55)])
         m.append(lap - (union([box([0, -9, q], [20, 9, q + 0.2]) for q in np.arange(4.9, 8.4, 0.62)]) - lap.translate([-0.22, 0, 0])))
     m += [M.sphere(1.0, 32).scale([1.45, 1.5, 1.85]).translate([5.1, 0, 9.6]), chain([(6.3, 0, 8.1, 0.55), (6.3, 0, 7.0, 0.48), (6.0, 0, 5.4, 0.5), (5.4, 0, 4.6, 0.6)], 14)]                                                # face, beard
-    m += [chain([(6.55, 0, 9.9, 0.2), (6.75, 0, 9.25, 0.3)], 10), chain([(6.45, -0.45, 8.65, 0.2), (6.45, 0.45, 8.65, 0.2)], 10), chain([(6.0, 0, 11.0, 0.4), (6.55, 0, 11.9, 0.36), (6.3, 0, 12.5, 0.3)], 12)]
+    m += [chain([(6.55, 0, 9.9, 0.2), (6.75, 0, 9.25, 0.3), (6.35, 0, 8.7, 0.3)], 10), chain([(6.45, -0.45, 8.65, 0.2), (6.45, 0.45, 8.65, 0.2)], 10), chain([(5.6, 0, 10.4, 0.42), (5.95, 0, 11.2, 0.42), (6.25, 0, 11.9, 0.36), (6.05, 0, 12.5, 0.3)], 12)]
     for s in both:
         m += [M.sphere(1.0, 14).scale([0.24, 0.42, 0.2]).translate([6.36, s * 0.62, 9.95]), chain([(6.4, s * 0.25, 10.45, 0.18), (6.1, s * 1.05, 10.45, 0.18)], 8), M.sphere(1.0, 14).scale([0.4, 0.3, 0.6]).translate([5.2, s * 1.62, 9.7])]
     m.append(chain([(3.4, 0, 12.0, 0.5), (2.2, 0, 10.4, 0.7), (1.0, 0, 7.4, 0.8), (-0.5, 0, 6.2, 0.5)], 14))                # the tail of the cloth down his back

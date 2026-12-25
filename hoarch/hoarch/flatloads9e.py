@@ -53,7 +53,7 @@ def teddy():
     b.append(patch)
     b += [chain([(0.2, 0, z + 15.9, 5.35 * 0.0 + 1.5), (2.4, 0, z + 15.6, 1.35)], 20)]                                                                  # bow knot
     for s in both:
-        b.append(M.batch_hull([ball(2.4, s * 0.8, z + 15.6, 0.8, 16), egg(2.2, s * 4.4, z + 16.7, 0.75, 0.6, 1.9, 18), egg(2.2, s * 4.6, z + 14.7, 0.75, 0.5, 1.2, 18)]))
+        b.append(M.batch_hull([ball(2.4, s * 0.8, z + 15.6, 0.8, 16), ball(1.5, s * 3.0, z + 12.9, 0.7, 14), egg(2.2, s * 4.4, z + 16.7, 0.75, 0.6, 1.9, 18), egg(2.2, s * 4.6, z + 14.7, 0.75, 0.5, 1.2, 18)]))
         b.append(chain([(2.8, s * 0.5, z + 15.0, 0.8), (3.1, s * 1.7, z + 13.0, 0.75), (3.2, s * 2.6, z + 11.2, 0.95)], 14))
     return union(m + [union(b).translate([-1.2, 0, 0]) ^ box([-40, -40, z - 0.01], [40, 40, 60])])
 
@@ -182,6 +182,7 @@ def blocks():
 def tin_robot():
     """A tin toy robot, 10 ft tall: big ribbed feet, a chest of dials and gauges, the key in his back, claw hands, a
     grille for a mouth and coiled aerials."""
+    dr = 3.4
     m = []
     for s in both:                                                               # feet and legs
         m += [slabs9((-3.6, s * 3.3 - 2.6, 5.4, s * 3.3 + 2.6, 1.0, 0.0), (-3.6, s * 3.3 - 2.6, 5.4, s * 3.3 + 2.6, 1.0, 2.2), (-3.0, s * 3.3 - 2.1, 3.4, s * 3.3 + 2.1, 1.0, 3.8))]
@@ -215,10 +216,16 @@ def tin_robot():
     for s in both:                                                               # ears
         m.append(M.batch_hull([M.cylinder(0.1, 1.5, 1.5, 26).rotate([90, 0, 0]).translate([0, s * 4.4, 29.8]), M.cylinder(0.1, 0.9, 0.9, 20).rotate([90, 0, 0]).translate([0, s * 5.5, 30.2]), M.cylinder(0.1, 0.4, 0.4, 8).rotate([90, 0, 0]).translate([0, s * 4.4, 27.9])]))
         m += [M.cylinder(3.6, 0.55, 0.45, 14).translate([0, s * 2.0, 33.2])] + [M.cylinder(0.4, 0.62, 0.95, 16).translate([0, s * 2.0, 33.7 + 0.8 * k]) for k in range(4)] + [ball(0, s * 2.0, 37.1, 0.95, 18)]
-    return union(m)
+    R = 9.8                                                                      # his drum: hoops and zigzag cord
+    drum = [M.cylinder(dr, R, R, 96).translate([0.6, 0, 0])] + [(M.cylinder(0.8, R + 0.5, R + 0.5, 96) - M.cylinder(3, R - 1, R - 1, 48).translate([0, 0, -1])).translate([0.6, 0, q]) for q in (0.0, dr - 0.8)]
+    for k in range(18):
+        a, b = 20 * k, 20 * k + 10
+        drum += [M.batch_hull([M.sphere(0.34, 8).translate([*polar(R + 0.05, u), p]), M.sphere(0.34, 8).translate([*polar(R + 0.05, v), q])]).translate([0.6, 0, 0]) for u, p, v, q in ((a, 0.6, b, dr - 0.6), (b, dr - 0.6, a + 20, 0.6))]
+    return union(m).translate([0, 0, dr - 0.02]) + (union(drum) ^ box([-20, -20, 0], [20, 20, dr]))
 
 
 DH_Z = 17.0
+TR_Z = 28.4
 
 
 @solid
@@ -288,7 +295,7 @@ def scene_toys():
     x += 22.8 + 3.6
     _place(s, dollhouse(), "Ivory White", (DH_Z, "Magenta"), x + 13.0, zd, y=1.4)
     x += 26.0 + 3.6
-    _place(s, tin_robot(), "Turquoise", (25.0, "Silver"), x + 9.6, zd, rz=-90)
+    _place(s, tin_robot(), "Turquoise", (TR_Z, "Silver"), x + 9.6, zd, rz=-90)
     return s
 
 
@@ -363,7 +370,7 @@ def cauldron():
     for s in both:                                                               # ring handles held in lugs, flat to the belly
         m.append(M.batch_hull([ball(s * 8.6, 0, 11.6, 1.0, 14), ball(s * 9.9, 0, 12.6, 0.8, 14)]))
         ring = along_x(circle((0, 10.4), 2.5, 32) - circle((0, 10.4), 1.6, 28), *sorted((s * 9.1, s * 10.1)))
-        m += [ring, M.hull_points([(s * x, y, q) for y in (-1.5, 1.5) for x, q in ((8.6, 6.4), (9.2, 8.4), (10.1, 8.4), (9.2, 7.6))])]
+        m += [ring, M.hull_points([(s * x, y, q) for y in (-1.7, 1.7) for x, q in ((7.6, 5.4), (8.7, 8.6), (10.1, 8.6), (10.1, 8.0))])]
     # the brew
     z = h - 0.02
     m.append(M.sphere(1.0, 60).scale([8.4, 8.4, 2.0]).translate([0, 0, z]) ^ box([-20, -20, z], [20, 20, 40]))
@@ -537,7 +544,7 @@ def haunted_house():
     r2, t2 = hat(3.4, 11.4, -8.4, 0.4, h + 19.5, 2.4, 16)
     m += r1 + r2
     m += [chain([(t2[0], t2[1], t2[4] - 0.6, 0.6), (t2[0] + 0.1, t2[1], t2[4] + 1.6, 0.5)], 12)]
-    bat = cs_union([circle((0, 0), 0.75, 16), poly([(-0.6, 0.4), (-0.35, 1.3), (0, 0.7), (0.35, 1.3), (0.6, 0.4)])] + [poly([(0, 0.55), (s * 1.4, 1.9), (s * 3.3, 2.5), (s * 2.7, 1.7), (s * 2.2, 1.45), (s * 1.7, 0.75), (s * 1.0, 0.45), (0, -0.7)][::(-1 if s > 0 else 1)]) for s in both])
+    bat = cs_union([circle((0, 0), 0.75, 16), poly([(-0.6, 0.4), (-0.35, 1.3), (0, 0.7), (0.35, 1.3), (0.6, 0.4)])] + [poly([(0, 0.55), (s * 1.0, 1.1), (s * 1.6, 2.6), (s * 3.6, 2.6), (s * 2.5, 1.95), (s * 2.25, 1.2), (s * 1.45, 0.95), (s * 1.1, 0.2), (0, -0.7)][::(-1 if s > 0 else 1)]) for s in both])
     m.append(along_y(bat, -0.4, 0.4).translate([t2[0] + 0.1, t2[1], t2[4] + 2.6]))
     m += [chain([(t1[0], t1[1], t1[4] - 0.6, 0.55), (t1[0], t1[1], t1[4] + 1.4, 0.4)], 10), ball(t1[0], t1[1], t1[4] + 1.8, 0.7, 14)]
     ch = [M.batch_hull([box([-7.4 + dx, 2.6, z], [-4.6 + dx, 5.4, z + 0.01]) for dx, z in q]) for q in (((0.0, h), (0.0, h + 5.0)), ((0.0, h + 5.0), (-0.9, h + 9.4)))]

@@ -156,6 +156,15 @@ ZIPNAMES = {
     "museum": "T_Rex_Skeleton_Load",
     "christmas": "Nutcrackers_and_Christmas_Load",
     "skilift": "Ski_Lift_and_Gondola_Load",
+    "monument": "Town_Monument_and_Fountain_Load",
+    "egypt": "Egyptian_Gallery_Load",
+    "toys": "Toy_Workshop_Load",
+    "halloween": "Halloween_Load",
+    "zoo": "Zoo_Animal_Load",
+    "windmill": "Farm_Windmill_Load",
+    "signals": "Signals_and_Crossing_Gates_Load",
+    "interlocking": "Interlocking_Tower_Load",
+    "turntable": "Water_Column_and_Turntable_Load",
 }
 
 # Loads made for the 0.2 mm nozzle (0.10 mm layers): finer detail than a 0.4 nozzle can draw.
@@ -173,7 +182,7 @@ FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack"
         "rudder", "deckwinch",
         "stills", "brewhouse", "columnstill", "bottling", "vault", "bells", "press", "organ", "minehoist", "stampmill", "ballmill", "conecrusher",
         "carousel", "ferris", "coaster", "lens", "buoys", "diving", "bandmill", "logcarriage", "donkey", "telescope", "radar", "cyclotron",
-        "museum", "christmas", "skilift")
+        "museum", "christmas", "skilift", "monument", "egypt", "toys", "halloween", "zoo", "windmill", "signals", "interlocking", "turntable")
 
 # The second batch of scenery packs (SCENERY_BATCH2.md), made for the same nozzle and layer.
 SCENE_ZIPNAMES = {

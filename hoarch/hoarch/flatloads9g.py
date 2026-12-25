@@ -263,7 +263,7 @@ def lever_machine():
     for i in range(n):
         x = (i - (n - 1) / 2) * p
         for d in both:                                                           # the quadrants
-            m.append(along_x(CS([np.array([(5.2 * math.sin(math.radians(q)), LV_Z - 5.0 + 5.0 * math.cos(math.radians(q))) for q in range(-54, 55, 9)] + [(4.0, 3.0), (-4.0, 3.0)])]), *sorted((x + d * 0.75, x + d * 1.15))))
+            m.append(along_x(poly([(5.4 * math.sin(math.radians(q)), LV_Z - 5.0 + 5.0 * math.cos(math.radians(q))) for q in range(-54, 55, 9)] + [(4.0, 3.0), (-4.0, 3.0)]), *sorted((x + d * 0.95, x + d * 1.4))))
         m.append(face_y(rrect(x - 0.95, 2.7, x + 0.95, 4.3, 0.2), -1, 4.0, 4.65))
         k = pull[i]
         y0, y1 = k * 1.2, k * 4.6
@@ -505,7 +505,7 @@ def _end_truck(motor):
     if motor:
         m += [slabs9((-7.6, -3.2, 7.4, 3.2, 0.3, top - 0.01), (-7.6, -3.2, 7.4, 3.2, 0.3, top + 0.7))]
         m += [cyl_x(-6.6, 0.6, 0, top + 3.6, 2.9, 44), M.hull_points([(x, y, q) for x in (-6.2, 0.2) for y, q in ((-2.9, top + 0.6), (2.9, top + 0.6), (2.3, top + 1.9), (-2.3, top + 1.9))])]
-        m += [M.batch_hull([cyl_x(-6.0, -0.2, 2.75 * math.cos(math.radians(a)), top + 3.6 + 2.75 * math.sin(math.radians(a)), 0.36, 6)]) for a in range(-30, 211, 20)]
+        m += [M.batch_hull([cyl_x(-6.0, -0.2, 2.75 * math.cos(math.radians(a)), top + 3.6 + 2.75 * math.sin(math.radians(a)), 0.36, 6)]) for a in range(-20, 201, 20)]
         m += [cyl_x(-7.2, -6.5, 0, top + 3.6, 2.3, 36), box([-4.4, -1.4, top + 5.6], [-1.4, 1.4, top + 7.4]), cyl_x(0.5, 2.6, 0, top + 3.6, 0.9, 20), M.hull_points([(x, y, q) for x in (0.5, 2.6) for y, q in ((-0.8, top + 0.6), (0.8, top + 0.6), (0.6, top + 3.2), (-0.6, top + 3.2))])]
         m += [slabs9((2.4, -2.6, 7.0, 2.6, 0.4, top + 0.6), (2.4, -2.6, 7.0, 2.6, 0.4, top + 5.4), (3.0, -2.0, 6.4, 2.0, 0.4, top + 6.6)), slabs9((2.1, -2.9, 7.3, 2.9, 0.4, top + 3.0), (2.1, -2.9, 7.3, 2.9, 0.4, top + 3.6)), M.cylinder(0.9, 0.7, 0.5, 16).translate([4.7, 0, top + 6.5])]
     else:
