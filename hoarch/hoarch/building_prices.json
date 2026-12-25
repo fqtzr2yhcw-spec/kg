@@ -1,0 +1,1163 @@
+{
+"alvarado": {
+"built": 179,
+"kit": 89,
+"minutes": 813,
+"name": "The Alvarado",
+"net_built": 137,
+"net_kit": 64,
+"style": "Spanish Colonial"
+},
+"ardmore": {
+"built": 189,
+"kit": 94,
+"minutes": 1108,
+"name": "The Ardmore",
+"net_built": 144,
+"net_kit": 66,
+"style": "Richardsonian Romanesque"
+},
+"arroyo": {
+"built": 129,
+"kit": 64,
+"minutes": 775,
+"name": "The Arroyo",
+"net_built": 95,
+"net_kit": 44,
+"style": "California bungalow"
+},
+"ashcombe": {
+"built": 159,
+"kit": 79,
+"minutes": 877,
+"name": "The Ashcombe",
+"net_built": 120,
+"net_kit": 56,
+"style": "Tudor Revival"
+},
+"ashgrove": {
+"built": 169,
+"kit": 79,
+"minutes": 682,
+"name": "The Ashgrove",
+"net_built": 131,
+"net_kit": 58,
+"style": "Estate gate lodge with an arch through it"
+},
+"aurelia": {
+"built": 289,
+"kit": 129,
+"minutes": 1462,
+"name": "The Aurelia Theatre",
+"net_built": 223,
+"net_kit": 89,
+"style": "Streamline movie house on a corner, with eight shops"
+},
+"bakery": {
+"built": 99,
+"kit": 49,
+"minutes": 243,
+"name": "Vogel's Bakery",
+"net_built": 74,
+"net_kit": 35,
+"style": "Brick bakery with a stepped gable, 1895"
+},
+"bank": {
+"built": 129,
+"kit": 64,
+"minutes": 365,
+"name": "The Merchants Bank",
+"net_built": 98,
+"net_kit": 46,
+"style": "Two-storey stone corner bank, 1882"
+},
+"barber": {
+"built": 89,
+"kit": 44,
+"minutes": 291,
+"name": "Keller's Barber Shop",
+"net_built": 65,
+"net_kit": 31,
+"style": "One-storey false-front barber shop, 1891"
+},
+"beaumont": {
+"built": 209,
+"kit": 99,
+"minutes": 1599,
+"name": "The Beaumont",
+"net_built": 157,
+"net_kit": 66,
+"style": "Queen Anne with a corner tower"
+},
+"beauvais": {
+"built": 189,
+"kit": 94,
+"minutes": 918,
+"name": "The Beauvais",
+"net_built": 144,
+"net_kit": 67,
+"style": "Second Empire cottage"
+},
+"beaverrun": {
+"built": 99,
+"kit": 49,
+"minutes": 74,
+"name": "The Beaver Run Trestle",
+"net_built": 75,
+"net_kit": 36,
+"style": "Timber trestle bridge"
+},
+"belcourt": {
+"built": 199,
+"kit": 99,
+"minutes": 919,
+"name": "The Belcourt",
+"net_built": 152,
+"net_kit": 71,
+"style": "Italianate with a belvedere"
+},
+"bellerive": {
+"built": 169,
+"kit": 84,
+"minutes": 981,
+"name": "The Bellerive",
+"net_built": 128,
+"net_kit": 59,
+"style": "French Colonial (Louisiana Creole)"
+},
+"bellosguardo": {
+"built": 189,
+"kit": 94,
+"minutes": 707,
+"name": "The Bellosguardo",
+"net_built": 147,
+"net_kit": 70,
+"style": "Italianate villa with a campanile"
+},
+"bethel": {
+"built": 169,
+"kit": 79,
+"minutes": 863,
+"name": "The Bethel Grove Cottages",
+"net_built": 129,
+"net_kit": 56,
+"style": "Three camp-meeting cottages round a green"
+},
+"blackwater": {
+"built": 169,
+"kit": 79,
+"minutes": 594,
+"name": "The Blackwater Coaling Tower",
+"net_built": 131,
+"net_kit": 58,
+"style": "Timber coaling tower"
+},
+"bowdry": {
+"built": 329,
+"kit": 149,
+"minutes": 2039,
+"name": "The Bowdry County Courthouse",
+"net_built": 258,
+"net_kit": 107,
+"style": "Texan Romanesque county courthouse with four fronts, a clock tower and its square"
+},
+"brendan": {
+"built": 169,
+"kit": 84,
+"minutes": 895,
+"name": "St. Brendan's Church",
+"net_built": 129,
+"net_kit": 61,
+"style": "Gothic Revival church"
+},
+"brenton": {
+"built": 179,
+"kit": 89,
+"minutes": 937,
+"name": "The Brenton",
+"net_built": 135,
+"net_kit": 62,
+"style": "Newport Georgian"
+},
+"calloway": {
+"built": 289,
+"kit": 129,
+"minutes": 1440,
+"name": "The Calloway Machine Works",
+"net_built": 226,
+"net_kit": 92,
+"style": "Sawtooth-roofed factory with a corner office, tank tower and yard gantry"
+},
+"camellia": {
+"built": 209,
+"kit": 99,
+"minutes": 1577,
+"name": "The Camellia",
+"net_built": 158,
+"net_kit": 67,
+"style": "Queen Anne with a bell tower roof"
+},
+"capistrano": {
+"built": 169,
+"kit": 84,
+"minutes": 742,
+"name": "The Capistrano",
+"net_built": 129,
+"net_kit": 61,
+"style": "Mission Revival"
+},
+"carrington": {
+"built": 209,
+"kit": 99,
+"minutes": 773,
+"name": "The Carrington",
+"net_built": 164,
+"net_kit": 73,
+"style": "Southern Colonial Revival mansion"
+},
+"carrow": {
+"built": 199,
+"kit": 99,
+"minutes": 1274,
+"name": "The Carrow",
+"net_built": 151,
+"net_kit": 69,
+"style": "Queen Anne castle"
+},
+"chantilly": {
+"built": 199,
+"kit": 99,
+"minutes": 889,
+"name": "The Chantilly",
+"net_built": 155,
+"net_kit": 73,
+"style": "Chateauesque country house"
+},
+"chatham": {
+"built": 149,
+"kit": 74,
+"minutes": 663,
+"name": "The Chatham",
+"net_built": 114,
+"net_kit": 54,
+"style": "Cape Cod"
+},
+"chevalier": {
+"built": 199,
+"kit": 99,
+"minutes": 1011,
+"name": "The Chevalier",
+"net_built": 152,
+"net_kit": 70,
+"style": "Second Empire with canted bays"
+},
+"corrigan": {
+"built": 329,
+"kit": 149,
+"minutes": 1958,
+"name": "The Corrigan Breaker",
+"net_built": 256,
+"net_kit": 105,
+"style": "Anthracite coal breaker over a loading track, with an incline, a boiler house and a culm bank"
+},
+"delacroix": {
+"built": 209,
+"kit": 99,
+"minutes": 1272,
+"name": "The Delacroix",
+"net_built": 159,
+"net_kit": 69,
+"style": "Second Empire with a corner tower"
+},
+"delancey": {
+"built": 149,
+"kit": 74,
+"minutes": 552,
+"name": "The Delancey",
+"net_built": 112,
+"net_kit": 52,
+"style": "San Francisco Italianate row house"
+},
+"dockett": {
+"built": 289,
+"kit": 129,
+"minutes": 1784,
+"name": "The Dockett Terminal Stores",
+"net_built": 222,
+"net_kit": 89,
+"style": "Railroad warehouse your track runs through, with four battlemented towers"
+},
+"donnelly": {
+"built": 309,
+"kit": 139,
+"minutes": 1585,
+"name": "The Donnelly Tenements",
+"net_built": 244,
+"net_kit": 102,
+"style": "Two city walk-ups over shops, 1889 and 1891"
+},
+"drugstore": {
+"built": 129,
+"kit": 64,
+"minutes": 422,
+"name": "Whitcomb's Pharmacy",
+"net_built": 98,
+"net_kit": 47,
+"style": "Two-storey corner drugstore, 1885"
+},
+"ellery": {
+"built": 309,
+"kit": 139,
+"minutes": 1425,
+"name": "The Ellery Mills",
+"net_built": 244,
+"net_kit": 102,
+"style": "New England textile mill across a river, with weir, wheel and bell tower"
+},
+"ellsworth": {
+"built": 209,
+"kit": 99,
+"minutes": 1280,
+"name": "The Ellsworth",
+"net_built": 159,
+"net_kit": 69,
+"style": "Colonial Revival with a corner tower"
+},
+"engine3": {
+"built": 149,
+"kit": 74,
+"minutes": 933,
+"name": "Engine Company No. 3",
+"net_built": 111,
+"net_kit": 52,
+"style": "Village firehouse"
+},
+"enginehouse": {
+"built": 189,
+"kit": 89,
+"minutes": 1068,
+"name": "The Blackwater Engine House",
+"net_built": 144,
+"net_kit": 63,
+"style": "Two-stall engine house"
+},
+"evangeline": {
+"built": 199,
+"kit": 99,
+"minutes": 1035,
+"name": "The Evangeline",
+"net_built": 152,
+"net_kit": 71,
+"style": "Steamboat Gothic plantation house"
+},
+"fairhaven": {
+"built": 189,
+"kit": 94,
+"minutes": 1020,
+"name": "The Fairhaven",
+"net_built": 144,
+"net_kit": 67,
+"style": "Colonial Revival with twin bays"
+},
+"fevre": {
+"built": 179,
+"kit": 84,
+"minutes": 1101,
+"name": "The Fevre",
+"net_built": 134,
+"net_kit": 57,
+"style": "Hillside house of a river town, on its own sloping lot"
+},
+"fontaine": {
+"built": 229,
+"kit": 109,
+"minutes": 1391,
+"name": "The Fontaine",
+"net_built": 174,
+"net_kit": 76,
+"style": "Second Empire mansion"
+},
+"foscari": {
+"built": 199,
+"kit": 94,
+"minutes": 698,
+"name": "The Foscari",
+"net_built": 156,
+"net_kit": 70,
+"style": "Venetian Gothic palazzo"
+},
+"fowler": {
+"built": 169,
+"kit": 84,
+"minutes": 887,
+"name": "The Fowler",
+"net_built": 128,
+"net_kit": 59,
+"style": "Octagon house"
+},
+"general": {
+"built": 109,
+"kit": 54,
+"minutes": 419,
+"name": "Hartley's General Store",
+"net_built": 81,
+"net_kit": 38,
+"style": "Two-storey false-front general store, 1879"
+},
+"greenfield": {
+"built": 69,
+"kit": 34,
+"minutes": 144,
+"name": "The Greenfield Bandstand",
+"net_built": 49,
+"net_kit": 23,
+"style": "Park bandstand"
+},
+"halfway": {
+"built": 219,
+"kit": 99,
+"minutes": 936,
+"name": "The Halfway Station and Cafe",
+"net_built": 171,
+"net_kit": 72,
+"style": "Desert roadside station, shop and cafe"
+},
+"halloran": {
+"built": 309,
+"kit": 139,
+"minutes": 1768,
+"name": "The Halloran",
+"net_built": 242,
+"net_kit": 100,
+"style": "New England three-decker with three-tier porches, a round bow and a city yard"
+},
+"harcourt": {
+"built": 199,
+"kit": 99,
+"minutes": 1261,
+"name": "The Harcourt",
+"net_built": 151,
+"net_kit": 69,
+"style": "Second Empire with a centre tower"
+},
+"hardware": {
+"built": 109,
+"kit": 54,
+"minutes": 293,
+"name": "Bassett Hardware & Feed",
+"net_built": 81,
+"net_kit": 39,
+"style": "Two-storey stone hardware and feed store, 1872"
+},
+"harkness": {
+"built": 289,
+"kit": 129,
+"minutes": 1511,
+"name": "The Harkness Foundry",
+"net_built": 225,
+"net_kit": 91,
+"style": "Sandstone iron foundry your track runs into, with yard and jib crane"
+},
+"harmon": {
+"built": 169,
+"kit": 84,
+"minutes": 1058,
+"name": "Harmon Town Hall",
+"net_built": 128,
+"net_kit": 59,
+"style": "Italianate town hall"
+},
+"hathaway": {
+"built": 169,
+"kit": 84,
+"minutes": 711,
+"name": "The Hathaway",
+"net_built": 128,
+"net_kit": 60,
+"style": "New England saltbox"
+},
+"hawthorn": {
+"built": 189,
+"kit": 94,
+"minutes": 1186,
+"name": "The Hawthorn",
+"net_built": 142,
+"net_kit": 65,
+"style": "Eastlake house with a square tower"
+},
+"hollis": {
+"built": 189,
+"kit": 94,
+"minutes": 1014,
+"name": "The Hollis",
+"net_built": 143,
+"net_kit": 66,
+"style": "Folk Victorian farmhouse"
+},
+"hollister": {
+"built": 149,
+"kit": 74,
+"minutes": 989,
+"name": "The Hollister",
+"net_built": 109,
+"net_kit": 49,
+"style": "American Foursquare"
+},
+"hotel": {
+"built": 139,
+"kit": 69,
+"minutes": 583,
+"name": "The Palace Hotel & Saloon",
+"net_built": 106,
+"net_kit": 50,
+"style": "Three-storey false-front hotel and saloon, 1883"
+},
+"ingersoll": {
+"built": 339,
+"kit": 149,
+"minutes": 1878,
+"name": "The Ingersoll",
+"net_built": 268,
+"net_kit": 109,
+"style": "Lumber baron's Victorian mansion with a bell-roofed tower, round bay, carriage porch and conservatory"
+},
+"jeweler": {
+"built": 109,
+"kit": 54,
+"minutes": 310,
+"name": "Ashworth & Sons, Jewelers",
+"net_built": 82,
+"net_kit": 39,
+"style": "Terra-cotta jeweller's shop, 1893"
+},
+"juniper": {
+"built": 209,
+"kit": 99,
+"minutes": 1600,
+"name": "The Juniper",
+"net_built": 157,
+"net_kit": 67,
+"style": "Queen Anne with a swallowtail tower"
+},
+"kenmore": {
+"built": 189,
+"kit": 89,
+"minutes": 1039,
+"name": "The Kenmore",
+"net_built": 144,
+"net_kit": 62,
+"style": "Federal house in a Gothic skeleton, with link and barn"
+},
+"kilnridge": {
+"built": 69,
+"kit": 34,
+"minutes": 411,
+"name": "The Kiln Ridge Tunnel Portals",
+"net_built": 46,
+"net_kit": 21,
+"style": "Double-track brick portals (pair)"
+},
+"kittredge": {
+"built": 149,
+"kit": 74,
+"minutes": 776,
+"name": "The Kittredge",
+"net_built": 112,
+"net_kit": 52,
+"style": "Airplane bungalow"
+},
+"lafayette": {
+"built": 209,
+"kit": 99,
+"minutes": 1044,
+"name": "The Lafayette",
+"net_built": 160,
+"net_kit": 70,
+"style": "Second Empire with a corner pavilion"
+},
+"lakeshore": {
+"built": 129,
+"kit": 64,
+"minutes": 422,
+"name": "The Lakeshore Freight House",
+"net_built": 96,
+"net_kit": 45,
+"style": "Railroad freight house"
+},
+"larkspur": {
+"built": 209,
+"kit": 99,
+"minutes": 1704,
+"name": "The Larkspur",
+"net_built": 156,
+"net_kit": 66,
+"style": "Queen Anne with a round tower"
+},
+"laurel": {
+"built": 199,
+"kit": 89,
+"minutes": 877,
+"name": "The Laurel",
+"net_built": 153,
+"net_kit": 63,
+"style": "Gristmill with water wheel and miller's cabin"
+},
+"lindenwald": {
+"built": 159,
+"kit": 79,
+"minutes": 942,
+"name": "The Lindenwald",
+"net_built": 119,
+"net_kit": 55,
+"style": "Swiss chalet bungalow"
+},
+"lockridge": {
+"built": 289,
+"kit": 129,
+"minutes": 1239,
+"name": "Lockridge and Vane",
+"net_built": 227,
+"net_kit": 93,
+"style": "Corner department store with dressed show windows and a rooftop tea room"
+},
+"magnolia": {
+"built": 189,
+"kit": 94,
+"minutes": 1252,
+"name": "The Magnolia",
+"net_built": 143,
+"net_kit": 66,
+"style": "Twin-gabled house with a loggia"
+},
+"marchand": {
+"built": 209,
+"kit": 99,
+"minutes": 1277,
+"name": "The Marchand",
+"net_built": 159,
+"net_kit": 69,
+"style": "Second Empire with a corner turret"
+},
+"marigny": {
+"built": 129,
+"kit": 64,
+"minutes": 768,
+"name": "The Marigny",
+"net_built": 94,
+"net_kit": 43,
+"style": "New Orleans camelback shotgun double"
+},
+"marigold": {
+"built": 179,
+"kit": 89,
+"minutes": 916,
+"name": "The Marigold",
+"net_built": 137,
+"net_kit": 64,
+"style": "Gingerbread cottage"
+},
+"marisol": {
+"built": 179,
+"kit": 84,
+"minutes": 911,
+"name": "The Marisol",
+"net_built": 136,
+"net_kit": 58,
+"style": "Lighthouse keeper's house with its light tower"
+},
+"merritt": {
+"built": 189,
+"kit": 94,
+"minutes": 1160,
+"name": "The Merritt",
+"net_built": 143,
+"net_kit": 66,
+"style": "Stick style"
+},
+"millbrook": {
+"built": 149,
+"kit": 74,
+"minutes": 706,
+"name": "The Millbrook Depot",
+"net_built": 113,
+"net_kit": 53,
+"style": "Railroad Stick depot"
+},
+"millcreek": {
+"built": 119,
+"kit": 59,
+"minutes": 220,
+"name": "The Mill Creek Bridge",
+"net_built": 91,
+"net_kit": 44,
+"style": "Two-span girder bridge"
+},
+"millinery": {
+"built": 109,
+"kit": 54,
+"minutes": 310,
+"name": "Madame Dufresne's Millinery",
+"net_built": 82,
+"net_kit": 39,
+"style": "Narrow two-storey milliner's shop, 1880"
+},
+"montclair": {
+"built": 199,
+"kit": 99,
+"minutes": 1103,
+"name": "The Montclair",
+"net_built": 152,
+"net_kit": 70,
+"style": "Second Empire cube"
+},
+"mxtower": {
+"built": 89,
+"kit": 44,
+"minutes": 236,
+"name": "MX Tower",
+"net_built": 65,
+"net_kit": 31,
+"style": "Interlocking tower"
+},
+"oakhurst": {
+"built": 199,
+"kit": 99,
+"minutes": 1292,
+"name": "The Oakhurst",
+"net_built": 151,
+"net_kit": 69,
+"style": "Southern Colonial"
+},
+"paloma": {
+"built": 179,
+"kit": 84,
+"minutes": 800,
+"name": "The Paloma",
+"net_built": 138,
+"net_kit": 61,
+"style": "Monterey Colonial adobe round a court"
+},
+"pemberton": {
+"built": 149,
+"kit": 74,
+"minutes": 642,
+"name": "The Pemberton Block",
+"net_built": 113,
+"net_kit": 53,
+"style": "Three-storey brick commercial block, 1868"
+},
+"pennock": {
+"built": 189,
+"kit": 94,
+"minutes": 1086,
+"name": "The Pennock",
+"net_built": 144,
+"net_kit": 66,
+"style": "Pennsylvania fieldstone Colonial"
+},
+"pinckney": {
+"built": 169,
+"kit": 84,
+"minutes": 897,
+"name": "The Pinckney",
+"net_built": 128,
+"net_kit": 59,
+"style": "Charleston single house"
+},
+"piney": {
+"built": 139,
+"kit": 69,
+"minutes": 762,
+"name": "The Piney",
+"net_built": 103,
+"net_kit": 47,
+"style": "Southern dogtrot log house"
+},
+"pingree": {
+"built": 179,
+"kit": 89,
+"minutes": 1062,
+"name": "The Pingree",
+"net_built": 134,
+"net_kit": 61,
+"style": "Salem Federal"
+},
+"pleasant": {
+"built": 119,
+"kit": 59,
+"minutes": 586,
+"name": "Pleasant Valley School",
+"net_built": 88,
+"net_kit": 41,
+"style": "One-room schoolhouse"
+},
+"porter": {
+"built": 169,
+"kit": 84,
+"minutes": 840,
+"name": "The Porter",
+"net_built": 128,
+"net_kit": 60,
+"style": "Connecticut River Valley"
+},
+"prescott": {
+"built": 179,
+"kit": 89,
+"minutes": 904,
+"name": "The Prescott",
+"net_built": 136,
+"net_kit": 63,
+"style": "Federal (Adam)"
+},
+"primrose": {
+"built": 199,
+"kit": 99,
+"minutes": 1159,
+"name": "The Primrose",
+"net_built": 151,
+"net_kit": 69,
+"style": "Eastlake Queen Anne"
+},
+"prow": {
+"built": 189,
+"kit": 89,
+"minutes": 1040,
+"name": "The Prow",
+"net_built": 144,
+"net_kit": 63,
+"style": "Flatiron commercial block"
+},
+"pullman": {
+"built": 139,
+"kit": 69,
+"minutes": 674,
+"name": "The Pullman",
+"net_built": 104,
+"net_kit": 48,
+"style": "Chicago bungalow"
+},
+"randolph": {
+"built": 189,
+"kit": 94,
+"minutes": 1248,
+"name": "The Randolph",
+"net_built": 142,
+"net_kit": 65,
+"style": "Tidewater Virginia"
+},
+"raquette": {
+"built": 169,
+"kit": 84,
+"minutes": 829,
+"name": "The Raquette",
+"net_built": 129,
+"net_kit": 61,
+"style": "Adirondack great camp lodge"
+},
+"ravenhurst": {
+"built": 209,
+"kit": 99,
+"minutes": 733,
+"name": "The Ravenhurst",
+"net_built": 164,
+"net_kit": 74,
+"style": "Castellated Gothic villa"
+},
+"ridgely": {
+"built": 189,
+"kit": 89,
+"minutes": 935,
+"name": "The Ridgely",
+"net_built": 144,
+"net_kit": 63,
+"style": "Baltimore row of three"
+},
+"rochambeau": {
+"built": 199,
+"kit": 99,
+"minutes": 1092,
+"name": "The Rochambeau",
+"net_built": 152,
+"net_kit": 70,
+"style": "Second Empire villa"
+},
+"rosecroft": {
+"built": 209,
+"kit": 99,
+"minutes": 1319,
+"name": "The Rosecroft",
+"net_built": 158,
+"net_kit": 68,
+"style": "Stick-style tower house"
+},
+"sakonnet": {
+"built": 169,
+"kit": 84,
+"minutes": 875,
+"name": "The Sakonnet",
+"net_built": 129,
+"net_kit": 60,
+"style": "Shingle Style house under one great gable"
+},
+"sandhouse": {
+"built": 109,
+"kit": 54,
+"minutes": 172,
+"name": "The Blackwater Sand House",
+"net_built": 83,
+"net_kit": 40,
+"style": "Locomotive sanding plant"
+},
+"sandoval": {
+"built": 139,
+"kit": 69,
+"minutes": 366,
+"name": "The Sandoval",
+"net_built": 106,
+"net_kit": 50,
+"style": "Pueblo Revival"
+},
+"sebago": {
+"built": 199,
+"kit": 94,
+"minutes": 787,
+"name": "The Sebago",
+"net_built": 155,
+"net_kit": 69,
+"style": "New England connected farm (big house, little house, back house, barn)"
+},
+"section4": {
+"built": 79,
+"kit": 39,
+"minutes": 104,
+"name": "Section House No. 4",
+"net_built": 58,
+"net_kit": 28,
+"style": "Tool house and speeder shed"
+},
+"severn": {
+"built": 189,
+"kit": 89,
+"minutes": 896,
+"name": "The Severn",
+"net_built": 146,
+"net_kit": 65,
+"style": "Five-part Palladian brick house"
+},
+"shanty": {
+"built": 69,
+"kit": 34,
+"minutes": 80,
+"name": "The Crossing Shanty and Oil House",
+"net_built": 49,
+"net_kit": 24,
+"style": "Shanty, oil house and crossbuck"
+},
+"stauffer": {
+"built": 179,
+"kit": 89,
+"minutes": 888,
+"name": "The Stauffer",
+"net_built": 136,
+"net_kit": 63,
+"style": "Pennsylvania German farmhouse"
+},
+"stickley": {
+"built": 159,
+"kit": 79,
+"minutes": 718,
+"name": "The Stickley",
+"net_built": 121,
+"net_kit": 57,
+"style": "Craftsman with sleeping porch"
+},
+"stonehaven": {
+"built": 59,
+"kit": 29,
+"minutes": 383,
+"name": "The Stonehaven Tunnel Portals",
+"net_built": 37,
+"net_kit": 16,
+"style": "Stone tunnel portals (pair)"
+},
+"tank12": {
+"built": 79,
+"kit": 39,
+"minutes": 239,
+"name": "Water Tank No. 12",
+"net_built": 57,
+"net_kit": 27,
+"style": "Railroad water tank"
+},
+"tannenbrook": {
+"built": 329,
+"kit": 149,
+"minutes": 2419,
+"name": "The Tannenbrook Brewery",
+"net_built": 253,
+"net_kit": 102,
+"style": "Tower brewery with stock house and rail dock"
+},
+"thistledown": {
+"built": 219,
+"kit": 99,
+"minutes": 1305,
+"name": "The Thistledown",
+"net_built": 168,
+"net_kit": 69,
+"style": "Storybook cottage with moat, bridge and garden"
+},
+"thornbury": {
+"built": 199,
+"kit": 94,
+"minutes": 915,
+"name": "The Thornbury",
+"net_built": 154,
+"net_kit": 68,
+"style": "Richardsonian Romanesque with a tower"
+},
+"thorne": {
+"built": 129,
+"kit": 64,
+"minutes": 620,
+"name": "The Thorne Livery",
+"net_built": 96,
+"net_kit": 45,
+"style": "Livery stable"
+},
+"twins": {
+"built": 209,
+"kit": 99,
+"minutes": 936,
+"name": "Laurel & Myrtle",
+"net_built": 160,
+"net_kit": 70,
+"style": "Pair of San Francisco row houses"
+},
+"valcour": {
+"built": 199,
+"kit": 99,
+"minutes": 1013,
+"name": "The Valcour",
+"net_built": 152,
+"net_kit": 71,
+"style": "Second Empire with a centre pavilion"
+},
+"vanderlyn": {
+"built": 209,
+"kit": 99,
+"minutes": 812,
+"name": "The Vanderlyn",
+"net_built": 164,
+"net_kit": 74,
+"style": "Beaux-Arts palace"
+},
+"vantassel": {
+"built": 179,
+"kit": 89,
+"minutes": 791,
+"name": "The Van Tassel",
+"net_built": 137,
+"net_kit": 64,
+"style": "Dutch Colonial"
+},
+"villa": {
+"built": 199,
+"kit": 99,
+"minutes": 1401,
+"name": "The Ashby",
+"net_built": 148,
+"net_kit": 67,
+"style": "Italianate villa"
+},
+"westbrook": {
+"built": 189,
+"kit": 94,
+"minutes": 1001,
+"name": "The Westbrook",
+"net_built": 144,
+"net_kit": 67,
+"style": "Colonial Revival with a curved porch"
+},
+"whitby": {
+"built": 169,
+"kit": 84,
+"minutes": 900,
+"name": "The Whitby",
+"net_built": 129,
+"net_kit": 60,
+"style": "Carpenter Gothic cottage"
+},
+"whitmore": {
+"built": 189,
+"kit": 94,
+"minutes": 1176,
+"name": "The Whitmore",
+"net_built": 143,
+"net_kit": 66,
+"style": "Georgian Colonial"
+},
+"windward": {
+"built": 259,
+"kit": 119,
+"minutes": 860,
+"name": "The Windward",
+"net_built": 205,
+"net_kit": 89,
+"style": "Streamline Moderne house like an ocean liner, with a compass pool"
+},
+"winthrop": {
+"built": 169,
+"kit": 84,
+"minutes": 879,
+"name": "The Winthrop",
+"net_built": 129,
+"net_kit": 60,
+"style": "Garrison Colonial"
+},
+"wisteria": {
+"built": 179,
+"kit": 89,
+"minutes": 1074,
+"name": "The Wisteria",
+"net_built": 135,
+"net_kit": 63,
+"style": "Storey-and-a-half cottage"
+},
+"wrightwood": {
+"built": 149,
+"kit": 74,
+"minutes": 592,
+"name": "The Wrightwood",
+"net_built": 113,
+"net_kit": 53,
+"style": "Prairie School"
+},
+"wyndham": {
+"built": 209,
+"kit": 99,
+"minutes": 1329,
+"name": "The Wyndham",
+"net_built": 158,
+"net_kit": 68,
+"style": "Queen Anne with a mansard pavilion"
+},
+"yardoffice": {
+"built": 99,
+"kit": 49,
+"minutes": 219,
+"name": "The Blackwater Yard Office",
+"net_built": 74,
+"net_kit": 36,
+"style": "Yard office"
+},
+"zenobia": {
+"built": 199,
+"kit": 94,
+"minutes": 661,
+"name": "The Zenobia",
+"net_built": 156,
+"net_kit": 70,
+"style": "Oriental Revival octagon villa"
+}
+}
