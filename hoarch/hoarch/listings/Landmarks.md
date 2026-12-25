@@ -1,18 +1,93 @@
 # HO City, Railroad and Landmark Batch (Buildings 127-138): Pricing and Listings
 
-_The first of the batch: the Bowdry County Courthouse (131). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets; they have not been checked against sold listings._
+_So far: the Corrigan Breaker (127) and the Bowdry County Courthouse (131). Prepared December 2026. Same fee and cost assumptions as the earlier listings sheets. Prices are suggestions on the same ladder as those sheets; they have not been checked against sold listings._
 
 ## The short version
 
 | # | Building | Style | Kit | Built & painted | Your net, kit (eBay) | Your net, built (eBay) | Print time | Parts |
 |---|---|---|---|---|---|---|---|---|
+| 127 | The Corrigan Breaker | Anthracite coal breaker over a loading track, with an incline, a boiler house and a culm bank | $149 | $329 | $105 | $256 | 32 h 26 m | 152 |
 | 131 | The Bowdry County Courthouse | Texan Romanesque county courthouse with four fronts, a clock tower and its square | $149 | $329 | $107 | $258 | 33 h 59 m | 133 |
 
 ## What each building costs you
 
 | Building | Filament (with ~12% waste) | Print time | Parts | Plates | Materials, kit / built | Size (W x D x H) |
 |---|---|---|---|---|---|---|
+| The Corrigan Breaker | 930 g, $18.60 | 32 h 26 m | 152 | 28 | $21.90 / $25.90 | 9.2 x 9.2 x 9.8 in |
 | The Bowdry County Courthouse | 838 g, $16.75 | 33 h 59 m | 133 | 29 | $20.05 / $24.05 | 9.3 x 9.3 x 12.3 in |
+
+---
+
+## The Corrigan Breaker: anthracite coal breaker over a loading track, with an incline, a boiler house and a culm bank (building 127)
+
+**Suggested price:** kit $149, built & painted $329. Print time 32 h 26 m, 830 g of filament without waste, 152 parts on 28 plates. Your net on eBay: $105 kit, $256 built.
+
+Photo tip: put a string of hoppers on a piece of track under the pockets and shoot from the scale house corner, low, so the roofs climb away like stairs to the head house. Then the back: the incline, the trestle and the two stacks. Go in close on the mule.
+
+### eBay titles
+
+- **Kit** (77/80): `HO Scale Coal Breaker Kit 1:87 Anthracite Mine Colliery Incline Stacks Tipple`
+- **Built & painted** (80/80): `HO Scale Coal Breaker Built Painted 1:87 Anthracite Mine Colliery Incline Tipple`
+
+### Etsy titles
+
+- **Kit** (127/140): `HO Scale Coal Breaker Kit, 1:87 Anthracite Colliery with Incline, Loading Pockets over Your Track, Boiler House, Model Railroad`
+- **Built & painted** (131/140): `HO Scale Coal Breaker, Built and Painted, 1:87 Anthracite Colliery with Incline and Loading Pockets over Your Track, Model Railroad`
+
+### Etsy tags (13)
+
+`ho scale building, coal breaker, ho coal mine, colliery model, model railroad, train layout, 1:87 scale, mining diorama, coal tipple, industrial building, miniature building, ho scale kit, railroad industry`
+
+### Description (paste, then keep the Kit or Built paragraph)
+
+```
+THE CORRIGAN BREAKER - HO SCALE (1:87) ANTHRACITE COAL BREAKER THAT STANDS OVER YOUR TRACK
+
+Around 1900 every hard-coal town had one: a building as tall as a church with no straight side to it, because the coal did the walking. Mine cars went up the incline at the back, the coal fell down through the rolls and screens floor by floor, and it landed sorted in the pockets over the railroad. Corrigan Coal Co. has been patching this one for years, and it shows.
+
+An original design, drawn and 3D printed by us. The company is made up, so the breaker fits any coal road.
+
+IT LOADS YOUR CARS
+- Your own HO track runs under the pockets: a straight clear way 50 mm wide and over 80 mm high above the railhead
+- The base is flat there, with the centre line of the track marked on it. Track is not included
+- Four chutes with coal in their mouths, counterweights on chains and long gate levers behind the name board
+
+THE BUILDING
+- Barn boards and corrugated iron floor by floor, with odd boards, slipped sheets and patches
+- Four stepped iron roofs, each with its own eaves: rafter tails, iron-shod purlins, a boxed eave, bolted knees
+- Long bands of small-paned windows, some panes blank or boarded over, a sash or two standing open
+- Covered conveyors from roof to roof, a dust cyclone with its pipe, a stair zigzagging up the end wall
+
+THE BACK, AS GOOD AS THE FRONT
+- The covered incline on a full timber trestle, a rope wheel at the top, a loaded mine car at each end
+- A brick boiler house with two tall banded stacks
+
+LOOK FOR
+- A mule at the half door, the scale house, a shanty, a culm bank, pit props, a worn crusher roll and a set of gears
+- Every side is finished
+- Railroad cars, track, vehicles and figures in photos, if any, are not included
+
+KIT VERSION
+- 152 parts, each printed in its own colours: it looks finished without painting.
+- Windows are one piece each: frame, sash and glass push into the wall opening.
+- The loading pockets are one piece with their ten braced legs, which stand in sockets in the base.
+- Supports removed, parts bagged by assembly step, with an illustrated build guide.
+- Walls stack on pins, roofs glue face to face. Assemble with CA (super) glue.
+
+BUILT & PAINTED VERSION
+- Fully assembled and glued, details hand-painted. Ready to set over your siding.
+
+SIZE
+- 9.2 x 9.2 in (233 x 233 mm) with its yard, 9.8 in (250 mm) tall to the elevator head.
+- Hollow, with space for LED lighting (not included).
+- [Only after an LED test: The printed window glass glows softly when lit from inside.]
+
+MATERIAL
+- PLA plastic, 3D printed at 0.2 mm layers. Fine layer lines are visible up close; at layout viewing distance they read as boards, iron and coal.
+
+Perfect for HO model railroads and dioramas.
+Not a toy: small parts, for ages 14+. Ships in a padded box.
+```
 
 ---
 
