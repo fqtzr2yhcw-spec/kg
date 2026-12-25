@@ -87,5 +87,9 @@ frame now. Run it on every new load before rendering.
 Found by the checks on the other nine: loose bits on the dipper's lugs, the slewing motors and the gasket boxes; a beam tier whose end ties
 missed the beams; chains cutting into masts, segments, beams and the wheels' skid; and flared end sections too tall for their
 collars, the turbocharger's old trouble. Those are shorter now and stand on a wider rolled collar.
+The export then refused a colour change at 24.9 mm: changes have to fall on whole 0.2 mm steps, and `loads10.py` now stops at once on one
+that doesn't.
+
+Print time and filament for one sale run from 2 h 54 m and 19 g (excavator boom) to 8 h 15 m and 55 g (tunnel segments).
 
 None of these has been test printed yet.
