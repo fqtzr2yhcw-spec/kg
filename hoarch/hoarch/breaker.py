@@ -544,6 +544,8 @@ def roof_iron(cs, seed=0, t=1.4, row=17.0, seats=None, patches=0.11, holes=None)
     s = []
     for p, q_, e, f in new:
         pan = rect(p, e, q_, f) ^ keep
+        if pan.area() < 1e-6:                          # wholly under something that stands on the roof
+            continue
         k = max(3, round((q_ - p) / 1.75))
         w = (q_ - p) / k
         rb = cs_union([rect(p + w * j + 0.25 * w, e, p + w * j + 0.80 * w, f) for j in range(k)])
