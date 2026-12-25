@@ -34,7 +34,7 @@ RENDER_MAT = {"Red": "cored", "Gray": "cogray", "Rust": "corust", "Tan": "cotan"
 _R = {"Red": (0.85, 0.0), "Gray": (0.55, 0.15), "Rust": (0.8, 0.0), "Tan": (0.8, 0.0), "Walnut": (0.9, 0.0), "Iron": (0.5, 0.3), "Coal": (0.45, 0.0), "Cinder": (1.0, 0.0)}
 PALETTE = {RENDER_MAT[k]: [COLORS[k], r, m] for k, (r, m) in _R.items()}
 SASH = "Windows_Tan"
-VIEWS = {"hero": [-36, 15, 70, 0.72, [0, 0, -8]], "steps": [-36, 15, 70, 1.0, [0, 0, -8]], "front": [0, 7, 85, 0.72, [0, 0, -4]], "rear": [146, 17, 70, 0.72, [0, 0, -8]], "pockets": [-26, 5, 85, None, [172, 30, 88], 400], "east": [62, 12, 85, None, [205, 110, 110], 800],
+VIEWS = {"hero": [-36, 15, 70, 0.72, [0, 0, -8]], "steps": [-36, 15, 70, 1.0, [0, 0, -8]], "front": [0, 7, 85, 0.72, [0, 0, -4]], "rear": [146, 17, 70, 0.72, [0, 0, -8]], "pockets": [-48, 1, 85, None, [168, 34, 98], 430], "east": [62, 12, 85, None, [205, 110, 110], 800],
          "roofs": [-52, 26, 85, None, [96, 110, 120], 520], "plane": [165, 14, 85, None, [110, 178, 80], 620], "aerial": [-30, 42, 70, 0.72, [0, 0, 0]], "west": [-88, 10, 85, None, [20, 116, 70], 620], "windows": [-10, 6, 85, None, [90, 77, 62], 260]}
 
 # ------------------------------------------------------------------ the plan and the heights
@@ -45,7 +45,7 @@ YF1, YR1 = 81.0, 152.0                             # the lowest step stands in f
 YRH = 146.0                                        # behind the head house, where the dump leans on it
 TIERS = {"A": (10.0, 52.0), "B": (56.0, 104.0), "C": (108.0, 158.0), "D": (162.0, 208.0)}
 SL, SH = 0.42, 0.62                                # the steps' slope, the head house's
-T = 2.0
+T = 1.6
 SK = 1.05                                          # what a skin may stand proud, and a little air
 PLAN = {"A": rect(X[0], YF1, X[1], YR1) + rect(X[1], YF, X[3], YR) + rect(X[3], YF, X[4], YRH), "B": rect(X[1], YF, X[3], YR) + rect(X[3], YF, X[4], YRH),
         "C": rect(X[2], YF, X[3], YR) + rect(X[3], YF, X[4], YRH), "D": rect(X[3], YF, X[4], YRH)}
@@ -140,8 +140,8 @@ def _windows():
     add("WIN-pocket-east", s(2, 2, 7.0, "stud", 43), "pockets", "E", PX[1], 46.0, 125.0)
     add("WIN-dump", s(2, 3, 13.6, "flap", 51), "dump", "R", AN[3], 204.4, 172.0)
     for i, x in enumerate((171.5, 188.0, 204.5)):
-        add(f"WIN-boiler-{i + 1}", B.window_boiler(7.4, 11.6, 2.2, 3, 3), "boilers", "R", BH[3], x, 11.0)
-    add("WIN-boiler-4", B.window_boiler(7.4, 11.6, 2.2, 3, 3), "boilers", "E", BH[2], 209.0, 11.0)
+        add(f"WIN-boiler-{i + 1}", B.window_boiler(7.4, 11.6, 2.2, 2, 3), "boilers", "R", BH[3], x, 11.0)
+    add("WIN-boiler-4", B.window_boiler(7.4, 11.6, 2.2, 2, 3), "boilers", "E", BH[2], 209.0, 11.0)
     add("WIN-scale", s(2, 2, 8.0, "gutter", 61), "scale", "F", SC[1], 29.0, 8.4)
     add("WIN-shanty", s(1, 2, 7.0, "tin", 71), "shanty", "E", SHN[2], 214.0, 9.4)
     return W
@@ -200,16 +200,16 @@ class Breaker:
         self.cuts, self.seats = {}, {}
         for n, q, b, side, pl, c, z in WINS:
             A = wall_frame(side, pl, c, z)
-            self.insert(n, q, A)
+            self.insert(n, q, A, group={"pockets": "pockets", "dump": "plane", "boilers": "boilerhouse", "scale": "extras", "shanty": "extras"}.get(b, "inserts"))
             self.cuts.setdefault(b, []).append(ext(q["cut"], -4.2, 3.0).transform(A))
             self.seats.setdefault((b, side, pl), []).append((q["seat"], c, z))
 
     def say(self, *a):
         print(*a, round(time.time() - self.t0, 1), flush=True)
 
-    def insert(self, n, q, A, key=None):
+    def insert(self, n, q, A, key=None, group="inserts"):
         body = q["insert"] - q["glass"]
-        self.kit.add(n, SASH, q["insert"].transform(A), P=inv34(A), group="inserts", key=key, render=[("Glass", q["glass"].transform(A)), (SASH, body.transform(A))])
+        self.kit.add(n, SASH, q["insert"].transform(A), P=inv34(A), group=group, key=key, render=[("Glass", q["glass"].transform(A)), (SASH, body.transform(A))])
 
     def add(self, name, colour, m, A=None, flip=False, group="", h=None, c1=None, key=None, foot=False, world=None):
         """``m`` drawn in the frame ``A`` (or as it stands), printed on its w = lowest face (``flip``: highest); above ``h`` in the print it is ``c1``."""
@@ -417,7 +417,7 @@ class Breaker:
             li = (li - B.off(li, -1.5)) ^ rect(-999, 0, 999, (x1 - x0) / c - 6.0)
             w = (m + ext(li, -1.6, 0.01)).transform(S) + hg
             w = B.main_(w ^ lim)
-            self.add("EAVE-" + name, c0, w.transform(inv34(S)), A, flip=True, group="cornice", h=te, c1=c1)
+            self.add("EAVE-" + name, c0, w.transform(inv34(S)), A, flip=True, group="cornice" if group == "roof" else group, h=te, c1=c1)
         r0, r1 = -yb - ob - 0.6, -ya + oa + 0.6
         cs = rect(r0, -vo - 1.2, r1, V1)
         m, a, b, top = B.roof_iron(cs, seed=seed, seats=seats, holes=holes, patches=patches)
@@ -425,7 +425,7 @@ class Breaker:
         if cut is not None:
             m = m - cut
         m = B.main_(m).transform(inv34(S))
-        self.add("ROOF-" + name, roofcolour, m, A, group=group, h=top, c1="Gray")
+        self.add("ROOF-" + name, roofcolour, m, A, group=group, h=top, c1="Gray" if roofcolour == "Rust" else "Rust")
         return A, c
 
     # what hangs from each eave
@@ -528,7 +528,7 @@ class Breaker:
         # the pocket house's, sloping to the track
         z0 = ZPB - SP * (YF - 1.2 - PH0)
         self.zpf = z0
-        self.shed("pocket", PH0, YF - 1.1, -PX[1], -PX[0], z0, SP, self.h_straps, "Tan", "Iron", TW=R90, seed=6, ov=2.8, vo=3.6)
+        self.shed("pocket", PH0, YF - 1.1, -PX[1], -PX[0], z0, SP, self.h_straps, "Tan", "Iron", TW=R90, seed=6, ov=2.8, vo=3.6, group="pockets")
         self.say("roofs")
 
     def headbox_cut(self):
@@ -703,7 +703,7 @@ class Breaker:
     # -------------------------------------------------------------- the pockets
     def pockets(self):
         x0, x1 = PX[0] - 1.6, PX[1] + 1.6
-        y0, y1 = 6.6, YF - 1.2
+        y0, y1 = 8.75, YF - 1.2
         fl = slab(rect(x0, y0, x1, y1), ZP, ZP1)
         w = LEG / 2
         m = [fl]
@@ -724,6 +724,16 @@ class Breaker:
             for z in (ZP - 21.0, ZP - 21.0 - 38.0):
                 for p, q in ((a, b), (b, a)):
                     m.append(B._strut((p, YP[1], z), (q, YP[1], z - 34.0), 2.0))
+        # the front row: a girt at half height, crossed in the two end bays, kneed from above in the middle ones (upside down, each knee
+        # and cross carries the girt's middle, so nothing bridges more than half a bay)
+        y, zg = YP[0], 46.0
+        m.append(box([PST[0], y - 1.3, zg - 1.6], [PST[-1], y + 1.3, zg + 1.6]))
+        for i, (a, b) in enumerate(zip(PST[:-1], PST[1:])):
+            c = (a + b) / 2
+            if i in (0, 3):
+                m += [B._strut((p, y, zg + 17.0), (q, y, zg - 17.0), 2.4) for p, q in ((a, b), (b, a))]
+            else:
+                m += [B._strut((p, y, zg + 13.0), (c, y, zg - 0.2), 2.4) for p in (a, b)]
         # the hoppers: planked pyramids that come down to a square throat
         self.gates = [(a + b) / 2 for a, b in zip(PST[:-1], PST[1:])]
         for x in self.gates:
@@ -734,12 +744,12 @@ class Breaker:
             m.append((h - gr) + core)
         m = union(m)
         m = m.trim_by_plane([0, 0, 1.0], 1.2)
-        # board joints in the gallery floor, slots for the rail, the levers and the house's walls
+        # board joints in the gallery floor, slots for the levers and the house's walls
         jt = cs_union([rect(x, y0, x + 0.5, PH0 - 0.6) for x in np.arange(x0 + 3.2, x1 - 2, 3.4)])
-        m = m - slab(jt, ZP1 - 0.4, ZP1 + 1) - slab(self.house_ring().offset(0.15, MIT, 4.0), ZP1 - 0.8, ZP1 + 1) - slab(self.rail_foot().offset(0.15, MIT, 4.0), ZP1 - 1.2, ZP1 + 1)
+        m = m - slab(jt, ZP1 - 0.4, ZP1 + 1) - slab(self.house_ring().offset(0.15, MIT, 4.0), ZP1 - 0.8, ZP1 + 1)
         for x in self.levers():
             m = m - box([x - 1.35, 14.0 - 3.55, ZP1 - 1.6], [x + 1.35, 14.0 + 3.55, ZP1 + 1])
-        self.add("POCKETS", "Walnut", B.main_(m), flip=True, group="pocket")
+        self.add("POCKETS", "Walnut", B.main_(m), flip=True, group="pockets")
         # chutes: the coal run down to the lip
         ch = B.chute()
         for i, x in enumerate(self.gates):
@@ -750,15 +760,15 @@ class Breaker:
             rk = union([box([x - 6.6, 44.4, z], [x + 6.6, 57.6, z + 1.0]).transform(inv34(A)) for z in (102.0,)]).trim_by_plane([0, 0, 1.0], 0.0)
             hp = M.hull_points([(x + s * (a + 0.15), y, z) for s in (-1, 1) for a, ya, yb, z in ((9.6, 33.85, 62.15, ZP + 0.05), (4.6, 46.25, 55.75, 105.4)) for y in (ya, yb)]).transform(inv34(A))
             q = B.main_((ch + gb + rk) - hp - throat - box([-9, 10, 6.4], [9, 16.2, 30]))
-            self.add(f"CHUTE-{i + 1}", "Gray", q, A, group="pocket", h=3.0, c1="Coal", key="CHUTE")
+            self.add(f"CHUTE-{i + 1}", "Gray", q, A, group="pockets", h=3.0, c1="Coal", key="CHUTE")
         # the gate-tender's gallery: the levers, the weights that hang below, and the company's name along the rail
         for i, x in enumerate(self.levers()):
             A = frame([x - 1.2, 14.0, ZP1 + 0.4], [0, -1, 0], [0, 0, 1], [1, 0, 0])
             A[:, 0] = np.cross(A[:, 1], A[:, 2])
-            self.add(f"LEVER-{i + 1}", "Iron", B.lever(), A, group="pocket", key="LEVER")
+            self.add(f"LEVER-{i + 1}", "Iron", B.lever(), A, group="pockets", key="LEVER")
         for i, x in enumerate(self.gates):
             A = frame([x, YP[0] - LEG / 2 + 0.15, ZP - 3.2], [1, 0, 0], [0, 0, 1], [0, -1, 0])
-            self.add(f"WEIGHT-{i + 1}", "Iron", B.weight(11.0 if i % 2 else 15.0), A, group="pocket", key="WEIGHT-" + ("short" if i % 2 else "long"))
+            self.add(f"WEIGHT-{i + 1}", "Iron", B.weight(11.0 if i % 2 else 15.0), A, group="pockets", key="WEIGHT-" + ("short" if i % 2 else "long"))
         self.rail()
         self.house()
         self.say("pockets")
@@ -766,20 +776,18 @@ class Breaker:
     def levers(self):
         return [x + 6.2 for x in self.gates]
 
-    def rail_foot(self):
-        return rect(PX[0] - 0.8, 7.2, PX[1] + 0.8, 9.2)
-
     def rail(self):
         W, h = (PX[1] - PX[0]) / 2 + 0.8, 12.2
-        body = rect(-W, -0.8 - 0.2, W, h)
+        body = rect(-W, 0, W, h)
         jt = cs_union([rect(-W, v, W, v + 0.5) for v in (3.0, 6.0, 9.0)])
         tx, w = B.words("CORRIGAN COAL CO.", 8.6, (0, 1.6), gap=1.1)
         assert w < 2 * W - 6, w
         m = ext(body, 0, 1.4) - ext(jt, 1.0, 3) + ext(tx, 0.9, 2.2)
         ed = rect(-W, h - 1.0, W, h) + rect(-W, 0.2, -W + 1.4, h) + rect(W - 1.4, 0.2, W, h) + rect(-W, 0.2, W, 1.0)
-        m = m + ext(ed, 0, 2.0)
-        A = frame([(PX[0] + PX[1]) / 2, 9.2, ZP1], [1, 0, 0], [0, 0, 1], [0, -1, 0])
-        self.add("SIGN-RAIL", "Coal", m, A, group="pocket", h=1.4, c1="Tan")
+        ed = ed + rect(-W, 0, W, 0.3)
+        m = m + ext(ed, 0, 2.0) - ext(rect(-99, 0.8, 99, 0.8 + ZP1 - ZP + 0.3), -1, 0.6)     # a groove behind, over the edge of the floor
+        A = frame([(PX[0] + PX[1]) / 2, 9.2, ZP - 0.95], [1, 0, 0], [0, 0, 1], [0, -1, 0])
+        self.add("SIGN-RAIL", "Coal", m, A, group="pockets", h=1.4, c1="Tan")
 
     def house_ring(self):
         o = rect(PX[0], PH0, PX[1], YF - 1.2)
@@ -805,16 +813,16 @@ class Breaker:
             sk.append((B.board_skin(reg, seed=40 + ord(side), keep=kp, wide=(3.2, 5.2)) + ext(c, -0.3, 0.95)).transform(f))
         m = m + (union(sk) - slab(B.off(o, -0.4), 0, 400) - box([0, YF - 1.2, 0], [400, 400, 400]))
         m = dn(m) - union(self.cuts["pockets"])
-        self.add("WALLS-pocket", "Red", B.main_(m), group="pocket")
-        self.door("DOOR-gallery", "plank", wall_frame("F", PH0, PX[0] + 11.0, ZP1), w=8.6, h=17.0)
+        self.add("WALLS-pocket", "Red", B.main_(m), group="pockets")
+        self.door("DOOR-gallery", "plank", wall_frame("F", PH0, PX[0] + 11.0, ZP1), group="pockets", w=8.6, h=17.0)
 
-    def door(self, name, kind, A, key=None, **kw):
+    def door(self, name, kind, A, key=None, group="inserts", **kw):
         q = {"plank": B.door_plank, "slide": B.door_slide, "mule": B.door_mule}[kind](**kw)
         lo, hi, _ = q
         c0, c1, h = {"plank": ("Red", "Tan", 1.2), "slide": ("Coal", "Tan", 1.6), "mule": ("Coal", "Gray", 1.2)}[kind]
         A = A.copy()
         A[:, 3] = A[:, 3] - A[:, 2] * 0.0
-        self.add(name, c0, B.main_(lo + hi), A, group="doors", h=h, c1=c1, key=key)
+        self.add(name, c0, B.main_(lo + hi), A, group=group, h=h, c1=c1, key=key)
 
     def doors(self):
         self.door("DOOR-front", "plank", wall_frame("F", YF, 74.0, ZF), seed=1, w=9.4, h=20.0)
@@ -849,6 +857,7 @@ class Breaker:
             rail.append(rect(a, z - 2.0, b, z + 8.6))
         posts = [rect(a, 1.2, a + 3.0, z) for a, z in ((83.0, 10), (139.4, 57.0), (127.0, 57.0), (94.6, 10.0))] + [rect(ya - 2.6, 1.2, ya + 0.4, 108.0)]
         posts += [B.line([(128.5, 20.0), (140.9, 46.0)], 2.2), B.line([(140.9, 20.0), (128.5, 46.0)], 2.2), B.line([(79.6, 86.0), (92.0, 106.6)], 2.2)]
+        posts += [rect(79.0, 36.0, 113.0, 38.6), rect(79.0, 53.6, 127.0, 56.0), B.line([(79.6, 38.0), (104.0, 54.6)], 2.0), B.line([(79.6, 84.0), (101.0, 55.0)], 2.0)]
         R_ = cs_union(rail + posts) - rect(0, -50, 400, 1.2)
         P_ = cs_union(prof)
         base = 1.4
@@ -890,7 +899,7 @@ class Breaker:
         m = ext(cs, -2.0, -0.8) + ext(tie, -0.9, 0.0) + ext(rl, -0.9, 0.8) + ext(rect(a0 - 5.0, -2.5, a0 + 5.0, 2.5), -0.9, 2.2) + ext(rect(L0, -0.6, L1, 0.6) - rect(a0 - 5, -9, a0 + 5, 9), -0.9, 0.8)
         self.add("TRACK-foot", "Walnut", m, S, group="plane", h=2.0, c1="Iron")
         car, h = B.mine_car()
-        self.add("MINE-CAR-1", "Red", car, _shift(S, a0, 0, 0.8), group="plane", h=h, c1="Coal", key="MINE-CAR")
+        self.add("MINE-CAR-1", "Rust", car, _shift(S, a0, 0, 0.8), group="plane", h=h, c1="Coal", key="MINE-CAR")
         # the covered part: a trough on its floor, and a bowed iron roof
         a, b = (XG0 + 0.4 - P0[0]) / c, (XG1 - P0[0]) / c + 25
         W = 11.6
@@ -909,7 +918,7 @@ class Breaker:
                 q = p * (1 if s < 0 else -1)
                 bare.append(w0["seat"].offset(0.25, MIT, 4.0).translate((q, 4.2)))
                 cut.append(ext(w0["cut"], -4, 3).translate([q, 4.2, 0]))
-                self.insert(f"WIN-plane-{'front' if s < 0 else 'rear'}-{k + 1}", w0, _mul(_mul(S, F), _shift(I3, q, 4.2, 0)), key="WIN-plane")
+                self.insert(f"WIN-plane-{'front' if s < 0 else 'rear'}-{k + 1}", w0, _mul(_mul(S, F), _shift(I3, q, 4.2, 0)), key="WIN-plane", group="plane")
             sk = B.board_skin(rect(u[0], 0.0, u[1], 14.0), seed=80 + s, keep=cs_union(bare), wide=(3.0, 4.6))
             sk = sk + ext(rect(u[0], -2.4, u[1], 0.0), -0.3, 0.8) + ext(cs_union([circle((x, -1.2), 0.7, 6) for x in np.arange(u[0] + 3, u[1], 7.5)]), 0.7, 1.2)
             m = (m + sk.transform(F)) - union(cut).transform(F)
@@ -1013,7 +1022,7 @@ class Breaker:
         fl = fl + box([xc - 5.0, yo - 2.5, zf - 0.1], [xc + 5.0, yo + 2.5, zf + 1.4])
         self.add("DUMP-floor", "Walnut", B.main_(fl), group="plane")
         car, h = B.mine_car()
-        self.add("MINE-CAR-2", "Red", car, frame([xc, yo, zf], [1, 0, 0], [0, 1, 0], [0, 0, 1]), group="plane", h=h, c1="Coal", key="MINE-CAR")
+        self.add("MINE-CAR-2", "Rust", car, frame([xc, yo, zf], [1, 0, 0], [0, 1, 0], [0, 0, 1]), group="plane", h=h, c1="Coal", key="MINE-CAR")
         ym, hw = (y0 + y1) / 2, (y1 - y0) / 2
         top = ZAW + SA * hw
         m = slab(ring, zf - 0.8, ZAW)
@@ -1092,7 +1101,7 @@ class Breaker:
     def boilers(self):
         x0, y0, x1, y1 = BH
         o = rect(x0, y0, x1, y1)
-        t = 2.0
+        t = 1.6
         ring = o - B.off(o, -t)
         m = slab(ring, ZG - 0.8, ZBW)
         hw = (y1 - y0) / 2
@@ -1122,19 +1131,19 @@ class Breaker:
                 sk.append(union([ext(rect(0, H - 3.0 + 1.0 * k, L, H), -0.1, 0.4 + 0.4 * k) for k in range(3)] + [ext(cs_union([rect(u, H - 4.6, u + 1.4, H - 2.9) for u in np.arange(0.4, L - 1.2, 2.8)]) - kp, -0.1, 0.4)]).transform(f))
         m = m + (union(sk) - slab(B.off(o, -0.4), 0, 400))
         m = m - union(self.cuts["boilers"]) - _over(YB, top, SB, "x")
-        self.add("BOILERS", "Red", B.main_(m), group="boilers")
+        self.add("BOILERS", "Rust", B.main_(m), group="boilerhouse")
         A = wall_frame("W", x0, YB, ZG)
-        self.door("DOOR-coal", "slide", A, seed=9, w=17.0, h=22.0)
+        self.door("DOOR-coal", "slide", A, group="boilerhouse", seed=9, w=17.0, h=22.0)
         # inside, a floor at the eave with a tube for each stack
         q = B.off(o, -t - 0.2)
         rt = lambda y: ZBW + SB * (hw - abs(y - YB))
         tub = slab(_dots([(x, YB) for x in STK], 8.0), ZBW - 2.4, ZBW + 3.4)
         at = slab(q, ZBW - 4.0, ZBW - 2.4) + tub - slab(_dots([(x, YB) for x in STK], 5.6), ZBW - 3.2, 90)
         at = at - slab(cs_union([rect(x - 6, y0 + 7, x + 6, y1 - 7) for x in (163.5 + 0.0, 195.0, 225.6)]), 0, 90) + slab(q - B.off(q, -2.0), ZBW - 4.0, ZBW - 1.0)
-        self.add("BOILERS-floor", "Walnut", B.main_(at), group="boilers")
+        self.add("BOILERS-floor", "Walnut", B.main_(at), group="boilerhouse")
         led = slab(B.off(o, -t + 0.1) - B.off(o, -t - 1.4), 0, 1)
         for i, x in enumerate(STK):
-            self.add(f"STACK-{i + 1}", "Iron", B.stack(128.0).translate([x, YB, ZBW - 3.2]), group="boilers", key="STACK", foot=True)
+            self.add(f"STACK-{i + 1}", "Iron", B.stack(128.0).translate([x, YB, ZBW - 3.2]), group="boilerhouse", key="STACK", foot=True)
         c = 1 / math.hypot(1, SB)
         hole = union([M.cylinder(200, 6.0, 6.0, 64).translate([x, YB, 0]) for x in STK])
         zc = ZBW + SB * hw + 2.0 / c                           # no patch under a stack's collar
@@ -1147,14 +1156,14 @@ class Breaker:
             else:
                 R = np.array([[0, 1.0, 0, 0], [-1.0, 0, 0, 0], [0, 0, 1.0, 0]])
                 ca, cb, xe, xr = x0, x1, -y1, -YB
-            self.shed("boilers-" + tag, xe, xr, ca, cb, ZBW, SB, None, None, None, TW=R, seed=20 + (tag == "rear"), ov=2.4, vo=2.4, eave=False, te=0.05, cut=(hole + collar).transform(inv34(R)), patches=0.16, group="boilers")
+            self.shed("boilers-" + tag, xe, xr, ca, cb, ZBW, SB, None, None, None, TW=R, seed=20 + (tag == "rear"), ov=2.4, vo=2.4, eave=False, te=0.05, cut=(hole + collar).transform(inv34(R)), patches=0.16, group="boilerhouse", roofcolour="Gray")
         # collars on the ridge where the stacks go through, and the cap between them
         z = ZBW + SB * hw + 2.0 / c
         for i, x in enumerate(STK):
             m = revolve([(5.75, -6), (9.0, -6), (9.0, 0.8), (7.2, 2.6), (5.75, 2.6)], 56).translate([x, YB, z])
             und = poly([(YB - 20, 0), (YB + 20, 0), (YB + 20, z + 0.05 - SB * 20), (YB, z + 0.05), (YB - 20, z + 0.05 - SB * 20)])
             m = m - M.extrude(und, 400).transform(TO)
-            self.add(f"COLLAR-{i + 1}", "Iron", B.main_(m), flip=True, group="boilers", key="COLLAR")
+            self.add(f"COLLAR-{i + 1}", "Iron", B.main_(m), flip=True, group="boilerhouse", key="COLLAR")
         self.say("boilers")
 
     # -------------------------------------------------------------- the small houses
@@ -1184,7 +1193,7 @@ class Breaker:
         n = np.array([0, s, -1.0]) / math.hypot(s, 1)
         m = m.trim_by_plane(tuple(n), float(n @ np.array([0, y0, zf]))) - union(self.cuts["scale"]) - _prism(poly([(y1 - 1.15, -1), (y1 + 3, -1), (y1 + 3, ZF + 4.3), (y1 - 1.15, ZF + 0.15)]), "x")      # it straddles the footing
         self.add("SCALE-HOUSE", "Gray", B.main_(m), group="extras")
-        self.door("DOOR-scale", "plank", wall_frame("W", x0, (y0 + y1) / 2 + 0.1, ZG), seed=21, w=5.9, h=15.6, lite=False)
+        self.door("DOOR-scale", "plank", wall_frame("W", x0, (y0 + y1) / 2 + 0.1, ZG), group="extras", seed=21, w=5.9, h=15.6, lite=False)
         self.shed("scale", y0, y1 - 0.2 + 0.1, -x1, -x0, zf, s, None, None, None, TW=R90, seed=31, ov=1.8, vo=1.0, eave=False, te=0.05, patches=0.2, group="extras")
         w, L = B.words("SCALE", 5.0, (0, 1.4), t=1.0, s=0.9)
         bd = rect(-13.2, 0, 13.2, 7.4)
@@ -1216,7 +1225,7 @@ class Breaker:
             sk.append((B.board_skin(reg, seed=50 + ord(side), keep=kp, wide=(2.4, 3.6)) + ext(((rect(-0.85, 0, 1.5, 99) + rect(L - 1.5, 0, L + 0.85, 99)) ^ (reg + reg.translate((0.85, 0)) + reg.translate((-0.85, 0)))) - kp, -0.3, 0.85)).transform(f))
         m = m + (union(sk) - slab(B.off(o, -0.4), 0, 400)) - union(self.cuts["shanty"]) - _over(ym, zt + s * hw, s, "x")
         self.add("SHANTY", "Red", B.main_(m), group="extras")
-        self.door("DOOR-shanty", "plank", wall_frame("R", y1, x1 - 11.0, ZG), seed=23, w=6.4, h=14.4, lite=False)
+        self.door("DOOR-shanty", "plank", wall_frame("R", y1, x1 - 11.0, ZG), group="extras", seed=23, w=6.4, h=14.4, lite=False)
         Tt = np.array([[0, 1.0, 0, 0], [-1.0, 0, 0, 0], [0, 0, 1.0, 0]])
         self.tent("SHANTY-roof", -y1, -y0, x0, x1, zt, s, "Rust", ov=1.8, group="extras", TW=Tt, eave=1.8)
 
@@ -1227,7 +1236,7 @@ class Breaker:
         G = poly([(x0 + 3, y0), (x1 - 3, y0), (x1, y0 + 3), (x1, y1 - 3), (x1 - 3, y1), (x0 + 3, y1), (x0, y1 - 3), (x0, y0 + 3)])
         A = PLAN["A"]
         fo = B.off(A, 1.2)
-        fi = B.off(A, -T - 1.6)
+        fi = B.off(A, -T - 1.2)
         ring = fo - fi
         # the wall it stands on
         zf0 = ZG - 1.2
@@ -1261,7 +1270,7 @@ class Breaker:
         cutd.append(slab(crib, ZG - 0.4, ZG + 1))
         cutd += [box([67.2, y - 1.65, 1.1], [AN[2] + 0.4, y + 1.65, 20]) for y in YTR]
         beds += [crib, rect(67, YTR[0] - 3, AN[2] + 2, YTR[1] + 3)]
-        for o, t in ((BH, 2.0), (SC, 1.8), (SHN, 1.8)):
+        for o, t in ((BH, 1.6), (SC, 1.8), (SHN, 1.8)):
             q = rect(o[0], o[1], o[2], o[3])
             cutd.append(slab(B.off(q, 0.15) - B.off(q, -t - 0.15), ZG - 0.8, ZG + 1))
             beds.append(B.off(q, 1.2))
@@ -1273,34 +1282,42 @@ class Breaker:
         bx = X[4] + 1.0 + 6.4 + 1.4
         for a in (83.0, 139.4, 127.0, 94.6, 78.0):
             cutd.append(box([bx - (3.2 if a not in (127.0, 94.6) else 1.6), a - 0.2, 1.1], [bx + 0.2, a + 3.2, 20]))
-        beds += [rect(X[4], 76, bx + 1.4, 144), rect(66, 67.4, 87, 76), rect(153, 203, 159, 230)]
+        beds += [rect(X[4], 76, bx + 1.4, 144), rect(66, 67.4, 87, 76), rect(153, 203, 159, 230), rect(88, 222, 102, 226.5)]
         way = rect(-9, TRACK[0], 400, TRACK[1])
         # cinders underfoot, ruts, planks at the doors
         bz = cs_union(beds) + busy
         peb = []
-        for _ in range(2300):
-            x, y = rng.uniform(x0 + 2, x1 - 2), rng.uniform(y0 + 2, y1 - 2)
-            r = rng.uniform(0.45, 1.15)
+        near = [(x, y, 9.0) for x in PST for y in YP] + [(30.0, 192.0, 14.0), (66.0, 214.0, 12.0), (131.0, 199.0, 12.0), (112.0, 224.0, 9.0), (150.0, 214.0, 7.0), (160.0, 194.0, 9.0)]
+        for i in range(3300):
+            if i % 3:
+                x, y = rng.uniform(x0 + 2, x1 - 2), rng.uniform(y0 + 2, y1 - 2)
+            else:                                                # thicker round the pockets' legs and the piles
+                q = near[rng.integers(0, len(near))]
+                x, y = rng.normal(q[0], q[2]), rng.normal(q[1], q[2])
+            r = rng.uniform(0.5, 1.25)
             k = rng.integers(4, 7)
             a0 = rng.uniform(0, 6)
-            peb.append(poly([(x + r * rng.uniform(0.75, 1.1) * math.cos(a0 + math.tau * i / k), y + r * rng.uniform(0.75, 1.1) * math.sin(a0 + math.tau * i / k)) for i in range(k)]))
-        half = len(peb) // 3
+            peb.append(poly([(x + r * rng.uniform(0.75, 1.1) * math.cos(a0 + math.tau * i_ / k), y + r * rng.uniform(0.75, 1.1) * math.sin(a0 + math.tau * i_ / k)) for i_ in range(k)]))
         ok = B.off(G, -1.0) - bz - way
-        lo, hi = cs_union(peb) ^ ok, cs_union(peb[:half]) ^ ok
-        g = g + slab(B.open_(lo, 0.22), ZG - 0.1, ZG + 0.2) + slab(B.open_(hi, 0.22), ZG + 0.1, ZG + 0.4)
+        lo, hi = cs_union(peb) ^ ok, cs_union(peb[::3]) ^ ok
+        g = g + slab(B.open_(lo, 0.24), ZG - 0.1, ZG + 0.4) + slab(B.open_(hi, 0.24), ZG + 0.3, ZG + 0.6)
         # the track's centre, scored where it goes, and its name at the west end
         tw, L = B.words("TRACK", 5.0, (60.0, YT + 3.0), t=0.95, s=0.9)
         ctr = cs_union([rect(x, YT - 0.4, x + 5.0, YT + 0.4) for x in np.arange(x0 + 3.0, x1 - 6, 9.0)]) + tw
         g = g - slab(ctr, ZG - 0.6, ZG + 1)
         g = (g + union(pads)) - union(cutd)
+        # nothing is seen inside the walls: the base is open there, but for a wide tie down the joint
+        op = [rect(a, b, c, d) for a, c in ((17.0, 60.0), (70.0, 114.0), (124.0, 169.0), (177.0, 220.0)) for b, d in ((86.0, 105.0), (128.0, 139.0 if a > 170 else 147.0))]
+        op += [rect(165.0, 208.0, 193.0, 225.0), rect(199.0, 208.0, 225.0, 225.0)]
+        g = g - slab(cs_union([q.offset(3.0, RND, 2.0, 24) for q in op]), -1, 9)
         # two halves, joined under the building with three dovetails
         yj = 117.0
         S_, N_ = g ^ box([-9, -9, -9], [400, yj - 0.05, 60]), g ^ box([-9, yj + 0.05, -9], [400, 400, 60])
         dv = cs_union([poly([(x - 5, yj + 0.2), (x - 5, yj - 0.2), (x - 8, yj - 7), (x + 8, yj - 7), (x + 5, yj - 0.2), (x + 5, yj + 0.2)]) for x in (34.0, 92.0, 146.0, 200.0)])
         N_ = N_ + slab(dv, 0, ZG - 1.4)
         S_ = S_ - slab(B.off(dv, 0.15), -1, ZG - 1.2)
-        self.add("BASE-track", "Cinder", B.main_(S_), group="foundation")
-        self.add("BASE-yard", "Cinder", B.main_(N_), group="foundation")
+        self.add("BASE-track", "Cinder", B.main_(S_), group="foundation", h=ZG, c1="Coal")
+        self.add("BASE-yard", "Cinder", B.main_(N_), group="foundation", h=ZG, c1="Coal")
         # the front step
         q = [slab(rect(67.0, YF - 1.95 - 7.0, 81.0, YF - 1.95), ZG, ZF), slab(rect(81.0 - 0.1, YF - 8.95, 83.6, YF - 1.95), ZG, ZF - 2.6), slab(rect(83.5, YF - 8.95, 86.2, YF - 1.95), ZG, ZF - 5.2)]
         m = union(q) - union([box([60, 0, z], [90, YF - 8.55, z + 0.4]) for z in (4.6, 7.0)]) + slab(rect(66.6, YF - 9.25, 81.4, YF - 1.95), ZF - 1.2, ZF)
@@ -1313,24 +1330,23 @@ class Breaker:
         def put(name, colour, m, x, y, r=0.0, sink=0.4, h=None, c1=None, bed=True, foot=False):
             q = m.rotate([0, 0, r]).translate([x, y, ZG - sink])
             if bed:
-                self.beds.append(B.off(cs_union([q.slice(ZG - sink + e) for e in (0.02, 0.1, 0.2, 0.3, 0.39)]), 0.2))
-            self.add(name, colour, q, group="yard", h=h, c1=c1, foot=foot)
+                self.beds.append(B.off(cs_union([q.slice(ZG - sink + e) for e in (0.02, 0.1, 0.2, 0.3, 0.39)]), 0.32))
+            self.add(name, colour, q, group="extras", h=h, c1=c1, foot=foot)
         # the culm bank behind the foot of the plane
-        cx, cy = 30.0, 214.0
         def f(x, y):
-            a, b = (x - cx) / 25.0, (y - cy) / 19.0
-            r = math.hypot(a, b) + 0.05 * math.sin(3 * math.atan2(b, a) + 1.0)
-            v = 27.0 * max(0.0, 1 - r) ** 0.92
-            a, b = (x - 54.0) / 17.0, (y - 219.0) / 14.0
-            r = math.hypot(a, b)
-            return min(24.0, max(v, 13.0 * max(0.0, 1 - r) ** 0.95))
-        put("CULM", "Coal", B.main_(B.heap(f, 5.4, 194.0, 72.0, 234.4, seed=1, big=2.7)), 0, 0)
-        g = lambda x, y: 11.0 * max(0.0, 1 - math.hypot((x - 132) / 14.0, (y - 216) / 13.0)) ** 0.8
-        put("COAL-PILE", "Coal", B.main_(B.heap(g, 116.0, 202.0, 147.0, 231.0, seed=2, big=2.4)), 0, 0)
+            a, b = (x - 29.0) / 25.0, (y - 214.5) / 20.0
+            t = math.atan2(b, a)
+            r = math.hypot(a, b) * (1 + 0.07 * math.sin(3 * t + 1.0) + 0.05 * math.sin(5 * t))
+            v = 21.0 * min(1.0, 1.35 * max(0.0, 1 - r)) ** 0.9 + 1.2 * math.sin(x * 0.45) * math.cos(y * 0.38) * max(0.0, 1 - r) ** 0.5
+            a, b = (x - 54.0) / 17.0, (y - 219.5) / 13.5
+            return max(0.0, v, 12.0 * max(0.0, 1 - math.hypot(a, b) * (1 + 0.06 * math.sin(4 * math.atan2(b, a)))) ** 0.85)
+        put("CULM", "Coal", B.main_(B.heap(f, 5.4, 194.0, 72.0, 234.4, seed=1, big=2.6)), 0, 0)
+        g = lambda x, y: 10.5 * max(0.0, 1 - math.hypot((x - 131.5) / 14.0, (y - 216) / 13.5) * (1 + 0.06 * math.sin(3 * math.atan2(y - 216, x - 131.5)))) ** 0.75
+        put("COAL-PILE", "Coal", B.main_(B.heap(g, 116.0, 201.0, 147.0, 231.0, seed=2, big=2.4)), 0, 0)
         put("PROPS", "Walnut", B.props(38.0, 3), 62.0, 9.4)
         put("ROLL", "Iron", B.crusher_roll(), 215.6, 158.0)
         put("BARRELS", "Iron", B.barrels(3), 18.0, 8.8)
-        put("SAND-BOX", "Tan", B.sand_box(), 96.0, 9.8, 0)
+        put("SAND-BOX", "Gray", B.sand_box(), 96.0, 9.8, 0)
         put("GEARS", "Rust", B.main_(B.bull_gear(6.5, 18) + B.bull_gear(4.6, 13, 5.4, 4).translate([10.4, 0.6, 0]) + box([3, -3, 0], [9, 3, 1.2])), 86.0, 196.9)
         put("STEPS-boilers", "Walnut", union([box([-6.4, -8.6, 0], [6.4, 0, ZF - ZG + 0.4]), box([-9.0, -8.6, 0], [-6.3, 0, ZF - ZG - 2.2]), box([-11.6, -8.6, 0], [-8.9, 0, ZF - ZG - 4.8])]).rotate([0, 0, 180]), 188.0, YRH + 2.05)
 

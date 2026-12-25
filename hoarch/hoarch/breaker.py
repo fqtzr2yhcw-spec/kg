@@ -386,7 +386,7 @@ def window_boiler(w=9.6, sp=13.0, rise=2.6, cols=3, rows=4):
     n = 25
     x = np.linspace(-w / 2, w / 2, n)
     top = [(p, sp + rise * (1 - (2 * p / w) ** 2)) for p in x]
-    op = poly([(-w / 2, 0), (w / 2, 0)] + top[::-1][1:-1]) if False else poly([(-w / 2, 0), (w / 2, 0), (w / 2, sp)] + top[::-1][1:-1] + [(-w / 2, sp)])
+    op = poly([(-w / 2, 0), (w / 2, 0), (w / 2, sp)] + top[::-1][1:-1] + [(-w / 2, sp)])
     ins = off(op, -0.5)
     a = w - 2 * CLR - 1.6
     pw = (a - (cols - 1) * 0.7) / cols
@@ -412,7 +412,7 @@ def window_port(w=6.6, h=6.4):
 
 # ------------------------------------------------------------------ doors, flat plates that glue to a bare place on the wall
 def door_plank(w=10.4, h=20.0, seed=0, lite=True):
-    """(leaf, over it): a ledged door of odd boards, a Z of tan over them, a little light."""
+    """(leaf, over it): a door of odd boards hung on two long strap hinges, a light of four panes, a pull."""
     rng = np.random.default_rng(seed + 5)
     base = rect(-w / 2 - 1.6, 0, w / 2 + 1.6, h + 2.0)
     lf = rect(-w / 2 + 0.2, 0.0, w / 2 - 0.2, h - 0.2)
@@ -420,12 +420,16 @@ def door_plank(w=10.4, h=20.0, seed=0, lite=True):
     while x < w / 2 - 3.0:
         x += rng.uniform(1.8, 2.8)
         j.append(rect(x - 0.25, 0, x + 0.25, h))
-    lt = rect(-2.7, h - 6.6, 2.7, h - 2.6) if lite else CS()
+    lt = rect(-2.35, h - 7.4, 2.35, h - 2.6) if lite else CS()
     a = ext(base, 0.0, 0.8) + ext(lf - cs_union(j) - lt, 0.79, 1.2)
-    z = [rect(-w / 2 + 0.6, 2.2, w / 2 - 0.6, 4.0), rect(-w / 2 + 0.6, h - 10.4, w / 2 - 0.6, h - 8.6), line([(-w / 2 + 1.6, 3.4), (w / 2 - 1.6, h - 9.4)], 1.5)]
+    d = -1.0 if seed % 2 else 1.0                                # which side it hangs on
+    def strap(v):
+        p = [(-w / 2 - 0.1, v - 1.0), (w * 0.24, v - 0.55), (w * 0.24 + 0.8, v), (w * 0.24, v + 0.55), (-w / 2 - 0.1, v + 1.0)]
+        return poly(p) if d > 0 else poly([(-u, q) for u, q in p][::-1])
+    z = [strap(3.4), strap(h - 10.2 if lite else h - 4.0)]
     fr = (base - rect(-w / 2, -1, w / 2, h)) + rect(-w / 2 - 2.2, h + 0.4, w / 2 + 2.2, h + 2.0)
-    lr = (off(lt, 0.7) - lt) + rect(-0.35, h - 6.7, 0.35, h - 2.5) if lite else CS()
-    b = ext(cs_union(z) + lr, 0.79, 1.8) + ext(fr, 0.0, 2.0) + ext(circle((w / 2 - 1.6, h * 0.42), 0.7, 14), 0.79, 2.2)
+    lr = (off(lt, 0.7) - lt) + rect(-0.35, h - 7.5, 0.35, h - 2.5) + rect(-2.4, h - 5.35, 2.4, h - 4.65) if lite else CS()
+    b = ext(cs_union(z) + lr, 0.79, 1.8) + ext(fr, 0.0, 2.0) + ext(circle((d * (w / 2 - 1.6), h * 0.42), 0.7, 14), 0.79, 2.2)
     return a, b, cs_union([base, fr])
 
 
@@ -553,14 +557,16 @@ def roof_iron(cs, seed=0, t=1.4, row=17.0, seats=None, patches=0.11, holes=None)
 
 # ------------------------------------------------------------------ machinery
 def lump(rng, r):
-    return M.hull_points([tuple(r * q) for q in rng.normal(size=(9, 3)) * np.array([1, 1, 0.8]) / 1.5])
+    q = rng.normal(size=(11, 3))                                 # a broken block, never a spike
+    q = q / np.linalg.norm(q, axis=1)[:, None] * rng.uniform(0.82, 1.0, (11, 1)) * np.array([1.0, 0.92, 0.8])
+    return M.hull_points([tuple(r * p) for p in q])
 
 
 def heap(f, x0, y0, x1, y1, seed=0, big=2.2, n=None, step=1.6, base=0.0, dens=1.0):
     """A pile: ``f(x, y)`` its height over the box, its skin broken into lumps of every size."""
     rng = np.random.default_rng(seed + 900)
     xs, ys = np.arange(x0, x1 + step / 2, step), np.arange(y0, y1 + step / 2, step)
-    nz = rng.uniform(-0.45, 0.45, (len(xs), len(ys)))
+    nz = rng.uniform(-0.6, 0.6, (len(xs), len(ys)))
     H = np.array([[f(x, y) for y in ys] for x in xs])
     H = np.where(H > 0.4, np.maximum(H + nz, 0.4), H)
     cells = []
@@ -572,12 +578,13 @@ def heap(f, x0, y0, x1, y1, seed=0, big=2.2, n=None, step=1.6, base=0.0, dens=1.
             for tri in ((q[0], q[1], q[2]), (q[0], q[2], q[3])):
                 cells.append(M.hull_points([(x, y, base) for x, y, _ in tri] + [(x, y, base + z) for x, y, z in tri]))
     out = [union(cells)]
-    n = int((x1 - x0) * (y1 - y0) / (big * big) * 0.42 * dens) if n is None else n
+    n = int((x1 - x0) * (y1 - y0) / (big * big) * 1.5 * dens) if n is None else n
     for _ in range(n):
         x, y = rng.uniform(x0 + big, x1 - big), rng.uniform(y0 + big, y1 - big)
         z = f(x, y)
         if z > 1.0:
-            out.append(lump(rng, big * rng.uniform(0.42, 0.95)).translate([x, y, base + z]))
+            r = big * rng.choice([0.34, 0.42, 0.52, 0.66, 0.9], p=[0.28, 0.3, 0.22, 0.14, 0.06])
+            out.append(lump(rng, r).translate([x, y, base + z - 0.15 * r]))
     return union(out).trim_by_plane([0, 0, 1.0], base)
 
 
@@ -603,10 +610,10 @@ def chute():
 def lever():
     """The gate-tender's lever on its quadrant, a weight on the short arm; flat, its foot below v = 0."""
     q = (circle((0, 1.0), 4.8, 48) - circle((0, 1.0), 3.3, 40)) ^ poly([(0, 1.0), (10, 5), (9, 14), (-6, 14), (-10, 5)])
-    arm = line([(-2.8, 1.6), (0, 1.0), (2.8, 10.6)], 1.5)
+    arm = line([(-2.8, 1.6), (0, 1.0), (3.2, 16.0)], 1.7)
     foot = rect(-3.4, -2.0, 3.4, 1.6)
     legs = poly([(-3.4, 0), (3.4, 0), (1.2, 2.6), (-1.2, 2.6)])
-    m = ext(q + foot + legs + line([(0, 1), (-3.4, 4.0)], 1.3) + line([(0, 1), (3.4, 4.0)], 1.3), 0, 1.6) + ext(arm + circle((0, 1.2), 1.5, 24), 0, 2.4) + ext(circle((-2.9, 2.3), 1.7, 28), 0, 2.4) + ext(circle((2.9, 10.8), 1.1, 20), 0, 2.4)
+    m = ext(q + foot + legs + line([(0, 1), (-3.4, 4.0)], 1.3) + line([(0, 1), (3.4, 4.0)], 1.3), 0, 1.6) + ext(arm + circle((0, 1.2), 1.5, 24), 0, 2.4) + ext(circle((-2.9, 2.3), 1.7, 28), 0, 2.4) + ext(circle((3.25, 16.4), 1.3, 20), 0, 2.4)
     return main_(m)
 
 

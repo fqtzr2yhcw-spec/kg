@@ -26,7 +26,7 @@ OUT = os.path.normpath(os.path.join(HERE, "..", "out"))
 LATER = {"roof", "cupola", "top", "dormers", "extras", "street", "addins", "pavilion", "garden"}
 OPEN = {"porch": "porch", "porches": "porches and the back stair", "portico": "portico", "balcony": "balcony", "escape": "fire escapes", "gallery": "gallery", "stoop": "steps",
         "boardwalk": "boardwalk", "dock": "dock and its canopy", "walkway": "walkway and chutes",
-        "signtower": "sign tower", "river": "weir, race, wheel and footbridge"}
+        "signtower": "sign tower", "pockets": "loading pockets", "plane": "incline", "boilerhouse": "boiler house", "river": "weir, race, wheel and footbridge"}
 EARLY = {"harkness": ("ROOF-aisle",), "calloway": ("RAINHEAD", "ROOF-office", "SIGN-roof"), "lockridge": ("COURT-ROOF",)}      # roofs that go on before the upper walls: shown with the storeys
 EARLY_WORD = {"calloway": "the saw-tooth roof and the docks", "lockridge": "the light court's roof"}
 LATE = {"bowdry": ("tower",)}      # a tower that stands in the finished roof: left out until then
