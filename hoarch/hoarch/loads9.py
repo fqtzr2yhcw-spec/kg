@@ -136,7 +136,7 @@ PACKS9 = dict([
     _L("toys", "Toy Workshop Load", 1,
        "The big toy-shop window display on a 50 ft flatcar. A teddy bear sits nearly 9 ft tall with a bow, stitched "
        "seams and a patch. The jester is up out of his box on a spring, bells on his cap. There is a dappled rocking horse 9 ft long, a "
-       "pyramid of alphabet blocks, a dollhouse with a porch, bay windows and a shingled mansard, and a tin robot 11 ft tall on his drum, with dials on his "
+       "pyramid of alphabet blocks, a dollhouse with a porch and shingled mansard in front and six furnished rooms open at the back, and a tin robot 11 ft tall on his drum, with dials on his "
        "chest and the key in his back." + _NOTE + " Original designs: no toy maker's characters.",
        [_p("Teddy-bear", E.teddy, _WOOD, 1, (E.BE_Z, "Caramel"), "pallet brown, the bear caramel"),
         _p("Jack-in-the-box", E.jack_box, "Cobalt Blue", 1, (E.JB_Z, "Red"), "the box blue, the jester red"),
@@ -150,7 +150,7 @@ PACKS9 = dict([
        dict(ebay="HO Scale Toy Train Load Teddy Bear Jack in the Box Rocking Horse Robot 1:87",
             car="a 50 ft flatcar, or a Christmas village or toy shop scene", era="Any (steam to modern)",
             colors="Caramel, Red, Blue, Ivory, Yellow, Green, Magenta, Turquoise, Silver, Brown", ship=6.5, pack=1.75),
-       views=dict(hero=[-22, 13, 60, 0.7, [0, 0, 0]], rear=[156, 16, 60, 0.72, [0, 0, 0]], close=[-14, 10, 60, 0.38, [-44, 0, 9]]),
+       views=dict(hero=[-22, 13, 60, 0.7, [0, 0, 0]], rear=[156, 16, 60, 0.72, [0, 0, 0]], close=[-14, 10, 60, 0.38, [-44, 0, 9]], rooms=[162, 14, 60, 0.24, [48, 0, 6]]),
        base_note="Everything prints upright in one piece.",
        assembly=["Nothing to put together: glue the six toys to the deck in any order, the bear at one end and the robot at the other."]),
     _L("halloween", "Halloween Load", 1,

@@ -228,10 +228,39 @@ DH_Z = 17.0
 TR_Z = 28.4
 
 
+def _dollrooms(D):
+    """The dollhouse's back: six rooms to cut out of it (their ceilings slope down to the back wall, so they need no
+    support) and what stands in them: kitchen, stairs and parlour, then bedroom, bathroom and nursery."""
+    d, yb = 3.6, D - 3.6
+    cx = (-7.7, 0.0, 7.7)
+    lo, hi = 2.0, 9.0
+    cut = [M.hull_points([(x + t * 3.4, y, q) for t in both for y, q in ((yb, z), (yb, z + 3.5), (D + 0.8, z), (D + 0.8, z + top), (D, z + top))]) for x in cx for z, top in ((lo, 6.0), (hi, 5.4))]
+    b = lambda x0, y0, x1, y1, z0, z1: box([x0, yb - 0.1 + y0, z0 - 0.02], [x1, yb - 0.1 + y1, z1])
+    x, z = cx[2], lo                                                             # (seen from behind, left to right) the kitchen: range, dresser
+    g = [b(x - 3.0, 0, x - 0.4, 2.2, z, z + 2.0), b(x - 3.1, 0, x - 0.3, 2.4, z + 1.8, z + 2.1), M.cylinder(1.5, 0.42, 0.42, 14).translate([x - 2.4, yb + 0.5, z + 2.0]), along_y(rrect(x - 2.6, z + 0.4, x - 0.8, z + 1.5, 0.15), yb + 2.0, yb + 2.4)]
+    g += [M.cylinder(0.3, 0.42, 0.42, 14).translate([x - 1.1, yb + 0.6 + 0.95 * k, z + 2.05]) for k in (0, 1)]
+    g += [b(x + 0.4, 0, x + 3.1, 1.6, z, z + 1.7), b(x + 0.3, 0, x + 3.2, 1.8, z + 1.5, z + 1.8), b(x + 0.4, 0, x + 3.1, 0.6, z + 1.7, z + 3.4)] + [cyl_y(yb + 0.3, yb + 0.8, x + 0.95 + 0.8 * k, z + 2.7, 0.33, 14) for k in range(3)]
+    x = cx[1]                                                                    # the stairs and a potted palm
+    g += [b(x - 2.6 + 0.9 * k, 0, x - 1.65 + 0.9 * k, 1.8, z, z + 0.55 * (k + 1)) for k in range(6)] + [M.cylinder(1.9, 0.33, 0.33, 12).translate([x - 2.8, yb + 1.7, z - 0.02]), ball(x - 2.8, yb + 1.7, z + 2.0, 0.45, 12)]
+    g += [rev_z([(0, z - 0.02), (0.5, z - 0.02), (0.75, z + 1.0), (0, z + 1.0)], 18).translate([x + 1.4, yb + 2.6, 0])] + [chain([(x + 1.4, yb + 2.6, z + 0.9, 0.3), (x + 1.4 + 0.5 * math.cos(t), yb + 2.6 + 0.4 * math.sin(t), z + 2.0, 0.24), (x + 1.4 + 1.0 * math.cos(t), yb + 2.6 + 0.6 * math.sin(t), z + 2.7, 0.2)], 8) for t in (0.3, 1.6, 2.8, 4.7)]
+    x = cx[0]                                                                    # the parlour: fireplace, clock, armchair
+    g += [b(x - 0.4, 0, x + 3.0, 1.0, z, z + 2.3) - along_y(poly([(x + 0.5, z), (x + 2.1, z), (x + 2.1, z + 1.0), (x + 1.3, z + 1.7), (x + 0.5, z + 1.0)]), yb + 0.3, yb + 9), M.hull_points([(q, yy, zz) for q in (x - 0.4, x + 3.0) for yy, zz in ((yb, z + 2.0), (yb + 0.9, z + 2.0), (yb + 1.3, z + 2.4), (yb + 1.3, z + 2.7), (yb, z + 2.7))]), cyl_y(yb - 0.1, yb + 0.7, x + 1.3, z + 3.05, 0.5, 16)]
+    g += [b(x - 3.0, 1.0, x - 0.9, 3.0, z, z + 1.0), b(x - 3.0, 1.0, x - 2.5, 3.0, z, z + 2.3), b(x - 3.0, 1.0, x - 0.9, 1.45, z, z + 1.5), b(x - 3.0, 2.55, x - 0.9, 3.0, z, z + 1.5)]
+    x, z = cx[2], hi                                                             # the bedroom: bed, bedside table and lamp
+    g += [b(x - 1.6, 0.2, x + 2.5, 2.7, z, z + 1.1), b(x + 2.4, 0.1, x + 2.9, 2.8, z, z + 2.5), b(x - 2.0, 0.1, x - 1.5, 2.8, z, z + 1.7), M.hull_points([(q, yy, zz) for zz, e in ((z + 1.05, 0.0), (z + 1.5, 0.25)) for q in (x + 1.2 + e, x + 2.4) for yy in (yb + 0.4 + e, yb + 2.3 - e)]), b(x - 1.6, 0.1, x + 0.7, 2.8, z + 0.5, z + 1.3)]
+    g += [b(x - 3.2, 0, x - 2.3, 1.1, z, z + 1.2), rev_z([(0, z + 1.1), (0.24, z + 1.1), (0.24, z + 1.7), (0.5, z + 2.0), (0.3, z + 2.6), (0, z + 2.6)], 14).translate([x - 2.75, yb + 0.45, 0])]
+    x = cx[1]                                                                    # the bathroom: tub, basin, mirror
+    g += [M.batch_hull([ext_z(rrect(x - 2.4, yb + 0.6, x + 0.4, yb + 2.0, 0.6), z - 0.02, z), ext_z(rrect(x - 2.8, yb + 0.2, x + 0.8, yb + 2.4, 1.0), z + 1.4, z + 1.7)]) - ext_z(rrect(x - 2.3, yb + 0.7, x + 0.3, yb + 1.9, 0.6), z + 0.9, z + 5), rev_z([(0, z - 0.02), (0.6, z - 0.02), (0.36, z + 0.4), (0.33, z + 1.1), (0.85, z + 1.7), (0.85, z + 2.0), (0, z + 2.0)], 20).translate([x + 2.2, yb + 0.9, 0]), b(x + 1.6, 0, x + 2.8, 0.4, z + 2.2, z + 3.4), chain([(x + 0.3, yb + 0.1, z + 1.5, 0.24), (x + 0.3, yb + 0.35, z + 2.2, 0.24)], 8)]
+    x = cx[0]                                                                    # the nursery: a cradle, a ball and blocks
+    g += [M.hull_points([(q, yy, zz) for zz, e in ((z - 0.02, 0.35), (z + 1.3, 0.0)) for q in (x - 0.2 + e, x + 2.8 - e) for yy in (yb + 0.7 + e, yb + 2.4 - e)]) - box([x + 0.2, yb + 1.05, z + 0.8], [x + 2.4, yb + 2.05, z + 5]), M.hull_points([(q, yy, zz) for q in (x + 1.7, x + 2.85) for yy, zz in ((yb + 0.65, z + 1.2), (yb + 2.45, z + 1.2), (yb + 2.1, z + 2.3), (yb + 1.0, z + 2.3))]) - box([x + 1.0, yb + 1.05, z + 0.8], [x + 2.4, yb + 2.05, z + 1.9])]
+    g += [ball(x - 1.0, yb + 2.4, z + 0.55, 0.7, 18) ^ box([-50, -50, z - 0.02], [50, 50, 50]), b(x - 3.0, 0.4, x - 1.9, 1.5, z, z + 1.0), b(x - 2.0, 0.9, x - 1.0, 1.9, z, z + 1.0), b(x - 2.5, 0.6, x - 1.5, 1.6, z + 0.9, z + 1.9)]
+    return union(cut), union(g)
+
+
 @solid
 def dollhouse():
-    """A dollhouse 8 ft wide: clapboards, a porch with turned posts and a panelled door, bay windows either side, then the
-    slate mansard with three dormers, scalloped shingles, cresting and chimneys."""
+    """A dollhouse 8 ft wide: clapboards, a porch with turned posts and a panelled door, six furnished rooms open at the
+    back, then the slate mansard with three dormers, scalloped shingles, cresting and chimneys."""
     W, D, h = 12.0, 8.0, DH_Z
     m = [box([-W - 1.0, -D - 3.6, 0], [W + 1.0, D + 1.0, 1.4]), box([-W, -D, 1.3], [W, D, h - 1.0])]
     # clapboards
@@ -245,8 +274,9 @@ def dollhouse():
         return [along_y((o.offset(0.65, JoinType.Miter) - o).translate((cx, z0)), -D - 0.75, -D + 0.05), along_y(cs_union([CS.square((0.42, ht)).translate((-0.21, 0)), CS.square((w, 0.42)).translate((-w / 2, ht * 0.5 - 0.21))]).translate((cx, z0)), -D - 0.55, -D + 0.05),
                 along_y(poly([(-w / 2 - 1.0, ht + 0.6), (w / 2 + 1.0, ht + 0.6), (0, ht + 1.9)]).translate((cx, z0)), -D - 0.85, -D + 0.05), box([cx - w / 2 - 0.9, -D - 1.0, z0 - 0.9], [cx + w / 2 + 0.9, -D + 0.05, z0 - 0.4])]
     holes = [along_y(rrect(-1.3, 0, 1.3, 3.8, 0.1).translate((x, 10.0)), -D - 5, -D + 0.6) for x in (-8.4, 0, 8.4)] + [along_y(rrect(-1.3, 0, 1.3, 4.2, 0.1).translate((x, 3.6)), -D - 5, -D + 0.6) for x in (-8.4, 8.4)]
-    solid_ = union(m) - union(holes)
-    parts = [solid_]
+    rooms, goods = _dollrooms(D)
+    solid_ = union(m) - union(holes) - rooms
+    parts = [solid_, goods]
     for x in (-8.4, 0, 8.4):
         parts += win(x, 10.0, 2.6, 3.8)
     for x in (-8.4, 8.4):
@@ -453,7 +483,7 @@ def skeleton():
 @solid
 def haunted_house():
     """A crooked haunted house 9 ft wide: every wall out of true, boarded windows, a sagging porch and a door like a mouth;
-    then the witch's-hat roofs, all in patched shingles, with a bent chimney and a bat for a weathervane."""
+    a cellar hatch behind, then the witch's-hat roofs, all in patched shingles, with a bent chimney and a bat for a weathervane."""
     h = HH_Z
     tilt = lambda x, y, z: (x * (1 + 0.012 * z) + 0.05 * z, y * (1 + 0.010 * z), z)
     bx = lambda x0, x1, y0, y1, z0, z1, k=1.0: M.hull_points([tilt(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)])
@@ -490,6 +520,8 @@ def haunted_house():
             add += [put(CS.square((w + 2.0, 0.95)).translate((-w / 2 - 1.0, -0.47)).rotate(b).translate((0, ht * q)), -0.6, 1.25) for b, q in ((14, 0.3), (-11, 0.68))]
         return put(o, -0.75, 3), add
     W = [window(-5.6, 9.4, 2.6, 4.0, -6.0, 5, True), window(-0.4, 9.6, 2.6, 4.0, -6.0, -6, False), window(7.9, 9.2, 3.0, 4.6, -8.4, 7, False), window(7.6, 3.0, 2.8, 3.8, -8.4, -5, True)]
+    B = [window(5.4, 9.3, 2.6, 4.0, -7.0, -6, True), window(-0.8, 9.6, 2.6, 4.0, -7.0, 5, False), window(-1.2, 3.0, 2.8, 3.8, -7.0, -4, True), window(-8.4, 9.2, 2.8, 4.2, -0.4, 5, False)]       # the back's
+    W += [(q[0].rotate([0, 0, 180]), [v.rotate([0, 0, 180]) for v in q[1]]) for q in B]
     house -= union([q[0] for q in W])
     m.append(house)
     for q in W:
@@ -504,6 +536,9 @@ def haunted_house():
         m.append(chain([(x, -9.4, 1.8, 0.7), (x + b, -9.4, 4.6, 0.62), (x, -9.4, 7.8, 0.75)], 14))
         m += [along_y(poly([(x, 5.7), (x, 7.7), (x + t * 2.0, 7.7)] if t > 0 else [(x, 5.7), (x + t * 2.0, 7.7), (x, 7.7)]), -9.7, -9.1) for t in ((1,) if x < -3 else (-1,))]
         m.append(along_x(poly([(-9.0, 5.7), (-9.0, 7.7), (yy + 0.1, 7.7), (yy + 0.1, 5.9)]), x - 0.35, x + 0.35))
+    # the cellar hatch at the back: two sloping doors with strap hinges and a ring
+    hatch = lambda x0, x1, e: M.hull_points([(x, y, z) for x in (x0, x1) for y, z in ((6.9, 0.9), (9.6 + e, 0.9), (9.6 + e, 1.5 + e), (6.9, 4.9 + 1.4 * e))])
+    m += [hatch(-7.9, -3.0, 0.0)] + [hatch(x - 1.05, x + 1.05, 0.3) for x in (-6.6, -4.3)] + [hatch(x - 0.85, x + 0.85, 0.5) ^ box([-20, y, 0], [20, y + 0.5, 9]) for x in (-6.6, -4.3) for y in (7.7, 8.9)] + [ball(x, 8.55, 3.2, 0.42, 10) for x in (-5.8, -5.1)]
     # eaves, flaring out to the colour change
     T = lambda x0, x1, y0, y1, e, z: [tilt(x, y, h)[:1] + (tilt(x, y, h)[1],) + (z,) for x in (x0 - e, x1 + e) for y in (y0 - e, y1 + e)]
     for x0, x1, y0, y1 in ((-9.0, 5.0, -6.0, 7.0), (3.4, 11.4, -8.4, 0.4)):
