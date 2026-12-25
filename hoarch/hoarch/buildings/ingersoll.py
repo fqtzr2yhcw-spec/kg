@@ -871,7 +871,7 @@ class House:
         for i, ((a, b), n) in enumerate(zip(sides, ln)):
             f = Fc(a, b)
             L = f.L
-            e0 = e1 = 2.3 if i in (0, 4) else 1.9
+            e0, l0, e1, l1 = ((2.0, 1.15, 2.7, 2.25), (2.7, 2.25, 2.0, 1.15), (2.7, 2.25, 2.7, 2.25), (2.0, 1.15, 2.7, 2.25), (2.7, 2.25, 2.0, 1.15))[i]      # ribs and glass clear of the corners
             q = (L - e0 - e1 + 1.6) / n
             w = q - 1.6
             H = z1 - z0
@@ -880,19 +880,14 @@ class House:
             cut.append(ext(lights - tr, -t - 1, 3).transform(_at(f.A, 0, z0)))
             rel += [ext(rect(e0 + q * k - 1.25, 5.0, e0 + q * k - 0.35, H - 3.2), -0.3, 0.5).transform(_at(f.A, 0, z0)) for k in range(1, n)]
             # glass, and what grows behind it
-            l0 = l1 = 2.7
-            if i == 0:
-                l0, l1 = 1.3, 2.7
-            if i == 4:
-                l0, l1 = 2.7, 1.3
             g = rect(l0, 0.2, L - l1, H - 0.2)
             pl = []
             m0, m1 = l0 + 0.6, L - l1 - 0.6
             for c, hh in ([(L * 0.30, 19.0), (L * 0.72, 23.0)] if n > 2 else [(L * 0.5, 23.0 if i == 1 else 19.0)]):
-                for ang, ll in ((90, hh), (62, hh * 0.86), (118, hh * 0.86), (36, hh * 0.62), (144, hh * 0.62)):
+                for ang, ll in ((90, hh), (54, hh * 0.80), (126, hh * 0.80)):
                     r = math.radians(ang)
                     pts = [(c + 0.3 * math.cos(r), 5.0), (c + ll * 0.36 * math.cos(r), 5.0 + ll * 0.52 * math.sin(r) + ll * 0.06), (c + ll * 0.64 * math.cos(r), 5.0 + ll * (0.98 if ang == 90 else 0.80) * math.sin(r))]
-                    pl.append(X.frond(pts, 5.6, 1.9, 0.6, lean=50))
+                    pl.append(X.frond(pts, 4.6, 2.3, 0.6, lean=50))
             gr = (cs_union(pl) + rect(m0, 1.0, m1, 6.6)) ^ rect(m0, 0.8, m1, H - 1.0)
             gr = X.open_(gr, 0.24)
             A = _at(f.A, 0, z0, -t - 1.45)
@@ -931,7 +926,7 @@ class House:
         hips = [X.main_(poly(np.array([a + n_ * 0.95, b_ + n_ * 0.95, b_ - n_ * 0.95, a - n_ * 0.95]))) if poly(np.array([a + n_ * 0.95, b_ + n_ * 0.95, b_ - n_ * 0.95, a - n_ * 0.95])).area() > 0 else poly(np.array([a + n_ * 0.95, b_ + n_ * 0.95, b_ - n_ * 0.95, a - n_ * 0.95])[::-1]) for a, b_, n_ in self._hips()]
         cage = shell ^ slab(cs_union(ribs + hips), 0, 199)
         cage = cage + (shell ^ slab(lim, z + 1.0, z + 2.4)) + (shell ^ slab(lim ^ rect(-76.0, 90, -74.2, 160), 0, 199))
-        cage = cage + slab(crown.offset(1.7, MIT, 4.0) ^ lim, zt + 0.02, zt + 1.4) + (shell ^ slab(lim, zt - 1.2, zt + 0.1))
+        cage = cage + slab((crown.offset(1.7, MIT, 4.0) ^ lim) - self._hood(10.3), zt - 0.4, zt + 0.1) + slab(crown.offset(1.7, MIT, 4.0) ^ lim, zt, zt + 1.4) + (shell ^ slab(lim, zt - 1.2, zt + 0.1))
         xm, ym = (cb[0] + cb[2]) / 2, (cb[1] + cb[3]) / 2
         cr = crown.offset(0.9, MIT, 4.0) ^ lim
         for x in np.linspace(cb[0] + 0.4, cb[2] - 1.6, max(3, round((cb[2] - cb[0]) / 3.4))):
