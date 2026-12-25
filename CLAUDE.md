@@ -112,6 +112,10 @@ uniqueness tables are in `hoarch/COLLECTION.md`.
   is fine. The Camellia's pierced 0.8 mm ring brackets printed as strings.
 - Flatcar loads: no whole vehicles (tanks, military trucks, excavators, dozers, crawler tractors);
   they don't look good. Parts loads are good (buckets, engines, cylinders, wheelsets and so on).
+- Flatcar loads must be realistic (the owner, December 2026, on the attractions batch: "i dont really like these
+  loads... there not realistic ... in the future lets focus on realistic loads"). Model freight a railroad really hauls:
+  industrial, railroad, oilfield, power, construction and farm equipment parts, the way it is really blocked and tied
+  down. No novelty loads (toys, holiday figures, animals, fantasy). Start each new load from a real shipment.
 - No weak connections in any model (November 2026). The pony truss's floor-beam bundle, two layers
   high on three small timbers, lifted off the plate even with a brim:
   - keep pieces lower than they are wide, on full-width timbers;

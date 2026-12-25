@@ -229,7 +229,7 @@ def scene_signals():
     a, t, H = 90 - RACK_A, math.tan(math.radians(RACK_A)), 14.0
     sg = crossing_sign()
     for sy in both:
-        for part, col in ((sg ^ box([-50, -50, -1], [50, 50, XS_Z]), "Yellow"), (sg ^ box([-50, -50, XS_Z], [50, 50, 9]), "Black")):
+        for part, col in ((sg.trim_by_plane((0, 0, -1), -XS_Z - 1e-3), "Yellow"), (sg.trim_by_plane((0, 0, 1), XS_Z + 1e-3), "Black")):
             q = part.rotate([a, 0, 0])
             q = q if sy < 0 else q.rotate([0, 0, 180])
             up = 3.2 + 6.8 * math.cos(math.radians(RACK_A))
@@ -343,7 +343,7 @@ def model_board():
     gap = lambda x0, x1, y, cuts: [T((p + 0.25, y), (q - 0.25, y)) for p, q in zip([x0] + cuts, cuts + [x1])]
     cs += gap(1.6, 30.0, Y[1], [7.0, 12.4, 18.6, 24.6]) + gap(1.6, 30.0, Y[2], [5.4, 10.8, 20.2, 26.0])
     cs += [T((8.0, Y[1]), (10.2, Y[2])), T((21.4, Y[2]), (23.6, Y[1])), T((12.8, Y[2]), (15.0, Y[3]), (28.6, Y[3])), T((13.6, Y[1]), (15.8, Y[0]), (24.0, Y[0]), (26.2, Y[1])), T((3.0, Y[2]), (5.2, Y[3]), (9.4, Y[3]))]
-    for x, y, s in ((6.2, Y[1], -1), (6.2, Y[2], 1), (11.6, Y[1], -1), (19.4, Y[2], 1), (25.4, Y[1], -1), (25.0, Y[2], 1), (17.0, Y[3], 1), (17.8, Y[0], -1), (28.0, Y[1], -1)):
+    for x, y, s in ((6.2, Y[1], -1), (6.2, Y[2], 1), (11.6, Y[1], -1), (19.4, Y[2], 1), (25.4, Y[1], -1), (25.0, Y[2], 1), (22.6, Y[3], 1), (18.8, Y[0], -1), (28.0, Y[1], -1)):
         cs += [stroke([(x, y + s * 0.75), (x, y + s * 1.25)], 0.42), circle((x, y + s * 1.55), 0.42, 14)]
     cs += [circle((3.0 + 2.13 * k, 2.0), 0.48, 16) for k in range(13)]
     t = text_cs("TOWER 9", 1.35, font="grotesque", grow=0.09, track=0.35); q = t.bounds()
@@ -416,7 +416,7 @@ def scene_interlocking():
     d = control_desk()
     _place(s, d, "Mistletoe Green", None, x + 17.0, zd)
     b = model_board()
-    for part, col in ((b ^ box([-50, -50, -1], [50, 50, MB_Z]), "Black"), (b ^ box([-50, -50, MB_Z], [50, 50, 9]), "Ivory White")):
+    for part, col in ((b.trim_by_plane((0, 0, -1), -MB_Z - 1e-3), "Black"), (b.trim_by_plane((0, 0, 1), MB_Z + 1e-3), "Ivory White")):
         F._put(s, col, part.rotate([90, 0, 0]).translate([x + 17.0 - 15.8, 4.62, zd + 14.52]))
     x += 34.0 + 1.8
     _place(s, rodding(), "Cocoa Brown", (RD_Z, "Silver"), x + 20.5, zd, y=7.4)

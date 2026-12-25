@@ -1,5 +1,9 @@
 # Attractions flatcar loads (12 planned), for the 0.2 mm nozzle: museum, holiday, resort and zoo, lineside
 
+**The last batch of its kind.** The owner, December 2026, on seeing it: "i dont really like these loads... there not
+realistic. finish them. but in the future lets focus on realistic loads." The batch was finished as planned; new loads
+start from real shipments (the rule is in `CLAUDE.md`).
+
 The owner, December 2026, after the showpiece batch and the city buildings: "Start the pilots". Same standard as the
 batches before it (LOADS_SHOWPIECE.md): the 0.2 mm nozzle at 0.10 mm layers, pieces in their colours with at most one
 change each, no supports, no weak connections, no floating regions, H2C projects, original designs and generic
