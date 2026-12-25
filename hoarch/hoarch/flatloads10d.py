@@ -52,7 +52,7 @@ def eye_y(x, y, zc, r, z, w=1.2):
 
 
 # ================================================================== 1. the shovel's dipper
-DP_Z = 24.9                  # red below, the lip and teeth in steel above
+DP_Z = 25.0                  # red below, the lip and teeth in steel above
 DS_Z = 2.4
 DP_H = 24.0
 _dx0 = lambda z: -13.0 + 0.045 * z
@@ -249,7 +249,7 @@ def drag_bucket():
             m.append(along_y(CS.hull(cs_union([circle((17.6, 6.6), 2.0, 28), CS.square((3.0, 9.6)).translate((11.0, 0)), CS.square((2.0, 1.0)).translate((15.4, 0))])) - circle((17.8, 6.8), 0.8, 20), y0 + d - 0.55, y0 + d + 0.55))
         m.append(boss_y(-7.0, 10.4, 2.3, s * 13.9, s * 16.5, 2.4) + cyl_y(*sorted((s * 14.2, s * 16.8)), -7.0, 10.4, 1.2, 22))
         m.append(ext_z(rrect(-23.0, min(s * 6.0, s * 14.4), -14.0, max(s * 6.0, s * 14.4), 3.0) ^ at(0, 0.8), 0, 1.4))
-    arch = poly([(-15.9, 12.0), (-15.9, 18.6), (-7.2, 27.3), (7.2, 27.3), (15.9, 18.6), (15.9, 12.0)]) - poly([(-13.7, 8.0), (-13.7, 17.2), (-5.6, 25.1), (5.6, 25.1), (13.7, 17.2), (13.7, 8.0)])
+    arch = poly([(-15.9, 12.0), (-15.9, 17.2), (-5.8, 27.3), (5.8, 27.3), (15.9, 17.2), (15.9, 12.0)]) - poly([(-13.7, 8.0), (-13.7, 15.3), (-3.9, 25.1), (3.9, 25.1), (13.7, 15.3), (13.7, 8.0)])
     m.append(along_x(arch, 8.2, 12.2) ^ (M.cube([200, 200, 200], True).translate([0, 0, 114.2]) + loft(at(12.0, 0.0), 12.0, at(14.21, 0.9), 14.21)))
     m.append(along_x(arch.offset(-0.55, JoinType.Miter), 7.7, 12.7) ^ box([-50, -50, H - 0.5], [50, 50, 60]))
     m += [along_y(CS.hull(cs_union([circle((10.2, 28.6), 1.5, 24), CS.square((4.4, 0.6)).translate((8.0, 26.8))])) - circle((10.2, 28.6), 0.6, 16), y - 0.55, y + 0.55) for y in (-4.6, -2.4, 2.4, 4.6)]

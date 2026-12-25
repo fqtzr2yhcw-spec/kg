@@ -11,6 +11,9 @@ from .loads2 import _TAIL, _load, _p
 
 
 def _L(key, *a, **k):
+    for pc in a[3]:                                                        # colour changes fall on whole 0.2 mm steps
+        ch = pc.get("change")
+        assert not ch or abs(ch[0] / 0.2 - round(ch[0] / 0.2)) < 1e-6, (key, pc["name"], ch)
     return _load(key, *a, scene={k: v for m in (H, B, C, D, E, G) for k, v in m.SCENES.items()}[key], **{"join": True, **k})       # (join: pieces glue to each other)
 
 

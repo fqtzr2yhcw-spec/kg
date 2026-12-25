@@ -309,7 +309,7 @@ def scene_cornhead():
 
 # ================================================================== 3. new rail
 RL_L = 136.5                                # 39 ft
-RL_H = 2.13                                 # 136 lb rail, 7 5/16 in high
+RL_H = 2.2                                  # 136 lb rail, 7 5/16 in high, rounded up to a whole layer
 RL_N, RL_S = 15, 2.1
 RL_TX = [9.0, 32.6, 56.2, 79.8, 103.4, 127.0]
 RL_ST = 0.95                                # strips between tiers
