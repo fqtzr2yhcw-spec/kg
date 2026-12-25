@@ -263,6 +263,17 @@ def over_chain(top, h, foot, t=1.1):
     return union(q)
 
 
+def tie_chain(ya, yb, h, foot=32.6, t=1.1):
+    """A chain over a load that is not in the middle of the car: across its top from ya to yb at h, down to the plates ``foot`` apart."""
+    def side(y):                                                          # the left side, its top at y < 0 or not
+        d = y + foot / 2
+        x0, x1 = -foot / 2 - 0.5, -foot / 2 + 1.9
+        L = math.hypot(d, h)
+        k = min(0.5, 6.5 / L)
+        return [chain_flat([(-foot / 2, 0.4), (y, h)], t=t), binder(-foot / 2 + d * k, 0.4 + (h - 0.4) * k, math.degrees(math.atan2(h, d)), t + 0.25), ext_z(circle((y, h), 0.62, 16), 0, t), ext_z(rrect(x0, 0.0, x1, 1.5, 0.3), 0, t + 0.5)]
+    return union(side(ya) + [q.mirror([1, 0, 0]) for q in side(-yb)] + [chain_flat([(ya, h), (yb, h)], t=t)])
+
+
 @solid
 def body_chains():
     """The V of tie-down chain off one end of the body, flat: two runs with their ratchet binders to the stake pockets' hooks."""

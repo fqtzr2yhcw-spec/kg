@@ -165,6 +165,15 @@ ZIPNAMES = {
     "dumpbody": "Haul_Truck_Dump_Body_Load",
     "dozer": "Dozer_Blade_and_Tracks_Load",
     "craneboom": "Crane_Boom_Load",
+    "dipper": "Mining_Shovel_Dipper_Load",
+    "dragline": "Dragline_Bucket_Load",
+    "exboom": "Excavator_Boom_and_Stick_Load",
+    "towercrane": "Tower_Crane_Load",
+    "fabsteel": "Fabricated_Building_Steel_Load",
+    "segments": "Tunnel_Lining_Segment_Load",
+    "culvert": "Corrugated_Culvert_Load",
+    "cornhead": "Combine_Corn_Head_Load",
+    "rail": "Bundled_Rail_Load",
     "signals": "Signals_and_Crossing_Gates_Load",
     "interlocking": "Interlocking_Tower_Load",
     "turntable": "Water_Column_and_Turntable_Load",
@@ -186,7 +195,7 @@ FINE = ("locoengine", "drivers", "castings", "bop", "xtrees", "mast", "pumpjack"
         "stills", "brewhouse", "columnstill", "bottling", "vault", "bells", "press", "organ", "minehoist", "stampmill", "ballmill", "conecrusher",
         "carousel", "ferris", "coaster", "lens", "buoys", "diving", "bandmill", "logcarriage", "donkey", "telescope", "radar", "cyclotron",
         "museum", "christmas", "skilift", "monument", "egypt", "toys", "halloween", "zoo", "windmill", "signals", "interlocking", "turntable",
-        "dumpbody", "dozer", "craneboom")
+        "dumpbody", "dozer", "craneboom", "dipper", "dragline", "exboom", "towercrane", "fabsteel", "segments", "culvert", "cornhead", "rail")
 
 # The second batch of scenery packs (SCENERY_BATCH2.md), made for the same nozzle and layer.
 SCENE_ZIPNAMES = {
