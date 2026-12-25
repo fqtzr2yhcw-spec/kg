@@ -926,7 +926,7 @@ class House:
         hips = [X.main_(poly(np.array([a + n_ * 0.95, b_ + n_ * 0.95, b_ - n_ * 0.95, a - n_ * 0.95]))) if poly(np.array([a + n_ * 0.95, b_ + n_ * 0.95, b_ - n_ * 0.95, a - n_ * 0.95])).area() > 0 else poly(np.array([a + n_ * 0.95, b_ + n_ * 0.95, b_ - n_ * 0.95, a - n_ * 0.95])[::-1]) for a, b_, n_ in self._hips()]
         cage = shell ^ slab(cs_union(ribs + hips), 0, 199)
         cage = cage + (shell ^ slab(lim, z + 1.0, z + 2.4)) + (shell ^ slab(lim ^ rect(-76.0, 90, -74.2, 160), 0, 199))
-        cage = cage + slab((crown.offset(1.7, MIT, 4.0) ^ lim) - self._hood(10.3), zt - 0.4, zt + 0.1) + slab(crown.offset(1.7, MIT, 4.0) ^ lim, zt, zt + 1.4) + (shell ^ slab(lim, zt - 1.2, zt + 0.1))
+        cage = cage + slab((crown.offset(1.7, MIT, 4.0) ^ lim) - self._hood(10.3), zt - 0.4, zt + 0.1) + slab((crown.offset(1.7, MIT, 4.0) - crown.offset(-0.1, MIT, 4.0)) ^ lim, zt, zt + 0.41) + slab((crown.offset(1.7, MIT, 4.0) - crown.offset(-0.9, MIT, 4.0)) ^ lim, zt + 0.4, zt + 1.4) + (shell ^ slab(lim, zt - 1.2, zt + 0.1))
         xm, ym = (cb[0] + cb[2]) / 2, (cb[1] + cb[3]) / 2
         cr = crown.offset(0.9, MIT, 4.0) ^ lim
         for x in np.linspace(cb[0] + 0.4, cb[2] - 1.6, max(3, round((cb[2] - cb[0]) / 3.4))):
