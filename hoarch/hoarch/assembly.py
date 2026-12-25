@@ -25,7 +25,7 @@ back of the leaves, inside the house.
 
 # Buildings designed so that nothing relies on a brim (the owner's brims don't stick): their notes say so
 # in place of COMMON_TOP's brim sentence, and their Bambu projects have the brim off.
-NO_BRIM = {"aurelia", "calloway", "dockett", "donnelly", "ellery", "halfway", "halloran", "harkness", "lockridge", "tannenbrook", "thistledown", "windward"}
+NO_BRIM = {"aurelia", "bowdry", "calloway", "dockett", "donnelly", "ellery", "halfway", "halloran", "harkness", "lockridge", "tannenbrook", "thistledown", "windward"}
 _BRIM = """Brim ON (Bambu 'Auto' is fine) for the tall or thin parts: wall shells, roof, the porch tops
 (they print upside down on the roof's flat top, the posts and railings standing up), chimneys,
 finials, and the flat gable ornaments and lace. Windows and doors"""
@@ -42,10 +42,15 @@ FRAMES = {"aurelia": ("Windows_Silver", "Windows_Red", "Windows_Turquoise"), "ha
           "calloway": ("Windows_Green", "Windows_Rust"), "dockett": ("Windows_Stone", "Windows_Leaves"), "windward": ("Windows_Silver", "Windows_Wood"),
           "ellery": ("Windows_White", "Windows_Green"),
           "halloran": ("Windows_Cream", "Windows_Blue"),
-          "lockridge": ("Windows_Iron",),
+          "lockridge": ("Windows_Iron",), "bowdry": ("Windows_Green",),
           "donnelly": ("Windows_Donnelly", "Windows_Donnelly_Shops", "Windows_Brandt", "Windows_Brandt_Shops")}
 # Buildings whose windows are printed dark, glass and sashes together, and change to the frame's colour: no painting of glass.
-DARK_GLASS = {"lockridge": """The windows are printed in two colours:
+DARK_GLASS = {"bowdry": """The windows and doors
+start in green, their sashes and leaves, and change once to buff, their stone frames, at 2.2 mm.
+Dark glass, as in the pictures: start those plates in black or dark grey instead and go to green on
+the first layer above 0.8 mm (the Bambu project does this by itself), or paint the panes from
+behind. Nothing else on them needs painting.
+""", "lockridge": """The windows are printed in two colours:
 glass and sashes dark iron, the frame cream, one change at 2.2 mm. Nothing on them needs painting.
 """, "halloran": """The windows are cream with
 dark glass: the first 0.4 mm (two layers) of each is its glass, so start that plate in black or dark
@@ -2281,6 +2286,38 @@ their frames only. One change each: water blue to white foam, roofs slate to pal
 white, strips, signs and bridge panels green to white, courses white to green, dials white to green, the office door green
 to white.
 """),
+    "bowdry": ("THE BOWDRY COUNTY COURTHOUSE - FOUR FRONTS UNDER A CLOCK TOWER", """  The four fronts are alike but for their carving, so nothing here has a back. Parts numbered 1 to 4 go round the building:
+  1 on the front, 2 on the right, 3 behind, 4 on the left; a porch and its balcony stand at the right hand of their front.
+  1. At the bench: press every window and door into its wall ring from outside. The twelve lintels of the
+     ground floor are all carved differently; they go in any order. Glue a GABLE-LIGHT behind each
+     GABLE, bars showing through the three lights; a DIAL into each round bed of CLOCK-STAGE, the twelve up; a DORMER on each
+     dormer of TOWER-ROOF; a LUCARNE on each of the eight small gables of ROOF.
+  2. FOUNDATION into the groove in the SQUARE. The four STEPS against its round corners.
+  3. WALLS-1 into the groove in the top of the FOUNDATION, its corner blocks in their beds.
+  4. The four PORCHes, each straight down: six pegs under the columns into six holes in the floor. The back of its deck
+     glues to the wall.
+  5. COURSE down over the pins on WALLS-1, then WALLS-2 over the same pins. A BALCONY on the edge of each porch's
+     deck, its word outward (CLERK, SHERIFF, JUDGE, TAXES).
+  6. CORNICE-1 over the pins on WALLS-2. CORNICE-2 on it, its blocks hanging against the red band all round.
+  7. The four GABLEs, bottom edge in the slots of the cornice, then the ROOF straight down between their backs. A TURRET in
+     each round bed on the left of a gable, a PIER in each square bed on the right.
+  8. The tower, each stage on the lip of the one below: TOWER-SHAFT down into the well in the roof until it sits on the ledge;
+     TOWER-BELT-1; BELL-FRAME on the belt's floor, the BELL's headstock in the
+     saddles of its two trestles; BELFRY over them; TOWER-BELT-2;
+     CLOCK-STAGE; TOWER-CORNICE-1 and TOWER-CORNICE-2; TOWER-ROOF; the four TOWER-CAPs in the round beds at its corners;
+     the EAGLE, its plug in the hole at the top.
+  9. The square: the four LAWNs in their beds, the one with the square bed at the front. SETTLERS-STONE there, the FOUNTAIN
+     behind, a GUN-BLOCK with its GUN on either side. Two BENCHes to a lawn, in the shallow beds against the wall.
+     The eight LAMPs in the holes at the top of the steps, each by its peg.
+""", """Peel off the thin feet first (the LAMPs, the BELL and the EAGLE): bend the sheet down along its scored line.
+Walls, CORNICE-1, balconies, turrets, piers, roofs, tower stages, steps, lawns and the square print upright; FOUNDATION, COURSE,
+CORNICE-2, the PORCHes, both TOWER-BELTs, TOWER-CORNICE-2 and the BELL upside down; gables, dials, dormer and lucarne faces on
+their backs. The windows (the Windows_ plates) print face up with supports ON, which stand under their frames only. One
+change each: walls, balconies, gables, belfry and clock stage red to buff; COURSE, CORNICE-1, the belts and
+TOWER-CORNICE-1 buff to red; the porches buff to granite, their columns; CORNICE-2 slate to buff; turrets and piers red to
+slate; the great roof slate to red, its ridge tiles; dials buff to iron, their hands and hours; dormer and lucarne
+faces iron to buff; the tower's caps red to gold; lamps iron to buff, their globes.
+"""),
     "lockridge": ("LOCKRIDGE & VANE - A CORNER DEPARTMENT STORE", """  1. At the bench: press every window into its wall ring from outside. Glue the seven SHOW pictures on the inside of WALLS-1,
      one behind each big opening, picture outward: trunks, gowns, tea, toys along the front from the round corner;
      cloth, hats, lamps along the side. BOW-3 and BOW-4, the dark curved glass, go inside the round corner of WALLS-3
@@ -2403,6 +2440,7 @@ JOINERY = dict(
     ellery="wall rings stacked on corner pins through every string course; the mill over the water held between the other two; the coverlet strips under a shelf and up round its brackets; the wheel on a six-sided axle that lies in a notch on the pit wall and a hole in the mill; monitor strips between the gables; the bell cast in one with its frame, in two pockets; the footbridge's panels and everything in the yards in a groove or a pocket",
     halloran="wall rings stacked on square pins through every cornice; each frieze one ring with the corner boards of the floor below hanging from it; the round corner a carved screen a floor high over a curved dark pane; six porch tiers, each one piece from its posts and railings to the floor above, on square pegs; two stair flights each one flat piece with treads, strings and railings, meeting at one newel; washing lines in notches across the posts; the roof in one piece of slate courses with its gable and dormer; chimneys, loft and garden in pockets",
     lockridge="wall rings stacked on square pins through every course; each street's ironwork one flat plate a floor, glued by its whole back; the show windows flat pictures glued inside; the round corner's bronze in two curved shells over curved glass; the canopy in one piece in a groove; the skylight's ribs a star of walls that drops into slots in the glass; tea room, stair head and planters in pockets in the roof; built-in feet to peel off instead of a brim",
+    bowdry="wall rings stacked on corner pins through every cornice; each porch one piece from its columns to its deck, on six pegs in the floor; gables in slots in the cornice, turrets and piers in round and square beds beside them; the tower's shaft standing on a ledge deep inside the roof, every stage above it over a lip on the one below; the bell's headstock in the saddles of two solid trestles on a floor that fills the belfry; caps in sockets round the tower's roof, the eagle on a plug; lamps on pegs, lawns, benches and guns in beds; built-in feet to peel off instead of a brim",
     donnelly="each fire escape landing one piece with its rails and the flight above it, on two brackets of the string course, three tongues locked under the wall of the next floor; wall rings stacked on pins through every string course; each crest in a slot in the crown with a buttressed back; frieze, wall signs and shopfronts in shallow beds; fences, stoops and everything in the yards and on the roofs in a groove or a pocket; two hidden keys under the pavement to join the pair",
     halfway="each canopy in one piece with its two thick tapered piers, the feet in sockets under glazed collars, the other end on the belt and glued to the parapet and the tower; the tower's lifts on square lips with long sign panels let in across the joint; pegs on the wall tops and the belt; friezes, pilasters and signs in shallow beds; built-in feet to peel off instead of a brim; everything on the forecourt in a pocket",
     ashgrove="the passage a vaulted liner of its own, printed upside down, the ground storey lowered over it; the stone arch faces flush on its ends; the jettied upper storey on the joist cornice; the bargeboards glued by their whole backs; ridge and hip rolls printed with the tiles",
@@ -2435,6 +2473,7 @@ ZIPNAME.update({"windtower": "Wind_Tower_Section_Load", "nacelle": "Wind_Nacelle
 ZIPNAME["halfway"] = "Halfway_Station_and_Cafe"
 ZIPNAME["ellery"] = "Ellery_Mills"
 ZIPNAME["lockridge"] = "Lockridge_and_Vane"
+ZIPNAME["bowdry"] = "Bowdry_County_Courthouse"
 ZIPNAME["halloran"] = "Halloran_Three_Decker"
 ZIPNAME["donnelly"] = "Donnelly_Tenements"
 from .loadnames import ZIPNAMES as _LOADS2       # the second series (hoarch.flatloads2)

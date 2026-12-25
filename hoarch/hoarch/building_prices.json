@@ -152,6 +152,15 @@
 "net_kit": 58,
 "style": "Timber coaling tower"
 },
+"bowdry": {
+"built": 329,
+"kit": 149,
+"minutes": 2039,
+"name": "The Bowdry County Courthouse",
+"net_built": 258,
+"net_kit": 107,
+"style": "Texan Romanesque county courthouse with four fronts, a clock tower and its square"
+},
 "brendan": {
 "built": 169,
 "kit": 84,
