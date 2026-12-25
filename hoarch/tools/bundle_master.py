@@ -30,7 +30,9 @@ from hoarch.packs import PACKS
 from hoarch.versions import version
 
 LIMIT = 390 * 2 ** 20
-SHEETS = [os.path.join(OUT, "listings", f"HO_{x}_Pricing_and_Listings.md") for x in ("Buildings", "City_and_Factory_Buildings", "Flatcar_Loads", "Scenery_Packs")]
+SHEETS = [os.path.join(OUT, "listings", f"HO_{x}.md") for x in ("Building_Price_List", "Buildings_Pricing_and_Listings", "City_and_Factory_Buildings_Pricing_and_Listings",
+                                                                       "Flatcar_Loads_Pricing_and_Listings", "Scenery_Packs_Pricing_and_Listings")]
+PRICES = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "hoarch", "building_prices.json")))
 HELD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "hoarch", "master.json")
 SERIES = ((1, 10, "Houses"), (11, 20, "Main_Street"), (21, 30, "Houses"), (31, 50, "Colonials"), (51, 60, "Craftsman"),
           (61, 70, "Railroad_and_Town"), (71, 80, "Engine_Terminal"), (81, 90, "Mansards"), (91, 100, "Grand_Houses"), (101, 114, "New_Layouts"), (115, 126, "City_and_Factory"))
@@ -78,7 +80,8 @@ def main(add=False):
         a, b, series = next(s for s in SERIES if s[0] <= n <= s[1])
         stem = AS.ZIPNAME.get(k, k.capitalize())
         folder = f"Buildings/{a:03d}-{b:03d}_{series}/{n:03d}_{stem}"
-        line = f"  {n:>3d}  {name:<42s} v{version(k):<5s} "
+        pr = PRICES[k]
+        line = f"  {n:>3d}  {name:<42s} v{version(k):<5s} kit ${pr['kit']:<4d} built ${pr['built']:<4d} "
         was = held["buildings"].get(k)
         if was == version(k):
             houses.append(line.rstrip())
