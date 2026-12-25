@@ -657,7 +657,7 @@ class Court:
         for k in range(4):
             m = m + dorm.rotate([0, 0, 90.0 * k]) - _pos(ext(prof, yf, yf + 3).transform(to)).rotate([0, 0, 90.0 * k])
         hollow = M.hull_points(quad4(base - 1.9, zb - 1) + quad4(base - 1.9, ZT) + quad4(1.0, zt - 9.0)) + slab(sq(base - 1.9), zb - 1, ZT)
-        m = m - hollow - M.cylinder(4.4, 2.75, 2.75, 32).translate([0, 0, zt - 4.3])
+        m = m - hollow - M.cylinder(4.4, 2.75, 2.75, 32).translate([0, 0, zt - 4.3]) - M.cylinder(1.4, 2.75, 4.15, 32).translate([0, 0, zt - 1.35])
         cap = lambda e: revolve([(0, 0), (7.5 + e, 0), (7.5 + e, 2.4), (1.6 + e, 18.6), (1.9 + e, 30), (0, 30)], 48)
         for k in range(4):
             m = m - cap(0.45).translate([23.6, -23.6, zb]).rotate([0, 0, 90.0 * k])
@@ -725,7 +725,7 @@ class Court:
             lp.append((Q[0] + (rs + 4.0) * math.cos(a), Q[1] + (rs + 4.0) * math.sin(a)))
         m = union(st) + union(ck)
         zl = ZF - 0.6 + 1.4
-        m = m - slab(_dots(lp, 1.55), zl - 2.6, zl + 1)
+        m = m - slab(_dots(lp, 1.55), zl - 2.6, zl + 1) - union([M.cylinder(1.1, 1.55, 2.65, 32).translate([x, y, zl - 1.05]) for x, y in lp])
         for k in range(4):
             self.one(f"STEPS-{k + 1}", "Granite", _main(m), k=k, group="foundation", key="STEPS")
             for i, (x, y) in enumerate(lp):

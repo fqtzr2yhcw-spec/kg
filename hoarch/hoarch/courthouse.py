@@ -290,12 +290,11 @@ def win_court(w=7.2, p=9.6, sp=17.8):
     op = cs_union([arch(w, sp).translate((x, 0)) for x in X])
     e = p + r
     ins = op.offset(-0.4, MIT, 4.0)
-    cut = rect(-e, 0, e, sp) + op
-    cut = cut.offset(1.2, RND, 2.0, 16).offset(-1.2, RND, 2.0, 16)
+    cut = rect(-e, 0, e, sp) + op + rect(-p, sp - 1.0, p, sp + r)          # one opening: a point of wall between two arches would start in the air
     up = rect(-60, sp, 60, 99)
     bars = cs_union([rect(x - r, sp * 0.5 - 0.5, x + r, sp * 0.5 + 0.5) + rect(x - r, sp - 0.4, x + r, sp + 0.4) + rect(x - 0.4, 0, x + 0.4, sp) for x in X])
     field = (cs_union([circle((x, sp), r + 2.3, 48) for x in X]) ^ up) + rect(-e - 2.4, -0.1, e + 2.4, sp + 0.1)
-    field = field.offset(0.8, RND, 2.0, 16).offset(-0.8, RND, 2.0, 16)
+    field = field.offset(0.8, RND, 2.0, 16).offset(-0.8, RND, 2.0, 16) + rect(-p, sp, p, sp + r + 0.7)
     vs = cs_union([(circle((x, sp), r + 1.35, 48) - circle((x, sp), r - 0.1, 48)) ^ up for x in X]) - cs_union([ray((x, sp), a, 1, 9, 0.5) for x in X for a in range(18, 180, 24)])
     lab = (cs_union([circle((x, sp), r + 2.3, 48) for x in X]) ^ up)
     lab = lab - cs_union([circle((x, sp), r + 1.75, 48) for x in X]) - rect(-e - 1.4, 0, e + 1.4, sp + 1.6)
@@ -474,7 +473,7 @@ def bell_frame(half=22.0, zs=16.6):
 
 def eagle():
     """An eagle on a ball, a drum and a plug that goes down into the roof, wings lifted and spread; solid throughout."""
-    post = revolve([(0, -4.0), (2.6, -4.0), (2.6, 0.0), (4.6, 0.0), (4.6, 1.0), (3.4, 2.2), (2.9, 4.2), (4.0, 5.4), (4.0, 6.0), (2.6, 6.8), (0, 6.8)], 48) + M.sphere(3.4, 40).translate([0, 0, 8.6])
+    post = revolve([(0, -4.0), (2.6, -4.0), (2.6, -1.2), (3.8, 0.0), (4.6, 0.0), (4.6, 1.0), (3.4, 2.2), (2.9, 4.2), (4.0, 5.4), (4.0, 6.0), (2.6, 6.8), (0, 6.8)], 48) + M.sphere(3.4, 40).translate([0, 0, 8.6])
     bl = lambda p, r, s=(1, 1, 1): M.sphere(r, 24).scale(s).translate(list(p))
     H = lambda *q: M.hull_points(np.vstack([np.asarray(m.to_mesh().vert_properties)[:, :3] for m in q]).tolist())
     body = H(bl((0, 0.6, 12.4), 2.1), bl((0, -0.7, 16.6), 2.6), bl((0, -1.0, 18.6), 1.7))
@@ -509,7 +508,7 @@ def spire(r0, r1, pitch, seed=0, step=0.6, joint=0.5):
 # ------------------------------------------------------------------ out on the square
 def lamp():
     """A lamp for the head of the steps: a turned standard on a wide base, four globes in one ring round a fifth."""
-    m = revolve([(0, -2.4), (1.4, -2.4), (1.4, 0), (2.7, 0), (2.7, 0.8), (1.9, 1.8), (1.5, 3.2), (1.3, 11.0), (1.9, 11.8), (1.9, 12.4), (2.7, 13.4), (2.7, 14.0), (0, 14.0)], 32)
+    m = revolve([(0, -2.4), (1.4, -2.4), (1.4, -0.9), (2.3, 0), (2.7, 0), (2.7, 0.8), (1.9, 1.8), (1.5, 3.2), (1.3, 11.0), (1.9, 11.8), (1.9, 12.4), (2.7, 13.4), (2.7, 14.0), (0, 14.0)], 32)
     return m
 
 
