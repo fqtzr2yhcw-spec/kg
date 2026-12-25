@@ -13,7 +13,7 @@ _So far: the Corrigan Breaker (127) and the Bowdry County Courthouse (131). Prep
 
 | Building | Filament (with ~12% waste) | Print time | Parts | Plates | Materials, kit / built | Size (W x D x H) |
 |---|---|---|---|---|---|---|
-| The Corrigan Breaker | 930 g, $18.60 | 32 h 25 m | 152 | 28 | $21.90 / $25.90 | 9.2 x 9.2 x 9.8 in |
+| The Corrigan Breaker | 930 g, $18.60 | 32 h 25 m | 152 | 28 | $21.90 / $25.90 | 9.2 x 9.4 x 9.8 in |
 | The Bowdry County Courthouse | 838 g, $16.75 | 33 h 59 m | 133 | 29 | $20.05 / $24.05 | 9.3 x 9.3 x 12.3 in |
 
 ---
@@ -48,7 +48,8 @@ Around 1900 every hard-coal town had one: a building as tall as a church with no
 An original design, drawn and 3D printed by us. The company is made up, so the breaker fits any coal road.
 
 IT LOADS YOUR CARS
-- Your own HO track runs under the pockets: a straight clear way 50 mm wide and over 80 mm high above the railhead
+- Your own HO track runs under the pockets: a clear way for straight track, 57 mm wide between the legs and 84 mm high above the railhead (track on 3 mm cork)
+- Sized to clear the HO gauge for steam-era and transition-era cars; check with your own longest car
 - The base is flat there, with the centre line of the track marked on it. Track is not included
 - Four chutes with coal in their mouths, counterweights on chains and long gate levers behind the name board
 
@@ -78,7 +79,7 @@ BUILT & PAINTED VERSION
 - Fully assembled and glued, details hand-painted. Ready to set over your siding.
 
 SIZE
-- 9.2 x 9.2 in (233 x 233 mm) with its yard, 9.8 in (250 mm) tall to the elevator head.
+- 9.2 x 9.4 in (233 x 240 mm) with its yard, 9.8 in (250 mm) tall to the elevator head.
 - Hollow, with space for LED lighting (not included).
 - [Only after an LED test: The printed window glass glows softly when lit from inside.]
 

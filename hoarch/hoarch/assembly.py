@@ -2291,10 +2291,11 @@ their frames only. One change each: water blue to white foam, roofs slate to pal
 white, strips, signs and bridge panels green to white, courses white to green, dials white to green, the office door green
 to white.
 """),
-    "corrigan": ("THE CORRIGAN BREAKER - AN ANTHRACITE COAL BREAKER OVER YOUR TRACK", """  Your own HO track runs along the front, between the two rows of the pockets' legs. The way through is straight, 50 mm wide
-  between the legs, and the base is flat there. The chutes hang 91 mm over the base: more than 80 mm over the railhead of track
-  on 3 mm cork, so any car on the layout passes. The dashes cut in the base mark the track's centre line, 25 mm from the legs on either side.
-  Lay the track on the base after step 2. The base is 2.4 mm thick: bring the track up to it on a sheet as thick.
+    "corrigan": ("THE CORRIGAN BREAKER - AN ANTHRACITE COAL BREAKER OVER YOUR TRACK", """  Your own HO track runs along the front, between the two rows of the pockets' legs. The way through is
+  57 mm wide between the legs, for straight track, and the base is flat there. The chutes hang 84 mm over the railhead of track on
+  3 mm cork, 87 mm with the track right on the base. It is sized to clear the HO gauge for steam-era and transition-era cars; check
+  with your own longest car. The dashes cut in the base mark the track's centre line: keep to it, and nothing along the base stands
+  within 28.5 mm on either side. Lay the track on the base after step 2. The base is 2.4 mm thick: bring the track up to it on a sheet as thick.
   1. At the bench: press every window into its wall from outside; the names say which wall (WIN-A-front, WIN-B-rear). The
      doors, the loose SHEETs of iron and SIGN-scale glue into their bare places. SHEETs 1 to 4 go on WALLS-A, 5 and 6 on WALLS-B, 7 on
      WALLS-C, 8 to 10 on WALLS-D, always in the bare patch of their own size.

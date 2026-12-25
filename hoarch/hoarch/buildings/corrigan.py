@@ -3,7 +3,7 @@ city, railroad and landmark batch. Its ornament and machinery are hoarch.breaker
 
 A building shaped by gravity. Mine cars climb the plane behind on a timber trestle to the dump at the top; the coal falls through the head
 house and down three roofs like a flight of stairs, rolls, screens and picking floors one under the other, to pockets that stand on ten legs
-over a track. That track is your own: the way through is straight, 50 mm wide and more than 80 mm high over the railhead. Barn boards
+over a track. That track is your own: the way through is straight, 57 mm wide and more than 80 mm high over the railhead. Barn boards
 and corrugated iron by turns, a different timber or iron band at every floor and a different eave to every roof; chutes, counterweights and
 levers at the pockets; a cyclone, a covered conveyor from roof to roof, a boiler house with two stacks, cribbing, culm, and a mule.
 
@@ -35,7 +35,7 @@ _R = {"Red": (0.85, 0.0), "Gray": (0.55, 0.15), "Rust": (0.8, 0.0), "Tan": (0.8,
 PALETTE = {RENDER_MAT[k]: [COLORS[k], r, m] for k, (r, m) in _R.items()}
 SASH = "Windows_Tan"
 VIEWS = {"hero": [-36, 15, 70, 0.66, [2, 0, -15]], "steps": [-36, 15, 70, 1.0, [0, 0, -8]], "front": [0, 7, 85, 0.62, [0, 0, -2]], "rear": [152, 14, 70, 0.69, [0, 0, -10], None, {"key": [172, 38]}],
-         "pockets": [-48, 1, 85, None, [168, 34, 98], 430], "roofs": [-52, 26, 85, None, [96, 110, 120], 520], "mule": [-66, 7, 85, None, [12, 122, 32], 330], "east": [62, 12, 85, None, [205, 110, 110], 800], "aerial": [-30, 42, 70, 0.72, [0, 0, 0]]}
+         "pockets": [-48, 1, 85, None, [168, 28, 98], 430], "roofs": [-52, 26, 85, None, [96, 110, 120], 520], "mule": [-66, 7, 85, None, [12, 122, 32], 330], "east": [62, 12, 85, None, [205, 110, 110], 800], "aerial": [-30, 42, 70, 0.72, [0, 0, 0]]}
 
 # ------------------------------------------------------------------ the plan and the heights
 ZG, ZF = 2.4, 10.0
@@ -53,13 +53,13 @@ ZF_, S1, RJ, ZE = ZF, 52.0, 4.0, 208.0
 # the pockets: a floor on ten legs, the track between them
 PX = (X[2], X[4])
 PST = np.linspace(PX[0] + 3.4, PX[1] - 3.4, 5)
-YP = (13.6, 70.0)                                  # the rows of legs
+YP = (6.0, 70.0)                                   # the rows of legs
 LEG = 5.0
 ZP, ZP1 = 113.0, 115.4                             # the pocket floor
-PH0 = 20.0                                         # the pocket house's front
-SP, ZPB = 0.20, 149.8                              # its roof: the slope, the top of its back wall
-TRACK = (YP[0] + LEG / 2, YP[1] - LEG / 2)         # the clear way
-YT = 42.0                                          # the track's centre
+PH0 = 12.4                                         # the pocket house's front
+SP, ZPB = 0.176, 149.8                             # its roof: the slope, the top of its back wall
+TRACK = (YP[0] + LEG / 2, YP[1] - LEG / 2)         # between the rows' faces; the legs' collars leave 57.6
+YT = 38.0                                          # the track's centre: nothing stands within 28.5 of it, all along the base
 # the plane
 P0, PS = (10.0, 6.4), 0.908
 YI = 178.5
@@ -142,8 +142,8 @@ def _windows():
     add("WIN-D-east", s(3, 5, 20.0, "channel", 32), "tier-D", "E", X[4], 111.5, 177.0)
     add("WIN-D-west", s(3, 2, 9.0, "gutter", 33), "tier-D", "W", X[3], 116.4, 190.6)
     add("WIN-pocket", s(5, 2, 7.0, "stud", 41), "pockets", "F", PH0, (PX[0] + PX[1]) / 2 + 6, 126.0)
-    add("WIN-pocket-west", s(2, 2, 7.0, "stud", 42), "pockets", "W", PX[0], 46.0, 125.0)
-    add("WIN-pocket-east", s(2, 2, 7.0, "stud", 43), "pockets", "E", PX[1], 46.0, 125.0)
+    add("WIN-pocket-west", s(2, 2, 7.0, "stud", 42), "pockets", "W", PX[0], 43.6, 125.0)
+    add("WIN-pocket-east", s(2, 2, 7.0, "stud", 43), "pockets", "E", PX[1], 43.6, 125.0)
     add("WIN-dump", s(2, 3, 13.6, "flap", 51), "dump", "R", AN[3], 204.4, 172.0)
     for i, x in enumerate((171.5, 188.0, 204.5)):
         add(f"WIN-boiler-{i + 1}", B.window_boiler(7.4, 11.6, 2.2, 2, 3), "boilers", "R", BH[3], x, 11.0)
@@ -708,7 +708,7 @@ class Breaker:
     # -------------------------------------------------------------- the pockets
     def pockets(self):
         x0, x1 = PX[0] - 1.6, PX[1] + 1.6
-        y0, y1 = 8.75, YF - 1.2
+        y0, y1 = YP[0] - 4.85, YF - 1.2
         fl = slab(rect(x0, y0, x1, y1), ZP, ZP1)
         w = LEG / 2
         m = [fl]
@@ -753,7 +753,7 @@ class Breaker:
         jt = cs_union([rect(x, y0, x + 0.5, PH0 - 0.6) for x in np.arange(x0 + 3.2, x1 - 2, 3.4)])
         m = m - slab(jt, ZP1 - 0.4, ZP1 + 1) - slab(self.house_ring().offset(0.15, MIT, 4.0), ZP1 - 0.8, ZP1 + 1)
         for x in self.levers():
-            m = m - box([x - 1.35, 14.0 - 3.55, ZP1 - 1.6], [x + 1.35, 14.0 + 3.55, ZP1 + 1])
+            m = m - box([x - 1.35, YP[0] + 0.4 - 3.55, ZP1 - 1.6], [x + 1.35, YP[0] + 0.4 + 3.55, ZP1 + 1])
         self.add("POCKETS", "Walnut", B.main_(m), flip=True, group="pockets")
         # chutes: the coal run down to the lip
         ch = B.chute()
@@ -768,7 +768,7 @@ class Breaker:
             self.add(f"CHUTE-{i + 1}", "Gray", q, A, group="pockets", h=3.0, c1="Coal", key="CHUTE")
         # the gate-tender's gallery: the levers, the weights that hang below, and the company's name along the rail
         for i, x in enumerate(self.levers()):
-            A = frame([x - 1.2, 14.0, ZP1 + 0.4], [0, -1, 0], [0, 0, 1], [1, 0, 0])
+            A = frame([x - 1.2, YP[0] + 0.4, ZP1 + 0.4], [0, -1, 0], [0, 0, 1], [1, 0, 0])
             A[:, 0] = np.cross(A[:, 1], A[:, 2])
             self.add(f"LEVER-{i + 1}", "Iron", B.lever(), A, group="pockets", key="LEVER")
         for i, x in enumerate(self.gates):
@@ -791,7 +791,7 @@ class Breaker:
         ed = rect(-W, h - 1.0, W, h) + rect(-W, 0.2, -W + 1.4, h) + rect(W - 1.4, 0.2, W, h) + rect(-W, 0.2, W, 1.0)
         ed = ed + rect(-W, 0, W, 0.3)
         m = m + ext(ed, 0, 2.0) - ext(rect(-99, 0.8, 99, 0.8 + ZP1 - ZP + 0.3), -1, 0.6)     # a groove behind, over the edge of the floor
-        A = frame([(PX[0] + PX[1]) / 2, 9.2, ZP - 0.95], [1, 0, 0], [0, 0, 1], [0, -1, 0])
+        A = frame([(PX[0] + PX[1]) / 2, YP[0] - 4.4, ZP - 0.95], [1, 0, 0], [0, 0, 1], [0, -1, 0])
         self.add("SIGN-RAIL", "Coal", m, A, group="pockets", h=1.4, c1="Tan")
 
     def house_ring(self):
@@ -1239,7 +1239,7 @@ class Breaker:
     # -------------------------------------------------------------- the ground
     def ground(self):
         rng = np.random.default_rng(77)
-        x0, y0, x1, y1 = 4.0, 4.0, 236.4, 236.0
+        x0, y0, x1, y1 = 4.0, -3.6, 236.4, 236.0
         G = poly([(x0 + 3, y0), (x1 - 3, y0), (x1, y0 + 3), (x1, y1 - 3), (x1 - 3, y1), (x0 + 3, y1), (x0, y1 - 3), (x0, y0 + 3)])
         A = PLAN["A"]
         fo = B.off(A, 1.2)
@@ -1350,10 +1350,10 @@ class Breaker:
         put("CULM", "Coal", B.main_(B.heap(f, 5.4, 194.0, 72.0, 234.4, seed=1, big=2.6)), 0, 0)
         g = lambda x, y: 10.5 * max(0.0, 1 - math.hypot((x - 131.5) / 14.0, (y - 216) / 13.5) * (1 + 0.06 * math.sin(3 * math.atan2(y - 216, x - 131.5)))) ** 0.75
         put("COAL-PILE", "Coal", B.main_(B.heap(g, 116.0, 201.0, 147.0, 231.0, seed=2, big=2.4)), 0, 0)
-        put("PROPS", "Walnut", B.props(38.0, 3), 62.0, 9.4)
+        put("PROPS", "Walnut", B.props(38.0, 3), 62.0, 2.7)
         put("ROLL", "Iron", B.crusher_roll(), 215.6, 158.0)
-        put("BARRELS", "Iron", B.barrels(3), 18.0, 8.8)
-        put("SAND-BOX", "Gray", B.sand_box(), 96.0, 9.8, 0)
+        put("BARRELS", "Iron", B.barrels(3), 18.0, 1.2)
+        put("SAND-BOX", "Gray", B.sand_box(), 96.0, 2.2, 0)
         put("GEARS", "Rust", B.main_(B.bull_gear(6.5, 18) + B.bull_gear(4.6, 13, 5.4, 4).translate([10.4, 0.6, 0]) + box([3, -3, 0], [9, 3, 1.2])), 86.0, 196.9)
         put("STEPS-boilers", "Walnut", union([box([-6.4, -8.6, 0], [6.4, 0, ZF - ZG + 0.4]), box([-9.0, -8.6, 0], [-6.3, 0, ZF - ZG - 2.2]), box([-11.6, -8.6, 0], [-8.9, 0, ZF - ZG - 4.8])]).rotate([0, 0, 180]), 188.0, YRH + 2.05)
 
