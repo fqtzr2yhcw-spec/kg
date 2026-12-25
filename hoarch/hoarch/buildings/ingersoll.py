@@ -352,7 +352,7 @@ class House:
                 strips.append((g, a))
             whole = cs_union([o] + [a for _, a in strips])
             if k:
-                whole = whole - (X.teeth(whole, 3.6, phase=0.5 * (k % 2)) if k % 7 not in (4, 5) else X.teeth(whole, 3.0, d=0.85, phase=0.5 * (k % 2), point=True))
+                whole = whole - (X.teeth(whole, 4.4, phase=0.5 * (k % 2)) if k % 7 not in (4, 5) else X.teeth(whole, 3.6, d=0.85, phase=0.5 * (k % 2), point=True))
             for i in range(3):
                 h1, z1 = h + 0.4 * i, z + 0.4 * i
                 hol = full(h1 + 0.5, -1.4).offset(-wl, MIT, 4.0)
@@ -364,8 +364,8 @@ class House:
                         r = rect(G["c"] - w, 0, G["c"] + w, G["wall"] + 1.4) if G["ax"] == "y" else rect(-99, G["c"] - w, G["wall"] + 1.4, G["c"] + w)
                         hol = hol + r
                 layers.append(slab(whole - hol, z1 - (0.01 if k + i else 0.0), z1 + 0.4))
-        m = union(layers)
-        m = m - slab(BAL, 0, ZR + 1.6)
+        m = union(layers) + slab(hip(S * N).offset(-0.9, MIT, 4.0) - hip(S * N).offset(-2.0, MIT, 4.0), ZR + S * N - 0.05, ZR + S * N + 1.0)
+        m = m - slab(BAL, 0, ZR + 1.6) - union([slab(circle(BC, bay_r(S * k) + 0.2, 96), ZR + S * k - 0.02, ZR + S * k + S) for k in range(35)])
         # the chimneys stand over square bosses
         self.stacks = [("CHIMNEY-1", -34.0, 106.0, 9.0, 13.0, 184.0), ("CHIMNEY-2", 38.0, 107.0, 9.0, 13.0, 184.0), ("CHIMNEY-3", 26.0, 141.0, 13.0, 9.0, 178.0)]
         for k in (1, 2, 3):                                      # room behind the gables' windows
@@ -442,7 +442,8 @@ class House:
         h = self.zd - ZR
         o = hip(h - 0.6)
         z = self.zd
-        m = slab(o.offset(1.0, MIT, 4.0), z, z + 0.8) + slab(o.offset(1.6, MIT, 4.0), z + 0.8, z + 2.0) + slab(hip(h + 0.5).offset(-2.25, MIT, 4.0), z - 1.4, z + 0.1)
+        m = slab(o.offset(1.0, MIT, 4.0), z, z + 0.8) + slab(o.offset(1.6, MIT, 4.0), z + 0.8, z + 2.0)
+        m = m - slab(hip(h).offset(-0.75, MIT, 4.0) - hip(h).offset(-2.15, MIT, 4.0), z - 1, z + 1.2)
         m = m - slab(cs_union([rect(x - 0.22, 0, x + 0.22, 200) for x in np.arange(-22, 28, 2.6)]) ^ o.offset(-1.6, MIT, 4.0), z + 1.6, z + 9)
         r = o.offset(0.4, MIT, 4.0)
         self.rail(m, r, z + 1.9, 9.6, "DECK", "Slate", hatch=(8.0, 107.0))
@@ -596,7 +597,7 @@ class House:
         zs = 30.0
         lap = sq(bell_r(zs) - 2.2) - sq(bell_r(zs) - 3.8)
         up, lo = _main(m).split_by_plane([0.0, 0.0, 1.0], zs)
-        step = union([slab(sq(bell_r(zs) - 1.9) - sq(bell_r(zs) - 3.8 + 0.4 * i), zs - 3.0 + 0.4 * i, zs) for i in range(5)])
+        step = union([slab(sq(bell_r(zs - 3.6 + 0.4 * i) - 1.8) - sq(max(bell_r(zs - 3.6 + 0.4 * i) - 2.0 - 0.4 * (i + 1), bell_r(zs) - 3.8)), zs - 3.6 + 0.4 * i, zs - 3.2 + 0.4 * i) for i in range(9)])
         lo = lo + (step - slab(sq(bell_r(zs) - 3.8), 0, 99)) + slab(lap, zs - 1.0, zs + 1.4)
         up = up - slab(sq(bell_r(zs) - 2.05), zs - 1, zs + 1.6)
         self.rise("BELL-SKIRT", put(_main(lo)), ZC + 1.6, "Cream", "Slate", group="tower")
@@ -640,7 +641,7 @@ class House:
         self.rise("PORCH-ROOF", _main(m), 60.8, "Slate", "Cream", flip=True, group="porches")
         # the floor: boards on a stone skirt
         W0 = P.offset(1.65, MIT, 4.0)
-        stair = rect(-15.2, 0, 15.2, 21.0)
+        stair = rect(-14.3, 0, 14.3, 21.0)
         fl = PORCH - W0 - stair
         sk = fl.offset(-0.9, MIT, 4.0)
         d = slab(fl, 12.4, G) + slab(sk, 11.6, 12.41) + self.stones(sk, sk.offset(-2.6, MIT, 4.0), 1.6, 11.61)
@@ -666,8 +667,7 @@ class House:
         d = d - slab(gaps, G - 0.6, G + 1) - union(feet) - slab(pk, G - 1.6, G + 1)
         self.rise("PORCH-FLOOR", _main(d), 12.4, "Planks", "Stone", flip=True, group="porches")
         # the way in: six steps between cheeks with a cone on either
-        st = union([slab(rect(-13.0, 7.2 + 2.25 * i, 13.0, 20.8), 1.6 + 2.07 * i, 1.6 + 2.07 * (i + 1) + (0.01 if i < 5 else -0.02)) for i in range(6)])
-        st = st + slab(rect(-14.9, 12.2, 14.9, 20.8), 1.6, G - 0.02)
+        st = union([slab(rect(-13.0, 7.2 + 2.25 * i, 13.0, 20.8) + rect(-14.0, max(12.2, 7.2 + 2.25 * i), 14.0, 20.8), 1.6 + 2.07 * i, 1.6 + 2.07 * (i + 1) + (0.01 if i < 5 else -0.02)) for i in range(6)])
         for sx in (-1, 1):
             c = rect(min(sx * 12.6, sx * 17.2), 6.6, max(sx * 12.6, sx * 17.2), 11.0)
             st = st + slab(c, 1.6, 10.4) + slab(c.offset(0.4, MIT, 4.0), 10.4, 11.0) + slab(c.offset(0.7, MIT, 4.0) ^ rect(-99, 0, 99, 11.0), 11.0, 12.0)
@@ -767,7 +767,7 @@ class House:
         skin = union([slab(o.offset(d, MIT, 4.0) - o.offset(-0.3, MIT, 4.0), ZF + a, ZF + b) for a, b, d in X.SKIN[4](0.0, KE - ZF) if d > 0])
         st = union([slab(o.offset(0.25 + 0.3 * j, MIT, 4.0) - inn, KZ - 2.4 + 0.4 * j, KZ) for j in range(4)])
         cut_ = slab(rect(-60, 150, 60, 161.4) + (o.offset(3, MIT, 4.0) ^ rect(-60, 150, 60, 161.4)), 0, 200)
-        m = m + (skin + st - slab(_legs(o, cor, 1.6, 3.55), KZ + 0.01, 200) - cut_ + (slab(o - inn, ZF, KE) ^ cut_))
+        m = m + (skin + st - slab(_legs(o, cor, 1.6, 3.55), KZ, 200) - cut_ + (slab(o - inn, ZF, KE) ^ cut_))
         W_, R_, E_ = Fc((-34, 210), (-34, 160)), Fc((36, 210), (-34, 210)), Fc((36, 160), (36, 210))
         w = X.win_kitchen()
         sb = w["seat"].bounds()
@@ -988,7 +988,7 @@ class House:
         pave = drive + walk + ring
         ho = {}
         parts = self.garden(ho)
-        foot = fo + (PORCH - rect(-15.2, 0, 15.2, 21)).offset(-0.9, MIT, 4.0) + rect(-17.7, 6.4, 17.7, 21) + rect(-27.2, 210, 15.2, 222.2) + CONS.offset(1.0, MIT, 4.0) + rect(67, 101, 84.8, 121) + rect(16, 212.2, 30.3, 221.8)
+        foot = fo + (PORCH - rect(-14.3, 0, 14.3, 21)).offset(-0.9, MIT, 4.0) + rect(-17.7, 6.4, 17.7, 21) + rect(-27.2, 210, 15.2, 222.2) + CONS.offset(1.0, MIT, 4.0) + rect(67, 101, 84.8, 121) + rect(16, 212.2, 30.3, 221.8)
         foot = foot + cs_union([rect(x - 4.1, y - 4.1, x + 4.1, y + 4.1) for x, y in ((80.5, 95.0), (115.0, 95.0), (80.5, 129.0), (115.0, 129.0))])
         lawn = LOT - pave.offset(0.0) - foot.offset(0.25, MIT, 4.0) - cs_union(list(ho.values()))
         void = P.offset(-6.0, MIT, 4.0) + KIT.offset(-6.0, MIT, 4.0) + (PORCH - rect(-20, 0, 20, 22)).offset(-6.0, MIT, 4.0) + CONS.offset(-6.5, MIT, 4.0)
@@ -1069,19 +1069,9 @@ class House:
             bed(f"ROSES-{i + 1}", q.offset(-0.6, RND, 2.0, 12).offset(0.6, RND, 2.0, 12))
         # clipped hedges
         def hedge(n, r, h=6.0):
-            m = slab(r.offset(-0.6, RND, 2.0, 12), G, G + 0.8) + slab(r, G + 0.79, G + h - 1.2) + slab(r.offset(-0.4, RND, 2.0, 12), G + h - 1.21, G + h - 0.6) + slab(r.offset(-1.0, RND, 2.0, 12), G + h - 0.61, G + h)
-            b = r.bounds()
-            long = b[2] - b[0] > b[3] - b[1]
-            L = (b[2] - b[0]) if long else (b[3] - b[1])
-            nt = []
-            for u in np.arange(3.1, L - 2, 3.1):
-                for s in (-1, 1):
-                    p = (b[0] + u, b[1] if s < 0 else b[3]) if long else (b[0] if s < 0 else b[2], b[1] + u)
-                    nt.append(circle(p, 0.5, 10))
-            m = m - slab(cs_union(nt), G + 1.4, G + 9)
-            ho[n] = r.offset(0.1, MIT, 4.0)
-            self.add(n, "Leaves", _main(m), group="garden")
-        rr_ = lambda *a: rect(*a).offset(-1.2, RND, 2.0, 16).offset(1.2, RND, 2.0, 16)
+            ho[n] = r.offset(0.45, MIT, 4.0)
+            self.add(n, "Leaves", X.hedge(r, h).translate([0, 0, G]), group="garden")
+        rr_ = lambda *a: rect(*a).offset(-1.5, RND, 2.0, 24).offset(1.5, RND, 2.0, 24)
         hedge("HEDGE-1", rr_(20.2, 7.8, 49.0, 11.8))
         hedge("HEDGE-2", rr_(51.0, 7.8, 82.0, 11.8))
         hedge("HEDGE-3", rr_(-52.0, 21.6, -37.0, 26.4))

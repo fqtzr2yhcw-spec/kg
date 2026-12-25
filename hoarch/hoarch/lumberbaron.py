@@ -610,7 +610,7 @@ def roof_course(o, k, pointed=(4, 5)):
     """The outline of course ``k``: of every seven, two are cut to points."""
     if k % 7 in pointed:
         return o - teeth(o, 3.0, d=0.85, phase=0.5 * (k % 2), point=True)
-    return o - teeth(o, 3.6, phase=0.5 * (k % 2))
+    return o - teeth(o, 4.0, phase=0.5 * (k % 2))
 
 
 # ------------------------------------------------------------------ the gables: carved boards, cream on redwood
@@ -811,3 +811,33 @@ def hooded_light(w=8.6, h=12.4):
     fr = out - op
     m = ext(out, 0, 0.8) + ext(fr + bars, 0.79, 1.8) + ext(sill, 0.79, 2.6) + ext(br, 0.79, 2.8) + ext(hood, 0.79, 4.0) + ext(circle((0, h + 0.1), 0.95, 18), 0.79, 4.4)
     return m, out + hood + sill
+
+
+def hedge(r, h, seed=7):
+    """A clipped hedge on the outline ``r``: its top edges rounded over, small leaves all over it."""
+    rng = np.random.default_rng(seed + int(10 * r.area()))
+    e = 1.5
+    b = r.offset(-0.35, RND, 2.0, 24)
+    body = [slab(b, 0, h - e)]
+    prof = lambda z: 0.0 if z <= h - e else e - math.sqrt(max(e * e - (z - h + e) ** 2, 0.0))
+    for z in np.arange(h - e, h - 0.05, 0.2):
+        body.append(slab(b.offset(-prof(z + 0.1), RND, 2.0, 24), z - 0.01, z + 0.2))
+    leaf = []
+    dz = 1.25
+    for i, z in enumerate(np.arange(0.75, h - 0.2, dz)):
+        for q in b.offset(-prof(z) - 0.1, RND, 2.0, 24).to_polygons():
+            q = np.vstack([q, q[:1]])
+            s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]
+            n = max(6, round(s[-1] / 1.55))
+            for t in (np.arange(n) + 0.5 * (i % 2)) * s[-1] / n + rng.uniform(-0.18, 0.18, n):
+                t = t % s[-1]
+                leaf.append((float(np.interp(t, s, q[:, 0])), float(np.interp(t, s, q[:, 1])), z + rng.uniform(-0.15, 0.15), rng.uniform(0.7, 0.9)))
+    t = b.offset(-e - 0.1, RND, 2.0, 24)
+    if t.area() > 1:
+        x0, y0, x1, y1 = t.bounds()
+        for i, y in enumerate(np.arange(y0 + 0.5, y1, 1.35)):
+            for x in np.arange(x0 + 0.5 + 0.75 * (i % 2), x1, 1.5):
+                if (circle((x, y), 0.2, 8) - t).area() < 0.02:
+                    leaf.append((x, y, h - 0.35, rng.uniform(0.7, 0.9)))
+    m = union(body) + union([M.sphere(s, 8).rotate([0, 0, 45.0 * (k % 3)]).translate([x, y, z]) for k, (x, y, z, s) in enumerate(leaf)])
+    return m ^ slab(r.offset(1, MIT, 4.0), 0, h + 2)
