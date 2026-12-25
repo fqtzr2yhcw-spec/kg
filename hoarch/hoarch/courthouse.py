@@ -69,7 +69,7 @@ def _owl():
 def _mocker():
     body = oval(2.05, 1.3, (0.1, 3.3), turn=38) + circle((1.55, 5.0), 1.1, 20) + poly([(2.3, 5.5), (3.5, 5.1), (2.3, 4.6)])
     tail = poly([(-0.9, 2.2), (-0.2, 3.4), (-2.6, 6.0), (-3.4, 5.3)])
-    perch = band([(-3.0, 0.7), (-0.6, 1.1), (3.0, 0.6)], 0.5, 6) + rect(-0.2, 0.8, 0.6, 2.6) + blade((1.6, 0.9), 50, 1.9, 1.1, 0) + blade((-1.8, 0.9), 130, 1.8, 1.1, 0)
+    perch = band([(-3.0, 0.7), (-0.6, 1.1), (3.0, 0.6)], 0.5, 6) + rect(-0.2, 0.8, 0.6, 2.6) + blade((1.6, 0.9), 50, 1.9, 1.1, 0) + blade((-1.9, 0.8), 92, 3.1, 1.2, 0)
     wing = oval(1.5, 0.72, (-0.25, 3.35), turn=38) + (circle((1.55, 5.0), 0.72, 16) - circle((1.75, 5.15), 0.32, 10))
     return body + tail + perch, wing, None
 
@@ -477,11 +477,11 @@ def eagle():
     bl = lambda p, r, s=(1, 1, 1): M.sphere(r, 24).scale(s).translate(list(p))
     H = lambda *q: M.hull_points(np.vstack([np.asarray(m.to_mesh().vert_properties)[:, :3] for m in q]).tolist())
     body = H(bl((0, 0.6, 12.4), 2.1), bl((0, -0.7, 16.6), 2.6), bl((0, -1.0, 18.6), 1.7))
-    head = H(bl((0, -1.0, 18.8), 1.6), bl((0, -1.7, 20.8), 1.6)) + H(bl((0, -2.6, 20.9), 1.05), bl((0, -4.1, 20.0), 0.55))
+    head = H(bl((0, -1.0, 18.8), 1.6), bl((0, -1.7, 20.8), 1.6)) + H(bl((0, -2.6, 20.9), 1.05), bl((0, -3.9, 20.7), 0.55))
     tail = H(bl((0, 1.0, 13.0), 1.7), bl((1.9, 2.4, 10.8), 0.85), bl((-1.9, 2.4, 10.8), 0.85))
     legs = H(bl((1.3, -0.3, 13.0), 1.35), bl((1.4, -0.4, 10.9), 1.1)) + H(bl((-1.3, -0.3, 13.0), 1.35), bl((-1.4, -0.4, 10.9), 1.1))
     # each wing one plate drawn in outline, its quills scalloped along the trailing edge, thickest at the shoulder
-    out = [(0.0, 13.0), (1.6, 14.2), (4.4, 16.4), (6.6, 19.0), (7.6, 18.9), (7.7, 20.4), (9.0, 20.6), (8.9, 22.2), (10.2, 22.8), (9.9, 24.4), (11.0, 25.6), (10.4, 26.6), (8.4, 26.2), (6.0, 24.4), (3.6, 21.4), (1.6, 19.4), (0.0, 18.8)]
+    out = [(0.0, 13.0), (1.6, 14.2), (4.4, 16.4), (6.6, 19.0), (7.6, 19.6), (7.7, 20.4), (9.0, 20.6), (8.9, 22.2), (10.2, 22.8), (9.9, 24.4), (11.0, 25.6), (10.4, 26.6), (8.4, 26.2), (6.0, 24.4), (3.6, 21.4), (1.6, 19.4), (0.0, 18.8)]
     wing = ext(poly(out), -1.1, 1.1) + ext(poly([(0.0, 14.6), (4.2, 18.4), (7.4, 22.6), (9.4, 25.6), (8.2, 25.6), (5.8, 23.8), (3.6, 21.0), (0.0, 18.4)]), -1.6, 1.6)
     wing = wing - ext(cs_union([line([(4.0 + 1.5 * k, 16.4 + 1.9 * k), (3.4 + 1.5 * k, 19.4 + 1.5 * k)], 0.45) for k in range(4)]), 1.0, 3.0) - ext(cs_union([line([(4.0 + 1.5 * k, 16.4 + 1.9 * k), (3.4 + 1.5 * k, 19.4 + 1.5 * k)], 0.45) for k in range(4)]), -3.0, -1.0)
     T = np.array([[1.0, 0, 0, 0], [0, 0, -1.0, 0.6], [0, 1.0, 0, 0]])
@@ -517,13 +517,13 @@ def globes():
 
 
 def bench():
-    """A settee on two solid scrolled ends, 15 long; it prints on its feet, the seat and the back bridging from end to end."""
+    """A settee on two solid scrolled ends, 15 long; it prints on the tread under its feet, the seat and the back bridging from end to end."""
     e = poly([(0, 0), (5.2, 0), (5.2, 0.9), (4.6, 2.4), (5.4, 4.0), (5.4, 5.0), (2.2, 5.0), (0.9, 9.2), (-0.6, 9.2), (-0.3, 5.0), (0.6, 2.4)])
     T = np.array([[0, 0, 1.0, 0], [-1.0, 0, 0, 0], [0, 1.0, 0, 0]])
     f = lambda cs, x0, x1: _pos(ext(cs, x0, x1).transform(T))
     m = f(e, 0, 1.4) + f(e, 13.6, 15.0) + f(rect(0.2, 3.6, 5.0, 4.4), 1.0, 14.0)
     bk = poly([(-0.2, 4.0), (1.4, 4.0), (0.6, 8.8), (-0.6, 8.8)])
-    m = m + f(bk, 1.0, 14.0)
+    m = m + f(bk, 1.0, 14.0) + f(rect(-0.4, 0, 5.6, 0.8), 0, 15.0)              # an iron tread ties the two ends, so that it starts on one wide foot
     return m
 
 
@@ -537,6 +537,8 @@ def cannon():
     b = revolve([(0, 0), (1.9, 0), (2.1, 0.8), (1.75, 2.2), (1.6, 6.0), (1.35, 12.0), (1.75, 12.8), (1.75, 13.8), (0, 13.8)], 32) + M.sphere(1.0, 16).translate([0, 0, -0.6])
     b = b.rotate([90, 0, 0]).translate([0, 6.4, 8.0])                       # its muzzle toward -y
     ch = M.hull_points([(x, y, z) for x in (-2.0, 2.0) for y, z in ((-2.0, 3.4), (8.0, 3.4), (4.0, 7.2), (-1.6, 8.0))])
+    web = poly([(-4.4, 3.4), (8.0, 3.4), (8.0, 7.6), (-7.3, 7.6), (-7.3, 6.3)])          # a rib under the barrel from end to end
+    ch = ch + _pos(ext(web, -1.0, 1.0).transform(np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]])))
     wh = []
     for s in (-1, 1):
         w = circle((0, 0), 4.0, 40)
