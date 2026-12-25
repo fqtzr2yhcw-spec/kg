@@ -677,8 +677,8 @@ def pipe(L, r=2.3):
 
 def stack(H=124.0, r0=5.4, r1=4.5):
     """A boiler stack in rolled courses, lap over lap, the guys' collar with its four eyes, a flared crown with a rolled rim. The foot is plain."""
-    pts = [(0, 0), (r0, 0), (r0, 8.0)]
-    z = 8.0
+    pts = [(0, 0), (r0, 0), (r0, 1.0), (r0 + (r1 - r0) * 16.6 / H, 16.6)]      # plain as far as its collar
+    z = 16.6
     n = 0
     R = lambda z: r0 + (r1 - r0) * z / H
     while z < H - 16:
@@ -688,10 +688,10 @@ def stack(H=124.0, r0=5.4, r1=4.5):
         n += 1
     pts += [(R(H - 9), H - 8.0), (r1 + 1.5, H - 5.2), (r1 + 1.5, H - 3.6), (r1 + 0.9, H - 3.0), (r1 + 0.9, H - 1.8), (r1 + 1.6, H - 1.0), (r1 + 1.6, H), (0, H)]
     m = revolve(pts, 72)
-    zg = 8.0 + 9.2 * 8 + 3.0
+    zg = 16.6 + 9.2 * 7 + 3.0
     m = m + revolve([(0, zg - 1.4), (R(zg), zg - 1.4), (R(zg) + 1.2, zg), (R(zg) + 1.2, zg + 1.8), (0, zg + 1.8)], 72)
     for k in range(4):
-        m = m + M.hull_points([(R(zg) + 0.6, -0.9, zg - 1.8), (R(zg) + 0.6, 0.9, zg - 1.8), (R(zg) + 0.6, -0.9, zg + 1.8), (R(zg) + 0.6, 0.9, zg + 1.8), (R(zg) + 2.8, -0.9, zg + 0.9), (R(zg) + 2.8, 0.9, zg + 0.9), (R(zg) + 2.8, -0.9, zg + 1.8), (R(zg) + 2.8, 0.9, zg + 1.8)]).rotate([0, 0, 45 + 90 * k])
+        m = m + M.hull_points([(R(zg) - 0.6, -0.9, zg - 2.8), (R(zg) - 0.6, 0.9, zg - 2.8), (R(zg) + 0.6, -0.9, zg + 1.8), (R(zg) + 0.6, 0.9, zg + 1.8), (R(zg) + 2.8, -0.9, zg + 0.9), (R(zg) + 2.8, 0.9, zg + 0.9), (R(zg) + 2.8, -0.9, zg + 1.8), (R(zg) + 2.8, 0.9, zg + 1.8)]).rotate([0, 0, 45 + 90 * k])
     return m - M.cylinder(12.0, r1 - 1.7, r1 - 0.6, 48).translate([0, 0, H - 11.9])
 
 
@@ -846,7 +846,7 @@ def sand_box():
     m = _pos(ext(prof, -7.5, 7.5).transform(np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]])))
     g = [box([-9, -9, z], [9, 9, z + 0.4]) for z in (2.2, 4.4)]
     m = (m - union(g)) + (m ^ box([-7.0, -3.9, 0], [7.0, 3.9, 6.2]))
-    lid = _pos(ext(poly([(-5.2, 9.55), (5.2, 6.5), (5.2, 7.9), (-5.2, 10.95)]) + poly([(-4.4, 9), (4.4, 6.4), (4.4, 7), (-4.4, 9.6)]), -8.2, 8.2).transform(np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]])))
+    lid = _pos(ext(poly([(-5.2, 9.55), (5.2, 6.5), (5.2, 7.9), (-5.2, 10.95)]) + poly([(-4.4, 9), (4.9, 6.2), (4.9, 7), (-4.4, 9.6)]), -8.2, 8.2).transform(np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0]])))
     lid = lid ^ (m + box([-8.2, -5.2, 5.0], [8.2, 5.2, 12]))
     b = [box([s * 7.4 - 0.7, -4.8, 0], [s * 7.4 + 0.7, 4.8, 9.0]) for s in (-1, 1)]
     under = M.hull_points([(x, y, z) for q, y, z in ((7.4, 4.3, 5.4), (8.2, 5.2, 6.5)) for x in (-q, q) for y in (-y, y)])

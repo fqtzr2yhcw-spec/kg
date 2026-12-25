@@ -232,7 +232,7 @@ class Breaker:
             ch, rd = (h, c1), [(colour, a.transform(A)), (c1, q.transform(A))]
         p = self.kit.add(name, colour, W, P=P, group=group, change=ch, render=rd, key=key)
         if foot:
-            p.foot = peel_foot
+            p.foot = peel_foot if foot is True else (lambda q: peel_foot(q, reach=float(foot)))
         return p
 
     # -------------------------------------------------------------- the walls
@@ -597,7 +597,7 @@ class Breaker:
         self.add("CYCLONE-curb", "Walnut", B.main_(m), flip=True, group="extras")
         self.seat2 = rect(-cy - a - 0.75, (cx - a - 0.75 - X[1]) / c, -cy + a + 0.75, (cx + a + 3.0 - X[1]) / c)
         cyc = B.cyclone()
-        self.add("CYCLONE", "Iron", cyc.translate([cx, cy, zt - 1.6]), flip=True, group="extras")
+        self.add("CYCLONE", "Iron", cyc.translate([cx, cy, zt - 1.6]), flip=True, group="extras", foot=True)
         # the pipe from the inlet to the wall: it stands on its flange to print, the flange on the wall
         zi = zt - 1.6 + (38.0 - 4.6 - 11.0) + 4.0
         L = X[2] - 0.95 - (cx + 10.85)
@@ -1136,6 +1136,9 @@ class Breaker:
                 sk.append(union([ext(rect(0, H - 3.0 + 1.0 * k, L, H), -0.1, 0.4 + 0.4 * k) for k in range(3)] + [ext(cs_union([rect(u, H - 4.6, u + 1.4, H - 2.9) for u in np.arange(0.4, L - 1.2, 2.8)]) - kp, -0.1, 0.4)]).transform(f))
         m = m + (union(sk) - slab(B.off(o, -0.4), 0, 400))
         m = m - union(self.cuts["boilers"]) - _over(YB, top, SB, "x")
+        q = B.off(o, -t - 1.5)                                   # a ledge inside for the floor that carries the stacks
+        fr = M.hull_points([(x, y, z) for r, z in ((B.off(o, -t).bounds(), ZBW - 5.7), (q.bounds(), ZBW - 4.2), (q.bounds(), ZBW)) for x in (r[0], r[2]) for y in (r[1], r[3])])
+        m = m + (slab(B.off(o, -t + 0.3), ZBW - 5.7, ZBW - 4.02) - fr)
         self.add("BOILERS", "Rust", B.main_(m), group="boilerhouse")
         A = wall_frame("W", x0, YB, ZG)
         self.door("DOOR-coal", "slide", A, group="boilerhouse", seed=9, w=17.0, h=22.0)
@@ -1146,9 +1149,8 @@ class Breaker:
         at = slab(q, ZBW - 4.0, ZBW - 2.4) + tub - slab(_dots([(x, YB) for x in STK], 5.6), ZBW - 3.2, 90)
         at = at - slab(cs_union([rect(x - 6, y0 + 7, x + 6, y1 - 7) for x in (163.5 + 0.0, 195.0, 225.6)]), 0, 90) + slab(q - B.off(q, -2.0), ZBW - 4.0, ZBW - 1.0)
         self.add("BOILERS-floor", "Walnut", B.main_(at), group="boilerhouse")
-        led = slab(B.off(o, -t + 0.1) - B.off(o, -t - 1.4), 0, 1)
         for i, x in enumerate(STK):
-            self.add(f"STACK-{i + 1}", "Iron", B.stack(128.0).translate([x, YB, ZBW - 3.2]), group="boilerhouse", key="STACK", foot=True)
+            self.add(f"STACK-{i + 1}", "Iron", B.stack(128.0).translate([x, YB, ZBW - 3.2]), group="boilerhouse", key="STACK", foot=8.0)
         c = 1 / math.hypot(1, SB)
         hole = union([M.cylinder(200, 6.0, 6.0, 64).translate([x, YB, 0]) for x in STK])
         zc = ZBW + SB * hw + 2.0 / c                           # no patch under a stack's collar
