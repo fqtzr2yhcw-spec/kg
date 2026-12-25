@@ -1036,8 +1036,8 @@ class Breaker:
         for x in (x0 + 0.4, x1 - 1.8):
             m = m + M.extrude(gb, 1.8).translate([0, 0, x]).transform(TO)
         sk = []
-        gate = lambda w, h, t, k: rect(yo - w, zf - 2, yo + w, zf + h) + poly([(yo - w, zf + h - 0.1), (yo + w, zf + h - 0.1), (yo + k, zf + t), (yo - k, zf + t)])
-        op_e, op_w = gate(7.7, 14.6, 19.0, 4.2), gate(7.7, 12.6, 17.0, 4.2)       # no wider than a car needs, so the corners stand broad
+        gate = lambda w, h, t, k: rect(yo - w, zf, yo + w, zf + h) + poly([(yo - w, zf + h - 0.1), (yo + w, zf + h - 0.1), (yo + k, zf + t), (yo - k, zf + t)])
+        op_e, op_w = gate(7.7, 14.6, 19.0, 4.2), gate(7.7, 12.6, 17.0, 4.2)       # no wider than a car needs, so the corners stand broad; a sill in the groove ties them
         for side, pl, L, o in (("R", y1, x1 - x0 - 0.4, x1), ("E", x1, y1 - y0, y0), ("W", x0 + 0.4, y1 - y0, y1)):
             f = wall_frame(side, pl, o, zf)
             s = 1.0 if side == "E" else -1.0
@@ -1199,7 +1199,7 @@ class Breaker:
         m = m + (union(sk) - slab(B.off(o, -0.4), 0, 400) - box([0, y1, 0], [400, 400, 400]))
         n = np.array([0, s, -1.0]) / math.hypot(s, 1)
         m = m.trim_by_plane(tuple(n), float(n @ np.array([0, y0, zf]))) - union(self.cuts["scale"]) - _prism(poly([(y1 - 1.15, -1), (y1 + 3, -1), (y1 + 3, ZF + 4.3), (y1 - 1.15, ZF + 0.15)]), "x")      # it straddles the footing
-        self.add("SCALE-HOUSE", "Gray", B.main_(m), group="extras")
+        self.add("SCALE-HOUSE", "Gray", B.main_(m), group="extras", foot=True)
         self.door("DOOR-scale", "plank", wall_frame("W", x0, (y0 + y1) / 2 + 0.1, ZG), group="extras", seed=21, w=5.9, h=15.6, lite=False)
         self.shed("scale", y0, y1 - 0.2 + 0.1, -x1, -x0, zf, s, None, None, None, TW=R90, seed=31, ov=1.8, vo=1.0, eave=False, te=0.05, patches=0.2, group="extras")
         w, L = B.words("SCALE", 5.0, (0, 1.4), t=1.0, s=0.9)
