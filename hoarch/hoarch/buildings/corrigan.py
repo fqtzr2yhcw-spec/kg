@@ -3,7 +3,7 @@ city, railroad and landmark batch. Its ornament and machinery are hoarch.breaker
 
 A building shaped by gravity. Mine cars climb the plane behind on a timber trestle to the dump at the top; the coal falls through the head
 house and down three roofs like a flight of stairs, rolls, screens and picking floors one under the other, to pockets that stand on ten legs
-over a track. That track is the owner's own: the way through is straight, 50 mm wide and more than 80 mm high over the railhead. Barn boards
+over a track. That track is your own: the way through is straight, 50 mm wide and more than 80 mm high over the railhead. Barn boards
 and corrugated iron by turns, a different timber or iron band at every floor and a different eave to every roof; chutes, counterweights and
 levers at the pockets; a cyclone, a covered conveyor from roof to roof, a boiler house with two stacks, cribbing, culm, and a mule.
 

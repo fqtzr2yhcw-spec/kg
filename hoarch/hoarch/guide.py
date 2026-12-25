@@ -52,7 +52,7 @@ NAMES = dict(BUILDINGS)
 # what a colour is used for, where the general words don't fit the building
 USED = {"corrigan": {"Windows_Tan": "windows, their glass printed dark first (printed with supports)", "Coal": "culm bank and coal pile, the name board, the dark behind the sliding doors",
                      "Gray": "iron walls, foundation, scale house, conveyors, chutes, new sheets", "Iron": "cyclone, stacks, sheave wheel, levers and weights, ridge caps, barrels",
-                     "Walnut": "timber: pockets, incline, trestles, stair, curbs", "Rust": "corrugated roofs, boiler house brick, mine cars", "Red": "barn boards: walls, dump house, shanty, elevator head"},
+                     "Walnut": "timber: pockets, incline, trestles, stair, curbs", "Cinder": "the ground base, with coal trodden into it", "Tan": "eave boards, bands, letters, door frames", "Rust": "corrugated roofs, boiler house brick, mine cars", "Red": "barn boards: walls, dump house, shanty, elevator head"},
         "bowdry": {"Windows_Green": "windows and doors, green in buff stone frames (printed with supports)"},
         "windward": {"Windows_Silver": "windows, portholes and the sun deck's door (printed with supports)", "Windows_Wood": "front door, galley door and boat-house doors (printed with supports)",
                      "Sky": "the stair tower's glass blocks"},

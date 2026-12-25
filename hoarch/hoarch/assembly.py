@@ -2293,7 +2293,7 @@ to white.
 """),
     "corrigan": ("THE CORRIGAN BREAKER - AN ANTHRACITE COAL BREAKER OVER YOUR TRACK", """  Your own HO track runs along the front, between the two rows of the pockets' legs. The way through is straight, 50 mm wide
   between the legs, and the base is flat there. The chutes hang 91 mm over the base: more than 80 mm over the railhead of track
-  on 3 mm cork, so any car on the layout passes. The dashes cut in the base mark the track's centre line, 28 mm behind the front row of legs.
+  on 3 mm cork, so any car on the layout passes. The dashes cut in the base mark the track's centre line, 25 mm from the legs on either side.
   Lay the track on the base after step 2. The base is 2.4 mm thick: bring the track up to it on a sheet as thick.
   1. At the bench: press every window into its wall from outside; the names say which wall (WIN-A-front, WIN-B-rear). The
      doors, the loose SHEETs of iron and SIGN-scale glue into their bare places. SHEETs 1 to 4 go on WALLS-A, 5 and 6 on WALLS-B, 7 on
@@ -2319,7 +2319,7 @@ to white.
   9. STAIR-east against the right-hand end, its five posts in their holes. The scale house and the shanty, each with its
      roof. STOOP at the front door, STEPS-boilers behind; CULM, COAL-PILE, PROPS, ROLL, GEARS, BARRELS and SAND-BOX
      in the shallow beds cut to their shapes.
-""", """Peel off the thin feet first (the STACKs, the CYCLONE, the PIPE, the folded roofs and the ridge caps): bend the sheet down along
+""", """Peel off the thin feet first (the STACKs, the CYCLONE, the PIPE, SCALE-HOUSE, the folded roofs and the ridge caps): bend the sheet down along
 its scored line. Walls, head box, foundation, base, crib, boiler house, stacks and yard pieces print upright; POCKETS, the three
 BANDs, the EAVEs, CYCLONE, both curbs, SHEAVE-saddle and collars upside down; GALLERY-roof lies on its flat side; the folded roofs
 (dump house, head box, shanty) and the ridge caps stand on one end; TRESTLEs, BENTs, stair, truss, chutes, doors, sheets
