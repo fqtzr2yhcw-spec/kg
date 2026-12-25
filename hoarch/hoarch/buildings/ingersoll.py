@@ -842,15 +842,16 @@ class House:
         sk = fl.offset(-0.8, MIT, 4.0)
         d = slab(fl, 12.4, ZF) + slab(sk, 11.6, 12.41) + self.stones(sk, sk.offset(-2.6, MIT, 4.0), 1.6, 11.61)
         d = d - slab(cs_union([rect(x - 0.25, 213.0, x + 0.25, y1 - 1.3) for x in np.arange(x0 + 2.6, x1 - 1, 2.6)]), ZF - 0.6, ZF + 1) - slab(cs_union([rect(x - 1.2, y - 1.2, x + 1.2, y + 1.2) for x, y in KPO]), ZF - 1.6, ZF + 1)
+        d = d - slab(cs_union([rect(x + 2.3, 219.45, x + 12.1, 221.75) for x in (-25.6, -11.2)]), ZF - 0.95, ZF + 1)      # the rails' tongues
         self.rise("KITCHEN-PORCH-FLOOR", _main(d), 12.4, "Planks", "Stone", flip=True, group="porch")
         st = union([slab(rect(16.2, 212.4, 30.0 - 2.2 * i, 221.6), 1.6 + 2.07 * i, 1.6 + 2.07 * (i + 1) - (0.02 if i == 5 else -0.01)) for i in range(6)])
         self.add("STEPS-KITCHEN", "Stone", st, group="porch")
         # a rail along its back, between the logs
-        L = 14.4 - 2 * 2.35
+        L = 14.4 - 2 * 2.12
         for i, x in enumerate((-25.6, -11.2)):
             n = max(2, round(L / 2.4))
-            q = rect(0, 0.6, L, 9.4) - cs_union([rect(L * (j + 0.5) / n - 0.55, 2.2, L * (j + 0.5) / n + 0.55, 7.8) for j in range(n)])
-            self.add(f"KITCHEN-RAIL-{i + 1}", "Cream", ext(q, 0, 2.0).transform(wallA((x + 14.4 - 2.35, 219.6), (0, 1), ZF)), A=wallA((x + 14.4 - 2.35, 219.6), (0, 1), ZF), group="porch", key="KITCHEN-RAIL")
+            q = rect(0, 1.6, L, 9.4) + rect(0.4, -0.8, L - 0.4, 1.7) - cs_union([rect(L * (j + 0.5) / n - 0.55, 2.2, L * (j + 0.5) / n + 0.55, 7.8) for j in range(n)])
+            self.add(f"KITCHEN-RAIL-{i + 1}", "Cream", ext(q, 0, 2.0).transform(wallA((x + 14.4 - 2.12, 219.6), (0, 1), ZF)), A=wallA((x + 14.4 - 2.12, 219.6), (0, 1), ZF), group="porch", key="KITCHEN-RAIL")
         self.say("kitchen")
 
     # -------------------------------------------------------------- the conservatory
