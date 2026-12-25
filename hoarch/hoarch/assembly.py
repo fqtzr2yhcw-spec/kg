@@ -2288,8 +2288,8 @@ to white.
 """),
     "bowdry": ("THE BOWDRY COUNTY COURTHOUSE - FOUR FRONTS UNDER A CLOCK TOWER", """  The four fronts are alike but for their carving, so nothing here has a back. Parts numbered 1 to 4 go round the building:
   1 on the front, 2 on the right, 3 behind, 4 on the left; a porch and its balcony stand at the right hand of their front.
-  1. At the bench: press every window and door into its wall ring from outside. On the ground floor the lintels
-     differ: the boll, the longhorn and the owl go round the building in any order you like. Glue a GABLE-LIGHT behind each
+  1. At the bench: press every window and door into its wall ring from outside. The twelve lintels of the
+     ground floor are all carved differently; they go in any order. Glue a GABLE-LIGHT behind each
      GABLE, bars showing through the three lights; a DIAL into each round bed of CLOCK-STAGE, the twelve up; a DORMER on each
      dormer of TOWER-ROOF; a LUCARNE on each of the eight small gables of ROOF.
   2. FOUNDATION into the groove in the SQUARE. The four STEPS against its round corners.
