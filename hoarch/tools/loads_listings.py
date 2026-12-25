@@ -27,6 +27,9 @@ POWER = 0.02          # $ per print hour
 FEE, ORDER = 0.136, 0.40               # eBay: 13.6 % of item + shipping, $0.40 an order
 ETSY = 0.065 + 0.03, 0.20 + 0.25       # Etsy: transaction + payment processing, listing + processing fixed
 
+# loads whose pieces glue to each other in words the pattern below misses; a newer load says so itself with join=True (hoarch/loads10.py)
+JOINED = {"halloween", "zoo", "windmill", "signals", "interlocking"}
+
 EXTRA = {
     "windtower": dict(
         ebay="HO Scale Wind Turbine Tower Section Flatcar Load 1:87 Transport Frames 89 ft",
@@ -197,7 +200,7 @@ def sheet(name="HO_Flatcar_Loads", keys=None):
         sizes = "\n".join(f"- {n}{f' (each of {q})' if q > 1 else ''}: {s[0] / 25.4:.1f} x {s[1] / 25.4:.1f} x "
                           f"{s[2] / 25.4:.1f} in ({s[0]:.0f} x {s[1]:.0f} x {s[2]:.0f} mm)" for n, q, s, _ in d["sale"])
         npieces = d["npieces"]
-        glue = bool(re.search(r"together|halves|socket|pegs? |spigot|slides onto|onto the shaft|onto its|into the",
+        glue = k in JOINED or pk.get("join") or bool(re.search(r"together|halves|socket|pegs? |spigot|slides onto|onto the shaft|onto its|into the",
                               " ".join(pk.get("assembly") or []).lower()))   # parts glue to each other, not just to the car
         layer = "0.1 mm" if LAYER.get(k) == 0.1 else "0.2 mm"
         L += ["---", "", f"## {pk['title']}", "",

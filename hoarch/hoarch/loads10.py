@@ -8,7 +8,7 @@ from .loads2 import _TAIL, _load, _p
 
 
 def _L(key, *a, **k):
-    return _load(key, *a, scene={**H.SCENES, **B.SCENES, **C.SCENES}[key], **k)
+    return _load(key, *a, scene={**H.SCENES, **B.SCENES, **C.SCENES}[key], **{"join": True, **k})       # (join: pieces glue to each other)
 
 
 _NOTE = " Made for the 0.2 mm nozzle. Generic equipment: no maker's marks."
