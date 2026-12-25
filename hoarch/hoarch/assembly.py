@@ -2236,7 +2236,8 @@ bed). Walls, tower, belvedere, roofs, bell, glasshouse, foundation and garden pr
 lights, ferns and the washing on their backs. Windows (Windows_Cream) and doors (Windows_Leaves: the amber glass, then redwood) print face up
 with supports ON, which stand under their frames only. One change each: friezes redwood to cream, roofs and bell skirt cream to slate, the
 bell redwood to slate, porch roofs slate to cream, porch floors planks to stone, gables and railings redwood to cream, bargeboards
-cream to gold, ferns glass to green, rose beds green to gold, the kitchen's walls dark to light, the lot stone to grass.
+cream to gold, ferns glass to green, rose beds green to gold, the kitchen's walls dark to light, the belvedere light to cream, bell lights
+slate to cream, the glasshouse ribs cream to gold (their crest), the washing cream to planks, the pump stone to slate, the lot stone to grass.
 """),
     "halloran": ("THE HALLORAN - A NEW ENGLAND THREE-DECKER", """  1. LOT on the layout, FOUNDATION into its seat. The three WALKs into their beds. PORCH-FLOOR round the front corner and
      BACK-FLOOR behind, skirts on the ground and tight against the granite; FRONT-STEPS and BACK-STEPS.
