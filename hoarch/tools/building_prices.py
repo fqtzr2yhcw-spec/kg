@@ -13,12 +13,13 @@ import time
 from _common import OUT, ROOT
 from hoarch.guide import BUILDINGS, NUMBERS
 
-SHEETS = ("HO_Buildings", "HO_City_and_Factory_Buildings")
+SHEETS = ("HO_Buildings", "HO_City_and_Factory_Buildings", "HO_Landmark_Buildings")      # the last is a copy of hoarch/listings/Landmarks.md
 STORE = os.path.join(ROOT, "hoarch", "building_prices.json")
 FLOOR = 0.75                                                 # the lowest offer to take, of the price
 GROUPS = ((1, 10, "Victorian houses"), (11, 20, "Main Street shops"), (21, 30, "Victorian houses, second set"), (31, 50, "Colonial houses"),
           (51, 60, "Craftsman and Western houses"), (61, 70, "Railroad and town buildings"), (71, 80, "Engine terminal, bridges and portals"),
-          (81, 90, "Mansard houses"), (91, 100, "Grand houses"), (101, 114, "New layouts"), (115, 126, "City, factory and storybook buildings"))
+          (81, 90, "Mansard houses"), (91, 100, "Grand houses"), (101, 114, "New layouts"), (115, 126, "City, factory and storybook buildings"),
+          (127, 138, "City, railroad and landmark buildings"))
 
 
 def rows():
