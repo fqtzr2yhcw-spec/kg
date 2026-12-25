@@ -256,8 +256,10 @@ def over_chain(top, h, foot, t=1.1):
     q += [ext_z(circle(p, 0.62, 16), 0, t) for p in a[1:3]]
     for s in (-1, 1):
         d = (foot - top) / 2
-        q.append(binder(s * (top / 2 + d * 0.5), h * 0.5, math.degrees(math.atan2(h, -s * d)), t + 0.25))
-        q.append(ext_z(rrect(*sorted((s * (foot / 2 - 1.5), s * (foot / 2 + 1.3)))[:1], 0.0, max(s * (foot / 2 - 1.5), s * (foot / 2 + 1.3)), 1.5, 0.3), 0, t + 0.5))
+        b = binder(-(top / 2 + d * 0.5), h * 0.5, math.degrees(math.atan2(h, d)), t + 0.25)               # both handles outward, clear of the load
+        q.append(b if s < 0 else b.mirror([1, 0, 0]))
+        x0, x1 = sorted((s * (foot / 2 - 1.9), s * (foot / 2 + 0.5)))
+        q.append(ext_z(rrect(x0, 0.0, x1, 1.5, 0.3), 0, t + 0.5))
     return union(q)
 
 

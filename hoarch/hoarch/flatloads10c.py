@@ -297,12 +297,12 @@ def scene_craneboom():
     L = ft(53.5)
     s = F._car(L, "car_oxide")
     zd = F.deck()
-    x0 = 5.5
+    x0 = 4.6
     F._put(s, "Cocoa Brown", boom_dunnage().mirror([0, 1, 0]).translate([x0, 0, zd]))
     zb = zd + DN_Z
     zl = zb + CB_W - CB_LID
     yr = CB_W / 2 + 0.25
-    for base, lid, x, y, rz in ((boom_insert, insert_lid, 2.0, yr, 0), (boom_heel, heel_lid, 77.0 + 98.0, yr, 180), (boom_top, top_lid, 2.0, -yr, 0)):
+    for base, lid, x, y, rz in ((boom_insert, insert_lid, 2.0, yr, 0), (boom_heel, heel_lid, 78.9 + 98.0, yr, 180), (boom_top, top_lid, 2.0, -yr, 0)):
         F._put(s, "Red", base().rotate([0, 0, rz]).translate([x0 + x, y, zb]))
         F._put(s, "Red", lid().rotate([0, 0, rz]).translate([x0 + x, y, zl]))
     _place(s, hook_block(), "Cocoa Brown", (HB_Z, "Sunflower Yellow"), x0 + 108.5 + 18.0, zd, y=-yr - 0.8)

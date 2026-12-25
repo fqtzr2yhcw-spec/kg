@@ -173,6 +173,12 @@ TS_Y = 8.0
 
 
 @solid
+def roller_frame_right():
+    """The other track's roller frame, the mirror image: both sprockets are at the tractor's rear."""
+    return roller_frame().mirror([1, 0, 0])
+
+
+@solid
 def track_skid():
     """The timbers both tracks stand on: cross timbers under two runners, cleats either side of each track and chocks cut to its curve."""
     m = [box([x - 1.4, -15.0, 0], [x + 1.4, 15.0, 1.5]) for x in (-24.4, -12.2, 0.0, 12.2, 24.4)]
@@ -276,11 +282,11 @@ def scene_dozer():
     x = 17.0
     b = dozer_blade()
     bb = b.bounding_box()
-    ym = -6.4
+    ym = -6.9
     for part, col in ((b.trim_by_plane((0, 0, -1), -BL_Z - 1e-3), "Cocoa Brown"), (b.trim_by_plane((0, 0, 1), BL_Z + 1e-3), "Sunflower Yellow")):
         F._put(s, col, part.translate([x - bb[0], ym, zd]))
     w = bb[3] - bb[0]
-    _place(s, push_arms(), "Cocoa Brown", (PA_Z, "Sunflower Yellow"), x + w / 2, zd, y=11.4)
+    _place(s, push_arms(), "Cocoa Brown", (PA_Z, "Sunflower Yellow"), x + w / 2, zd, y=11.55)
     c = blade_chain()
     F._put(s, "Black", c.rotate([0, 0, 180]).translate([x - 0.6, 0.0, zd]))
     x += w + 2.5
@@ -289,10 +295,10 @@ def scene_dozer():
     F._put(s, "Cocoa Brown", k.translate([xc, 0, zd]))
     zt = zd + TS_Z + TK_R + 2.55
     for sg in (-1, 1):                                                    # stood up, the outer side outward
-        for m, col in ((track_chain(), "Iron Gray Metallic"), (roller_frame(), "Sunflower Yellow")):
-            q = m.rotate([90, 0, 0]) if sg < 0 else m.rotate([90, 0, 0]).rotate([0, 0, 180]).mirror([1, 0, 0])
+        for m, col in ((track_chain(), "Iron Gray Metallic"), (roller_frame() if sg < 0 else roller_frame_right(), "Sunflower Yellow")):
+            q = m.rotate([90, 0, 0]) if sg < 0 else m.rotate([90, 0, 0]).rotate([0, 0, 180])
             F._put(s, col, q.translate([xc, sg * (TS_Y - 3.7), zt]))
-    for dx in (-10.0, 10.0):
+    for dx in (-10.0, 9.0):
         F._put(s, "Black", track_over_chain().rotate([90, 0, 0]).rotate([0, 0, 90]).translate([xc + dx - 0.55, 0, zd]))
     x += 52.0 + 3.0
     _place(s, ripper(), "Cocoa Brown", (RP_Z, "Sunflower Yellow"), x + 16.5, zd)

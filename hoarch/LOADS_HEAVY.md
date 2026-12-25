@@ -49,6 +49,9 @@ How they print and go together:
 
 Found by the checks before release: gusset tips floating under the boom's lacing nodes; ears floating behind the blade; the blade's
 mitre cut on the wrong side; the canopy and the heel's lid running into what they glue to; lacing tubes standing 0.1 mm above the rim
-under the lids; a boom insert with too little section in its side lacing.
+under the lids; a boom insert with too little section in its side lacing. `tools/scenecheck.py` (new: every piece against
+every other in the assembled scene) then found the push arms' skid in the blade's timbers, the heel's lugs in the insert's, a chain's
+binder in the boom, and a second track drawn as a mirror image that the print files didn't have: there is a left and a right roller
+frame now. Run it on every new load before rendering.
 
 None of these has been test printed yet.
