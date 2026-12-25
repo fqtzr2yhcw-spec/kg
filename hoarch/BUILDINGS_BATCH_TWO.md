@@ -47,7 +47,7 @@ Sizes are the massing's own, in mm (width x depth, height to the highest point),
 - Harmon Town Hall (63) has a front tower on an Italianate box; Bowdry is a cross with a central tower and round porches.
 - The Aurelia (120) and Windward (126) are curved Moderne; Halcyon is stepped Deco in stone and metal. No shared motifs: no speed lines, chevrons, masks or portholes.
 - The Millbrook Depot (61) is a straight station; no shared brackets, siding or canopy.
-- Tower caps in this batch: Bowdry a pyramid with corner turrets, Tilden a pyramid with gablets, Ingersoll a bell with oval lights, Jade three curled tiers. Keep them that far apart.
+- Tower caps in this batch: Bowdry a pyramid with corner turrets, Tilden a pyramid with gablets, Ingersoll a bell with a hooded light in every face, Jade three curled tiers. Keep them that far apart.
 
 ## Walls and colours (first ideas; check `COLLECTION.md` before drawing)
 

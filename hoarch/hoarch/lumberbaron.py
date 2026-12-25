@@ -402,11 +402,11 @@ def win_tower(w=14.8, h=25.6, crest=True, apron=True):
     return _insert(op, bars, f, cs_union(seat))
 
 
-def win_triple(k, w=7.0, side=4.2, h=17.4, gap=2.0):
+def win_triple(k, w=6.6, side=3.7, h=17.4, gap=1.8):
     """Three lights together. ``k`` 1: under the porch, fiddleheads over it; 2: upstairs, a bear's head between two boughs."""
     Ls = [(-w / 2 - gap - side, -w / 2 - gap), (-w / 2, w / 2), (w / 2 + gap, w / 2 + gap + side)]
     W = Ls[-1][1]
-    mk = (lambda a: flat_head(a, h, min(2.6, a / 2 - 0.4), 1.9)) if k == 1 else (lambda a: shouldered(a, h, 1.45))
+    mk = (lambda a: flat_head(a, h, min(2.6, a / 2 - 0.4), 1.9)) if k == 1 else (lambda a: shouldered(a, h, min(1.45, 0.27 * a)))
     op = cs_union([mk(b - a).translate(((a + b) / 2, 0)) for a, b in Ls])
     m = h * (0.54 if k == 1 else 0.60)
     bars = rect(-99, m - 0.5, 99, m + 0.5)
@@ -416,19 +416,19 @@ def win_triple(k, w=7.0, side=4.2, h=17.4, gap=2.0):
         bars = bars + (rect(-0.36, m, 0.36, h))
     out = rect(-W - 1.6, 0, W + 1.6, h + (4.6 if k == 1 else 1.8))
     jam = cs_union([rect(x - 0.36, 0.8, x + 0.36, h - 0.6) for x in (-W - 0.85, -w / 2 - gap / 2, w / 2 + gap / 2, W + 0.85)])
-    sill = rect(-W - 1.7, -1.6, W + 1.7, 0.0)
+    sill = rect(-W - 1.6, -1.6, W + 1.6, 0.0)
     f = [(_ring(op, out), 0.0, CAS), (jam, 0.79, 1.5), (sill, 0.0, 1.8)]
     seat = [out, sill]
     if k == 1:
-        sh = rect(-W - 1.7, h + 4.4, W + 1.7, h + 5.4)
+        sh = rect(-W - 1.6, h + 4.4, W + 1.6, h + 5.4)
         f += [(fiddleheads(2 * W + 2.2, 3.6, 8.2).translate((-W - 1.1, h + 0.7)), 0.79, 1.4), (sh, 0.0, 2.0)]
         seat.append(sh)
     else:
         b = bear((0, h + 4.9), 7.4)
-        sp = both(spray((3.6, h + 3.2), 14, W - 1.9, 3.6, -34))
-        bk = smooth(grow(sp + cs_union([a for a, _ in b]), 0.55), 0.5) ^ rect(-W - 1.6, 0, W + 1.6, 99) + rect(-W - 1.7, h + 0.6, W + 1.7, h + 1.8)
+        sp = both(spray((3.6, h + 3.2), 14, W - 1.9, 3.6, -34)) ^ rect(-W - 1.4, 0, W + 1.4, 99)
+        bk = smooth(grow(sp + cs_union([a for a, _ in b]), 0.55), 0.5) ^ rect(-W - 1.6, 0, W + 1.6, 99) + rect(-W - 1.6, h + 0.6, W + 1.6, h + 1.8)
         bk = cs_union([poly(q) for q in bk.to_polygons() if poly(q).area() > 0])
-        f += [(bk, 0.0, 0.8), (rect(-W - 1.7, h + 0.8, W + 1.7, h + 1.8) - grow(b[0][0], 0.42), 0.0, 1.6), (sp - grow(b[0][0], 0.42), 0.79, 1.5)] + [(a, 0.79, 0.8 + q) for a, q in b]
+        f += [(bk, 0.0, 0.8), (rect(-W - 1.6, h + 0.8, W + 1.6, h + 1.8) - grow(b[0][0], 0.42), 0.0, 1.6), (sp - grow(b[0][0], 0.42), 0.79, 1.5)] + [(a, 0.79, 0.8 + q) for a, q in b]
         seat.append(bk)
         ap = cs_union([petal((x, -1.4), -90, 2.9, 2.0) for x in np.linspace(-W + 0.4, W - 0.4, 7)])
         f.append((ap, 0.0, 1.2))
@@ -439,20 +439,20 @@ def win_triple(k, w=7.0, side=4.2, h=17.4, gap=2.0):
     return s
 
 
-def win_arcade(w=6.4, h=17.4, gap=2.3):
+def win_arcade(w=4.2, h=17.4, gap=1.9):
     """The tower over the porch: three round-headed lights between roped colonnettes, a cone in either spandrel."""
     xs = (-w - gap, 0.0, w + gap)
     W = 1.5 * w + gap
     op = cs_union([round_head(w, h, x) for x in xs])
     c = h - w / 2
-    bars = rect(-99, h * 0.46 - 0.5, 99, h * 0.46 + 0.5) + cs_union([rect(x - 0.36, h * 0.46, x + 0.36, h) for x in xs])
-    out = rect(-W - 2.2, 0, W + 2.2, c) + cs_union([circle((x, c), w / 2 + 2.3, 48) for x in xs]) ^ rect(-W - 2.2, 0, W + 2.2, h + 2.4)
-    cols = cs_union([rope(c - 3.0, 1.5, 2.0).rotate(90).translate((x + 0.75, 1.6)) for x in (-w / 2 - gap / 2, w / 2 + gap / 2, -W - 1.15, W + 1.15)])
-    caps = cs_union([rect(x - 1.15, y, x + 1.15, y + 1.2) for x in (-w / 2 - gap / 2, w / 2 + gap / 2, -W - 1.05, W + 1.05) for y in (0.0, c - 1.4)])
+    bars = rect(-99, h * 0.46 - 0.5, 99, h * 0.46 + 0.5)
+    out = rect(-W - 1.9, 0, W + 1.9, c) + cs_union([circle((x, c), w / 2 + 2.3, 48) for x in xs]) ^ rect(-W - 1.9, 0, W + 1.9, h + 2.4)
+    cols = cs_union([rope(c - 3.0, 1.5, 2.0).rotate(90).translate((x + 0.75, 1.6)) for x in (-w / 2 - gap / 2, w / 2 + gap / 2, -W - 0.95, W + 0.95)])
+    caps = cs_union([rect(x - 1.0, y, x + 1.0, y + 1.2) for x in (-w / 2 - gap / 2, w / 2 + gap / 2, -W - 1.0, W + 1.0) for y in (0.0, c - 1.4)])
     arch = cs_union([(circle((x, c), w / 2 + 1.55, 44) - circle((x, c), w / 2 + 0.55, 44)) for x in xs]) ^ rect(-W - 2, c - 0.2, W + 2, 99)
     kn = cs_union([cone((x, h + 0.9), 4.4, 3.4, -90, False) for x in (-(w + gap) / 2, (w + gap) / 2)])
     kb = smooth(grow(kn, 0.7), 0.3)
-    sill = rect(-W - 3.0, -1.6, W + 3.0, 0)
+    sill = rect(-W - 2.2, -1.6, W + 2.2, 0)
     s = _insert(op, bars, [(_ring(op, out + kb), 0.0, CAS), (arch - grow(kn, 0.4), 0.79, 1.6), (cols, 0.79, 1.5), (caps, 0.79, 1.8), (kn, 0.79, 2.0), (sill, 0.0, 1.8)], cs_union([out, kb, sill]))
     return s
 

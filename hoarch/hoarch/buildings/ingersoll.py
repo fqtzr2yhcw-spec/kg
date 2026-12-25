@@ -34,7 +34,7 @@ RENDER_MAT = {"Deep": "infirst", "Light": "insecond", "Cream": "intrim", "Redwoo
               "Glass_Sky": "inglass", "Windows_Cream": "intrim", "Windows_Leaves": "inamber", "Glass": "glass"}
 _R = {"Deep": 0.7, "Light": 0.7, "Cream": 0.6, "Redwood": 0.7, "Gold": 0.5, "Slate": 0.65, "Stone": 0.95, "Planks": 0.8, "Leaves": 0.9, "Glass_Sky": 0.25, "Windows_Leaves": 0.3}
 PALETTE = {RENDER_MAT[k]: [COLORS[k], r, 0.0] for k, r in _R.items()}
-VIEWS = {"hero": [-34, 12, 70, 0.64, [0, 0, -6]], "front": [0, 7, 85, 0.8, [0, 0, -2]], "rear": [148, 17, 70, 0.64, [0, 0, -8]], "left": [-78, 12, 80, 0.85, [0, 0, -6]], "right": [58, 14, 70, 0.8, [0, 0, -10]],
+VIEWS = {"hero": [-34, 12, 70, 0.63, [11, -7, -8]], "front": [0, 7, 85, 0.8, [0, 0, -2]], "rear": [148, 17, 70, 0.64, [0, 0, -8]], "left": [-78, 12, 80, 0.85, [0, 0, -6]], "right": [58, 14, 70, 0.8, [0, 0, -10]],
          "porch": [-20, 9, 85, None, [-22, 22, 58], 330], "bay": [-52, 10, 85, None, [-56, 40, 84], 380], "tower": [-32, 12, 85, None, [0, 46, 196], 400], "drive": [58, 12, 85, None, [84, 84, 52], 420],
          "gables": [22, 10, 85, None, [44, 44, 118], 360], "glass": [-84, 14, 85, None, [-88, 118, 44], 380], "yard": [160, 24, 85, None, [0, 200, 36], 520]}
 
@@ -89,7 +89,7 @@ def _windows():
            ("EAST", "fern-6", 47.0, 7.2, a, 1), ("RWE", "fern-7", 22.5, 7.2, a, 1), ("SBF", "triple-1", 15.0, 8.0, X.win_triple(1), 1)]
     out += [("LWW", "trillium-1", 12.4, 8.0, b, 2), ("LWF", "trillium-2", 24.5, 8.0, b, 2), ("WA", "trillium-3", 11.0, 8.0, b, 2), ("LBW", "bear-1", 21.0, 6.8, X.win_triple(2), 2), ("WB", "plain-2", 9.2, 8.0, bb, 2),
             ("REAR", "trillium-4", 15.0, 8.0, b, 2), ("REAR", "trillium-5", 114.0, 8.0, b, 2)]
-    out += [("EAST", f"trillium-{6 + i}", y, 8.0, b, 2) for i, y in enumerate((12.0, 35.0, 57.0))] + [("RWE", f"trillium-{9 + i}", y, 8.0, b, 2) for i, y in enumerate((12.5, 32.5))]
+    out += [("EAST", f"trillium-{6 + i}", y, 8.0, b, 2) for i, y in enumerate((12.0, 35.0, 57.0))] + [("RWE", "bear-3", 22.5, 6.8, X.win_triple(2), 2)]
     return out + [("SBF", "bear-2", 15.0, 6.8, X.win_triple(2), 2), ("TWF", "arcade", 21.0, 12.4, X.win_arcade(), 2)]
 
 
@@ -555,7 +555,7 @@ class House:
                     p = f.p0 + f.u * x - f.n * 1.2
                     m = m - box((p[0] - 1.7, p[1] - 1.7, z + pz + 0.8), (p[0] + 1.7, p[1] + 1.7, z + 17.6)) + M.cylinder(10.2, 1.3, 1.3, 20).translate([p[0], p[1], z + pz + 0.7]) + ps.translate([p[0], p[1], z + pz + 0.6]) + slab(circle(tuple(p), 1.75, 20), z + pz + 0.7, z + pz + 1.5)
             A = _at(f.A, 0, z)
-            rel.append(ext(rect(-0.5, pz, L + 0.5, pz + 1.0), -0.3, 0.9).transform(A) + ext(rect(-0.3, 0, L + 0.3, 1.2), -0.3, 0.6).transform(A))
+            rel.append(ext(rect(-0.3, pz - 0.4, L + 0.3, pz + 0.1), -0.3, 0.45).transform(A) + ext(rect(-0.5, pz, L + 0.5, pz + 1.0), -0.3, 0.9).transform(A) + ext(rect(-0.3, 0, L + 0.3, 1.2), -0.3, 0.6).transform(A))
             for i, x in enumerate(xs):
                 c = X.trillium((x, 4.0), 2.9, 0, False) if i != 1 else X.bear((x, 4.1), 5.4)[0][0]
                 fr = rect(x - w / 2 - 0.2, 1.7, x + w / 2 + 0.2, 6.5)
@@ -1150,11 +1150,11 @@ class House:
             sheets.append(poly(np.vstack([[(b_, v - 1.0), (a, v - 1.0)], np.c_[u, v - d - 0.7 * np.sin((u - a) * 1.3)]])))
         sh = cs_union(sheets)
         fold = cs_union([X.line([(x0_, v - 3.0), (x0_ + 0.8, v - 7.0), (x0_ + 0.2, v - 13)], 0.3) for x0_ in np.arange(-16.4, 18, 2.9)])
-        m = ext(pst + bar, 0, 1.2) + ext(sh, 0, 2.0) - ext(fold ^ sh.offset(-0.7), 1.6, 3)
+        m = ext(pst + bar, 0, 2.2) + (ext(sh, 0, 1.2) - ext(fold ^ sh.offset(-0.7) - bar.offset(0.5), 0.8, 3))
         m = _main(m)
         A = wallA((-78.0, 184.0), (0, 1), G)
         self.socks.append(X.both(rect(w / 2 - 3.4, -0.2, w / 2 + 0.2, 2.2)).transform(np.array([[A[0, 0], A[0, 2], A[0, 3]], [A[1, 0], A[1, 2], A[1, 3]]])))
-        self.flat("WASHING", A, m, 1.2, "Planks", "Cream", group="garden")
+        self.flat("WASHING", A, m, 1.2, "Cream", "Planks", group="garden")
 
 
 def build(what=None):

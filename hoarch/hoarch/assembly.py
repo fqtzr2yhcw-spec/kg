@@ -2210,7 +2210,7 @@ lilac, the ground earth to lawn, the water blue to lily pads, the top of the chi
   2. At the bench: press every window and door into its wall from outside. The number in a name is the floor or the order round the
      house: WIN-fern are the big ones of the first floor (WIN-fern-side, a little narrower, beside the round bay), WIN-trillium the
      second floor's, WIN-round-1 and WIN-round-2 the round bay's, WIN-plain the two narrow ones behind the library, WIN-triple under
-     the porch, WIN-bear above it and on the library, WIN-arcade in the tower over the front door. DOOR-front in the tower,
+     the porch, WIN-bear above it, on the library and on the right wing, WIN-arcade in the tower over the front door. DOOR-front in the tower,
      DOOR-side in the right wall, DOOR-kitchen behind.
   3. WALLS-1 over the pins of the foundation. JOINT-FRIEZE (the fiddleheads) down over the pins on the walls: its corner posts hang
      outside the corners. JOINT-LEDGE on top. The same again with WALLS-2, EAVE-FRIEZE (the cones) and EAVE-KNEES (the brackets).
